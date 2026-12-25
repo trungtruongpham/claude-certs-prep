@@ -410,12 +410,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Rewrite the whole prompt from the beginning",
+        "text": "Rewrite the whole prompt from the beginning in a new chat",
         "why": "Most of it works, and a full rewrite may break those parts."
       },
       {
         "id": "B",
-        "text": "Add an instruction and an example for emails with two problems",
+        "text": "Add a rule and an example for such emails",
         "why": "The failure has a clear pattern, so the fix should address that pattern."
       },
       {
@@ -509,7 +509,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Explain why: the letter goes to people who are losing their jobs, so the tone must be kind",
+        "text": "Explain why: the readers are losing their jobs, so be kind",
         "why": "With the reason, Claude can apply the same idea to words the rule did not list."
       },
       {
@@ -524,7 +524,7 @@
       },
       {
         "id": "D",
-        "text": "Repeat the rule at the start and at the end",
+        "text": "Repeat the rule at the start and at the end of the prompt, in capital letters",
         "why": "The rule was already followed, so repeating it changes nothing."
       }
     ],
@@ -564,7 +564,7 @@
       },
       {
         "id": "B",
-        "text": "Move the sample reply to the top without a label",
+        "text": "Move the sample reply to the top of the prompt, but without a label or a heading",
         "why": "The parts are still mixed, only in a different order."
       },
       {
@@ -574,7 +574,7 @@
       },
       {
         "id": "D",
-        "text": "Put each part in its own labeled tag, such as <email> and <sample_reply>",
+        "text": "Put each part in its own labeled tag",
         "why": "Clear labels show Claude which text is which."
       }
     ],
@@ -602,12 +602,12 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Write an email about shifts, but not too long, not too short, not too formal.\"",
+        "text": "\"Write an email about the shifts for our warehouse. It should not be too long, not too short, not too formal and not too casual, and everybody should like it.\"",
         "why": "It says what to avoid without giving a target."
       },
       {
         "id": "B",
-        "text": "\"You are the world's best writer. Write a shift email.\"",
+        "text": "\"You are the world's best writer and have won many prizes. Write a perfect email about the new shifts that nobody could improve.\"",
         "why": "A role helps with tone, but the facts and the goal are missing."
       },
       {
@@ -688,7 +688,7 @@
     "options": [
       {
         "id": "A",
-        "text": "First improve the text in the original language, approve it, then translate it",
+        "text": "Improve the original text, approve it, then translate it",
         "why": "Each step has one goal, and the approved text is the base for the translation."
       },
       {
@@ -703,7 +703,7 @@
       },
       {
         "id": "D",
-        "text": "Translate first, then improve the Spanish version",
+        "text": "Translate it first, then improve the Spanish version without a second look at the original",
         "why": "The original and the translation would then say different things."
       }
     ],
@@ -860,12 +860,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Ask Claude to continue from where it stopped, with the earlier answer still in the chat",
+        "text": "Ask Claude to continue from where it stopped, in the same chat",
         "why": "Claude can see what it already wrote and can pick up from there."
       },
       {
         "id": "B",
-        "text": "Send the original prompt again in a new chat",
+        "text": "Send the original prompt again in a new chat, and hope for a shorter answer",
         "why": "This starts over and may stop at the same point."
       },
       {
@@ -1001,7 +1001,7 @@
       },
       {
         "id": "B",
-        "text": "\"Write as much as possible, so nothing is missed.\"",
+        "text": "\"Write as much as possible about each number, so that nothing is missed and all possible questions are answered.\"",
         "why": "Length does not help readers who do not know the terms."
       },
       {
@@ -1011,7 +1011,7 @@
       },
       {
         "id": "D",
-        "text": "\"Use simple words and do not make mistakes.\"",
+        "text": "\"Use simple words and do not make mistakes, because the readers are important.\"",
         "why": "This is better than nothing, but it does not say who reads it or which terms need help."
       }
     ],
@@ -1089,7 +1089,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Can you look at this ad more carefully?\"",
+        "text": "\"Can you look at this ad again, but this time more carefully and with much more attention to detail?\"",
         "why": "It is still unclear what \"look at\" should produce."
       },
       {
@@ -1099,7 +1099,7 @@
       },
       {
         "id": "C",
-        "text": "\"What do you really think of this ad?\"",
+        "text": "\"What do you really think of this ad? Please be completely honest with me.\"",
         "why": "This asks for another opinion, not for improvements."
       },
       {
@@ -1281,12 +1281,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The spelling in the first notes",
+        "text": "The spelling and the punctuation in the first notes that Claude has collected",
         "why": "Notes are rewritten later, so this has little effect."
       },
       {
         "id": "B",
-        "text": "The list of competitors and questions that the research will cover",
+        "text": "The list of competitors and questions to research",
         "why": "A wrong scope would make all later steps useless."
       },
       {
@@ -1324,7 +1324,7 @@
     "options": [
       {
         "id": "A",
-        "text": "How Tuesday's data differs, for example a new column or missing values",
+        "text": "How Tuesday's data differs from Monday's data",
         "why": "The input is the only thing that changed."
       },
       {
@@ -1334,7 +1334,7 @@
       },
       {
         "id": "C",
-        "text": "Whether another department has a better prompt",
+        "text": "Whether another department has a better prompt for the same kind of data",
         "why": "This does not explain why your own prompt failed."
       },
       {
@@ -1377,12 +1377,12 @@
       },
       {
         "id": "C",
-        "text": "The results will get worse again after a day",
+        "text": "The results will get worse again after a day, because the changes are lost overnight",
         "why": "Nothing suggests that the improvement is temporary."
       },
       {
         "id": "D",
-        "text": "It is not clear which change helped, so the next problem will be harder to diagnose",
+        "text": "It is not clear which of the changes has helped",
         "why": "Changing one thing at a time shows cause and effect."
       }
     ],
@@ -1465,7 +1465,7 @@
       },
       {
         "id": "B",
-        "text": "Restate the rule close to the current request, or continue in a new chat with the rule at the start",
+        "text": "Restate the rule close to the current request",
         "why": "This brings the rule back into focus."
       },
       {
@@ -1475,7 +1475,7 @@
       },
       {
         "id": "D",
-        "text": "Send longer messages so that the rule is covered",
+        "text": "Send longer messages so that the rule is covered by more text",
         "why": "Longer messages make the chat even longer."
       }
     ],

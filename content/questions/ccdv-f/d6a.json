@@ -325,7 +325,7 @@
       },
       {
         "id": "D",
-        "text": "Rely on the model’s general knowledge",
+        "text": "Rely on the model’s general knowledge about handbooks of this kind",
         "why": "The handbook contains company information that the model may not know."
       }
     ],
@@ -368,7 +368,7 @@
       },
       {
         "id": "D",
-        "text": "An instruction to guess the meaning of unknown codes",
+        "text": "An instruction to guess the meaning of unknown codes from the other articles",
         "why": "This encourages invented answers."
       }
     ],
@@ -411,7 +411,7 @@
       },
       {
         "id": "D",
-        "text": "Keep citations, ask for one line per field, and parse the lines in code",
+        "text": "Keep citations, and ask for one line per field",
         "why": "The two features cannot be combined, but the application can build the structure from cited text."
       }
     ],
@@ -439,7 +439,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Put the entire codebase into each request",
+        "text": "Put the entire codebase into each request, so that nothing can be forgotten",
         "why": "This fills the context and still does not show what is finished."
       },
       {
@@ -449,7 +449,7 @@
       },
       {
         "id": "C",
-        "text": "Have the agent keep a progress file outside the context and read it after each reset",
+        "text": "Have the agent keep a progress file outside the context",
         "why": "The notes survive the reset and take little space."
       },
       {
@@ -492,7 +492,7 @@
       },
       {
         "id": "C",
-        "text": "Clearing the tool inputs as well",
+        "text": "Clearing the inputs of the tool calls as well as their results",
         "why": "This removes more content but does not prevent small, frequent clearings."
       },
       {
@@ -798,7 +798,7 @@
       },
       {
         "id": "D",
-        "text": "Ask Claude to cite the image more carefully",
+        "text": "Ask Claude in the prompt to cite the scanned image more carefully than before",
         "why": "Images cannot be cited."
       }
     ],
@@ -831,7 +831,7 @@
       },
       {
         "id": "B",
-        "text": "Split the reports into even smaller passages",
+        "text": "Split the reports into even smaller passages of one sentence, so that each is precise",
         "why": "Smaller passages lose more context."
       },
       {
@@ -965,12 +965,12 @@
       },
       {
         "id": "C",
-        "text": "Explain that readers are learning English and may not know abbreviations, including \"e.g.\" and \"etc.\"",
+        "text": "Explain that the readers are learning English and may not know them",
         "why": "The reason helps Claude apply the rule to cases that the prompt does not list."
       },
       {
         "id": "D",
-        "text": "Ask Claude to use simple words but remove the rule",
+        "text": "Ask Claude to use simple words, but remove the rule about the abbreviations",
         "why": "Simple text can still contain abbreviations."
       }
     ],
@@ -1051,7 +1051,7 @@
       },
       {
         "id": "C",
-        "text": "Send the request again until Claude edits the file",
+        "text": "Send the request again, with the same words, until Claude edits the file",
         "why": "The wording remains unclear."
       },
       {
@@ -1142,7 +1142,7 @@
       },
       {
         "id": "D",
-        "text": "Discard the response, do not run the tool call, and send the request again",
+        "text": "Discard the response, and send the request again",
         "why": "The output does not match the schema and must not be used or added to the history."
       }
     ],

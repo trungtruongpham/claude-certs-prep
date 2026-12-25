@@ -15,7 +15,7 @@
       },
       {
         "id": "B",
-        "text": "Stop when the text contains a phrase such as \"resolved\"",
+        "text": "Stop when the text contains a phrase such as \"resolved\", \"done\" or \"completed\"",
         "why": "The wording varies, so this check is unreliable."
       },
       {
@@ -25,7 +25,7 @@
       },
       {
         "id": "D",
-        "text": "Continue while stop_reason is \"tool_use\", and treat \"end_turn\" as the finished answer",
+        "text": "Continue while stop_reason is \"tool_use\", and stop at \"end_turn\"",
         "why": "The stop reason is the signal the API provides for this decision."
       }
     ],
@@ -54,12 +54,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The earlier messages, Claude’s response unchanged, and a user message with the matching tool_result block",
+        "text": "The earlier messages, Claude’s response and the matching tool_result block",
         "why": "The result is linked to the call through its ID."
       },
       {
         "id": "B",
-        "text": "Only the tool result, because the API remembers the earlier messages",
+        "text": "Only the tool result, because the API remembers the earlier messages for each API key",
         "why": "The Messages API is stateless, so the history must be sent again."
       },
       {
@@ -108,12 +108,12 @@
       },
       {
         "id": "C",
-        "text": "Add a PreToolUse hook that denies process_refund until the application has recorded a verified customer",
+        "text": "Add a PreToolUse hook that denies process_refund without a verified customer",
         "why": "The check runs in code for every call, whatever Claude decides."
       },
       {
         "id": "D",
-        "text": "Ask Claude at the end of the conversation whether it verified the customer",
+        "text": "Ask Claude at the end of the conversation whether it verified the customer before the refund",
         "why": "The money would already have been refunded."
       }
     ],
@@ -147,7 +147,7 @@
       },
       {
         "id": "B",
-        "text": "A permissionDecisionReason that explains the limit and points to escalate_to_human",
+        "text": "A permissionDecisionReason that points to escalate_to_human",
         "why": "Claude reads the reason and can choose the right next step."
       },
       {
@@ -157,7 +157,7 @@
       },
       {
         "id": "D",
-        "text": "Nothing else, because a denial ends the session",
+        "text": "Nothing else, because a denial ends the session and informs the customer",
         "why": "A denial blocks the call; the agent can continue."
       }
     ],
@@ -191,7 +191,7 @@
       },
       {
         "id": "B",
-        "text": "Use a PostToolUse hook that converts the dates and returns the result in updatedToolOutput",
+        "text": "Use a PostToolUse hook that converts the dates in the result",
         "why": "Claude then sees only one format, and the conversion is done in code."
       },
       {
@@ -201,7 +201,7 @@
       },
       {
         "id": "D",
-        "text": "Use a PreToolUse hook that adds a date format to the tool input",
+        "text": "Use a PreToolUse hook that adds the wanted date format to the tool input",
         "why": "This runs before the tool and does not change its output."
       }
     ],
@@ -284,12 +284,12 @@
       },
       {
         "id": "C",
-        "text": "Add a separate model that chooses the tool",
+        "text": "Add a separate model that reads each request first and then chooses the tool",
         "why": "This adds cost and complexity before the simple cause is fixed."
       },
       {
         "id": "D",
-        "text": "Extend both descriptions with inputs, example requests, and when to use the other tool",
+        "text": "Extend both descriptions, and say when to use the other tool",
         "why": "The descriptions are the main information Claude has for choosing a tool."
       }
     ],
@@ -318,7 +318,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Offer one get_customer_context tool that returns the relevant recent data together",
+        "text": "Offer one get_customer_context tool that returns the relevant data",
         "why": "One call replaces a sequence that is always the same."
       },
       {
@@ -328,7 +328,7 @@
       },
       {
         "id": "C",
-        "text": "Make all three tools return every field they have",
+        "text": "Make all three tools return every field they have, so that one call is always enough",
         "why": "This fills the context with data the agent does not need."
       },
       {
@@ -417,7 +417,7 @@
       },
       {
         "id": "B",
-        "text": "Write the error to a log file only",
+        "text": "Write the error to a log file, and return nothing to Claude at all",
         "why": "Claude would not know about the failure."
       },
       {
@@ -510,12 +510,12 @@
       },
       {
         "id": "C",
-        "text": "Call lookup_order twice and compare the results",
+        "text": "Call lookup_order twice for each order, and compare the two results",
         "why": "This doubles the unnecessary data."
       },
       {
         "id": "D",
-        "text": "Reduce the result to the relevant fields before it reaches Claude",
+        "text": "Reduce the result to the fields that are needed",
         "why": "The context then contains only useful data."
       }
     ],
@@ -549,7 +549,7 @@
       },
       {
         "id": "B",
-        "text": "Keep amounts, dates and order numbers in a separate \"case facts\" block that is sent with every request",
+        "text": "Keep the exact amounts in a separate \"case facts\" block in every request",
         "why": "The exact values are not part of the text that is summarized."
       },
       {
@@ -559,7 +559,7 @@
       },
       {
         "id": "D",
-        "text": "Ask the customer to repeat the amount",
+        "text": "Ask the customer to repeat the amount each time before the agent mentions it again",
         "why": "This is annoying, and the system already knows the value."
       }
     ],
@@ -647,7 +647,7 @@
       },
       {
         "id": "D",
-        "text": "Use the customer with the most recent order",
+        "text": "Use the customer with the most recent order, because this is the most likely one",
         "why": "This is a guess and could expose another person’s data."
       }
     ],
@@ -764,7 +764,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The full transcript with all tool results",
+        "text": "The full transcript with all tool results, so that the employee can search in it",
         "why": "The employee would have to search through a lot of irrelevant data."
       },
       {
@@ -779,7 +779,7 @@
       },
       {
         "id": "D",
-        "text": "A structured summary: customer ID, problem, cause, what was tried, and the recommended action",
+        "text": "A structured summary with the problem, what was tried and the next step",
         "why": "The employee can continue at once."
       }
     ],
@@ -808,7 +808,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A PreToolUse hook that returns the \"defer\" decision, so that the session can be resumed later",
+        "text": "A PreToolUse hook that returns the \"defer\" decision",
         "why": "The process can end and continue the call after the decision."
       },
       {
@@ -823,7 +823,7 @@
       },
       {
         "id": "D",
-        "text": "A canUseTool callback that waits for the answer",
+        "text": "A canUseTool callback that waits in the same process until the answer arrives",
         "why": "The process would have to keep running until the manager answers."
       }
     ],
@@ -994,12 +994,12 @@
       },
       {
         "id": "C",
-        "text": "Keep the tool and rename the field to \"text\"",
+        "text": "Keep the tool, but rename the field to \"text\" and make its description longer",
         "why": "The inputs would still be undefined."
       },
       {
         "id": "D",
-        "text": "Use separate tools with clear purposes and typed parameters, such as order_id and amount",
+        "text": "Use separate tools with clear purposes and typed parameters",
         "why": "Claude sees what each tool does and which inputs it needs."
       }
     ],
@@ -1028,12 +1028,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The tool should return the orders of a similar customer",
+        "text": "The tool should return the orders of a similar customer, so that the agent can go on",
         "why": "This would expose data of another person."
       },
       {
         "id": "B",
-        "text": "The tool should return an empty successful result that says no orders were found",
+        "text": "The tool should return a successful result that says \"0 orders\"",
         "why": "The query worked. An empty answer is valid and does not need a repeat."
       },
       {

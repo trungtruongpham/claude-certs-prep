@@ -267,7 +267,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Hide the thinking text in the response",
+        "text": "Hide the thinking text in the response, so that it is not billed",
         "why": "Thinking is charged in the same way whether or not it is shown."
       },
       {
@@ -315,12 +315,12 @@
       },
       {
         "id": "B",
-        "text": "Send the effort change with a message instead of changing the request-level setting",
+        "text": "Send the effort change with a message in the conversation",
         "why": "A per-message effort change leaves the cached prefix intact."
       },
       {
         "id": "C",
-        "text": "Start a new conversation for the difficult question",
+        "text": "Start a new conversation without any history for the difficult question",
         "why": "The question would lose the context of the conversation."
       },
       {
@@ -363,12 +363,12 @@
       },
       {
         "id": "C",
-        "text": "The service needs a higher temperature to become stable",
+        "text": "The service needs a higher temperature in order to become stable",
         "why": "A higher temperature increases variation."
       },
       {
         "id": "D",
-        "text": "This is expected, because temperature 0 does not guarantee identical outputs",
+        "text": "This is expected; temperature 0 does not guarantee identity",
         "why": "It makes outputs more consistent but not fully deterministic."
       }
     ],
@@ -401,12 +401,12 @@
       },
       {
         "id": "B",
-        "text": "It applies to each request, so three requests can use 600,000 tokens",
+        "text": "It applies to each request, so three requests can use up to 600,000 tokens",
         "why": "The budget covers the whole agentic loop, which can include many requests."
       },
       {
         "id": "C",
-        "text": "It is guidance for the model, so a hard limit needs another control such as max_tokens on each request",
+        "text": "It is guidance for the model, so a hard limit needs another control",
         "why": "Claude paces itself by the budget but can exceed it to finish an action."
       },
       {
@@ -482,7 +482,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Compare both models on the team’s own evaluation set with its real prompts and data",
+        "text": "Compare both models on the team’s own evaluation set",
         "why": "This measures the behavior that matters for this application."
       },
       {
@@ -578,7 +578,7 @@
       },
       {
         "id": "C",
-        "text": "Move the user’s question before the tools",
+        "text": "Move the user’s question before the tools, so that the tools are read last",
         "why": "Tools always come first in the cached prefix, and this does not make their order stable."
       },
       {
@@ -611,7 +611,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Give each request a different prefix",
+        "text": "Give each request a different prefix, so that they do not wait for each other",
         "why": "The requests would then have nothing to share."
       },
       {
@@ -783,12 +783,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Let a lower-cost model do the work and ask a more capable model for the hard decisions",
+        "text": "Use a lower-cost model and ask a stronger one for hard decisions",
         "why": "Most tokens are then charged at the lower rate, and the difficult steps get more capability."
       },
       {
         "id": "B",
-        "text": "Run both models on every step and keep the longer answer",
+        "text": "Run both models on every step of the workflow and keep the longer of the two answers",
         "why": "This increases the cost, and length does not show quality."
       },
       {
@@ -965,7 +965,7 @@
       },
       {
         "id": "C",
-        "text": "The prompt is shorter than the minimum length for caching on this model",
+        "text": "The prompt is below the minimum length for this model",
         "why": "The API processes the request normally without caching and does not report an error."
       },
       {

@@ -229,7 +229,7 @@
       },
       {
         "id": "B",
-        "text": "The request now has more than 20 images, so a stricter size limit applies to every image",
+        "text": "With more than 20 images, a stricter size limit applies",
         "why": "Images from earlier turns and inside tool results count toward this threshold."
       },
       {
@@ -530,7 +530,7 @@
       },
       {
         "id": "B",
-        "text": "Ignore standard error, because the job succeeded",
+        "text": "Ignore standard error, because an exit code of 0 means that the job succeeded",
         "why": "The line explains why the section is missing."
       },
       {
@@ -573,7 +573,7 @@
       },
       {
         "id": "B",
-        "text": "Place the photo after the question in the message",
+        "text": "Place the photo after the question in the message, so that it is read last",
         "why": "The order of the content does not affect the coordinate scale."
       },
       {

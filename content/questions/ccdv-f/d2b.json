@@ -234,12 +234,12 @@
       },
       {
         "id": "C",
-        "text": "A managed CLAUDE.md for the folder, and a deny rule for the reminder",
+        "text": "A managed CLAUDE.md for the folder, and a deny rule in managed settings for the reminder",
         "why": "This is the wrong way round. A deny rule blocks actions and cannot give guidance."
       },
       {
         "id": "D",
-        "text": "A deny rule in managed settings for the folder, and a managed CLAUDE.md for the reminder",
+        "text": "A deny rule in managed settings, and a managed CLAUDE.md for the reminder",
         "why": "Settings enforce the restriction, and CLAUDE.md gives guidance."
       }
     ],

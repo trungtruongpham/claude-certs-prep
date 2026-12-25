@@ -19,12 +19,12 @@
       },
       {
         "id": "C",
-        "text": "Claude Opus 5.6, because 98% is higher than 97%",
+        "text": "Claude Opus 5.6, because 98% is higher than 97%, and quality always comes first",
         "why": "The requirement is a floor, and Opus costs far more at this volume."
       },
       {
         "id": "D",
-        "text": "Claude Haiku 5.5, because it meets the floor and is the fastest and cheapest option",
+        "text": "Claude Haiku 5.5, because it meets the floor and is the cheapest",
         "why": "All limits are met, and the extra point has no stated value."
       }
     ],
@@ -67,7 +67,7 @@
       },
       {
         "id": "D",
-        "text": "The result with a shorter prompt",
+        "text": "The result with a shorter prompt that leaves out the legal details",
         "why": "Nothing suggests that the prompt is too long."
       }
     ],
@@ -112,12 +112,12 @@
       },
       {
         "id": "C",
-        "text": "Name the supported topics, say what to do with investment questions, and give an example for each case",
+        "text": "Name the supported topics, with an example for investment questions",
         "why": "The scope becomes clear, and allowed questions stay allowed."
       },
       {
         "id": "D",
-        "text": "Add 80 if-then rules for every known question",
+        "text": "Add 80 if-then rules, so that there is one for every question that is known today",
         "why": "Such a prompt is brittle and hard to maintain."
       }
     ],
@@ -188,7 +188,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Remove half of the policy text at random",
+        "text": "Remove half of the policy text at random, and compare the answers later",
         "why": "This loses information that may be needed."
       },
       {
@@ -238,7 +238,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add a second cache breakpoint after the question",
+        "text": "Add a second cache breakpoint after the question at the end of the prompt",
         "why": "The prefix still starts with text that changes."
       },
       {
@@ -248,7 +248,7 @@
       },
       {
         "id": "C",
-        "text": "Move the time after the last cache breakpoint, for example into the newest user turn",
+        "text": "Move the time after the last cache breakpoint",
         "why": "The fixed instructions then form an identical prefix in every request."
       },
       {
@@ -291,12 +291,12 @@
       },
       {
         "id": "C",
-        "text": "System, tools, messages; only the tools are written again",
+        "text": "System, tools, messages; only the tool definitions have to be written again",
         "why": "Tools come before the system prompt, and later parts are affected too."
       },
       {
         "id": "D",
-        "text": "Tools, system, messages; the changing tool definition invalidates everything after it",
+        "text": "Tools, system, messages; the change invalidates all that follows",
         "why": "Tools come first, so a change there affects the whole prefix."
       }
     ],
@@ -339,7 +339,7 @@
       },
       {
         "id": "D",
-        "text": "Start a new session after each tool call",
+        "text": "Start a new session after each tool call, and explain the task to the agent again",
         "why": "All decisions would be lost."
       }
     ],
@@ -374,12 +374,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Compaction at a token threshold",
+        "text": "Compaction at a token threshold, with a longer summary for each new week",
         "why": "It shortens one conversation and is not a store across sessions."
       },
       {
         "id": "B",
-        "text": "The memory tool, with storage implemented in the company's own application",
+        "text": "The memory tool, with storage in the company's own application",
         "why": "Files persist between sessions, and the application controls them."
       },
       {
@@ -465,12 +465,12 @@
       },
       {
         "id": "B",
-        "text": "Move the 140 rules to the end of the prompt",
+        "text": "Move the 140 rules to the end of the prompt, so that they are read last",
         "why": "The position does not make them cover new cases."
       },
       {
         "id": "C",
-        "text": "Replace the rules with clear principles and a few varied, typical examples",
+        "text": "Replace the rules with principles and a few typical examples",
         "why": "Claude can apply principles to new cases, and examples show how."
       },
       {
@@ -508,7 +508,7 @@
       },
       {
         "id": "B",
-        "text": "No change, because half of the errors are fixed",
+        "text": "No change, because half of the errors are fixed and the rest will follow in time",
         "why": "The cost has grown by 60%, and errors remain."
       },
       {
@@ -596,12 +596,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Ask Claude to read the lines faster",
+        "text": "Ask Claude to read the lines faster and to remember only the important ones",
         "why": "All lines would still be in the context."
       },
       {
         "id": "B",
-        "text": "Let Claude call the tool from code that adds up the lines and returns only the totals",
+        "text": "Let Claude call the tool from code that returns only the totals",
         "why": "The raw lines never enter the context."
       },
       {
@@ -639,7 +639,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Tool definitions and guidelines first, customer profile after the breakpoint",
+        "text": "Tool definitions and guidelines first, then the customer profile",
         "why": "Stable content is shared, and only the profile changes."
       },
       {
@@ -654,7 +654,7 @@
       },
       {
         "id": "D",
-        "text": "Customer profile first, because it is most important",
+        "text": "The customer profile first, because it is the most important part of the request",
         "why": "Each customer would create a new prefix."
       }
     ],
@@ -730,7 +730,7 @@
       },
       {
         "id": "B",
-        "text": "The context window, by choosing a larger one",
+        "text": "The context window, by choosing a model with a larger one for all sessions",
         "why": "Compaction would happen later, with the same loss."
       },
       {
@@ -740,7 +740,7 @@
       },
       {
         "id": "D",
-        "text": "The summary instructions, so that failed attempts and open problems are kept",
+        "text": "The summary instructions, so that failed attempts are kept",
         "why": "The information was lost in the selection of what to keep."
       }
     ],
@@ -861,7 +861,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Answer in one to three sentences: the answer first, then the main reason.\"",
+        "text": "\"Answer in one to three sentences, with the main reason.\"",
         "why": "It gives a range and a structure."
       },
       {
@@ -871,7 +871,7 @@
       },
       {
         "id": "C",
-        "text": "\"Keep answers VERY short.\"",
+        "text": "\"Keep answers VERY short. This is IMPORTANT. Never write long answers.\"",
         "why": "The meaning of \"short\" is still open."
       },
       {
@@ -914,12 +914,12 @@
       },
       {
         "id": "C",
-        "text": "The instruction was written for a model that used tools too rarely; replace it with a clear condition",
+        "text": "The instruction was written for an older model; replace it with a clear condition",
         "why": "Newer models follow such pressure strongly and call the tool too often."
       },
       {
         "id": "D",
-        "text": "The users ask more difficult questions; do nothing",
+        "text": "The users ask more difficult questions since the upgrade; do nothing and wait for easier ones",
         "why": "The change started with the upgrade."
       }
     ],
@@ -957,7 +957,7 @@
       },
       {
         "id": "C",
-        "text": "Force a JSON schema",
+        "text": "Force a JSON schema with a field that contains the wanted tone",
         "why": "A schema fixes the structure and not the tone."
       },
       {
@@ -990,7 +990,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The field counts only tokens after the last cache breakpoint; cached tokens are reported in other fields",
+        "text": "The field counts only tokens after the last cache breakpoint",
         "why": "The document is read from the cache and shown separately."
       },
       {
@@ -1000,7 +1000,7 @@
       },
       {
         "id": "C",
-        "text": "The API compressed the document to 50 tokens",
+        "text": "The API has compressed the document to 50 tokens before the request was processed",
         "why": "There is no such compression."
       },
       {
@@ -1081,12 +1081,12 @@
       },
       {
         "id": "B",
-        "text": "Add a new tool with the instruction in its description",
+        "text": "Add a new tool that does nothing but carries the new instruction in its description",
         "why": "Tools are at the start of the prefix, so everything is written again."
       },
       {
         "id": "C",
-        "text": "Send the instruction as a mid-conversation system message on a model that supports it",
+        "text": "Send it as a mid-conversation system message, if the model supports it",
         "why": "The earlier prefix stays the same."
       },
       {

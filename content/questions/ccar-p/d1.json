@@ -14,12 +14,12 @@
       },
       {
         "id": "B",
-        "text": "Claude runs every step, and an adjuster samples 5% of denials each month",
+        "text": "Claude runs every step, and an adjuster samples 5% of the denials at the end of each month",
         "why": "Most denials would take effect without any qualified review."
       },
       {
         "id": "C",
-        "text": "Claude extracts data and drafts the letter; a qualified adjuster reviews every denial before it takes effect",
+        "text": "Claude extracts data and drafts letters; a qualified adjuster reviews every denial",
         "why": "Low-risk steps are automated, and the step with legal effect keeps an accountable person."
       },
       {
@@ -57,7 +57,7 @@
       },
       {
         "id": "B",
-        "text": "The feedback loop, because tenants rate answers differently",
+        "text": "The feedback loop, because users of different tenants rate the same answers differently",
         "why": "Different ratings do not break isolation."
       },
       {
@@ -67,7 +67,7 @@
       },
       {
         "id": "D",
-        "text": "Retrieval, because isolation depends on an instruction to the model instead of an enforced filter",
+        "text": "Retrieval, because isolation depends on an instruction to the model",
         "why": "A model can be misled, and another tenant's text is already in its context."
       }
     ],
@@ -102,12 +102,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Submit the reports through the Message Batches API and collect results before 8 a.m.",
+        "text": "Submit the reports through the Message Batches API in the evening",
         "why": "The work is asynchronous, so it does not need synchronous capacity, and it costs half as much."
       },
       {
         "id": "B",
-        "text": "Increase the pool to 800 workers",
+        "text": "Increase the pool to 800 workers, so that more requests are sent in the same time",
         "why": "More parallel requests produce more 429 errors."
       },
       {
@@ -157,12 +157,12 @@
       },
       {
         "id": "B",
-        "text": "A workflow with predefined steps in code and one Claude call for the wording",
+        "text": "A workflow with fixed steps in code and one call for the wording",
         "why": "Fixed steps give the predictability that auditors ask for."
       },
       {
         "id": "C",
-        "text": "An autonomous agent that chooses among all banking tools",
+        "text": "An autonomous agent that chooses among all banking tools and explains its choice",
         "why": "The path would vary, which conflicts with the audit requirement."
       },
       {
@@ -286,12 +286,12 @@
       },
       {
         "id": "B",
-        "text": "Save checkpoints of the plan and finished results, resume from there, and tell the agent which tool is failing",
-        "why": "Finished work is kept, and the agent can adapt to the broken tool."
+        "text": "Save checkpoints and finished results, and resume from there",
+        "why": "Finished work is kept, so only the missing part has to be repeated."
       },
       {
         "id": "C",
-        "text": "Run two complete copies and use the first one that finishes",
+        "text": "Run two complete copies of the research and use the first one that finishes",
         "why": "This doubles the cost, and both copies depend on the same tool."
       },
       {
@@ -324,7 +324,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Option B, because about 600 hours a week far exceed the roughly 17 hours of option A",
+        "text": "Option B, because it saves about 600 hours a week and not 17",
         "why": "The measured saving is many times larger at the same cost."
       },
       {
@@ -334,7 +334,7 @@
       },
       {
         "id": "C",
-        "text": "Option A, because analysts are paid more per hour",
+        "text": "Option A, because analysts are paid more per hour than people who enter invoices",
         "why": "A higher wage does not close a gap of about 35 times."
       },
       {
@@ -372,12 +372,12 @@
       },
       {
         "id": "B",
-        "text": "The multi-agent design, because the score is higher",
+        "text": "The multi-agent design, because a higher score is always worth the additional tokens",
         "why": "The requirement is a floor plus the lowest cost, not the maximum score."
       },
       {
         "id": "C",
-        "text": "The single agent, because it meets the quality floor at a quarter of the token use",
+        "text": "The single agent, because it meets the quality floor at lower cost",
         "why": "Extra quality above the floor has no stated value here."
       },
       {
@@ -415,7 +415,7 @@
       },
       {
         "id": "B",
-        "text": "Claude Managed Agents, because Anthropic operates the loop, the sandbox and the session state",
+        "text": "Claude Managed Agents, because Anthropic operates the infrastructure",
         "why": "It removes the work that the company cannot staff."
       },
       {
@@ -425,7 +425,7 @@
       },
       {
         "id": "D",
-        "text": "A self-hosted Agent SDK on Kubernetes",
+        "text": "A self-hosted Agent SDK on Kubernetes, because it gives the most control",
         "why": "Somebody would have to run the containers, storage and scaling."
       }
     ],
@@ -458,7 +458,7 @@
       },
       {
         "id": "B",
-        "text": "Managed Agents works only with one model",
+        "text": "Managed Agents works only with one model, and hospitals need several",
         "why": "It is available on every model."
       },
       {
@@ -468,7 +468,7 @@
       },
       {
         "id": "D",
-        "text": "Managed Agents is not eligible for BAA coverage, because sessions store history and state",
+        "text": "Managed Agents is not eligible for BAA coverage",
         "why": "The runtime conflicts with the compliance requirement, whatever its other benefits."
       }
     ],
@@ -496,12 +496,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Session transcripts live on the container's local disk; configure a session store that persists them",
+        "text": "Transcripts live on the container's local disk; configure a session store",
         "why": "The state disappears with the container unless it is stored elsewhere."
       },
       {
         "id": "B",
-        "text": "The API deletes sessions after each response; send requests more often",
+        "text": "The API deletes sessions after each response; send requests more often to keep them",
         "why": "The Messages API does not hold these sessions."
       },
       {
@@ -652,12 +652,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A person who cannot meaningfully review or change each case is not a real control",
+        "text": "A person who cannot really review each case is not a control",
         "why": "The human step exists on paper only."
       },
       {
         "id": "B",
-        "text": "The team should confirm 300 cases once a month instead",
+        "text": "The team should confirm the 300 cases together once a month instead of each day",
         "why": "This makes a meaningful review even less likely."
       },
       {
@@ -707,12 +707,12 @@
       },
       {
         "id": "B",
-        "text": "Send the manual in two halves in two requests",
+        "text": "Send the manual in two halves in two requests, so that each request is much smaller",
         "why": "The same tokens are sent, and each request lacks half of the manual."
       },
       {
         "id": "C",
-        "text": "Cache the manual, because cache reads do not count toward the input-token limit on current models",
+        "text": "Cache the manual, because cache reads do not count toward this limit",
         "why": "Only the short question counts, so the same limit serves far more requests."
       },
       {
@@ -745,7 +745,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The knowledge base will become too accurate",
+        "text": "The knowledge base will become too accurate and too detailed for normal users",
         "why": "Accuracy is not a weakness."
       },
       {
@@ -760,7 +760,7 @@
       },
       {
         "id": "D",
-        "text": "Untrusted users can plant content that later influences answers for others",
+        "text": "Untrusted users can plant content that influences others",
         "why": "The loop has no trust check between input and shared knowledge."
       }
     ],
@@ -843,12 +843,12 @@
       },
       {
         "id": "B",
-        "text": "Evaluator-optimizer: one call drafts, and another gives feedback in a loop",
+        "text": "Evaluator-optimizer: one call drafts, and another gives feedback",
         "why": "Clear criteria and measurable improvement are the signs for this pattern."
       },
       {
         "id": "C",
-        "text": "Sectioning: translate each sentence independently",
+        "text": "Sectioning: translate each sentence independently and join the sentences later",
         "why": "Legal terms must be consistent across sentences."
       },
       {
@@ -881,7 +881,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The parts depend on shared decisions, so they are not independent tasks",
+        "text": "The parts depend on shared decisions",
         "why": "Tightly coupled work is a poor fit for parallel subagents."
       },
       {
@@ -896,7 +896,7 @@
       },
       {
         "id": "D",
-        "text": "Five subagents are not enough for a software change",
+        "text": "Five subagents are not enough for a software change with an API and a client",
         "why": "More parallel parts would create more mismatches."
       }
     ],
@@ -924,7 +924,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A daily average of the token count",
+        "text": "A daily average of the token count, shown separately for each day of the week",
         "why": "An average hides single failures."
       },
       {
@@ -934,7 +934,7 @@
       },
       {
         "id": "C",
-        "text": "Traces of the whole run: each delegated task, tool call, subagent result and the synthesis input",
+        "text": "Traces with each delegated task, tool call and subagent result",
         "why": "The failing step becomes visible."
       },
       {
@@ -1015,7 +1015,7 @@
       },
       {
         "id": "B",
-        "text": "A smaller model for all steps",
+        "text": "A smaller model for all steps, whatever the tests show",
         "why": "This can lower the quality, which is not allowed."
       },
       {
@@ -1103,12 +1103,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Restrict the workspace's allowed inference geos to \"us\" and set the default to \"us\"",
+        "text": "Restrict the workspace's allowed inference geos to \"us\"",
         "why": "Requests without the parameter use the default, and other values are rejected."
       },
       {
         "id": "B",
-        "text": "Ask developers to add the parameter to each request",
+        "text": "Ask all developers to add the parameter to each request, and check it in reviews",
         "why": "One forgotten request breaks the rule."
       },
       {
@@ -1163,12 +1163,12 @@
       },
       {
         "id": "C",
-        "text": "Hybrid: short-lived containers that load the session from a store and save it back",
+        "text": "Hybrid: short-lived containers that load and save the session",
         "why": "Compute is paid only while the user is active, and the history survives."
       },
       {
         "id": "D",
-        "text": "Long-running: one container for each user",
+        "text": "Long-running: one container for each user, which waits for the next message",
         "why": "This is the expensive setup that must be replaced."
       }
     ],
@@ -1196,7 +1196,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Claude compares clauses with the standard and marks deviations; a lawyer decides on them and signs off",
+        "text": "Claude marks deviations from the standard; a lawyer decides on them",
         "why": "Claude does the search, and the lawyer keeps the judgment and the responsibility."
       },
       {
@@ -1211,7 +1211,7 @@
       },
       {
         "id": "D",
-        "text": "Claude does all the work, and the department head reads a monthly summary",
+        "text": "Claude does all the work, and the department head reads a summary at the end of the month",
         "why": "Contracts would be signed before anybody looks."
       }
     ],
@@ -1251,12 +1251,12 @@
       },
       {
         "id": "B",
-        "text": "Running agents break in the middle of their work; keep old and new versions running and shift traffic gradually",
+        "text": "Running agents break; keep old and new versions running and shift traffic gradually",
         "why": "Long, stateful runs cannot be switched at one moment."
       },
       {
         "id": "C",
-        "text": "Nothing fails, because agents restart by themselves",
+        "text": "Nothing fails, because agents notice the new version and restart by themselves at the same step",
         "why": "A restart loses hours of work."
       },
       {
@@ -1299,12 +1299,12 @@
       },
       {
         "id": "C",
-        "text": "Two customers send an email at the same time",
+        "text": "Two customers send an email at the same time, and the agent answers the second one first",
         "why": "This is a load question and not a trust problem."
       },
       {
         "id": "D",
-        "text": "A malicious email can instruct the agent to send customer records to an attacker",
+        "text": "An email can tell the agent to send records to an attacker",
         "why": "Private data, untrusted input and an outgoing channel are combined in one agent."
       }
     ],
@@ -1344,7 +1344,7 @@
       },
       {
         "id": "B",
-        "text": "An agent with search tools, a step limit and a source check at the end",
+        "text": "An agent with search tools, a step limit and a source check",
         "why": "The path cannot be known in advance, and the limits control cost and quality."
       },
       {
@@ -1354,7 +1354,7 @@
       },
       {
         "id": "D",
-        "text": "Routing to one of three fixed answers",
+        "text": "Routing to one of three fixed answers, chosen by a small and fast model",
         "why": "Research questions do not have fixed answers."
       }
     ],
@@ -1430,12 +1430,12 @@
       },
       {
         "id": "B",
-        "text": "Use a larger model for all 50 subagents",
+        "text": "Use a larger model for all 50 subagents, so that the additional costs are justified",
         "why": "This increases the cost of unnecessary work."
       },
       {
         "id": "C",
-        "text": "Give the orchestrator rules that match the number of subagents and tool calls to the difficulty",
+        "text": "Give the orchestrator rules that match the effort to the difficulty",
         "why": "The orchestrator cannot judge the right effort by itself."
       },
       {
@@ -1640,7 +1640,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The Claude API for the first team and Amazon Bedrock for the second, with the platform differences documented",
+        "text": "The Claude API for the first team and Amazon Bedrock for the second",
         "why": "Each team's binding constraint decides its surface."
       },
       {
@@ -1650,7 +1650,7 @@
       },
       {
         "id": "C",
-        "text": "The Claude API for both, because the features are better",
+        "text": "The Claude API for both teams, because new features are more important than the boundary",
         "why": "The second team would break its boundary."
       },
       {
@@ -1733,12 +1733,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A team that wants to avoid all infrastructure work",
+        "text": "A team that wants to avoid all infrastructure work and has no special requirements",
         "why": "A managed runtime fits better."
       },
       {
         "id": "B",
-        "text": "A product that needs full control over each step, for example its own approval and context rules",
+        "text": "A product that needs full control over each step, such as its own approvals",
         "why": "Fine-grained control is the main strength of the Messages API."
       },
       {

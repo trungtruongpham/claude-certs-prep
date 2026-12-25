@@ -181,7 +181,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Load the key from a separate JavaScript file",
+        "text": "Load the key from a separate JavaScript file that has a name nobody can guess",
         "why": "The browser still receives the file, so visitors can read it."
       },
       {
@@ -191,7 +191,7 @@
       },
       {
         "id": "C",
-        "text": "The page calls the company’s own server, which holds the key and calls the API",
+        "text": "The page calls the company’s own server, which holds the key",
         "why": "The key stays on the server, and the server can add login checks and limits."
       },
       {
@@ -363,7 +363,7 @@
       },
       {
         "id": "C",
-        "text": "An instruction to use only approved domains",
+        "text": "An instruction in CLAUDE.md to use only domains that the team has approved",
         "why": "Instructions do not enforce network access."
       },
       {
@@ -396,7 +396,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Wait for the trust dialog and reject it",
+        "text": "Wait for the trust dialog of the repository and reject it each time",
         "why": "The SDK shows no trust dialog for this directory."
       },
       {
@@ -411,7 +411,7 @@
       },
       {
         "id": "D",
-        "text": "Set settingSources so that it does not include project or local settings",
+        "text": "Set settingSources without project or local settings",
         "why": "The session then skips the repository’s settings, hooks and MCP servers."
       }
     ],
@@ -449,7 +449,7 @@
       },
       {
         "id": "C",
-        "text": "Nothing, because the file has been deleted",
+        "text": "Nothing, because the file has been deleted before anybody could have copied the key",
         "why": "The old commit still contains the key, and automated tools may have copied it."
       },
       {
@@ -665,7 +665,7 @@
       },
       {
         "id": "B",
-        "text": "Give the agent a tool that creates a payment request, and no tool that can send money",
+        "text": "Give the agent a tool that can only create a payment request",
         "why": "The agent has no technical way to release a payment."
       },
       {
@@ -713,12 +713,12 @@
       },
       {
         "id": "C",
-        "text": "Use a Developer API key for the application and store the Admin key separately",
+        "text": "Use a Developer API key for the application",
         "why": "An Admin key manages the organization and cannot call Claude."
       },
       {
         "id": "D",
-        "text": "Add the Admin key to the system prompt",
+        "text": "Add the Admin key to the system prompt of the application",
         "why": "This would expose a powerful credential and would not authorize the request."
       }
     ],
@@ -746,7 +746,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Create a workspace for each environment and use keys that are scoped to one workspace",
+        "text": "Create a workspace with its own keys for each environment",
         "why": "A key then works only in its own environment, which contains mistakes and leaks."
       },
       {

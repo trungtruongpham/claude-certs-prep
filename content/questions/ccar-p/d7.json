@@ -1,0 +1,681 @@
+[
+  {
+    "id": "ccar-p-d7-01",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "practice",
+    "stem": "A platform team has two skills, a review subagent and a hook. 30 repositories copy the files by hand, and the copies differ. Which distribution fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One long CLAUDE.md that contains the text of all the files",
+        "why": "A hook or subagent does not work as plain text in this file."
+      },
+      {
+        "id": "B",
+        "text": "One plugin in an internal marketplace, with versions",
+        "why": "All parts are installed as a unit and updated from one place."
+      },
+      {
+        "id": "C",
+        "text": "A monthly email to all teams with a ZIP file",
+        "why": "Nobody knows which version is installed where."
+      },
+      {
+        "id": "D",
+        "text": "A wiki page that describes how to copy the files into each repository",
+        "why": "The copies would continue to differ."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Name an owner for the plugin and a channel for error reports. Shared tools without an owner are copied again after some months.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/overview",
+        "title": "Plugins overview",
+        "section": "Decide whether you need a plugin",
+        "quote": "Use a plugin when you want several skills, subagents, hooks, or MCP servers packaged as one unit.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-02",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "practice",
+    "stem": "A company wants every developer to have the security plugin, and nobody should be able to switch it off. Which mechanism enforces this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Managed settings that register the marketplace and enable the plugin",
+        "why": "They have priority over the settings of users and projects."
+      },
+      {
+        "id": "B",
+        "text": "A project setting that every repository copies from a template",
+        "why": "Repositories can change or forget it."
+      },
+      {
+        "id": "C",
+        "text": "An entry in the user settings of each developer",
+        "why": "Developers can change their own settings."
+      },
+      {
+        "id": "D",
+        "text": "A line in the README of each project that asks people to install it",
+        "why": "It depends on people reading and following it."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check the effect on one computer first. A wrong marketplace entry would otherwise fail on all of them at once.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/org",
+        "title": "Manage Claude Code plugins for your organization",
+        "section": "Require a marketplace and its plugins",
+        "quote": "disabling one at their own scope doesn't stop it from loading, because managed settings take precedence over every other scope",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-03",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "practice",
+    "stem": "An Agent SDK service in production behaves differently on two servers. On one of them, a developer once logged in and created a personal CLAUDE.md. What is the cause, and what is the fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file is loaded only after a restart; restart both servers every night",
+        "why": "A restart does not remove the influence of the file."
+      },
+      {
+        "id": "B",
+        "text": "The model has learned from the developer; use another model on this server",
+        "why": "The model does not learn from this file."
+      },
+      {
+        "id": "C",
+        "text": "The SDK loads user settings by default; set the setting sources explicitly",
+        "why": "The service then no longer depends on files of a person."
+      },
+      {
+        "id": "D",
+        "text": "The servers have different processors; buy two identical machines",
+        "why": "The processor does not change the instructions."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Managed policy settings are read in any case. Look for them too if two servers still behave differently.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+        "title": "Use Claude Code features in the SDK",
+        "section": "Use Claude Code features in the SDK",
+        "quote": "When you omit `settingSources`, `query()` reads the same filesystem settings as the Claude Code CLI",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-04",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "practice",
+    "stem": "A team merges code written by Claude without a review, \"because Claude has also written the tests, and they pass\". Which rule restores accountability?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only changes with fewer than 1,000 lines may be merged",
+        "why": "Small changes can also be dangerous."
+      },
+      {
+        "id": "B",
+        "text": "The commit message says which parts of the code were written by AI",
+        "why": "A label does not check the code."
+      },
+      {
+        "id": "C",
+        "text": "Claude writes twice as many tests, and all of them must pass before the merge",
+        "why": "The same misunderstanding can be in all tests."
+      },
+      {
+        "id": "D",
+        "text": "A named person approves each merge, and an independent review checks code and tests",
+        "why": "Responsibility stays with a person, and the author does not check only itself."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask in the review: \"Which requirement does this test prove?\" Tests that only repeat the code prove nothing.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Deterministic and non-deterministic instructions",
+        "quote": "Branch protection, a person who approves the merge",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "By someone who didn't write the code",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-05",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "practice",
+    "stem": "Code Review by Claude posts findings on pull requests. A manager concludes: \"Then a pull request with serious findings can no longer be merged.\" What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Serious findings close the pull request, and the author must open a new one",
+        "why": "Findings appear as comments, and the pull request stays open."
+      },
+      {
+        "id": "B",
+        "text": "By itself the review does not block a merge; you need a rule that requires approvals or checks",
+        "why": "The review informs, and a rule enforces."
+      },
+      {
+        "id": "C",
+        "text": "Serious findings block the merge until Claude has repaired the code itself",
+        "why": "The review does not block by itself."
+      },
+      {
+        "id": "D",
+        "text": "The review merges the code by itself if it finds no problem",
+        "why": "It does not approve or merge by itself."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Decide for each path how strict the rule must be. Payment code needs more approvals than a text change.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review",
+        "title": "Code Review",
+        "section": "Code Review",
+        "quote": "By itself, a review doesn't approve or block the pull request.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-06",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-1",
+    "stem": "A team releases plugin changes, but many developers still have the old behavior. The version in the plugin file has been \"1.0.0\" since the first day. What is the reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Users get a new copy only when the version changes",
+        "why": "With the same version, the stored copy stays in use."
+      },
+      {
+        "id": "B",
+        "text": "Installed plugins cannot be updated and must be created again",
+        "why": "They can be updated, but the version decides."
+      },
+      {
+        "id": "C",
+        "text": "The marketplace distributes updates only once in 30 days",
+        "why": "No such period exists."
+      },
+      {
+        "id": "D",
+        "text": "Developers must confirm each change in the marketplace file",
+        "why": "The unchanged version is the reason, not a missing confirmation."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Let the build check that the version has changed if files of the plugin have changed. People forget this step regularly.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+        "title": "Host and maintain a marketplace",
+        "section": "Release a new version",
+        "quote": "If you set `\"version\": \"1.0.0\"` and push new commits without changing it, users don't receive them.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-07",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-1",
+    "stem": "Before a third-party plugin is offered in the company, what must the review assume?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The plugin can only add instructions to the context of the session",
+        "why": "Hooks and servers run programs."
+      },
+      {
+        "id": "B",
+        "text": "The plugin has been checked by Anthropic, whatever its source is",
+        "why": "Other marketplaces are third-party sources."
+      },
+      {
+        "id": "C",
+        "text": "The plugin runs in an isolated sandbox of the marketplace",
+        "why": "Being listed in a marketplace gives no such protection."
+      },
+      {
+        "id": "D",
+        "text": "The plugin can run any code with the rights of the user",
+        "why": "It must be checked like software and not like a document."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Repeat the review for updates. With automatic updates, the author can change the content after your approval.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/security",
+        "title": "Plugin security and trust",
+        "section": "Plugin security and trust",
+        "quote": "A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-08",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-1",
+    "stem": "A company has managed devices (MDM) and wants rules that developers cannot change on their computer. Which delivery gives the stronger protection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A personal settings file that is created for each developer on the first day",
+        "why": "It belongs to the developer."
+      },
+      {
+        "id": "B",
+        "text": "A text in CLAUDE.md that forbids changes to the rules",
+        "why": "It is an instruction and not a protection."
+      },
+      {
+        "id": "C",
+        "text": "Endpoint-managed settings through MDM, protected by the operating system",
+        "why": "The system prevents changes to the file by the user."
+      },
+      {
+        "id": "D",
+        "text": "A settings file in each repository, protected by a comment at the top",
+        "why": "Developers can edit it."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Cloud sessions run on other computers. Check separately how your rules reach them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/server-managed-settings",
+        "title": "Configure server-managed settings",
+        "section": "Choose between server-managed and endpoint-managed settings",
+        "quote": "endpoint-managed settings provide stronger security guarantees because the settings file can be protected from user modification at the OS level",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-09",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-1",
+    "stem": "A CI job runs Claude Code without a person present. It must use only the tools that have been approved in advance, and it must not wait for a confirmation. Which permission mode fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "bypassPermissions, with a log of all actions",
+        "why": "It approves nearly everything."
+      },
+      {
+        "id": "B",
+        "text": "default, with a long timeout for the confirmations",
+        "why": "Nobody is there to confirm."
+      },
+      {
+        "id": "C",
+        "text": "plan, with a second job that carries out the plan",
+        "why": "It is made for exploring before changes and not for this job."
+      },
+      {
+        "id": "D",
+        "text": "dontAsk, with the needed tools approved in advance",
+        "why": "Calls that would ask are refused."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test the job with a forbidden action. The log should show a refusal and not a waiting job.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Available modes",
+        "quote": "File reads inside your working directories and pre-approved tools; anything that would prompt is denied",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-10",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "test-1",
+    "stem": "A company wants two approvals for changes to billing code, but only one for test data. Which approach fits, and how should it be introduced?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A policy with rules for each path, first in observe mode",
+        "why": "The rule fits the risk, and the test run shows its effect without blocking."
+      },
+      {
+        "id": "B",
+        "text": "No approvals, but clear instructions about risk in CLAUDE.md",
+        "why": "The file does not enforce approvals."
+      },
+      {
+        "id": "C",
+        "text": "Two approvals for all files, enforced from the first minute",
+        "why": "Harmless changes would be slowed down without a benefit."
+      },
+      {
+        "id": "D",
+        "text": "An approval by Claude alone for billing code, and by people for test data",
+        "why": "The risky part would lose the human responsibility."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Also protect the policy file itself with a rule. Otherwise the shortest way around the policy is a change to the policy.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/approvals",
+        "title": "Claude Approvals",
+        "section": "Example policy",
+        "quote": "starts the policy in observe mode",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/approvals",
+        "title": "Claude Approvals",
+        "section": "Claude Approvals",
+        "quote": "with more on risky changes and fewer on routine ones",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-11",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-2",
+    "stem": "Developers may use only the official marketplace and the internal one. Which two measures belong in the managed settings? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A list of all developers who have installed a plugin",
+        "why": "A list informs but does not restrict."
+      },
+      {
+        "id": "B",
+        "text": "A waiting time of one day before each installation",
+        "why": "Delay does not restrict the sources."
+      },
+      {
+        "id": "C",
+        "text": "A setting that blocks plugins from local folders or addresses",
+        "why": "Otherwise the allowlist could be bypassed."
+      },
+      {
+        "id": "D",
+        "text": "A higher effort level for all sessions with plugins",
+        "why": "Effort does not affect plugins."
+      },
+      {
+        "id": "E",
+        "text": "An allowlist of the permitted marketplace sources",
+        "why": "Other sources are refused before a download."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "Offer a quick way to request new plugins. If the official way takes weeks, people look for another one.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/org",
+        "title": "Manage Claude Code plugins for your organization",
+        "section": "Restrict what users can install",
+        "quote": "decide which marketplace sources plugins may come from",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/plugins/org",
+        "title": "Manage Claude Code plugins for your organization",
+        "section": "Restrict what users can install",
+        "quote": "so users can't load plugins from a local directory or URL either",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-12",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-2",
+    "stem": "A single developer has a skill that helps only with their own notes. A colleague suggests making a plugin for the internal marketplace. What is the best advice?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create the plugin, because a skill works only when it is part of a plugin",
+        "why": "Skills work on their own too."
+      },
+      {
+        "id": "B",
+        "text": "Keep it as a personal skill; a plugin pays off when several parts or people are involved",
+        "why": "Packaging would bring work but no benefit."
+      },
+      {
+        "id": "C",
+        "text": "Delete the skill, because personal skills are not permitted in companies",
+        "why": "They are a normal function."
+      },
+      {
+        "id": "D",
+        "text": "Put the skill into the managed settings, so that all colleagues have it as well",
+        "why": "Everyone would receive something that only one person needs."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Every enabled skill adds its name and description to the context. This is one more reason not to distribute things without need.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/overview",
+        "title": "Plugins overview",
+        "section": "Decide whether you need a plugin",
+        "quote": "Skills, subagents, hooks, and MCP servers all work on their own, without a plugin.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-13",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-2",
+    "stem": "A team has three rules in CLAUDE.md: use tabs, prefer small functions, never read the folder \"secrets\". Which one should be moved, and where?",
+    "options": [
+      {
+        "id": "A",
+        "text": "None, because everything in CLAUDE.md is always followed",
+        "why": "It is context and not enforced configuration."
+      },
+      {
+        "id": "B",
+        "text": "The rule about small functions, to a deny rule in the settings",
+        "why": "A preference with exceptions cannot be a deny rule."
+      },
+      {
+        "id": "C",
+        "text": "The rule about \"secrets\", to a deny rule in the settings",
+        "why": "A rule without exceptions needs enforcement."
+      },
+      {
+        "id": "D",
+        "text": "The rule about tabs, to a deny rule in the settings",
+        "why": "It is a style question; a formatter would be the better place."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A deny rule for reading does not stop a script that opens the file. For stronger protection, add the sandbox.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Enforce the rules that can't have exceptions",
+        "quote": "For the few where \"almost\" isn't good enough, move them out of `CLAUDE.md` and into configuration that Claude Code (the harness) applies itself.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-14",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-2",
+    "stem": "A script with \"claude -p\" gives different results on each developer's computer, because personal hooks, skills and MCP servers are loaded. Which change makes the script reproducible?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a sentence to the prompt that forbids hooks and skills",
+        "why": "Hooks run independently of the prompt."
+      },
+      {
+        "id": "B",
+        "text": "Run the script three times and take the most frequent result",
+        "why": "The differences between the computers remain."
+      },
+      {
+        "id": "C",
+        "text": "Use bare mode and pass the needed configuration explicitly",
+        "why": "Only what the script names is loaded."
+      },
+      {
+        "id": "D",
+        "text": "Ask all developers to delete their personal settings",
+        "why": "This damages their work and will not last."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Bare mode also skips hooks that you pass yourself. If the run needs a hook as a control, choose another way.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "skipping auto-discovery of your hooks, skills, custom commands, subagents, MCP servers, auto memory, and CLAUDE.md",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7-15",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "test-2",
+    "stem": "After a night run, Claude reports: \"All tests pass, the feature is ready.\" What should the responsible developer require before the merge?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Evidence such as the command and its output, and a person who approves the merge",
+        "why": "A statement alone does not show what was done."
+      },
+      {
+        "id": "B",
+        "text": "A second message in which Claude confirms that the first message is correct",
+        "why": "Repetition is not evidence."
+      },
+      {
+        "id": "C",
+        "text": "A longer description of the feature and of the files that were changed",
+        "why": "A description does not prove the tests."
+      },
+      {
+        "id": "D",
+        "text": "Nothing more, because Claude has direct access to the tests",
+        "why": "Access does not show that they were run."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Let CI run the same tests again. The result then does not depend on the report of the run.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "\"All tests pass\" on its own tells you very little",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Let Claude run without you",
+        "quote": "then a person approving the merge, the deploy, or anything else you can't take back",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

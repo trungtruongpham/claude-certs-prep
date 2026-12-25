@@ -59,7 +59,7 @@
     "options": [
       {
         "id": "A",
-        "text": "allowed_tools works only for tools from MCP servers",
+        "text": "The list works only for tools from MCP servers and not for the built-in ones",
         "why": "It also works for built-in tools."
       },
       {
@@ -69,7 +69,7 @@
       },
       {
         "id": "C",
-        "text": "allowed_tools approves the listed tools in advance; it does not remove the others",
+        "text": "The list approves tools in advance; it does not remove the others",
         "why": "Bash is still offered and is decided by the later permission steps."
       },
       {
@@ -102,12 +102,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Workload Identity Federation: the pipeline's own identity is exchanged for a short-lived token",
+        "text": "Workload Identity Federation with short-lived tokens",
         "why": "No long-lived secret is left to leak or rotate."
       },
       {
         "id": "B",
-        "text": "One new API key for all repositories, changed once a year",
+        "text": "One new API key for all repositories, which is changed on the same day of each year",
         "why": "It is still a shared, long-lived secret in many places."
       },
       {
@@ -238,7 +238,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Token and cost data per run, linked to the case and its final status",
+        "text": "Token and cost data per run, linked to the case",
         "why": "Without this link nobody can calculate cost for each resolved case."
       },
       {
@@ -248,7 +248,7 @@
       },
       {
         "id": "C",
-        "text": "The number of characters in each user message",
+        "text": "The number of characters in each user message, added up for each case",
         "why": "It is not a measure of cost or of resolution."
       },
       {
@@ -281,7 +281,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Telemetry appears only after 30 days of data collection",
+        "text": "Telemetry appears only after the first 30 days, when enough data has been collected",
         "why": "Export happens within seconds or minutes."
       },
       {
@@ -291,7 +291,7 @@
       },
       {
         "id": "C",
-        "text": "The export fails without a message, for example because the collector cannot be reached",
+        "text": "The export fails silently, for example without a collector",
         "why": "The agent continues to run, and the telemetry is dropped."
       },
       {
@@ -324,7 +324,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Embeddings only, with a larger number of results",
+        "text": "Embeddings only, but with a much larger number of results for each question",
         "why": "Exact codes can still be missed."
       },
       {
@@ -339,7 +339,7 @@
       },
       {
         "id": "D",
-        "text": "Hybrid search: embeddings for meaning plus BM25 for exact terms, then a merged ranking",
+        "text": "Hybrid search: embeddings for meaning plus BM25 for exact terms",
         "why": "Each method covers the weakness of the other."
       }
     ],
@@ -374,7 +374,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Retrieve 100 chunks instead of 20 for each question",
+        "text": "Retrieve 100 chunks instead of 20, so that the right contract is probably among them",
         "why": "More chunks without context increase the confusion."
       },
       {
@@ -389,7 +389,7 @@
       },
       {
         "id": "D",
-        "text": "Add a short text to each chunk that explains its document and place before indexing",
+        "text": "Add a short text to each chunk that explains its context",
         "why": "The chunk then carries the context that was lost in splitting."
       }
     ],
@@ -417,7 +417,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The MCP connector cannot reach it; use your own MCP client or publish the server over HTTPS",
+        "text": "The MCP connector cannot reach it; use your own MCP client",
         "why": "The connector needs a server that is reachable over HTTP."
       },
       {
@@ -427,7 +427,7 @@
       },
       {
         "id": "C",
-        "text": "The connector works if the file path is given as the URL",
+        "text": "The MCP connector works with it if the path of the file is given as the URL",
         "why": "The URL must start with https."
       },
       {
@@ -465,12 +465,12 @@
       },
       {
         "id": "B",
-        "text": "A new MCP server with its own deployment and monitoring",
+        "text": "A new MCP server with its own deployment, its own monitoring and its own team",
         "why": "This pays for reuse that nobody has asked for."
       },
       {
         "id": "C",
-        "text": "A custom tool that is defined in the application and calls the rate service",
+        "text": "A custom tool that is defined in the application",
         "why": "One function for one application needs no extra server."
       },
       {
@@ -503,12 +503,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Remove all descriptions and keep only the tool names",
+        "text": "Remove all descriptions, and keep only the names, because names need fewer tokens",
         "why": "Without descriptions the selection becomes worse."
       },
       {
         "id": "B",
-        "text": "Keep the 3 to 5 most used tools loaded and defer the rest behind tool search",
+        "text": "Keep the most used tools loaded and defer the rest behind tool search",
         "why": "The context shrinks, and Claude chooses from a short list."
       },
       {
@@ -553,7 +553,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Backoff with a retry limit that also respects the retry-after header",
+        "text": "Backoff with a retry limit that respects the retry-after header",
         "why": "The load falls while the service recovers."
       },
       {
@@ -568,7 +568,7 @@
       },
       {
         "id": "D",
-        "text": "A second API key in the same organization",
+        "text": "A second API key in the same organization, used as soon as the first one fails",
         "why": "The limits are set for the organization, so a second key does not help."
       }
     ],
@@ -608,7 +608,7 @@
       },
       {
         "id": "B",
-        "text": "A check of the stop reason, with a fallback to another permitted model on a refusal",
+        "text": "A check of the stop reason, with a fallback model on a refusal",
         "why": "A refusal is a successful response, so error handling does not see it."
       },
       {
@@ -618,7 +618,7 @@
       },
       {
         "id": "D",
-        "text": "A retry of the same request on the same model",
+        "text": "A retry of the same request on the same model until the answer contains some text",
         "why": "The same model usually declines again."
       }
     ],
@@ -712,12 +712,12 @@
       },
       {
         "id": "C",
-        "text": "Repeat the rule at the start and the end of the prompt",
+        "text": "Repeat the rule at the start and at the end of the prompt, and explain the reason",
         "why": "It is still only an instruction."
       },
       {
         "id": "D",
-        "text": "Give the tool a database account with read-only rights on the needed views",
+        "text": "Give the tool a database account with read-only rights",
         "why": "The database refuses writes, whatever the agent sends."
       }
     ],
@@ -750,12 +750,12 @@
       },
       {
         "id": "B",
-        "text": "\"auto\" sends the approval to Anthropic staff",
+        "text": "\"auto\" sends the approval to Anthropic staff, who do not know the company",
         "why": "No staff approve your calls."
       },
       {
         "id": "C",
-        "text": "\"auto\" can run a call without approval; \"always_ask\" makes each call wait",
+        "text": "\"auto\" can run a call without a person's approval",
         "why": "The requirement is a person for every call."
       },
       {
@@ -841,12 +841,12 @@
       },
       {
         "id": "C",
-        "text": "The key is too short; create a longer key for all three",
+        "text": "The key is too short for three services; create one longer key that all of them can use",
         "why": "Length does not solve the sharing."
       },
       {
         "id": "D",
-        "text": "Nobody can tell the services apart or stop only one; give each its own service account",
+        "text": "The services cannot be told apart; give each its own service account",
         "why": "Separate identities allow separate rights, logs and revocation."
       }
     ],
@@ -960,7 +960,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A counter of all tokens in the last hour",
+        "text": "A counter of all tokens that the system has used in the last hour",
         "why": "A sum does not show single runs."
       },
       {
@@ -1008,13 +1008,13 @@
       },
       {
         "id": "B",
-        "text": "Nothing measures the quality criterion itself, for example the share of answers with a valid citation",
+        "text": "Nothing measures the criterion, the share of answers with a valid citation",
         "why": "Technical signals can be green while the answers are bad."
       },
       {
         "id": "C",
-        "text": "Token use should be shown in a second currency",
-        "why": "Currency does not reveal the quality."
+        "text": "Token use should be shown for each department, because this would explain the complaints",
+        "why": "More detail about tokens does not reveal the quality of answers."
       },
       {
         "id": "D",
@@ -1106,12 +1106,12 @@
       },
       {
         "id": "C",
-        "text": "Put the complete repository into each request",
+        "text": "Put the complete repository into each request, whatever its size is",
         "why": "This is expensive and may not fit."
       },
       {
         "id": "D",
-        "text": "Let the agent search and read the files directly when it needs them",
+        "text": "Let the agent search and read the files directly",
         "why": "It always sees the current state."
       }
     ],
@@ -1225,7 +1225,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Retry with growing waiting times and save finished items, so the job continues from there",
+        "text": "Retry with growing waiting times, and save the finished items",
         "why": "A short overload costs minutes and no finished work is lost."
       },
       {
@@ -1240,7 +1240,7 @@
       },
       {
         "id": "D",
-        "text": "Restart the complete job after each error",
+        "text": "Restart the complete job from the first item after each error until it succeeds",
         "why": "Finished work is repeated and adds load."
       }
     ],
@@ -1285,12 +1285,12 @@
       },
       {
         "id": "C",
-        "text": "Check for the stop reason max_tokens, then raise the limit or continue the answer",
+        "text": "Check for the stop reason max_tokens, and then raise the limit",
         "why": "The answer was cut off by the output limit."
       },
       {
         "id": "D",
-        "text": "Treat the answer as complete if it has more than 500 words",
+        "text": "Treat the answer as complete if it has more than 500 words, and as an error if it has fewer",
         "why": "Length does not show that it is complete."
       }
     ],
@@ -1404,12 +1404,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Remove it, because it adds an attack path and a way out for data without any benefit",
+        "text": "Remove it, because it adds an attack path without any benefit",
         "why": "Every capability must be justified by the task."
       },
       {
         "id": "B",
-        "text": "Keep it, because unused tools have no effect",
+        "text": "Keep it, because tools that nobody uses have no effect on security or on cost",
         "why": "The agent can use it at any time, and its definition is in the context."
       },
       {
@@ -1447,12 +1447,12 @@
     "options": [
       {
         "id": "A",
-        "text": "All services accept any token of the company",
+        "text": "All services accept any token of the company, so that no user has to log in twice",
         "why": "This removes the separation completely."
       },
       {
         "id": "B",
-        "text": "Each service gets its own token with the smallest scope, issued for that service",
+        "text": "Each service gets its own token with the smallest scope",
         "why": "A stolen or misused token then works in one place only."
       },
       {
@@ -1490,7 +1490,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Any repository or branch can act as production; match the exact subject",
+        "text": "Any repository can act as production; match the exact subject",
         "why": "The trust is far wider than the one workload that needs it."
       },
       {
@@ -1500,7 +1500,7 @@
       },
       {
         "id": "C",
-        "text": "The production account needs a static key as well",
+        "text": "The production account needs a static key as well, in case the federation fails",
         "why": "A static key would add another risk."
       },
       {
@@ -1593,12 +1593,12 @@
       },
       {
         "id": "C",
-        "text": "Ask the user to upload the files one by one",
+        "text": "Ask the user to upload the 30 files one by one and to wait after each file",
         "why": "This moves the work to the user."
       },
       {
         "id": "D",
-        "text": "Let Claude write code that calls the read tool in a loop and returns the comparison",
+        "text": "Let Claude write code that reads the files in a loop",
         "why": "The model is not needed between the calls."
       }
     ],
@@ -1636,12 +1636,12 @@
       },
       {
         "id": "C",
-        "text": "Telemetry is sent in batches, and the container ends before the last batch leaves",
+        "text": "Telemetry is sent in batches, and the last batch is lost",
         "why": "Data that has not been sent is lost when the process is killed."
       },
       {
         "id": "D",
-        "text": "The last steps of an agent are never recorded",
+        "text": "The last steps of an agent are never recorded, because they contain the answer",
         "why": "They are recorded like all others."
       }
     ],
@@ -1669,12 +1669,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A survey among users at the end of the quarter",
+        "text": "A survey among users at the end of the quarter, with a question about the costs",
         "why": "Users do not see the costs."
       },
       {
         "id": "B",
-        "text": "An alert on cost per task and cache-read share, compared with the previous version",
+        "text": "An alert on cost per task, compared with the previous version",
         "why": "It connects the change with its effect at once."
       },
       {
@@ -1712,7 +1712,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A second vector database with the same embeddings",
+        "text": "A second vector database that contains the same embeddings and returns the same number",
         "why": "It would return the same order."
       },
       {
@@ -1722,7 +1722,7 @@
       },
       {
         "id": "C",
-        "text": "A reranking step that sorts the 150 candidates by relevance to the question",
+        "text": "A reranking step that sorts the 150 candidates by relevance",
         "why": "The right document is found and only needs a better position."
       },
       {
@@ -1848,12 +1848,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The connector supports only servers written in Python",
+        "text": "The connector supports only servers that are written in Python and have a public license",
         "why": "The language of the server does not matter."
       },
       {
         "id": "B",
-        "text": "The connector calls the server from outside, so a server without public access cannot be reached",
+        "text": "The connector calls the server from outside and cannot reach it",
         "why": "Your own client inside the network can reach it."
       },
       {
@@ -1944,12 +1944,12 @@
       },
       {
         "id": "C",
-        "text": "The fallback model needs the same name as the primary model",
+        "text": "The fallback model needs the same name as the primary model, or background jobs ignore it",
         "why": "It is a different model with its own name."
       },
       {
         "id": "D",
-        "text": "The fallback must be set on every request path, also in background jobs and subagents",
+        "text": "The fallback must be set on every request path, also in background jobs",
         "why": "Each path sends its own requests and needs its own handling."
       }
     ],
@@ -1977,7 +1977,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Return the complete stack trace of the server",
+        "text": "Return the complete stack trace of the server, so that no detail is missing",
         "why": "It is long, hard to use and may reveal internal details."
       },
       {
@@ -1987,7 +1987,7 @@
       },
       {
         "id": "C",
-        "text": "Return an error text that says what is wrong and how to correct the input",
+        "text": "Return an error text that says how to correct the input",
         "why": "The agent can correct its next call."
       },
       {

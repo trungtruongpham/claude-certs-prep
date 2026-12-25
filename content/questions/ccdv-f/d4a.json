@@ -196,7 +196,7 @@
       },
       {
         "id": "D",
-        "text": "Tell Claude that it may say it does not know when the documents lack the answer",
+        "text": "Tell Claude that it may say it does not know",
         "why": "Without this option, Claude may try to be helpful by filling the gap."
       }
     ],
@@ -310,7 +310,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Compare the judge’s scores with expert ratings on the same answers and refine the rubric",
+        "text": "Compare its scores with expert ratings and refine the rubric",
         "why": "The judge needs evidence that it agrees with the people whose judgment it replaces."
       },
       {
@@ -320,7 +320,7 @@
       },
       {
         "id": "C",
-        "text": "Choose the judge that gives the highest average score",
+        "text": "Choose the judge that gives the highest average score to the support answers",
         "why": "A high average may show leniency, not accuracy."
       },
       {
@@ -482,12 +482,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Keep using it as the main measure of improvement",
+        "text": "Keep using it as the main measure of improvement for the next versions",
         "why": "There is almost no room left for the score to rise."
       },
       {
         "id": "B",
-        "text": "Run it continuously as a regression suite and create harder tasks for improvement",
+        "text": "Run it as a regression suite, and create harder tasks",
         "why": "A high pass rate makes the set a good detector of lost abilities but a poor guide for progress."
       },
       {
@@ -578,7 +578,7 @@
       },
       {
         "id": "C",
-        "text": "In the integration, because the output limit is too low. Raise it and check the stop reason before parsing",
+        "text": "In the integration, because the output limit is too low. Raise it",
         "why": "The JSON is incomplete because generation stopped early, not because Claude ignored the schema."
       },
       {
@@ -621,7 +621,7 @@
       },
       {
         "id": "C",
-        "text": "Skip evaluations and rely on user complaints",
+        "text": "Skip evaluations for now, and rely on user complaints in the first year",
         "why": "The team would learn about problems only after they reach users."
       },
       {
@@ -654,7 +654,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The classifier should be better than people at everything",
+        "text": "The classifier should be better than people at every kind of email that customers send",
         "why": "This is not specific and may not be achievable."
       },
       {
@@ -707,7 +707,7 @@
       },
       {
         "id": "C",
-        "text": "The number of tokens in each answer",
+        "text": "The number of tokens in each answer, compared with the average",
         "why": "Answers of equal length can have different meanings."
       },
       {
@@ -826,7 +826,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Ask Claude to extract exact quotes first and base the summary on them",
+        "text": "Ask Claude to extract exact quotes first and use them",
         "why": "This ties the summary to the actual text before Claude starts to rephrase it."
       },
       {
@@ -841,7 +841,7 @@
       },
       {
         "id": "D",
-        "text": "Request the summary in a different language",
+        "text": "Request the summary in a different language and translate it back",
         "why": "The language does not affect whether the clauses exist."
       }
     ],

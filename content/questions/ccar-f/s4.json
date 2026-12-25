@@ -103,12 +103,12 @@
       },
       {
         "id": "B",
-        "text": "Delete the other three places",
+        "text": "Delete the other three places first, and add them again afterwards",
         "why": "This would change code that should stay."
       },
       {
         "id": "C",
-        "text": "Use a longer old text that includes unique lines around the second place",
+        "text": "Use a longer old text that is unique in the file",
         "why": "The text then identifies exactly one place."
       },
       {
@@ -142,7 +142,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Search for the entry point, read this file, and then follow the calls step by step",
+        "text": "Search for the entry point, and then follow the calls step by step",
         "why": "Each step shows which file is needed next."
       },
       {
@@ -157,7 +157,7 @@
       },
       {
         "id": "D",
-        "text": "Guess the process from the folder names",
+        "text": "Guess the process from the folder names, and confirm it with the names of the files",
         "why": "The answer would not be based on the code."
       }
     ],
@@ -186,7 +186,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A tool that returns a random document",
+        "text": "A tool that returns a random document, so that the agent gets an impression",
         "why": "This gives no overview."
       },
       {
@@ -235,12 +235,12 @@
       },
       {
         "id": "B",
-        "text": "Add a second tool with the same description",
+        "text": "Add a second tool with the same description, so that the agent sees it more often",
         "why": "This makes the choice harder."
       },
       {
         "id": "C",
-        "text": "Describe what the MCP tool can do better, what it returns and when it should be used",
+        "text": "Describe what the MCP tool does better and when it should be used",
         "why": "Claude can then see a reason to choose it."
       },
       {
@@ -362,7 +362,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Examine the structure first, find the important areas, and then adjust the plan as it learns more",
+        "text": "Examine the structure first, and adjust the plan as it learns more",
         "why": "The plan follows from what is found."
       },
       {
@@ -372,7 +372,7 @@
       },
       {
         "id": "C",
-        "text": "Set a fixed plan with 20 steps before looking at the code",
+        "text": "Set a fixed plan with 20 steps before looking at the code, and follow it to the end",
         "why": "The plan would be based on assumptions."
       },
       {
@@ -450,7 +450,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A larger context window",
+        "text": "A larger context window for the subagent that explores",
         "why": "The information was never passed on."
       },
       {
@@ -499,7 +499,7 @@
       },
       {
         "id": "B",
-        "text": "A PreToolUse hook for Write and Edit that checks the path, combined with a sandbox rule for Bash",
+        "text": "A PreToolUse hook that checks the path, combined with a sandbox rule for Bash",
         "why": "The file tools and shell commands are both covered."
       },
       {
@@ -509,7 +509,7 @@
       },
       {
         "id": "D",
-        "text": "A PostToolUse hook that reports the change",
+        "text": "A PostToolUse hook that reports each change under this path to the team after it has happened",
         "why": "The change would already have happened."
       }
     ],
@@ -724,7 +724,7 @@
       },
       {
         "id": "C",
-        "text": "Search for the file name of the module",
+        "text": "Search for the file name of the module in all of the import statements",
         "why": "This does not show whether the function is called."
       },
       {
@@ -856,7 +856,7 @@
       },
       {
         "id": "C",
-        "text": "It removes servers that are rarely used",
+        "text": "It removes the definitions of all servers that have not been used for a week",
         "why": "It does not remove servers by itself."
       },
       {
@@ -890,12 +890,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The complete Java stack trace",
+        "text": "The complete Java stack trace, with the names of all classes and methods",
         "why": "It is long and written for the developers of the system."
       },
       {
         "id": "B",
-        "text": "\"Unknown project code ABX. Valid codes are ABC, DEF and GHI.\"",
+        "text": "\"Unknown project code ABX. Valid codes are ABC, DEF, GHI.\"",
         "why": "The agent can correct the input immediately."
       },
       {
@@ -939,7 +939,7 @@
       },
       {
         "id": "B",
-        "text": "A higher maximum number of turns",
+        "text": "A higher maximum number of turns for the session of the agent",
         "why": "This allows more steps but does not make them parallel."
       },
       {
@@ -1032,7 +1032,7 @@
       },
       {
         "id": "C",
-        "text": "A fork works only with read access",
+        "text": "A fork works only with read access, so writing leads to errors like this",
         "why": "Forked sessions can change files."
       },
       {
@@ -1286,7 +1286,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Change all files at once and review only the result",
+        "text": "Change all 80 files at once with a single prompt, and review only the final result",
         "why": "A review of 80 files at the end is difficult."
       },
       {
@@ -1301,7 +1301,7 @@
       },
       {
         "id": "D",
-        "text": "Explore and plan first, review the plan, then implement it step by step with tests",
+        "text": "Explore and plan first, then implement the plan step by step with tests",
         "why": "The decision is made before the large change."
       }
     ],

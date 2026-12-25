@@ -108,12 +108,12 @@
       },
       {
         "id": "C",
-        "text": "The schema is faulty and must be made stricter",
+        "text": "The schema is faulty and must be made stricter until the sums are right",
         "why": "A schema cannot check whether the values are correct."
       },
       {
         "id": "D",
-        "text": "A schema ensures the structure but not the correctness of the content",
+        "text": "A schema ensures the structure but not the content",
         "why": "The sum must be checked by the program."
       }
     ],
@@ -274,7 +274,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Extract the stated total and a total calculated from the items, and mark any difference",
+        "text": "Extract the stated total and a calculated one, and mark any difference",
         "why": "Contradictions in the document become visible."
       },
       {
@@ -289,7 +289,7 @@
       },
       {
         "id": "D",
-        "text": "Always replace the stated total with the calculated one",
+        "text": "Always replace the stated total with the calculated one, because calculations are exact",
         "why": "The error in the document would be hidden."
       }
     ],
@@ -411,12 +411,12 @@
       },
       {
         "id": "B",
-        "text": "Submit only the 40 failed documents again, divided into smaller parts",
+        "text": "Submit only the 40 documents again, in smaller parts",
         "why": "The cause is removed, and the cost is limited."
       },
       {
         "id": "C",
-        "text": "Submit the 40 documents again without a change",
+        "text": "Submit the 40 documents again without a change, because the errors may be temporary",
         "why": "They would fail for the same reason."
       },
       {
@@ -499,7 +499,7 @@
       },
       {
         "id": "B",
-        "text": "A free text field instead of fixed values",
+        "text": "A free text field instead of fixed values, so that nothing is lost",
         "why": "The variation would increase."
       },
       {
@@ -538,7 +538,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The average length of the documents",
+        "text": "The average length of the documents and the time needed for each",
         "why": "It does not show where errors occur."
       },
       {
@@ -592,12 +592,12 @@
       },
       {
         "id": "C",
-        "text": "Check only the results that Claude is very sure about",
+        "text": "Check only the results that Claude is very sure about, because errors there are the worst",
         "why": "Most errors are probably in the uncertain cases."
       },
       {
         "id": "D",
-        "text": "Check uncertain and contradictory cases, plus a random sample of the confident ones",
+        "text": "Check uncertain cases, plus a random sample of the confident ones",
         "why": "Known risks are covered, and new errors can also be found."
       }
     ],
@@ -641,7 +641,7 @@
       },
       {
         "id": "D",
-        "text": "A higher accuracy",
+        "text": "A higher accuracy, because then nobody would have to ask such questions",
         "why": "Even a correct value needs evidence."
       }
     ],
@@ -670,7 +670,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Use citations, let Claude answer with one line for each field, and convert the lines in the program",
+        "text": "Use citations, ask for one line for each field, and convert the lines in code",
         "why": "Each value has a citation, and the program creates the structure."
       },
       {
@@ -685,7 +685,7 @@
       },
       {
         "id": "D",
-        "text": "Repeat the request until it works",
+        "text": "Repeat the request with both functions until the API accepts it, with a pause after each error",
         "why": "The combination is not supported."
       }
     ],
@@ -802,7 +802,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A rule in the prompt that explains how to convert each format, including ambiguous cases",
+        "text": "A rule in the prompt that explains how to convert each format",
         "why": "The schema sets the form, and the rule sets the meaning."
       },
       {
@@ -812,7 +812,7 @@
       },
       {
         "id": "C",
-        "text": "None, because the schema corrects all dates",
+        "text": "None, because the schema recognizes and corrects all dates by itself",
         "why": "A schema cannot know whether 03/04 is in March or April."
       },
       {
@@ -846,7 +846,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The later date, to be safe",
+        "text": "The later date, to be safe, because deliveries are more often late than early",
         "why": "There is no basis for this choice."
       },
       {
@@ -944,7 +944,7 @@
       },
       {
         "id": "C",
-        "text": "Save the last result without a comment",
+        "text": "Save the last result without a comment, so that the process can go on",
         "why": "Faulty data would get into the next system."
       },
       {
@@ -988,12 +988,12 @@
       },
       {
         "id": "C",
-        "text": "Only quantities written as digits",
+        "text": "Quantities that are written only as digits, because they are easy to read",
         "why": "These cases already work."
       },
       {
         "id": "D",
-        "text": "Typical informal quantities with the expected value and the treatment of uncertainty",
+        "text": "Typical informal quantities with the expected value",
         "why": "Claude learns the rule for exactly these cases."
       }
     ],
@@ -1066,7 +1066,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Batches do not support tools at all",
+        "text": "Batches do not support tools at all, neither the team’s own nor those of Anthropic",
         "why": "Requests with tool definitions are possible."
       },
       {
@@ -1076,7 +1076,7 @@
       },
       {
         "id": "C",
-        "text": "The team’s program would have to run its tool and send the result in a new request",
+        "text": "The team’s program would have to send the tool result in a new request",
         "why": "The batch request ends with the tool call. The program cannot step in while it is running."
       },
       {
@@ -1110,7 +1110,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A separate request with the document and the extracted values, but without the first reasoning",
+        "text": "A separate request with the document and the values, but no reasoning",
         "why": "The check looks at the document independently."
       },
       {
@@ -1120,7 +1120,7 @@
       },
       {
         "id": "C",
-        "text": "The same conversation is asked: \"Are you sure?\"",
+        "text": "The same conversation is asked \"Are you sure?\" until the answer no longer changes",
         "why": "The earlier answer influences the check."
       },
       {
@@ -1159,12 +1159,12 @@
       },
       {
         "id": "B",
-        "text": "Compare the confidence values with the actual errors in a set of checked documents",
+        "text": "Compare the confidence values with the errors in checked documents",
         "why": "The threshold then matches the real error rate."
       },
       {
         "id": "C",
-        "text": "Choose the threshold so that nobody has to check anything",
+        "text": "Choose the threshold so that nobody has to check anything in a normal week",
         "why": "Errors would no longer be found."
       },
       {
@@ -1303,7 +1303,7 @@
       },
       {
         "id": "B",
-        "text": "A success message, so that the process does not stop",
+        "text": "A success message, so that the process does not stop and Claude is not confused",
         "why": "The record would be missing without anyone noticing."
       },
       {
@@ -1313,7 +1313,7 @@
       },
       {
         "id": "D",
-        "text": "\"Supplier number 4711 not found. Search with find_supplier by name and try again.\"",
+        "text": "\"Supplier number 4711 not found. Search with find_supplier.\"",
         "why": "Claude knows the cause and the next step."
       }
     ],

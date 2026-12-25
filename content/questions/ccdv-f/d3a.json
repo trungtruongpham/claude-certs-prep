@@ -19,7 +19,7 @@
       },
       {
         "id": "C",
-        "text": "In the project’s CLAUDE.md file",
+        "text": "In the project’s CLAUDE.md file, with a sentence about the model",
         "why": "CLAUDE.md gives Claude instructions. It does not select the model."
       },
       {

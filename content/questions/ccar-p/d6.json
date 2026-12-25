@@ -1,0 +1,667 @@
+[
+  {
+    "id": "ccar-p-d6-01",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "practice",
+    "stem": "A contract draft says: \"The assistant will never give a wrong answer.\" The sponsor wants to sign today. What should the architect propose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same sentence with the word \"almost\" before \"never\", so that rare exceptions are covered by the text",
+        "why": "\"Almost never\" cannot be measured and leads to disputes."
+      },
+      {
+        "id": "B",
+        "text": "No statement about quality in the contract at all",
+        "why": "The customer then has nothing on which to base acceptance."
+      },
+      {
+        "id": "C",
+        "text": "The sentence as it is, because hallucinations can be switched off with the right prompt and settings",
+        "why": "They can be reduced but not removed completely."
+      },
+      {
+        "id": "D",
+        "text": "A measurable commitment, for example \"at least 95% correct on the agreed test set, with review of critical answers\"",
+        "why": "It can be checked and does not promise what no measure can guarantee."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Attach the test set and the way of counting to the contract. Without them, both sides will measure something different.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Reduce hallucinations",
+        "quote": "although these techniques significantly reduce hallucinations, they don’t eliminate them entirely",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-02",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "practice",
+    "stem": "A requirement says: \"The same question must always return exactly the same text.\" The system generates free text with Claude. What is the best answer to the customer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Identical text cannot be guaranteed; offer stable facts and format, or stored answers for fixed questions",
+        "why": "This meets the need behind the requirement honestly."
+      },
+      {
+        "id": "B",
+        "text": "It can be guaranteed if the temperature is set to 0",
+        "why": "Even then results are not fully deterministic."
+      },
+      {
+        "id": "C",
+        "text": "It can be guaranteed as long as one fixed model version is used for all requests",
+        "why": "A fixed version still produces varying text."
+      },
+      {
+        "id": "D",
+        "text": "It can be guaranteed if the prompt is long and detailed enough and contains examples for each question",
+        "why": "The length of the prompt gives no such guarantee."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ask why the text must be identical. Often an auditor needs reproducible decisions, and stored answers with a version solve this.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+        "title": "Glossary",
+        "section": "Glossary",
+        "quote": "identical inputs might produce different outputs across API calls",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-03",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "practice",
+    "stem": "An architecture decision record says: \"We chose the single agent, because it is better.\" A year later nobody can judge whether the decision is still right. What was missing most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The names of all participants of the meeting and their departments",
+        "why": "Names do not explain the reasons."
+      },
+      {
+        "id": "B",
+        "text": "The rejected options, the measured trade-offs, and the conditions for a new review",
+        "why": "Only with these can somebody check whether the reasons still hold."
+      },
+      {
+        "id": "C",
+        "text": "The complete source code of the prototype",
+        "why": "Code does not show the alternatives."
+      },
+      {
+        "id": "D",
+        "text": "A longer description of the chosen design, with a diagram for each component",
+        "why": "It explains the result and not the choice."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write the numbers with their date and the model version. \"Four times the tokens\" is useful only if one knows when and how it was measured.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-04",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "practice",
+    "stem": "A system goes to the operations team on Monday. The handoff contains the architecture diagram and the user manual. On Tuesday the answer quality falls, and operations does not know what to do. Which part was missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second diagram that shows every component and interface in more detail",
+        "why": "A diagram does not say what to do."
+      },
+      {
+        "id": "B",
+        "text": "A list of all prompts that were tested during the project",
+        "why": "It is long and gives no steps."
+      },
+      {
+        "id": "C",
+        "text": "A runbook with quality signals, thresholds, first steps, a way back and a contact",
+        "why": "Operations can then notice the problem and act."
+      },
+      {
+        "id": "D",
+        "text": "A training about the history of the project and its sponsors",
+        "why": "It does not help in an incident."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let operations handle a simulated incident before the handoff. The questions they ask are the missing pages.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-05",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "practice",
+    "stem": "Which two items must a handoff contain so that the system survives the retirement of its model? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A printed copy of the current model overview",
+        "why": "It will soon be out of date."
+      },
+      {
+        "id": "B",
+        "text": "The evaluation set with the current results as a baseline",
+        "why": "A new model can be compared before the change."
+      },
+      {
+        "id": "C",
+        "text": "The personal password of the project leader for emergencies",
+        "why": "Personal credentials must never be handed over."
+      },
+      {
+        "id": "D",
+        "text": "A promise that the current model will always be available",
+        "why": "Models are retired, so this promise is false."
+      },
+      {
+        "id": "E",
+        "text": "The model IDs in use and the places where they are configured",
+        "why": "Operations can find and change every use."
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": "Name one person who receives the messages about deprecations. A general mailbox that nobody reads is the usual gap.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Best practices",
+        "quote": "Regularly check the documentation for updates on model deprecations.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Why build evaluations?",
+        "quote": "Once evals exist, you get baselines and regression tests for free",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-06",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-1",
+    "stem": "An SLA draft promises: \"Every answer in under 2 seconds\", although the agent searches three external systems. Measurements show: half of the answers take 3 seconds, and 5% take more than 11 seconds. Which counterproposal is supportable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No time in the contract, because response time cannot be measured",
+        "why": "It can be measured well, as the data show."
+      },
+      {
+        "id": "B",
+        "text": "A target for a percentile, for example 95% within 12 seconds",
+        "why": "It fits the measurements, so the team can keep it and check it."
+      },
+      {
+        "id": "C",
+        "text": "The draft as it is, together with a faster web server for the application",
+        "why": "Most of the time is spent in the external systems and the model."
+      },
+      {
+        "id": "D",
+        "text": "\"Every answer in under 3 seconds\", because this is the measured median",
+        "why": "Half of the answers would break the promise."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Name the dependencies in the SLA. If an external system fails, the contract should say what counts and what does not.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "How to measure latency",
+        "quote": "This metric measures the time it takes for the model to generate the first token of the response",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Your success metrics should not be unrealistic to current frontier model capabilities.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-07",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-1",
+    "stem": "A sales colleague promised a customer: \"Our agent will work without human review from the first day, also for credit decisions.\" Which reply is right?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Correct the promise now: a qualified person must review these recommendations",
+        "why": "A policy requirement cannot be negotiated away."
+      },
+      {
+        "id": "B",
+        "text": "Keep the promise for the contract and add the review quietly after the first release",
+        "why": "The customer would be misled."
+      },
+      {
+        "id": "C",
+        "text": "Say nothing until the customer asks about the details",
+        "why": "A late correction costs more trust."
+      },
+      {
+        "id": "D",
+        "text": "Keep the promise if the accuracy in the acceptance test is above 95%",
+        "why": "The requirement does not depend on the accuracy."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Bring an attractive alternative to the conversation, for example a review time of two minutes instead of forty.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "A qualified person must meaningfully review a High-risk AI Recommendation",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-08",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-1",
+    "stem": "An architecture decision record for a RAG system is complete, except for the section \"Consequences\". Which entry belongs there?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"The team had a good discussion and all participants agreed with the result.\"",
+        "why": "This is not an effect of the decision."
+      },
+      {
+        "id": "B",
+        "text": "\"The database was the first one in the list of the comparison.\"",
+        "why": "This would be a weak reason and not a consequence."
+      },
+      {
+        "id": "C",
+        "text": "\"Answers may be up to 24 hours old, because the index is updated at night.\"",
+        "why": "It names an effect that others have to live with."
+      },
+      {
+        "id": "D",
+        "text": "\"RAG means retrieval-augmented generation and combines search with a model.\"",
+        "why": "This is a definition."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write the negative consequences as openly as the positive ones. They protect you when somebody later asks why you did not mention them.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Context retrieval and agentic search",
+        "quote": "effectively bypassing the issues of stale indexing and complex syntax trees",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-09",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-1",
+    "stem": "A team replaces an earlier decision: from batch processing to real-time calls. What should happen to the old decision record?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Leave it unchanged and tell the team about it",
+        "why": "Readers would find two valid decisions."
+      },
+      {
+        "id": "B",
+        "text": "Overwrite it with the new text, so that only one record exists",
+        "why": "It would look as if the new decision had always been valid."
+      },
+      {
+        "id": "C",
+        "text": "Delete it, so that nobody uses the outdated design by mistake",
+        "why": "The reasons for the old choice would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Keep it, mark it as replaced, and link the new record",
+        "why": "The history stays understandable."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Record what has changed in the situation, not only in the design. Here perhaps the users now need the answer at once.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Message Batches API",
+        "quote": "This approach is well-suited to tasks that do not require immediate responses",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-10",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-1",
+    "stem": "During an incident, support asks operations for details of a failed Claude API call. Nobody can find the call. Which entry in the logging and handoff concept prevents this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Store the number of calls for each day and user group",
+        "why": "A number does not lead to a single call."
+      },
+      {
+        "id": "B",
+        "text": "Store the average response time for each hour",
+        "why": "An average does not lead to a single call."
+      },
+      {
+        "id": "C",
+        "text": "Store the complete text of all customer conversations without a time limit",
+        "why": "This creates a privacy problem and still does not identify the call for support."
+      },
+      {
+        "id": "D",
+        "text": "Store the request ID of each call and describe where to find it",
+        "why": "The ID identifies the call for your team and for support."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Show the ID in the internal error message too. A screenshot from a user is then enough to find the call.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Request ID",
+        "quote": "Every API response includes a unique `request-id` header.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-11",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-2",
+    "stem": "A customer demands unlimited throughput: \"The service must process any number of requests at any time.\" What should the architect write instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A number that is ten times higher than any load test so far",
+        "why": "Nobody has shown that it works."
+      },
+      {
+        "id": "B",
+        "text": "A tested peak load, the limits of the platform, and the behavior above them, such as a queue",
+        "why": "The commitment is bounded, and the overload case is defined."
+      },
+      {
+        "id": "C",
+        "text": "\"Unlimited\", because cloud services always scale with the number of requests",
+        "why": "API use is limited by rates for each organization."
+      },
+      {
+        "id": "D",
+        "text": "\"As many requests as possible at any time\", because this is honest",
+        "why": "It is honest but cannot be checked."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Ask for the business event behind the demand, for example a sale in November. A concrete peak can be planned and tested.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "About rate limits",
+        "quote": "Limits are set at the organization level",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-12",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-2",
+    "stem": "A client wants a guarantee that the solution \"will work unchanged for ten years\". Why is this unsupportable, and what can be offered?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prompts lose their effect each month; offer a weekly rewriting service",
+        "why": "A fixed model version does not change by itself."
+      },
+      {
+        "id": "B",
+        "text": "Computers become slower; offer larger servers every second year",
+        "why": "This is not the relevant reason."
+      },
+      {
+        "id": "C",
+        "text": "Models are retired; offer a maintenance plan with regular tests and migrations",
+        "why": "Change becomes a planned part of the service."
+      },
+      {
+        "id": "D",
+        "text": "Nothing speaks against it; give the guarantee",
+        "why": "Requests to a retired model fail."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Put the cost of one migration a year into the budget. A sponsor who learns this in year two feels deceived.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Model deprecations",
+        "quote": "Applications relying on Claude models might need occasional updates to keep working.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-13",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-2",
+    "stem": "Which statement is the best \"Decision\" entry in an architecture decision record?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"We use one agent with five tools. A multi-agent design scored 3 points more but used 4 times the tokens; the floor of 80 points is met.\"",
+        "why": "It names the choice, the alternative, and the measured reason."
+      },
+      {
+        "id": "B",
+        "text": "\"The agent should be good, fast and cheap, and all departments should be satisfied with it.\"",
+        "why": "These are wishes and not a decision."
+      },
+      {
+        "id": "C",
+        "text": "\"We use modern AI technology in line with our digital strategy, because this makes us ready for the future and attractive for customers.\"",
+        "why": "Nobody can derive a design from this."
+      },
+      {
+        "id": "D",
+        "text": "\"We will decide later, depending on the budget.\"",
+        "why": "This postpones the decision."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Add the sentence \"We will review this if ...\". It turns a document into a tool for the next architect.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-14",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-2",
+    "stem": "After the handoff, the operations team changes a sentence in the system prompt because of a complaint. The next day, three other functions work worse. Which rule was missing in the handoff?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Changes to prompts are allowed only on Mondays",
+        "why": "The day does not detect side effects."
+      },
+      {
+        "id": "B",
+        "text": "Only the vendor may read the prompts, and operations sees only the results",
+        "why": "Hiding them does not prevent errors."
+      },
+      {
+        "id": "C",
+        "text": "Prompt changes go through version control and must pass the evaluation set before release",
+        "why": "Side effects are found before users see them."
+      },
+      {
+        "id": "D",
+        "text": "Prompts must never be changed after the handoff to the operations team",
+        "why": "Improvements must remain possible."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Give operations the evaluation as a simple command with a clear result. A test that only the project team can start will not be used.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Capability vs. regression evals",
+        "quote": "it’s important to also run regression evals to make sure changes don’t cause issues elsewhere",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6-15",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-2",
+    "stem": "A handoff names thresholds for errors and latency. The system also uses a fallback model when the first model refuses. Which extra signal must operations watch?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of failed logins to the operations dashboard",
+        "why": "It says nothing about the fallback."
+      },
+      {
+        "id": "B",
+        "text": "The number of employees who have access to the logs",
+        "why": "It does not show refusals."
+      },
+      {
+        "id": "C",
+        "text": "The date of the last change to the operations handbook",
+        "why": "This is useful but not a signal of the running system."
+      },
+      {
+        "id": "D",
+        "text": "The number of refusals and of answers from the fallback model",
+        "why": "Refusals do not appear in error rates, so they need their own signal."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Explain in the runbook what a rise means: a changed kind of request, a new prompt, or a new model version.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "Best practices",
+        "quote": "Log each refusal and each response that a fallback model served, then alert on the gap between the two counts.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

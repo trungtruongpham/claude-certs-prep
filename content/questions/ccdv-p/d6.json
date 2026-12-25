@@ -1,0 +1,782 @@
+[
+  {
+    "id": "ccdv-p-d6-01",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "practice",
+    "stem": "An agent loop reads only 55% of its input from the cache. Anthropic reports a median of 84% for real agent loops. What do you do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn the cache off, because it is used for only half of the tokens",
+        "why": "The saving of the other half would be lost."
+      },
+      {
+        "id": "B",
+        "text": "Change to a cheaper model, because the cache can no longer be improved",
+        "why": "The gap to the median shows that it can."
+      },
+      {
+        "id": "C",
+        "text": "Look for something that changes the prefix between turns",
+        "why": "A value this low suggests a broken cache."
+      },
+      {
+        "id": "D",
+        "text": "Accept the value, because each application has its own natural level",
+        "why": "It is far below what well-built loops reach."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Show the share for each agent and not only as a total. One broken agent disappears in the average.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Why caching comes first",
+        "quote": "Over a full day of real traffic, agent loops read a median 84% of their input from the cache",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-02",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "practice",
+    "stem": "A session on Managed Agents must never cost more than 5 USD. A developer sets a low max_tokens value for this. Why does this not work, and what does?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is ignored by agents; use a message to the agent that names the price",
+        "why": "A message is not a hard limit."
+      },
+      {
+        "id": "B",
+        "text": "It works only with small models; use the smallest model for each session",
+        "why": "A small model can also run for a long time."
+      },
+      {
+        "id": "C",
+        "text": "It limits only the input; use a shorter system prompt to stay under 5 USD",
+        "why": "It limits the output, and a short prompt is not a limit."
+      },
+      {
+        "id": "D",
+        "text": "It limits the length of one response only; use a budget for the complete session",
+        "why": "The budget stops the whole session at the limit."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Decide what happens at the limit. A session that pauses needs somebody who raises the budget or ends it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Set budgets and output caps",
+        "quote": "a session budget caps what one Claude Managed Agents session can spend, and `max_tokens` caps the length of one response",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-03",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "practice",
+    "stem": "Finance wants to know which of 18 teams causes the API costs. All teams use the same workspace and key. Which change gives the answer with the least effort for the future?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One workspace with its own keys for each of the 18 teams",
+        "why": "Usage and cost can then be shown and limited by team."
+      },
+      {
+        "id": "B",
+        "text": "One organization for each team, with separate contracts and invoices",
+        "why": "This is much more administration than needed."
+      },
+      {
+        "id": "C",
+        "text": "One key for each team in a shared document that everyone can read",
+        "why": "Keys must not be shared in this way."
+      },
+      {
+        "id": "D",
+        "text": "One list in which each team writes down its requests by hand",
+        "why": "It will be incomplete after a week."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Let services with several features add their own label to the logs. A workspace shows the team but not the feature.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+        "title": "Workspaces",
+        "section": "Workspaces",
+        "quote": "Use workspaces to separate different projects, environments, or teams while maintaining centralized billing and administration.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-04",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "practice",
+    "stem": "A chat answer has 1,200 tokens. The first token arrives after 0.6 seconds, and the last one after 24 seconds. Users say it is too slow. Which change targets the right part?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Caching of the system prompt, because it makes the output faster",
+        "why": "It affects the start and not the output speed."
+      },
+      {
+        "id": "B",
+        "text": "Fewer output tokens, or a model or mode with a faster output speed",
+        "why": "Almost all the time is spent on generating the text."
+      },
+      {
+        "id": "C",
+        "text": "A second server for the application, so that it can answer more users",
+        "why": "The application is not the bottleneck."
+      },
+      {
+        "id": "D",
+        "text": "A shorter system prompt, so that the first token arrives sooner",
+        "why": "0.6 seconds is already short."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Read the answers first. If users need only the first paragraph, the cheapest second is the one that is not generated.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "2. Optimize prompt and output length",
+        "quote": "The fewer tokens the model has to process and generate, the faster the response will be.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-05",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "practice",
+    "stem": "A product manager wants fast mode so that the first word appears sooner. What do you explain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It makes the model smaller, so that the quality is lower but the start is faster",
+        "why": "It is the same model with the same capabilities."
+      },
+      {
+        "id": "B",
+        "text": "It works only for answers with fewer than 100 tokens",
+        "why": "No such limit is described."
+      },
+      {
+        "id": "C",
+        "text": "It halves the price, because the answer is ready in half the time",
+        "why": "It has a premium price."
+      },
+      {
+        "id": "D",
+        "text": "It speeds up the output, not the time to the first token",
+        "why": "For the first word, look at the prompt and the cache."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Fast mode is useful for long outputs on which somebody is waiting. For a batch at night, it is only expensive.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+        "title": "Fast mode",
+        "section": "How fast mode works",
+        "quote": "Speed benefits apply to output tokens per second (OTPS), not time to first token (TTFT)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-06",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "practice",
+    "stem": "An agent calls four independent read-only APIs in sequence. Each takes 2 seconds. Claude already asks for all four in one response. Where is the delay, and what helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the model; ask it to request one API in each response",
+        "why": "This adds model calls and makes it slower."
+      },
+      {
+        "id": "B",
+        "text": "In the API; request higher rate limits from the four providers",
+        "why": "No limit was reached."
+      },
+      {
+        "id": "C",
+        "text": "In your code; run the four calls at the same time",
+        "why": "Total time falls from about 8 to about 2 seconds."
+      },
+      {
+        "id": "D",
+        "text": "In the network; compress the four responses",
+        "why": "The calls wait for each other, and size is not the problem."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Return all four results together in one message. Separate messages teach the model to ask one after another.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use",
+        "section": "Execution semantics",
+        "quote": "Independent, read-only operations are usually safe to run in parallel for lower latency.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-07",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-1",
+    "stem": "You estimate the cost of an agent as \"price of the first turn times 40 turns\". The invoice is much higher. What did the estimate miss?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The growing history that is sent again in each turn",
+        "why": "Input grows with each turn, so cost grows faster than the turns."
+      },
+      {
+        "id": "B",
+        "text": "The tax, which is different for input and output tokens",
+        "why": "Tax does not explain a large factor."
+      },
+      {
+        "id": "C",
+        "text": "The fee for each tool that is defined in the request",
+        "why": "Definitions count as tokens and are part of the first turn."
+      },
+      {
+        "id": "D",
+        "text": "The higher price of tokens at the end of a month",
+        "why": "There is no such rule."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Estimate with recorded token numbers of real runs. A spreadsheet with three real runs is better than a perfect formula.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Why caching comes first",
+        "quote": "task cost grows with roughly the square of turn count",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-08",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-1",
+    "stem": "A model costs twice as much per token. In your test it needs one attempt, while the cheaper model needs 2.6 attempts for each solved task. Tokens per attempt are equal. Which is cheaper per solved task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Both are equal, because higher prices always balance better quality",
+        "why": "The numbers show a difference."
+      },
+      {
+        "id": "B",
+        "text": "The more expensive model, 2.0 against 2.6 units",
+        "why": "Failed attempts are paid for as well."
+      },
+      {
+        "id": "C",
+        "text": "The cheaper model, because each token costs only half as much",
+        "why": "The number of attempts outweighs the price."
+      },
+      {
+        "id": "D",
+        "text": "It cannot be decided, because quality has no price",
+        "why": "The number of attempts can be measured."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Add the cost of finding the failures. If a person has to check, the difference becomes much larger.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Compare models on cost per task",
+        "quote": "Compare models on cost per completed task, not per token, because you pay for failed attempts too.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-09",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-1",
+    "stem": "Code Review runs after every push in a repository with 25 pushes for each pull request. The cost is too high. Which setting reduces it most without giving up automatic reviews?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run reviews after every push, but only between 9 a.m. and 5 p.m.",
+        "why": "Most pushes happen in this time."
+      },
+      {
+        "id": "B",
+        "text": "Set the reviews to the most thorough level, so that fewer are needed",
+        "why": "A more thorough level costs more for each run."
+      },
+      {
+        "id": "C",
+        "text": "Ask developers to make larger pull requests with more changes",
+        "why": "A review costs more for larger changes."
+      },
+      {
+        "id": "D",
+        "text": "Run one review after the pull request is created, and not one after each push",
+        "why": "The number of reviews no longer grows with the pushes."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Agree that developers can start one more review by comment before the merge. The final version is then also covered.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-costs",
+        "title": "Code Review costs and usage",
+        "section": "How often reviews run",
+        "quote": "runs on each push, multiplying cost by the number of pushes",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-10",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-1",
+    "stem": "A voice product needs the first token quickly. Its requests start with 40,000 fixed tokens. In the morning, the first users wait much longer than later ones. What helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the fixed tokens at the end of the request",
+        "why": "They would then come after changing content and could not be cached."
+      },
+      {
+        "id": "B",
+        "text": "Use a longer answer, so that the waiting time at the start is less noticeable",
+        "why": "The start stays slow."
+      },
+      {
+        "id": "C",
+        "text": "Warm the cache before the first users arrive",
+        "why": "The first request no longer has to write the cache."
+      },
+      {
+        "id": "D",
+        "text": "Ask users to begin later in the day",
+        "why": "This does not solve the problem."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Keep the cache warm in quiet times only if this is cheaper than writing it again. Calculate it with your real pauses.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "Pre-warming the cache",
+        "quote": "This can reduce the cache-miss latency penalty on the first user interaction",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-11",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-1",
+    "stem": "You have 900 ms for the complete answer. Current values: network 100, search 350, model 700. Which plan reaches the target with the least risk for quality?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show the answer after 900 ms, even if it is not complete",
+        "why": "Users would get half sentences."
+      },
+      {
+        "id": "B",
+        "text": "Start the search earlier, and shorten the output",
+        "why": "Both save time without changing what the model knows."
+      },
+      {
+        "id": "C",
+        "text": "Remove the search, and let the model answer from its training",
+        "why": "The answers would lose their basis."
+      },
+      {
+        "id": "D",
+        "text": "Move the network to another provider, and leave the rest as it is",
+        "why": "At most 100 ms can be saved, and 250 are needed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write a budget for each step, and measure against it in each release. Delays grow in small steps that nobody notices.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "2. Optimize prompt and output length",
+        "quote": "Minimize the number of tokens in both your input prompt and the expected output, while still maintaining high performance.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-12",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-1",
+    "stem": "After lowering the effort level, an agent answers faster, but it now skips a check that it used to make with a tool. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lower effort level affects tool calls as well as the length of the text",
+        "why": "Effort affects text, tool calls and thinking."
+      },
+      {
+        "id": "B",
+        "text": "The tool is not available at lower effort levels",
+        "why": "Tools stay available at every level."
+      },
+      {
+        "id": "C",
+        "text": "The check was not needed, so the agent has removed it for good reasons",
+        "why": "This must be tested and not assumed."
+      },
+      {
+        "id": "D",
+        "text": "The agent has forgotten the tool, because its context has become smaller",
+        "why": "The level does not change the size of the context."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Make checks that must always run part of your code. An effort level should change speed, not safety.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "title": "Effort",
+        "section": "How effort works",
+        "quote": "The effort parameter affects **all tokens** in the response",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-13",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-2",
+    "stem": "Which order of measures fits the guidance for lowering cost without losing quality?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Shorten all answers to one sentence, then add caching if users complain",
+        "why": "Users may need more than one sentence."
+      },
+      {
+        "id": "B",
+        "text": "Change to the smallest model, then look for ways to repair the quality",
+        "why": "This starts with the largest risk."
+      },
+      {
+        "id": "C",
+        "text": "Cache and trim tokens, use batches, then tune effort on your tests",
+        "why": "The first steps do not change the quality."
+      },
+      {
+        "id": "D",
+        "text": "Lower the number of users, then raise the price of the product",
+        "why": "This does not lower the cost per task."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Measure after each step. Several measures influence each other, so the sum is usually smaller than expected.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Start here",
+        "quote": "Turn on prompt caching and trim unneeded tokens; both are free",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-14",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-2",
+    "stem": "You add an orchestrator that gives simple parts to a cheaper model. The total cost rises. Which explanation is the most likely?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The orchestrator uses the cache of the cheaper model by mistake",
+        "why": "A cache belongs to one model."
+      },
+      {
+        "id": "B",
+        "text": "Simple parts always cost more than difficult parts",
+        "why": "This is not generally true."
+      },
+      {
+        "id": "C",
+        "text": "Cheaper models charge a fee for each task that they receive",
+        "why": "They are billed by tokens."
+      },
+      {
+        "id": "D",
+        "text": "The tokens for coordination cost more than the parts save",
+        "why": "Task descriptions and reports are extra tokens."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Compare with one model at several effort levels. A second model must beat this whole curve, not only one point.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Measure on your own workload",
+        "quote": "A multimodel configuration must beat the single model’s whole curve.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-15",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-2",
+    "stem": "A company chooses US-only inference for all requests, \"to be safe\". There is no legal reason. What is the effect on cost with current models?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The price is the same, because the location is free on all platforms",
+        "why": "On the Claude API there is a surcharge."
+      },
+      {
+        "id": "B",
+        "text": "The price per token is higher than for global routing",
+        "why": "US-only inference is priced with a factor of 1.1."
+      },
+      {
+        "id": "C",
+        "text": "The price is lower, because the distance to the servers is shorter",
+        "why": "There is a surcharge and not a discount."
+      },
+      {
+        "id": "D",
+        "text": "The price doubles, because each request is sent to two regions",
+        "why": "Requests are not sent twice."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Set the restriction only for workspaces that need it. The others can use global routing.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+        "title": "Data residency",
+        "section": "Pricing",
+        "quote": "is priced at 1.1x the standard rate across all token pricing categories",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-16",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-2",
+    "stem": "Which two measures reduce the time to the first token? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use fast mode for the request",
+        "why": "It speeds up the output after the start."
+      },
+      {
+        "id": "B",
+        "text": "Collect the answer completely before showing it",
+        "why": "Users would see the first word even later."
+      },
+      {
+        "id": "C",
+        "text": "Shorten the uncached part of the prompt",
+        "why": "Less input means an earlier start."
+      },
+      {
+        "id": "D",
+        "text": "Lower the max_tokens value",
+        "why": "It limits the length but does not start the answer earlier."
+      },
+      {
+        "id": "E",
+        "text": "Cache a long, fixed prefix",
+        "why": "Less input has to be processed again."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "Thinking also happens before the visible text. Measure the time to the first visible word, because this is what users notice.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "How prompt caching works",
+        "quote": "This significantly reduces processing time and costs for repetitive tasks or prompts with consistent elements.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-17",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-2",
+    "stem": "A research agent uses one subagent after another. Each of the five needs 3 minutes, and none depends on another. The user waits 15 minutes. What is the best change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start the five subagents at the same time, and combine their results",
+        "why": "The waiting time falls to about the longest one."
+      },
+      {
+        "id": "B",
+        "text": "Give each subagent only one minute, and use the results that exist",
+        "why": "The quality would suffer without need."
+      },
+      {
+        "id": "C",
+        "text": "Show a progress bar with five steps during the 15 minutes",
+        "why": "It makes waiting more pleasant but not shorter."
+      },
+      {
+        "id": "D",
+        "text": "Replace the five subagents by one that does the five tasks in sequence",
+        "why": "The time stays the same."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check the rate limits before you start many agents at once. Otherwise you exchange waiting for errors.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "These changes cut research time by up to 90% for complex queries",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6-18",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-2",
+    "stem": "An internal report is generated each night. A developer uses fast mode and parallel calls, so that it is ready at 1 a.m. in place of 3 a.m. It is read at 8 a.m. What is your comment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use even more parallel calls, so that it is ready at midnight",
+        "why": "The earlier time still has no value."
+      },
+      {
+        "id": "B",
+        "text": "Keep it, because a faster system is always the better system",
+        "why": "Speed costs money here and brings nothing."
+      },
+      {
+        "id": "C",
+        "text": "Read the report at 1 a.m., so that the speed is used",
+        "why": "The process should serve the people."
+      },
+      {
+        "id": "D",
+        "text": "Use batches; nobody benefits from the earlier time",
+        "why": "The work can wait, so it should use the cheaper way."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask for the real deadline of each job. Many \"urgent\" jobs have hours of time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Message Batches API",
+        "quote": "This approach is well-suited to tasks that do not require immediate responses",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

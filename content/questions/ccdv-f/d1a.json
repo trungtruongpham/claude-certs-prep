@@ -535,7 +535,7 @@
       },
       {
         "id": "C",
-        "text": "Hosted Managed Agents store session state on the server and are not eligible for zero data retention",
+        "text": "Hosted Managed Agents are not eligible for zero data retention",
         "why": "Sessions keep conversation history, sandbox state and outputs, so the hosted service does not meet the policy."
       },
       {
@@ -654,7 +654,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Spending is compared with the limit after each response arrives, so the last response can pass it",
+        "text": "The limit is checked after each response, so the last one can pass it",
         "why": "The response that reaches the limit still completes, and its cost is included in the total."
       },
       {

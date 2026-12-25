@@ -57,7 +57,7 @@
       },
       {
         "id": "B",
-        "text": "A new container for each message, without stored sessions",
+        "text": "A new container for each message, which starts without any of the stored sessions",
         "why": "The agent would lose the conversation after every message."
       },
       {
@@ -67,7 +67,7 @@
       },
       {
         "id": "D",
-        "text": "Temporary containers that load the session from a shared store and save it back",
+        "text": "Temporary containers that load the session from a shared store",
         "why": "The container can stop during idle time, and the store keeps the transcript."
       }
     ],
@@ -91,39 +91,39 @@
     "domain": 1,
     "objective": "Agent SDK Construction and Hooks",
     "pool": "practice",
-    "stem": "A developer forks an Agent SDK session to try a risky refactoring. The original session then sees the changed source files, although its conversation is unchanged. What explains this?",
+    "stem": "An Agent SDK application uses file checkpointing. After a bad run, it rewinds the files. The files that the agent changed with Edit are restored, but a configuration file that it changed only with sed in Bash is not. What explains this?",
     "options": [
       {
         "id": "A",
-        "text": "Forked sessions merge their files back when they end",
-        "why": "There is no merge. The files were never separate."
+        "text": "The rewind needs a forked session before it can restore any configuration files",
+        "why": "A rewind uses a checkpoint from the session. It does not need a fork."
       },
       {
         "id": "B",
-        "text": "The original session has to be closed before it is forked",
-        "why": "Forking does not change the original session, so there is no such requirement."
+        "text": "The configuration file is restored when the conversation is closed",
+        "why": "Closing the conversation does not restore files."
       },
       {
         "id": "C",
-        "text": "A fork copies the conversation, not the files",
-        "why": "Both sessions work in the same directory, so file changes are visible to both."
+        "text": "Checkpointing does not track changes made by Bash commands",
+        "why": "It tracks changes made with Write, Edit and NotebookEdit."
       },
       {
         "id": "D",
-        "text": "The fork reused the original session ID by mistake",
-        "why": "A fork gets its own ID. The unchanged conversation confirms that the sessions are separate."
+        "text": "Checkpointing works only for source code files",
+        "why": "Tracking depends on the tool that makes the change, not on the type of file."
       }
     ],
     "correct": [
       "C"
     ],
-    "explanation": "Use file checkpointing or a separate working directory when the files also have to be isolated.",
+    "explanation": "Use version control or a separate working copy as well when the agent may change files through the shell.",
     "citations": [
       {
-        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
-        "title": "Work with sessions",
-        "section": "Fork to explore alternatives",
-        "quote": "Forking branches the conversation history, not the filesystem.",
+        "url": "https://code.claude.com/docs/en/agent-sdk/file-checkpointing",
+        "title": "Rewind file changes with checkpointing",
+        "section": "Rewind file changes with checkpointing",
+        "quote": "File checkpointing tracks file modifications made through the Write, Edit, and NotebookEdit tools during an agent session",
         "checkedAt": "2026-12-25"
       }
     ]
@@ -187,7 +187,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add rules to the lead agent’s prompt that match the effort to the complexity of the question",
+        "text": "Add rules to the lead agent’s prompt that match effort to complexity",
         "why": "Explicit guidelines tell the agent when one agent is enough and when more are justified."
       },
       {
@@ -202,7 +202,7 @@
       },
       {
         "id": "D",
-        "text": "Limit the system to one subagent for every request",
+        "text": "Limit the system to one subagent for every request, whatever the question is about",
         "why": "This would harm the broad studies, which benefit from parallel work."
       }
     ],
@@ -359,7 +359,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Training on the first customer’s messages",
+        "text": "Training on the first customer’s messages, which changes the model for all others",
         "why": "The model does not learn from one session and use it in the next."
       },
       {
@@ -398,39 +398,39 @@
     "domain": 1,
     "objective": "Agent SDK Construction and Hooks",
     "pool": "test-1",
-    "stem": "A web application gives each user a multi-turn agent. All sessions run in the same directory, and each new request uses the continue option. Users sometimes receive answers about another user’s work. What should the developer change?",
+    "stem": "A TypeScript service uses the Agent SDK to summarize single documents. There are never follow-up questions, and a privacy rule says that no session transcript may be written to disk. What should the developer do?",
     "options": [
       {
         "id": "A",
-        "text": "Ask Claude to ignore messages from other users",
-        "why": "The wrong history would still be loaded and exposed."
+        "text": "Set continue to true, so that only one transcript exists",
+        "why": "Continue adds to the most recent session, which is still stored on disk."
       },
       {
         "id": "B",
-        "text": "Fork the session before every request",
-        "why": "A fork of the wrong session still contains the wrong history."
+        "text": "Set maxTurns to 1, so that the session ends before it is saved",
+        "why": "The turn limit does not control whether the SDK writes a transcript."
       },
       {
         "id": "C",
-        "text": "Save the session ID for each user and pass it to resume",
-        "why": "Resume selects one specific session, which is needed when several sessions exist."
+        "text": "Set persistSession to false",
+        "why": "The session then exists only in memory while the call runs."
       },
       {
         "id": "D",
-        "text": "Reduce the number of turns for each request",
-        "why": "The number of turns does not affect which session is selected."
+        "text": "Fork each session and delete the original",
+        "why": "The fork is a session with its own stored history."
       }
     ],
     "correct": [
       "C"
     ],
-    "explanation": "Continue selects the most recent session in the directory. With several users, that may belong to anyone.",
+    "explanation": "The SDK writes sessions to disk by default. In Python, the documentation names an environment variable for the same purpose: CLAUDE_CODE_SKIP_PROMPT_HISTORY.",
     "citations": [
       {
         "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
         "title": "Work with sessions",
-        "section": "Continue, resume, and fork",
-        "quote": "Required when you have multiple sessions (for example, one per user in a multi-user app)",
+        "section": "Choose an approach",
+        "quote": "The session exists only in memory for the duration of the call.",
         "checkedAt": "2026-12-25"
       }
     ]
@@ -445,7 +445,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Start with short, broad queries, look at what exists, and then narrow the search",
+        "text": "Start with short, broad queries, and then narrow the search",
         "why": "This lets the agent learn which sources exist before it adds details."
       },
       {
@@ -460,7 +460,7 @@
       },
       {
         "id": "D",
-        "text": "Add more conditions to the query to make it precise",
+        "text": "Add more conditions to the query until it describes the wanted page precisely",
         "why": "Extra conditions reduce the number of matches further."
       }
     ],
@@ -541,7 +541,7 @@
       },
       {
         "id": "C",
-        "text": "Stop all running agents before each release",
+        "text": "Stop all running agents before each release, and start their tasks from the beginning",
         "why": "This loses the work in progress."
       },
       {
@@ -627,7 +627,7 @@
       },
       {
         "id": "C",
-        "text": "The agent has to be asked to remember its files",
+        "text": "The agent has to be asked at the start of a session to remember the files it wrote",
         "why": "An instruction cannot restore files that no longer exist."
       },
       {

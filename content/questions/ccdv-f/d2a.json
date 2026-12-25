@@ -315,7 +315,7 @@
       },
       {
         "id": "B",
-        "text": "Add the response content unchanged as an assistant message and send the request again with the same tools",
+        "text": "Add the response content unchanged and send the request again",
         "why": "This gives the API the unfinished turn so that it can continue."
       },
       {
@@ -540,7 +540,7 @@
       },
       {
         "id": "D",
-        "text": "Convert each contract to plain text and include the text in the message",
+        "text": "Convert each contract to plain text for the message",
         "why": "Document blocks support PDF and plain text, so a text-only .docx file should be converted first."
       }
     ],
@@ -783,7 +783,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Split the work into two batches with the same parameters",
+        "text": "Split the work into two batches with the same parameters and compare them",
         "why": "Both batches would contain the same mistake."
       },
       {
@@ -798,7 +798,7 @@
       },
       {
         "id": "D",
-        "text": "Send one request with the same shape to the Messages API before creating the batch",
+        "text": "Send one such request to the Messages API before the batch",
         "why": "The standard API reports an invalid request immediately, while a batch reports it only when processing ends."
       }
     ],

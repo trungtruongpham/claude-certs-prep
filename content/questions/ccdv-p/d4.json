@@ -1,0 +1,918 @@
+[
+  {
+    "id": "ccdv-p-d4-01",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "A multi-agent system gives wrong totals only when more than five subagents run. Each subagent's report is right. The lead's context shows only four reports. What is the most likely fault?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Some of the reports are lost on the way from the subagents to the lead agent",
+        "why": "The parts are right, but not all of them reach the place where the sum is made."
+      },
+      {
+        "id": "B",
+        "text": "The user asks questions that are too difficult for more than five subagents",
+        "why": "The error depends on the number of agents and not on the question."
+      },
+      {
+        "id": "C",
+        "text": "The lead agent cannot add numbers, so it needs a larger model",
+        "why": "With up to five subagents the totals are right."
+      },
+      {
+        "id": "D",
+        "text": "The subagents calculate wrongly when many of them work at the same time",
+        "why": "Each report was checked and is right."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Let the lead state how many reports it expects and how many it has. A missing part then stops the run and does not become a wrong total.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "Adding full production tracing let us diagnose why agents failed and fix issues systematically.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-02",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "An answer is wrong. You replace the retrieved passages with the right passage by hand, and the answer becomes right. What have you shown?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The prompt is wrong, because it did not mention the right passage",
+        "why": "The prompt worked with the right passage."
+      },
+      {
+        "id": "B",
+        "text": "The fault is in the retrieval step, because generation works with the right input",
+        "why": "With the right input, the model answers correctly."
+      },
+      {
+        "id": "C",
+        "text": "Nothing, because a test by hand is never a valid experiment",
+        "why": "Changing one part is a good way to isolate a cause."
+      },
+      {
+        "id": "D",
+        "text": "The model is too small, because it could not find the passage by itself",
+        "why": "Finding passages is the task of the search."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Do the opposite test as well: right passages and an old prompt. Two small tests separate three possible causes.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "A primer on RAG: scaling to larger knowledge bases",
+        "quote": "the most relevant chunks are added to the prompt sent to the generative model",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-03",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "After a compaction, requests of an agent fail with status 400 and a message about thinking blocks. Your code removes old messages by itself. What is the likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The request is too large, because the compaction has added text",
+        "why": "This gives another error, for example 413."
+      },
+      {
+        "id": "B",
+        "text": "The API key has expired during the long session of the agent",
+        "why": "This gives status 401."
+      },
+      {
+        "id": "C",
+        "text": "The code changed earlier turns to which thinking blocks are bound",
+        "why": "These blocks are valid only with an unchanged history before them."
+      },
+      {
+        "id": "D",
+        "text": "The model has been retired while the agent was running",
+        "why": "This gives status 404."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use server-side functions to shorten the context. They keep the blocks valid, and your code becomes smaller.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Context editing occurs server-side",
+        "quote": "Client-side edits to earlier turns can invalidate the thinking blocks in every later assistant turn.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-04",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "An agent fails in 2% of runs with a timeout in a different step each time. Your logs show that all these runs were on the same host. What do you check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The prompt of the agent, because it is used in all runs of the system",
+        "why": "It is also used in the 98% that work."
+      },
+      {
+        "id": "B",
+        "text": "The last question of each user, because timeouts depend on the wording",
+        "why": "The runs have different questions but the same host."
+      },
+      {
+        "id": "C",
+        "text": "The model version, because a model can behave differently on one day",
+        "why": "All hosts use the same model."
+      },
+      {
+        "id": "D",
+        "text": "The memory, the processor load and the network of the host that they share",
+        "why": "The host is the only common factor."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Look for what failed runs share and successful runs do not. This one sentence is most of failure analysis.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "The subprocess model",
+        "quote": "Running N concurrent sessions takes N subprocesses",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-05",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "practice",
+    "stem": "At 10:00 a new prompt version goes live. At 10:20 wrong refunds are reported. What is the right first step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Look for the exact cause in the prompt, and correct it while the system is running",
+        "why": "The damage continues during the search."
+      },
+      {
+        "id": "B",
+        "text": "Write to all customers and ask them whether their refund was right",
+        "why": "This may be needed later but does not stop the error."
+      },
+      {
+        "id": "C",
+        "text": "Go back to the old version, and stop the refund tool if needed",
+        "why": "Stopping the damage comes before finding the cause."
+      },
+      {
+        "id": "D",
+        "text": "Collect more examples until the end of the day, so that the analysis is reliable",
+        "why": "Each example is a harmed customer."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Practise the way back before you need it. A rollback that takes 40 minutes because of a missing right is a second incident.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "minor system failures can be catastrophic for agents",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-06",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "practice",
+    "stem": "After an incident, a team writes: \"Cause: human error. Action: be more careful.\" Which entry is more useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"The release was possible without the refund tests. Action: the tests block the release.\"",
+        "why": "It changes the system so that the error cannot pass again."
+      },
+      {
+        "id": "B",
+        "text": "\"The incident is closed, because no new refunds have been reported since the evening.\"",
+        "why": "The cause remains."
+      },
+      {
+        "id": "C",
+        "text": "\"The colleague has been informed about the error and has promised to work more carefully in the future.\"",
+        "why": "The next person can make the same error."
+      },
+      {
+        "id": "D",
+        "text": "\"The model was not good enough on this day. Action: hope for a better model in the next year.\"",
+        "why": "This is neither a cause nor an action."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Give each action an owner and a date. A list without names is the most common reason for the same incident twice.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Converting user-reported failures into test cases ensures your suite reflects actual usage",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-07",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "practice",
+    "stem": "An API key appears in a public repository. Which first reaction is right?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Make the repository private, and keep the key because it is used by many services",
+        "why": "Others may already have copied the key."
+      },
+      {
+        "id": "B",
+        "text": "Lower the rate limit of the workspace, and wait whether somebody uses the key",
+        "why": "An attacker could still use it."
+      },
+      {
+        "id": "C",
+        "text": "Delete the file from the repository, because the key can then no longer be found",
+        "why": "Copies and the history still contain it."
+      },
+      {
+        "id": "D",
+        "text": "Disable the key at once, replace it in the services, and check how it has been used",
+        "why": "The key must be treated as known from this moment."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Note which services used the key before you disable it. A list made in advance saves the most time in this hour.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+        "title": "Developer API keys",
+        "section": "Developer API keys",
+        "quote": "Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-08",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-1",
+    "stem": "Costs double overnight. Number of requests, model and output are unchanged. The usage data shows many cache writes and almost no cache reads. What do you look for?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A change of the price list, because the model has become more expensive overnight",
+        "why": "Reads have disappeared, which a price change does not explain."
+      },
+      {
+        "id": "B",
+        "text": "A change near the start of the prompt or in the tool definitions since yesterday",
+        "why": "The prefix no longer matches, so it is written again each time."
+      },
+      {
+        "id": "C",
+        "text": "A longer answer for each request, because users ask more difficult questions",
+        "why": "The output is unchanged."
+      },
+      {
+        "id": "D",
+        "text": "An attack in which somebody sends many additional requests with your key",
+        "why": "The number of requests has not changed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Compare the raw text of a request from yesterday with one from today. The first different character is the cause.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "What breaks the cache",
+        "quote": "it turns every request into a full cache write",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-09",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-1",
+    "stem": "An agent works in tests but fails in production with \"permission denied\" for a tool. The code is the same. Which difference is the most likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lower quality of the model in production, because many users share it",
+        "why": "The model is the same."
+      },
+      {
+        "id": "B",
+        "text": "Another language of the users, because the tests were made in English",
+        "why": "Language does not produce a permission error."
+      },
+      {
+        "id": "C",
+        "text": "A shorter context window in production, because it is limited for each user",
+        "why": "The window does not change permissions."
+      },
+      {
+        "id": "D",
+        "text": "Other settings files or managed rules that are active on the production machines",
+        "why": "Rules from settings are applied next to the code."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Print the active rules at the start of the service. \"Same code\" is not \"same configuration\".",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions",
+        "section": "How permissions are evaluated",
+        "quote": "If a deny rule from `disallowed_tools` or from a settings file the SDK loads matches, the call is denied and `canUseTool` isn't called.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-10",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-1",
+    "stem": "Two changes were released together: a new model and a new search index. Quality fell by 9 points. How do you find the cause most quickly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Test old model with new index, and new model with old index",
+        "why": "The two mixed versions show which change has the effect."
+      },
+      {
+        "id": "B",
+        "text": "Go back with both, and never release one of the two changes again",
+        "why": "You would lose the good change too."
+      },
+      {
+        "id": "C",
+        "text": "Discuss which of the two changes has a higher probability of being the cause",
+        "why": "A discussion does not replace a test that takes an hour."
+      },
+      {
+        "id": "D",
+        "text": "Change the prompt until the quality is back at the old level",
+        "why": "This hides the cause."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Both together can also be the cause. If each mixed version is fine, look at how the new model reads the new passages.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "A/B testing: Compare performance against a baseline model or earlier version.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-11",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-1",
+    "stem": "An agent repeats the same three steps until it reaches the turn limit. The trace shows that a tool returns \"ok\" each time, but the file never changes. What is the root cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file is too large, so that the agent cannot read it completely",
+        "why": "Nothing in the trace suggests this."
+      },
+      {
+        "id": "B",
+        "text": "The agent has too few turns, so it cannot finish the work in time",
+        "why": "More turns would repeat the same steps."
+      },
+      {
+        "id": "C",
+        "text": "The tool reports success although it has not changed anything in the file",
+        "why": "The agent acts on wrong feedback."
+      },
+      {
+        "id": "D",
+        "text": "The model does not understand the task, because the prompt is too short",
+        "why": "The steps are sensible, but the feedback is wrong."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let the tool check the effect and return it, for example the new number of lines. \"ok\" is an opinion of the tool, not a result.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "The outcome is the final state in the environment at the end of the trial.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-12",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-1",
+    "stem": "During an incident with an injected instruction, an agent has sent internal data to an unknown address. Which two steps belong in the first hour? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask the agent to send a request for deletion to the address",
+        "why": "This confirms the attack and gives new information."
+      },
+      {
+        "id": "B",
+        "text": "Delete the sessions, so that nobody can read the data again",
+        "why": "You would destroy the evidence."
+      },
+      {
+        "id": "C",
+        "text": "Take away the agent's network access and its credentials",
+        "why": "The outflow stops."
+      },
+      {
+        "id": "D",
+        "text": "Change the wording of the system prompt, and continue the operation",
+        "why": "The way out for data is still open."
+      },
+      {
+        "id": "E",
+        "text": "Save the transcripts, logs and the harmful content",
+        "why": "They are needed to find the extent and the cause."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "Then inform the people responsible for privacy. Legal deadlines often start when the incident becomes known.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Continuous monitoring",
+        "quote": "Regularly analyze outputs for signs of successful injection.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Threat model",
+        "quote": "Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-13",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-1",
+    "stem": "An incident is caused by an overload of the API that lasts 20 minutes. Which preparation shortens the effect most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A script that sends the failed requests again without a pause",
+        "why": "This makes the overload worse."
+      },
+      {
+        "id": "B",
+        "text": "A runbook that says when and how to switch to a reduced mode",
+        "why": "The service offers its most important functions with fewer calls."
+      },
+      {
+        "id": "C",
+        "text": "A meeting of all teams in the first minutes, to vote on the next steps",
+        "why": "This costs the most valuable time."
+      },
+      {
+        "id": "D",
+        "text": "A page that explains to users how large language models work",
+        "why": "It does not help them in this situation."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Define which functions are important. In most products, three functions carry most of the value.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "HTTP errors",
+        "quote": "A 529 error can occur when the API experiences high traffic across all users.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-14",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-1",
+    "stem": "How does a failure from production become a lasting improvement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It becomes a test case that runs with each release",
+        "why": "The same error is then found before users see it."
+      },
+      {
+        "id": "B",
+        "text": "It becomes a rule in the prompt, without a test of the effect",
+        "why": "The rule may not work or may damage other cases."
+      },
+      {
+        "id": "C",
+        "text": "It becomes a ticket that is closed after 90 days without a change",
+        "why": "Nothing is improved."
+      },
+      {
+        "id": "D",
+        "text": "It becomes a slide in the presentation of the year",
+        "why": "A slide does not prevent anything."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "First let the new test fail with the old version. A test that never failed does not prove that it can find the error.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Capability vs. regression evals",
+        "quote": "They protect against backsliding, as a decline in score signals that something is broken and needs to be improved.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-15",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-2",
+    "stem": "An agent on a pinned model ID suddenly behaves differently. A colleague says: \"Anthropic has changed the model.\" What is the better first assumption?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model ID now points to the newest model of the same family",
+        "why": "An ID of the current format is not an alias."
+      },
+      {
+        "id": "B",
+        "text": "The model has learned from the conversations of the last weeks",
+        "why": "A model does not learn from your requests."
+      },
+      {
+        "id": "C",
+        "text": "The model becomes less precise when it is used by many customers",
+        "why": "Weights and configuration of an ID are not changed."
+      },
+      {
+        "id": "D",
+        "text": "Something around the model changed: prompt, tools, data or settings",
+        "why": "A model ID refers to a fixed snapshot."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Keep a small fixed test that runs every hour. If its result stays the same, the cause is on your side.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+        "title": "Model IDs and versioning",
+        "section": "Dateless IDs are pinned snapshots",
+        "quote": "Anthropic does not update the weights or configuration of an existing model ID.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-16",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-2",
+    "stem": "A pipeline parses JSON from Claude. Since a change to a longer output, 4% of the results cannot be parsed. All failed answers have the stop reason \"max_tokens\". What is the fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask the model in the prompt to write valid JSON without any errors",
+        "why": "The model wrote correctly until it was stopped."
+      },
+      {
+        "id": "B",
+        "text": "Raise the output limit, and treat this stop reason as a failure",
+        "why": "The JSON was cut off and is therefore incomplete."
+      },
+      {
+        "id": "C",
+        "text": "Switch to XML, because it can be read when the end is missing",
+        "why": "The data would be missing there as well."
+      },
+      {
+        "id": "D",
+        "text": "Repair the JSON by adding the missing brackets with a script",
+        "why": "The text would be valid, but data would be missing."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Compare the longest normal answer with the limit in each release. A distance of 20% is a good reserve.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "Quick reference",
+        "quote": "The response reached your `max_tokens` limit.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-17",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-2",
+    "stem": "Users of one tenant see slow answers, others do not. The model time is equal for all. Where do you look?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the user interface, because it is the first thing that users see",
+        "why": "All tenants use the same interface."
+      },
+      {
+        "id": "B",
+        "text": "In the model, because it works more slowly for tenants with many users",
+        "why": "The model time is the same for all."
+      },
+      {
+        "id": "C",
+        "text": "In the steps that depend on the tenant, such as search and tools",
+        "why": "Only there can this tenant differ."
+      },
+      {
+        "id": "D",
+        "text": "In the price plan, because expensive plans always get faster answers",
+        "why": "The model time shows no such difference."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Compare the span durations of two tenants for the same question. The difference points to the step.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Observability with OpenTelemetry",
+        "quote": "how long each model request took",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-18",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-2",
+    "stem": "An agent cannot reach a host although the host is on the list of permitted domains. The sandbox log shows a refused connection to another host. What is the likely explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model refuses to connect to hosts that it does not know",
+        "why": "The sandbox and not the model refused the connection."
+      },
+      {
+        "id": "B",
+        "text": "The agent has spelled the name of the host wrongly in its request",
+        "why": "The log would show a similar name and not another host."
+      },
+      {
+        "id": "C",
+        "text": "The sandbox blocks each host after a certain number of requests",
+        "why": "No such rule is described."
+      },
+      {
+        "id": "D",
+        "text": "The permitted host redirects to a host that is not on the list",
+        "why": "The first request works, and the second is blocked."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Do not open the whole domain at once. Find out who owns the target of the redirect, and then permit exactly this host.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Sandbox runtime",
+        "quote": "routes their traffic through a built-in proxy that allows the configured domains",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-19",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-2",
+    "stem": "A review of ten incidents shows that eight were reported by customers first. What should be improved with priority?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Detection: signals that show the effect on customers",
+        "why": "The team learns about problems too late."
+      },
+      {
+        "id": "B",
+        "text": "The speed of the final report after each incident is closed",
+        "why": "A faster report does not find incidents earlier."
+      },
+      {
+        "id": "C",
+        "text": "The number of people who take part in each incident",
+        "why": "More people do not detect it earlier."
+      },
+      {
+        "id": "D",
+        "text": "The wording of the apology that is sent to customers",
+        "why": "It does not shorten the incidents."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Measure the time from the start to the detection for each incident. It is often longer than the repair.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "Relying primarily on users to catch issues can have negative user impact",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-20",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-2",
+    "stem": "A model that you use will be retired in ten days, and one service still calls it. The owner is unknown. What is the best immediate step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send an email to all employees with the question who uses the model",
+        "why": "This is slow, and the owner may not know it."
+      },
+      {
+        "id": "B",
+        "text": "Find the key and the caller in the usage export",
+        "why": "It shows usage by key and model."
+      },
+      {
+        "id": "C",
+        "text": "Ask Anthropic to keep the model for this one service",
+        "why": "The date applies to all customers."
+      },
+      {
+        "id": "D",
+        "text": "Wait for the retirement, because the owner will then complain",
+        "why": "The service would fail for its users."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Then write the model IDs of all services into one list that is created automatically. The next retirement becomes routine.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Auditing model usage",
+        "quote": "Review the downloaded CSV to see usage broken down by API key and model.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4-21",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-2",
+    "stem": "You contact support because of failed API calls. Which information speeds up the search most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A detailed description of the architecture of your company",
+        "why": "It does not lead to the calls."
+      },
+      {
+        "id": "B",
+        "text": "The full API key, so that support can repeat the calls",
+        "why": "You must never send a key."
+      },
+      {
+        "id": "C",
+        "text": "The request IDs of the failed calls, with the time of each",
+        "why": "They identify the calls on the side of the provider."
+      },
+      {
+        "id": "D",
+        "text": "A screenshot of the empty page in the browser of a user",
+        "why": "It shows the effect but not the call."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write the ID into your logs for successful calls as well. Some problems show themselves only later.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Request ID",
+        "quote": "When contacting support about a specific request",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

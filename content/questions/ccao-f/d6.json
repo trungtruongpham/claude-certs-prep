@@ -57,7 +57,7 @@
       },
       {
         "id": "B",
-        "text": "A qualified person must review each recommendation, and applicants must be told that AI was used",
+        "text": "A qualified person must review each case, and applicants must be told",
         "why": "Decisions about employment are a high-risk area with both requirements."
       },
       {
@@ -67,7 +67,7 @@
       },
       {
         "id": "D",
-        "text": "Nothing, because ranking is only a calculation",
+        "text": "Nothing, because ranking is only a calculation and the final letter is sent by a person",
         "why": "It decides who gets a chance of a job."
       }
     ],
@@ -150,12 +150,12 @@
       },
       {
         "id": "B",
-        "text": "It is acceptable if Claude writes only short notes",
+        "text": "It is acceptable if Claude writes only short notes and nobody outside the team sees them",
         "why": "The length of the notes does not matter."
       },
       {
         "id": "C",
-        "text": "It is not acceptable, because it monitors people without their knowledge or consent",
+        "text": "It is not acceptable to monitor people without their consent",
         "why": "The policy prohibits this kind of surveillance."
       },
       {
@@ -231,7 +231,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The private account gives less polite answers",
+        "text": "The private account gives less polite answers, which could offend some of the colleagues",
         "why": "Politeness is not the issue."
       },
       {
@@ -246,7 +246,7 @@
       },
       {
         "id": "D",
-        "text": "Different terms and settings apply, and the company has no control over the data",
+        "text": "The company has no control over the data",
         "why": "Company work belongs in the account that the company approved."
       }
     ],
@@ -279,12 +279,12 @@
       },
       {
         "id": "B",
-        "text": "Claude removes confidential parts automatically",
+        "text": "Claude removes confidential parts automatically before the partner company can open it",
         "why": "There is no such automatic check."
       },
       {
         "id": "C",
-        "text": "The shared copy contains all messages sent before sharing, also the price discussions",
+        "text": "The copy contains all messages sent before sharing",
         "why": "The partner would see the beginning of the chat too."
       },
       {
@@ -317,7 +317,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Prompt injection, limited by giving Claude only the access that it needs",
+        "text": "Prompt injection, limited by minimal access",
         "why": "What Claude cannot reach or do cannot be misused."
       },
       {
@@ -327,7 +327,7 @@
       },
       {
         "id": "C",
-        "text": "A hallucination, limited by a shorter prompt",
+        "text": "A hallucination, limited by a shorter prompt and a lower effort level",
         "why": "The text really is on the page and was not invented by Claude."
       },
       {
@@ -367,7 +367,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A policy gap: a new rule must be written",
+        "text": "A policy gap: a new and stricter rule must be written soon",
         "why": "The rule already exists and is clear."
       },
       {
@@ -377,7 +377,7 @@
       },
       {
         "id": "C",
-        "text": "A training gap: the rule exists, but people do not know it",
+        "text": "A training gap: people do not know the rule",
         "why": "The solution is to explain the rule, not to write a new one."
       },
       {
@@ -415,7 +415,7 @@
       },
       {
         "id": "B",
-        "text": "The agreed disclosure is missing, and correct content does not replace it",
+        "text": "The agreed disclosure is missing",
         "why": "Honesty about how the work was done was promised."
       },
       {
@@ -425,7 +425,7 @@
       },
       {
         "id": "D",
-        "text": "The report should have contained small mistakes",
+        "text": "The report should have contained some small mistakes, to look more human",
         "why": "Mistakes on purpose make it worse."
       }
     ],
@@ -509,7 +509,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Ask the person responsible for the rules and wait with sensitive data until it is clear",
+        "text": "Ask the person who is responsible for the rules",
         "why": "A missing rule is a question to clarify, not a permission."
       },
       {
@@ -519,7 +519,7 @@
       },
       {
         "id": "C",
-        "text": "Use it for everything, because it is not forbidden",
+        "text": "Use it for everything, because what is not forbidden is always allowed",
         "why": "\"Not mentioned\" does not mean \"approved\"."
       },
       {
@@ -688,7 +688,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Who could be harmed if the result is wrong, and how badly?\"",
+        "text": "\"Who could be harmed if the result is wrong?\"",
         "why": "This decides which controls are needed, or whether to use AI at all."
       },
       {
@@ -698,7 +698,7 @@
       },
       {
         "id": "C",
-        "text": "\"How many words will the answer have?\"",
+        "text": "\"How many words will the answer have, and in which format?\"",
         "why": "Length does not show whether the use is suitable."
       },
       {
@@ -779,7 +779,7 @@
       },
       {
         "id": "B",
-        "text": "Install it, because skills contain only text",
+        "text": "Install it, because skills contain only text and can therefore do no harm",
         "why": "Skills can also contain programs."
       },
       {
@@ -789,7 +789,7 @@
       },
       {
         "id": "D",
-        "text": "Read its content and check it, or have it checked by the responsible team",
+        "text": "Have its content checked by the responsible team",
         "why": "A skill can contain harmful instructions or code."
       }
     ],
@@ -867,12 +867,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The manager is right, because labels solve everything",
+        "text": "The manager is right, because the label protects each file in all places and applications",
         "why": "Files without the right label are not covered."
       },
       {
         "id": "B",
-        "text": "Access rights are still needed, because the block does not cover every file and every route",
+        "text": "Access rights are still needed, because the block has gaps",
         "why": "The block is an extra layer, not a replacement."
       },
       {
@@ -910,12 +910,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Do not publish it, write something original and check the rest of the text",
+        "text": "Do not publish it, and write something original",
         "why": "Using others' protected content can violate their rights."
       },
       {
         "id": "B",
-        "text": "Publish it, because Claude wrote it",
+        "text": "Publish it, because Claude wrote it and the similarity is an accident",
         "why": "The company is responsible for what it publishes."
       },
       {
@@ -996,7 +996,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Working with AI for as many hours as possible",
+        "text": "Working with AI for as many hours as possible in order to gain experience",
         "why": "Time spent is not the point."
       },
       {
@@ -1006,7 +1006,7 @@
       },
       {
         "id": "C",
-        "text": "Taking responsibility for how AI is used and for the results you share",
+        "text": "Taking responsibility for how AI is used",
         "why": "It includes honesty, checking and care for others."
       },
       {
@@ -1039,12 +1039,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Explain the legitimate purpose clearly, and use the feedback function if it still seems wrong",
+        "text": "Explain the legitimate purpose clearly",
         "why": "This is open, and it helps to improve the product."
       },
       {
         "id": "B",
-        "text": "Look for a website with tricks against the safeguards",
+        "text": "Look for a website with tricks that get around the safeguards",
         "why": "This tries to bypass the protection."
       },
       {
@@ -1175,7 +1175,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Only the agreement of the best students",
+        "text": "Only the agreement of the best students, because they have the least to lose from it",
         "why": "This does not replace review and disclosure for all."
       },
       {
@@ -1190,7 +1190,7 @@
       },
       {
         "id": "D",
-        "text": "A qualified person must review the grades and be able to change them, and students must be told",
+        "text": "A qualified person must review the grades, and students must be told",
         "why": "Grades that decide graduation are a high-risk area."
       }
     ],
@@ -1309,12 +1309,12 @@
       },
       {
         "id": "B",
-        "text": "Close windows with private or confidential content and avoid typing passwords",
+        "text": "Close windows with confidential content",
         "why": "Everything visible on the screen is recorded."
       },
       {
         "id": "C",
-        "text": "Open all programs so that Claude sees everything",
+        "text": "Open all programs so that Claude sees everything that could be useful",
         "why": "This records content that is not needed."
       },
       {
@@ -1357,12 +1357,12 @@
       },
       {
         "id": "C",
-        "text": "Use a private free account, because it is quick",
+        "text": "Use a private free account, because it is quick and does not involve the law firm",
         "why": "Consumer terms may not fit confidential client work."
       },
       {
         "id": "D",
-        "text": "Check the type of account, its data settings and the professional rules for this case",
+        "text": "Check the account type and the professional rules",
         "why": "The answer depends on the configuration and on the duties of the lawyer."
       }
     ],
@@ -1443,12 +1443,12 @@
       },
       {
         "id": "C",
-        "text": "Follow the magazine's rules and say openly how AI was used",
+        "text": "Follow the rules and say openly how AI was used",
         "why": "The client decides with full information."
       },
       {
         "id": "D",
-        "text": "Say nothing unless the text is recognized",
+        "text": "Say nothing unless the magazine recognizes the text and asks again",
         "why": "This is dishonest and can damage trust."
       }
     ],
@@ -1481,12 +1481,12 @@
       },
       {
         "id": "B",
-        "text": "That is correct, because the mark replaces every disclosure",
+        "text": "That is correct, because the mark replaces every kind of disclosure in all countries",
         "why": "A hidden mark does not inform a reader."
       },
       {
         "id": "C",
-        "text": "The mark is technical, so people still need to be told where a rule or honesty requires it",
+        "text": "People must still be told where a rule or honesty requires it",
         "why": "Readers cannot see the mark, and duties to disclose remain."
       },
       {
@@ -1519,7 +1519,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A record of the purpose, the data, the output, the reviewer and the decision",
+        "text": "A record of the data, the output, the reviewer and the decision",
         "why": "This shows where the mistake happened and who can correct it."
       },
       {
@@ -1529,7 +1529,7 @@
       },
       {
         "id": "C",
-        "text": "The deletion of all chats after the decision",
+        "text": "The deletion of all chats directly after the decision, to protect everybody's privacy",
         "why": "The evidence would be lost."
       },
       {

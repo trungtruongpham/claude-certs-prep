@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "ccdv-p-d3-01",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "practice",
+    "stem": "One Agent SDK service serves 300 customers. In the telemetry, all actions appear under the same identity. Which step makes each tool call attributable to a customer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create one container image for each customer, and write the name of the customer into the image",
+        "why": "This is costly and not needed for attribution."
+      },
+      {
+        "id": "B",
+        "text": "Read the customer from the time of the call, and compare it with the login records",
+        "why": "Many customers are active at the same time."
+      },
+      {
+        "id": "C",
+        "text": "Add the name of the customer to the system prompt, so that Claude repeats it in each answer",
+        "why": "Text in answers is not a reliable attribute of events."
+      },
+      {
+        "id": "D",
+        "text": "Attach the user and tenant as resource attributes on each query",
+        "why": "The default attributes describe only the credential of the service."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Encode special characters in the values. A comma in a company name can otherwise break the whole attribute list.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Attribute actions to your end users",
+        "quote": "these attributes identify your service's credential, not the end user on whose behalf the agent acted",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-02",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "practice",
+    "stem": "A compliance officer asks whether your traces contain customer messages. You use the OpenTelemetry export of the Claude API with default settings. What is the correct answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nobody can know this, because the export is encrypted and cannot be read",
+        "why": "You read the data in your own platform."
+      },
+      {
+        "id": "B",
+        "text": "No; the default exports metadata without prompts and responses",
+        "why": "Content is exported only after somebody has turned it on."
+      },
+      {
+        "id": "C",
+        "text": "Yes; every trace contains the full text, because a trace without text would be useless",
+        "why": "Metadata already shows timing, status and tokens."
+      },
+      {
+        "id": "D",
+        "text": "Yes, but only the first message of each conversation is part of the exported data",
+        "why": "There is no such rule for the default mode."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check the setting for each destination. One forgotten test destination with full content is enough for a data problem.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry",
+        "title": "OpenTelemetry tracing for the Claude API",
+        "section": "Content modes",
+        "quote": "Spans include identifiers, timing, status, token counts, and text that you choose",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-03",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "practice",
+    "stem": "Your backend starts agent runs. In the tracing tool, the backend and the agent appear as two unrelated traces. What connects them?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Using one server for both systems, so that they share the same tracing tool",
+        "why": "They already use the same tool."
+      },
+      {
+        "id": "B",
+        "text": "Synchronizing the clocks of both systems every hour with an external server",
+        "why": "Equal times do not create a relation."
+      },
+      {
+        "id": "C",
+        "text": "Passing on the trace context, so that the run becomes a child span",
+        "why": "The SDK does this if a span is active at the call."
+      },
+      {
+        "id": "D",
+        "text": "Writing the same log message in both systems at the start of each run",
+        "why": "Equal texts do not create a relation between spans."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check that your own span is really active at the moment of the call. In asynchronous code it has often ended before.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Link traces to your application",
+        "quote": "The agent run then appears inside your application's trace",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-04",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "practice",
+    "stem": "A team has alerts for HTTP errors and latency. Customers report empty answers in a chemistry product, and no alert fires. Which metric is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The rate of refusals, counted by stop reason and separately from errors",
+        "why": "Refusals arrive with status 200 and are not part of the error rate."
+      },
+      {
+        "id": "B",
+        "text": "The number of servers that are active in each region during the day",
+        "why": "It does not show empty answers."
+      },
+      {
+        "id": "C",
+        "text": "The rate of status 500, measured with a shorter interval than today",
+        "why": "No error status is involved."
+      },
+      {
+        "id": "D",
+        "text": "The length of the system prompt, measured once for each release",
+        "why": "It does not show what customers receive."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Alert on refusals without a successful fallback. A refusal that another model has answered is not a problem for the customer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "Best practices",
+        "quote": "Log each refusal and each response that a fallback model served",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-05",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "practice",
+    "stem": "You define alerts for an agent platform. Which two rules point directly to action? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cost per task is 30% above the level of the last week",
+        "why": "It shows a change and who has to look at it."
+      },
+      {
+        "id": "B",
+        "text": "An agent has called a tool",
+        "why": "This happens all the time."
+      },
+      {
+        "id": "C",
+        "text": "Cache-read share falls below the usual range after a release",
+        "why": "It points to a broken prefix in the new version."
+      },
+      {
+        "id": "D",
+        "text": "The dashboard has been opened by a new user",
+        "why": "This does not concern the quality of the service."
+      },
+      {
+        "id": "E",
+        "text": "The number of tokens since the start of the project has passed one billion",
+        "why": "A total that only grows does not show a problem."
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": "Write the first step of the investigation into each alert. An alert without a next step is soon ignored.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Why caching comes first",
+        "quote": "Below about 80%, look for something breaking the cache",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-06",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "practice",
+    "stem": "Sessions on Managed Agents wait for approvals at night, and nobody notices until the morning. Which signal do you use for an alert?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The invoice of the month, because waiting sessions lead to lower costs",
+        "why": "It arrives much too late."
+      },
+      {
+        "id": "B",
+        "text": "The webhook that reports that a session is idle, plus its reason",
+        "why": "It fires each time a session starts to wait."
+      },
+      {
+        "id": "C",
+        "text": "The status \"terminated\", because sessions end when they wait for a person",
+        "why": "Waiting sessions are idle."
+      },
+      {
+        "id": "D",
+        "text": "The number of API keys, because each waiting session creates a new key",
+        "why": "Sessions do not create keys."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Separate \"finished\" from \"waiting for you\" by the reason. If both fire the same alert, people turn it off.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring",
+        "title": "Review and monitor agent sessions",
+        "section": "Monitor sessions and review retention",
+        "quote": "It fires each time a session goes idle, for any reason",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-07",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "practice",
+    "stem": "An agent run took 11 minutes. In the trace, a tool span has two child spans: \"blocked_on_user\" with 10 minutes and \"execution\" with 4 seconds. What does this show?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The trace is wrong, because a tool span cannot have more than one child span",
+        "why": "Two child spans are the normal structure."
+      },
+      {
+        "id": "B",
+        "text": "The model needed 10 minutes to decide which tool it wanted to use",
+        "why": "This would be visible in the span of the model call."
+      },
+      {
+        "id": "C",
+        "text": "The run waited for a person to decide about the permission for the call",
+        "why": "The tool was fast; the approval was slow."
+      },
+      {
+        "id": "D",
+        "text": "The tool was slow, because the network connection of the server had a problem",
+        "why": "The execution took only 4 seconds."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Collect the waiting time for each tool. A harmless tool with long waiting times is a candidate for automatic approval.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Read agent traces",
+        "quote": "with child spans for the permission wait",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-08",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "practice",
+    "stem": "You have 80,000 traces from one week and time to read 40. Which selection teaches you the most about quality problems?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Samples from groups: failures, high cost, complaints, and some normal runs",
+        "why": "Each group shows another kind of problem, and normal runs show silent errors."
+      },
+      {
+        "id": "B",
+        "text": "The 40 newest traces, because they show the current version of the system best",
+        "why": "They may all be ordinary successful runs."
+      },
+      {
+        "id": "C",
+        "text": "The 40 shortest traces, because more of them can be read in the same time",
+        "why": "Short runs often hide nothing interesting."
+      },
+      {
+        "id": "D",
+        "text": "40 traces of the same customer, because the runs can be compared easily",
+        "why": "Problems of others would remain unseen."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Write one line for each trace: what went wrong first. After 40 lines, two or three patterns are usually visible.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "sample transcripts to read weekly, and dig deeper as needed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-09",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-1",
+    "stem": "Several agents export to the same collector, and all appear as \"claude-code\". Which change separates them?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give each agent another model, so that the model name can be used as a filter",
+        "why": "The choice of the model should follow the task."
+      },
+      {
+        "id": "B",
+        "text": "Start the agents at different times of the day, and filter by the time of the span",
+        "why": "Overlapping runs could not be separated."
+      },
+      {
+        "id": "C",
+        "text": "Use one collector for each agent, with its own dashboard and its own alerts",
+        "why": "This is much more work and makes comparisons harder."
+      },
+      {
+        "id": "D",
+        "text": "Set a service name and resource attributes for each agent",
+        "why": "The backend can then filter by agent and environment."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Add the version of the deployment as an attribute too. It is the first question after each sudden change.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Tag telemetry from your agent",
+        "quote": "override the service name and add resource attributes so you can filter by agent in your backend",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-10",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-1",
+    "stem": "A developer sets the telemetry exporter to \"console\" in an Agent SDK application to look at the data. The application stops working. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model reads the telemetry and answers to it instead of the user",
+        "why": "The model does not receive the telemetry."
+      },
+      {
+        "id": "B",
+        "text": "The exporter needs the rights of an administrator on this computer",
+        "why": "Rights are not the reason."
+      },
+      {
+        "id": "C",
+        "text": "The SDK uses the standard output as its channel for messages to the application",
+        "why": "The telemetry text mixes with the messages of the SDK."
+      },
+      {
+        "id": "D",
+        "text": "The console can show only 80 characters in each line, and spans are longer",
+        "why": "The width of a line is not the cause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Start a local collector for tests. It works in the same way as the later production setup.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Enable telemetry export",
+        "quote": "exporter writes telemetry to standard output, which the SDK uses",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-11",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-1",
+    "stem": "You need spans for client tools and also for the server tools that the API runs. Which setup of tracing do you choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SDK tracing only, because the SDK is involved in every request to the API",
+        "why": "It does not show tools that the API runs."
+      },
+      {
+        "id": "B",
+        "text": "Neither, because tool runs can be calculated from the invoice at the end",
+        "why": "The invoice has no such detail."
+      },
+      {
+        "id": "C",
+        "text": "API tracing only, because the API receives the results of all tools in the end",
+        "why": "It does not show the run of client tools."
+      },
+      {
+        "id": "D",
+        "text": "Tracing from the SDK and tracing from the API together, joined in one backend",
+        "why": "Each side sees only a part, and together they show both."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check that both send to the same destination. Otherwise you have two half traces again.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry",
+        "title": "OpenTelemetry tracing for the Claude API",
+        "section": "Get started",
+        "quote": "Set up both to see a request’s SDK and API spans in one trace",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-12",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-1",
+    "stem": "The quality of a support agent slowly falls over six weeks. All technical metrics are stable. The questions of users have changed. Which monitoring detects such a drift?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A daily test that the API key is valid and the endpoint can be reached",
+        "why": "The service was reachable the whole time."
+      },
+      {
+        "id": "B",
+        "text": "Regular scoring of a sample of live answers, by topic",
+        "why": "It measures the quality on the questions of today."
+      },
+      {
+        "id": "C",
+        "text": "An alert for a latency of more than 30 seconds",
+        "why": "The latency has not changed."
+      },
+      {
+        "id": "D",
+        "text": "The same evaluation set as six weeks ago, without any new questions",
+        "why": "The old set does not contain the new topics."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Track the share of topics too. A new topic with 15% of the traffic is an early sign, before quality falls.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-13",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-1",
+    "stem": "You want to see a coming rate limit before the first 429. Which source is the simplest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The response headers with limits and remaining amounts",
+        "why": "Every response tells you how close you are."
+      },
+      {
+        "id": "B",
+        "text": "The number of complaints from users during the last hour",
+        "why": "Complaints come after the errors."
+      },
+      {
+        "id": "C",
+        "text": "The documentation page with the standard limits of each tier",
+        "why": "It does not show your current use."
+      },
+      {
+        "id": "D",
+        "text": "The time of day, because limits are lower during office hours",
+        "why": "The page describes no such rule."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Alert when the remaining part stays below 20% for some minutes. A single low value is normal in short peaks.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Rate limits",
+        "quote": "The number of requests remaining before being rate limited.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-14",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-1",
+    "stem": "A dashboard shows an average latency of 3 seconds. Some users wait 40 seconds. Which presentation makes the problem visible?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The lowest latency of each day, as proof of what the system can do",
+        "why": "It shows the best case only."
+      },
+      {
+        "id": "B",
+        "text": "Percentiles such as p95 and p99, split by request type",
+        "why": "They show the slow part that the average hides."
+      },
+      {
+        "id": "C",
+        "text": "The average with more decimal places",
+        "why": "The precision is not the problem."
+      },
+      {
+        "id": "D",
+        "text": "The average for each month, because longer periods give more stable numbers",
+        "why": "The slow cases disappear even more."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Separate the time to the first token from the total time. They have different causes and different remedies.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Common success criteria",
+        "quote": "What is the acceptable response time for the model?",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-15",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-1",
+    "stem": "A multi-agent run costs ten times more than usual. You open the trace. What do you look at first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The text of the final answer, because its length explains the cost of the run",
+        "why": "Most cost comes from the steps before it."
+      },
+      {
+        "id": "B",
+        "text": "The name of the user, because some users always have expensive questions",
+        "why": "This is a guess and not an analysis."
+      },
+      {
+        "id": "C",
+        "text": "The time of the start, because runs at night are cheaper than runs in the day",
+        "why": "The price does not depend on the time."
+      },
+      {
+        "id": "D",
+        "text": "The tokens for each span, sorted by size, along the delegation chain",
+        "why": "The largest span shows which agent and step caused the cost."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Compare with a normal run of the same task. The difference is easier to see than the problem in a single trace.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Read agent traces",
+        "quote": "with model name, latency, and token counts as attributes",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-16",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-1",
+    "stem": "Requests that belong to one conversation miss the cache from the third turn on. Which tool shows where the requests differ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache diagnostics, which compare a request with the previous one",
+        "why": "They name the part that has changed."
+      },
+      {
+        "id": "B",
+        "text": "The error log, because each cache miss is stored there as an error with status 400",
+        "why": "A miss is not an error."
+      },
+      {
+        "id": "C",
+        "text": "The model itself, if you ask it in the prompt why the cache was missed",
+        "why": "The model does not know this."
+      },
+      {
+        "id": "D",
+        "text": "A longer cache lifetime, because it shows the differences in the usage data",
+        "why": "The lifetime does not explain a difference."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Typical causes are a time in the system prompt and tools in changing order. Check these two before you search deeper.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "title": "Cache diagnostics",
+        "section": "Cache diagnostics",
+        "quote": "It tells you where they diverged (the model, the system prompt, the tools, or the message history), so you can fix the root cause instead of guessing.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-17",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-2",
+    "stem": "A platform team wants metrics of all Claude Code users to go to one collector, and no developer should be able to redirect them. Where is this configured?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the settings file of each repository, protected by a review",
+        "why": "Exporter variables in repositories are ignored."
+      },
+      {
+        "id": "B",
+        "text": "In the shell profile of each developer, created by a script on the first day",
+        "why": "Developers can change their own profile."
+      },
+      {
+        "id": "C",
+        "text": "In managed settings, where developers cannot override the destination",
+        "why": "They fix the destination and remove conflicting values of developers."
+      },
+      {
+        "id": "D",
+        "text": "In CLAUDE.md, as an instruction to send the metrics to the collector",
+        "why": "Text does not configure an exporter."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test the setting with a developer value that contradicts it. The debug log shows what was removed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "title": "Monitoring",
+        "section": "How managed settings lock the OTLP destination",
+        "quote": "Claude Code removes conflicting developer-set variables at startup",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-18",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-2",
+    "stem": "Which attributes should you add to each span so that a later change in quality can be explained? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of lines in the source code of the dashboard",
+        "why": "It does not concern the agent."
+      },
+      {
+        "id": "B",
+        "text": "The version of the prompt and of the tools",
+        "why": "Most changes in behavior come from them."
+      },
+      {
+        "id": "C",
+        "text": "The model ID and the effort level",
+        "why": "They determine capability, cost and speed."
+      },
+      {
+        "id": "D",
+        "text": "The weather at the location of the server",
+        "why": "It has no influence."
+      },
+      {
+        "id": "E",
+        "text": "The complete password of the service user",
+        "why": "Secrets never belong in telemetry."
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": "Set these values automatically during the build. Values that people maintain by hand are wrong after some weeks.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Tag telemetry from your agent",
+        "quote": "These values are applied as OpenTelemetry resource attributes on every span, metric, and event the agent emits",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-19",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-2",
+    "stem": "An on-call engineer gets 200 alerts a night, and 195 need no action. What is the best change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hire a second engineer, so that each of them gets only 100 alerts a night",
+        "why": "The useless alerts remain."
+      },
+      {
+        "id": "B",
+        "text": "Raise each limit by the factor ten, without looking at the single alerts",
+        "why": "Real problems could stay unnoticed."
+      },
+      {
+        "id": "C",
+        "text": "Mark all alerts as read each morning, so that the list stays short and clear",
+        "why": "The five important ones would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Alert on effects for users, and move the rest to dashboards",
+        "why": "People are woken only for something that matters."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Review each alert of the last month with one question: what did we do? If the answer is \"nothing\", delete it.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "triage feedback constantly, sample transcripts to read weekly, and dig deeper as needed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-20",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-2",
+    "stem": "After a release, you want to know within an hour whether the new version is worse. Traffic is high. Which method fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask the developers of the release whether they have noticed something unusual",
+        "why": "They see only a small part."
+      },
+      {
+        "id": "B",
+        "text": "Send part of the traffic to it, and compare the same metrics side by side",
+        "why": "Both versions see the same time of day and the same kinds of requests."
+      },
+      {
+        "id": "C",
+        "text": "Wait for the survey of the quarter, because users judge the quality best",
+        "why": "This takes months."
+      },
+      {
+        "id": "D",
+        "text": "Compare the new version with the average of the last year for all metrics",
+        "why": "Season and traffic could explain differences."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Decide in advance which value stops the release. In the hour itself, everybody finds reasons to wait a little longer.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "A/B testing validates significant changes once you have sufficient traffic.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-21",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-2",
+    "stem": "A Managed Agents deployment runs every night. For four nights it did not start, and nobody noticed. Which signals would have reported this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Webhooks for failed deployment runs and for paused deployments",
+        "why": "They report exactly this case."
+      },
+      {
+        "id": "B",
+        "text": "Webhooks for sessions that reach their budget during the run",
+        "why": "Without a run, no budget is used."
+      },
+      {
+        "id": "C",
+        "text": "Webhooks for sessions that become idle after their work",
+        "why": "No session was started, so nothing could become idle."
+      },
+      {
+        "id": "D",
+        "text": "Webhooks for credentials that were added to a vault",
+        "why": "They do not report a missing run."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Add a check for the missing result as well, for example \"no report by 7 a.m.\". It works even if the messages fail.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring",
+        "title": "Review and monitor agent sessions",
+        "section": "Monitor sessions and review retention",
+        "quote": "Scheduled runs that fail to start a session",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-22",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-2",
+    "stem": "You want to find out why an agent often calls the same tool several times. Which analysis across many traces is useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sum the tokens of all traces, and compare the total with the budget",
+        "why": "A total does not show repetitions."
+      },
+      {
+        "id": "B",
+        "text": "Read one trace very carefully, and change the prompt after this single case",
+        "why": "One case does not show what is typical."
+      },
+      {
+        "id": "C",
+        "text": "Count repeated calls by tool and look at the errors before them",
+        "why": "A frequent error shows which tool or description needs work."
+      },
+      {
+        "id": "D",
+        "text": "Delete the traces with repetitions, because they distort the average",
+        "why": "You would remove the evidence."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Many calls with wrong parameters point to an unclear description. Many calls with small pages point to a small page size.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Analyzing results",
+        "quote": "lots of tool errors for invalid parameters might suggest tools could use clearer descriptions or better examples",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-23",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-2",
+    "stem": "A long session consists of 14 separate query calls. In the tracing backend you want to see them as one timeline. What do you filter on?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The status code of the last request in the session",
+        "why": "It is the same for most requests."
+      },
+      {
+        "id": "B",
+        "text": "The session ID attribute, which each of the spans carries",
+        "why": "All spans of the session carry it by default."
+      },
+      {
+        "id": "C",
+        "text": "The model name, because a session uses only one model",
+        "why": "Many sessions share a model."
+      },
+      {
+        "id": "D",
+        "text": "The name of the first tool that was used in the session",
+        "why": "Other sessions use the same tool."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Keep the session ID in your support tickets too. The way from a complaint to the trace then takes seconds.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Read agent traces",
+        "quote": "filter on `session.id` in your backend to see them as one timeline",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3-24",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-2",
+    "stem": "In the Claude Console you look at a Managed Agents session with several agents. You want to know which tool failed most often. Where do you look?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the list of API keys, because each tool has its own key",
+        "why": "Tools are not listed there."
+      },
+      {
+        "id": "B",
+        "text": "In the system prompt of the agent, because it describes the tools",
+        "why": "A description does not show failures."
+      },
+      {
+        "id": "C",
+        "text": "In the Tools tab of the session inspector, which lists each of the tools",
+        "why": "It shows calls, failures and the median duration for each tool."
+      },
+      {
+        "id": "D",
+        "text": "In the billing page, because failed tool calls are listed there by name",
+        "why": "It shows costs and not failures of tools."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Jump from the number to a single failed call. The input of the call often shows the cause at once.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/session-observability",
+        "title": "Inspect sessions and track usage",
+        "section": "Inspect a session in the Console",
+        "quote": "along with call counts, failures, and median duration",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

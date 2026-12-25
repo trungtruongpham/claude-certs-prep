@@ -24,7 +24,7 @@
       },
       {
         "id": "D",
-        "text": "The description, so that it explains what the tool does, when to use it and what it returns",
+        "text": "The description, with the purpose of the tool and when to use it",
         "why": "Detailed descriptions have the greatest influence on how well Claude uses tools."
       }
     ],
@@ -52,7 +52,7 @@
     "options": [
       {
         "id": "A",
-        "text": "An empty result, so that Claude does not mention the error",
+        "text": "An empty result, so that Claude does not mention the error to users of the booking tool",
         "why": "Claude would not know that the call failed."
       },
       {
@@ -62,7 +62,7 @@
       },
       {
         "id": "C",
-        "text": "A result marked as an error, with the cause and the next step, such as \"Rate limit reached. Try again in 60 seconds\"",
+        "text": "An error result such as \"Rate limit reached. Try again in 60 seconds\"",
         "why": "Claude can then choose a sensible recovery."
       },
       {
@@ -320,12 +320,12 @@
       },
       {
         "id": "C",
-        "text": "Three results in the next user message, with the failed one marked as an error",
+        "text": "All three results, with the failed one marked as an error",
         "why": "Every tool call needs a result, even if the tool failed."
       },
       {
         "id": "D",
-        "text": "Three separate user messages, each with one result",
+        "text": "Three separate user messages, each of them with the result of one tool",
         "why": "The results for one assistant message belong together in the next message."
       }
     ],
@@ -401,7 +401,7 @@
       },
       {
         "id": "B",
-        "text": "With numbers, such as search1, search2 and search3",
+        "text": "With numbers in the order of their use, such as search1, search2 and search3",
         "why": "Numbers say nothing about the purpose of a tool."
       },
       {
@@ -411,7 +411,7 @@
       },
       {
         "id": "D",
-        "text": "With a prefix for each service, such as github_search and slack_search",
+        "text": "With a prefix for each service, such as github_search",
         "why": "The names show which system each tool uses."
       }
     ],
@@ -449,7 +449,7 @@
       },
       {
         "id": "C",
-        "text": "Copy all resources into the tool descriptions",
+        "text": "Copy all resources of the server into the tool descriptions before each request",
         "why": "This fills the context, and the copies become outdated."
       },
       {
@@ -540,7 +540,7 @@
       },
       {
         "id": "D",
-        "text": "A second MCP server for the same database",
+        "text": "A second MCP server for the same database, with other tool names",
         "why": "This duplicates access and adds no knowledge."
       }
     ],
@@ -616,7 +616,7 @@
       },
       {
         "id": "B",
-        "text": "Turn off thinking and keep the forced call",
+        "text": "Turn off thinking in all requests of the workflow, and keep the forced call",
         "why": "The error occurs whatever the thinking settings are."
       },
       {
@@ -659,7 +659,7 @@
       },
       {
         "id": "B",
-        "text": "Return all fields, but in a different order",
+        "text": "Return all 40 fields, but in a different order, with the title first",
         "why": "The irrelevant data would still fill the context."
       },
       {
@@ -740,12 +740,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Getting the access token before the request and refreshing it when needed",
+        "text": "Getting the access token and refreshing it when needed",
         "why": "The connector uses the token that it receives and does not run the OAuth flow."
       },
       {
         "id": "B",
-        "text": "Replacing the token with the Anthropic API key",
+        "text": "Replacing the token of the server with the Anthropic API key after one hour",
         "why": "The API key does not give access to another company’s server."
       },
       {
@@ -836,7 +836,7 @@
       },
       {
         "id": "C",
-        "text": "Anthropic’s servers run this tool, so the application only reads the results",
+        "text": "Anthropic’s servers run this tool, not the application",
         "why": "For server-executed tools, the application does not create tool results."
       },
       {
@@ -874,7 +874,7 @@
       },
       {
         "id": "B",
-        "text": "Add a second tool that checks the first one",
+        "text": "Add a second tool that checks whether the first one has returned the right text",
         "why": "This adds another round trip."
       },
       {

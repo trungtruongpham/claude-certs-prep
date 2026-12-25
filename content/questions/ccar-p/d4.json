@@ -1,0 +1,1584 @@
+[
+  {
+    "id": "ccar-p-d4-01",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "practice",
+    "stem": "A test set for a support agent has 300 cases. All of them check that the agent issues a refund when a refund is allowed. In production the agent also refunds customers who are not entitled. Which gap explains this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "There are no cases in which the agent must not issue a refund",
+        "why": "A one-sided test rewards an agent that always refunds."
+      },
+      {
+        "id": "B",
+        "text": "The cases were written by people and not by Claude",
+        "why": "The author is not the problem."
+      },
+      {
+        "id": "C",
+        "text": "300 cases are too few to be useful",
+        "why": "More cases of the same kind would not show the problem."
+      },
+      {
+        "id": "D",
+        "text": "The cases have no time limit",
+        "why": "A time limit does not reveal wrong refunds."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For each behavior, write a pair: one case where it should happen and a similar one where it should not. The difference between them is what you test.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Test both the cases where a behavior should occur and where it shouldn't.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-02",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "practice",
+    "stem": "A loan process has four steps: check documents, verify income, apply the rules, write the decision. The team tests only the wording of the final letter. Which evaluation set follows from the business process?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One test in which the longest letter wins",
+        "why": "Length has no link to the process."
+      },
+      {
+        "id": "B",
+        "text": "A larger set of letters in different languages",
+        "why": "It still tests only the last step."
+      },
+      {
+        "id": "C",
+        "text": "A survey in which employees rate the style of the letters",
+        "why": "Style does not show whether the decision is right."
+      },
+      {
+        "id": "D",
+        "text": "Checks for the result of each step, plus a check of the complete case",
+        "why": "Each step has its own success condition and its own way to fail."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask the process owner which mistakes cost the most money, and write those cases first.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Design evals that mirror your real-world task distribution.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-03",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "practice",
+    "stem": "A judge model compares answer A with answer B. When the team swaps the order of the two answers, 30% of the verdicts change. What does this show, and what is a suitable correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Missing data: add longer answers to the comparison until the verdicts no longer change",
+        "why": "Length does not remove the effect of the order."
+      },
+      {
+        "id": "B",
+        "text": "Position bias: judge both orders and count only consistent verdicts",
+        "why": "The order influences the verdict, so it must be balanced out."
+      },
+      {
+        "id": "C",
+        "text": "Model drift: change the judge model every week",
+        "why": "Nothing changed over time; only the order changed."
+      },
+      {
+        "id": "D",
+        "text": "Good sensitivity: keep the judge as it is",
+        "why": "The content was the same, so the verdict should not change."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Report the share of changed verdicts as a quality figure of the judge. If it is high, small differences between two versions mean nothing.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "LLM-as-judge graders should be closely calibrated with human experts to gain confidence that there is little divergence between the human grading and model grading.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-04",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "practice",
+    "stem": "One judge prompt scores accuracy, tone, completeness and safety together with a single number from 1 to 10. Scores vary, and nobody can explain them. Which redesign is best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shorter prompt: \"Rate the quality\"",
+        "why": "This makes the question even less clear."
+      },
+      {
+        "id": "B",
+        "text": "A scale from 1 to 100 for more precision",
+        "why": "A finer scale on an unclear question adds only noise."
+      },
+      {
+        "id": "C",
+        "text": "A clear rubric and a separate judge call for each dimension",
+        "why": "Each score then has one meaning and can be checked."
+      },
+      {
+        "id": "D",
+        "text": "The average of ten calls with the same prompt and the same scale from 1 to 10",
+        "why": "The average is more stable but still cannot be explained."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let the judge answer \"unknown\" if information is missing. Otherwise it guesses, and the guess looks like a normal score.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "create clear, structured rubrics to grade each dimension of a task, and then grade each dimension with an isolated LLM-as-judge",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-05",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "practice",
+    "stem": "A team changes the prompt, the model and the effort level at the same time. Quality rises from 82% to 87%, but cost doubles. The sponsor asks which change caused which effect. What was wrong with the experiment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cost must never be measured together with quality in the same experiment",
+        "why": "Both are needed for the decision."
+      },
+      {
+        "id": "B",
+        "text": "The difference is too large to be real",
+        "why": "A difference of 5 points can be real."
+      },
+      {
+        "id": "C",
+        "text": "The test should have used only the new model",
+        "why": "Without a baseline there is no comparison at all."
+      },
+      {
+        "id": "D",
+        "text": "Several variables changed together",
+        "why": "Each change needs its own comparison with the baseline."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Change one variable at a time, or test all combinations if the budget allows it. Fix the test set before the first run.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "A/B testing: Compare performance against a baseline model or earlier version.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-06",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "practice",
+    "stem": "Two configurations reach 81% and 83% on 60 test cases. Each case was run once. The team wants to choose the second one. What should the architect say?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Neither can be used, because both are below 90%",
+        "why": "No such limit was given."
+      },
+      {
+        "id": "B",
+        "text": "The difference may be chance; run more trials and cases",
+        "why": "Results vary between runs, so a small gap on 60 cases proves little."
+      },
+      {
+        "id": "C",
+        "text": "The second is better, because 83 is larger than 81",
+        "why": "This ignores the variation between runs."
+      },
+      {
+        "id": "D",
+        "text": "The first one is better, because a simpler configuration is always more reliable",
+        "why": "Nothing is known about simplicity."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Decide before the test which difference would matter to the business. If a gap of two points changes nothing, choose the cheaper option.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "Because model outputs vary between runs, we run multiple trials to produce more consistent results.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-07",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "practice",
+    "stem": "A RAG assistant gives a wrong answer. The trace shows: the question was clear, the search returned five passages, none contains the answer, and the model wrote a confident answer from general knowledge. The right document is in the index. Which component is the first cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The user, because the question was wrong",
+        "why": "The trace shows a clear question."
+      },
+      {
+        "id": "B",
+        "text": "The model, because it is too small",
+        "why": "No test shows this, and it had no correct source."
+      },
+      {
+        "id": "C",
+        "text": "Retrieval, because the right passage never reached the model",
+        "why": "The later error follows from the missing passage."
+      },
+      {
+        "id": "D",
+        "text": "The index, because the right document is missing from the knowledge base",
+        "why": "The document is in the index."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "There is a second fault to fix as well: the assistant should say that the passages do not contain the answer.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "Adding full production tracing let us diagnose why agents failed and fix issues systematically.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-08",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "practice",
+    "stem": "An agent started to fail on Tuesday. The model ID and the prompt are unchanged. The trace shows that a tool now returns dates as \"05/06/26\" and not as \"2026-06-05\". What is the root cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A changed output format in the tool integration",
+        "why": "The failure started with this change, and nothing else is different."
+      },
+      {
+        "id": "B",
+        "text": "A silent update of the model",
+        "why": "A model ID refers to a fixed version."
+      },
+      {
+        "id": "C",
+        "text": "Too little context for the agent",
+        "why": "The trace shows no sign of this."
+      },
+      {
+        "id": "D",
+        "text": "A prompt that has become outdated since the last release",
+        "why": "The prompt worked until the format changed."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Add a contract test for the tool output. It fails on the day of the change, before the agent does.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+        "title": "Model IDs and versioning",
+        "section": "Model IDs and versioning",
+        "quote": "When you use a model ID in an API request, the underlying model remains constant for the lifetime of that ID.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-09",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "practice",
+    "stem": "An agent meets its quality target but is 35% over budget. All steps run at high effort, caching is active, and 90% of the tasks are easy. Which optimization has good evidence and little risk for quality?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn off the checks that detect failures",
+        "why": "Cost falls, but nobody sees the lost quality."
+      },
+      {
+        "id": "B",
+        "text": "Run everything at low effort first and repeat only the failed tasks",
+        "why": "Easy tasks become cheap, and difficult ones still get the higher level."
+      },
+      {
+        "id": "C",
+        "text": "Use low effort for all tasks, without a second attempt for the ones that have failed",
+        "why": "The difficult 10% would probably fail."
+      },
+      {
+        "id": "D",
+        "text": "Remove the cache to save the write cost",
+        "why": "Repeated input would become much more expensive."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "This works only if failures can be detected automatically. The check is therefore the first thing to build.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Re-run failures at higher effort",
+        "quote": "run every task at a low setting and re-run only the failures at a higher one",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-10",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "practice",
+    "stem": "A report is generated every night for 12,000 customers and read the next morning. It uses the normal Messages API. Which change reduces the cost most without changing the content?",
+    "options": [
+      {
+        "id": "A",
+        "text": "More parallel requests",
+        "why": "The same tokens are billed."
+      },
+      {
+        "id": "B",
+        "text": "Streaming the output",
+        "why": "Streaming changes how the answer arrives, not its price."
+      },
+      {
+        "id": "C",
+        "text": "A shorter timeout",
+        "why": "It may stop requests but does not make them cheaper."
+      },
+      {
+        "id": "D",
+        "text": "The Message Batches API",
+        "why": "It halves the token price for work that can wait."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Combine this with the 1-hour cache if all reports share a long introduction. Requests in a batch may start far apart.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Message Batches API",
+        "quote": "most batches finishing in less than 1 hour while reducing costs by 50 percent",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-11",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "practice",
+    "stem": "A model used in production is marked \"Deprecated\" with a retirement date in 60 days. A colleague says: \"It still works, so we can wait.\" What is the correct assessment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deprecated models work for ever but are no longer updated",
+        "why": "There is a fixed date on which they end."
+      },
+      {
+        "id": "B",
+        "text": "The model will be replaced automatically by its successor without any effect on the answers",
+        "why": "After retirement, requests to it fail."
+      },
+      {
+        "id": "C",
+        "text": "Requests fail after the retirement date, so testing must start now",
+        "why": "The time is needed to adapt prompts and measure again."
+      },
+      {
+        "id": "D",
+        "text": "Only new customers lose access to the model",
+        "why": "Retirement applies to all users of the platform."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Export the usage by API key and model. Forgotten scripts with the old model ID are the usual surprise on the last day.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Migrating to replacements",
+        "quote": "Once the model is retired, requests to it fail.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Best practices",
+        "quote": "Test your applications with newer models well before the retirement date of your current model.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-12",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "practice",
+    "stem": "A team replaces only the model ID when it moves to a new generation. Some requests now return errors, and the style of answers has changed. Which steps were skipped? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deleting the old test results",
+        "why": "They are the baseline for the comparison."
+      },
+      {
+        "id": "B",
+        "text": "Raising the rate limits",
+        "why": "The errors come from changed parameters and not from limits."
+      },
+      {
+        "id": "C",
+        "text": "Asking Anthropic to retrain the new model",
+        "why": "This is not part of a migration."
+      },
+      {
+        "id": "D",
+        "text": "Working through the migration guide for changed parameters",
+        "why": "A change of the ID alone can cause errors."
+      },
+      {
+        "id": "E",
+        "text": "Reviewing the prompts and running the evaluation again on the new model",
+        "why": "Prompts written for the old model may have other effects."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Keep both versions ready until the numbers are clear. A quick way back makes the decision easier.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Upgrade the model",
+        "quote": "changing only the model ID can cause errors",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Upgrade the model",
+        "quote": "Audit your prompts against it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-13",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-1",
+    "stem": "An evaluation reports 99% correct answers. Users complain about wrong answers to long questions with several parts. The test set has only short questions. What is the right conclusion?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The test set does not represent real use",
+        "why": "The high score is true only for the tested kind of question."
+      },
+      {
+        "id": "B",
+        "text": "The target should be raised to 99.9%",
+        "why": "A higher target on the same set does not close the gap."
+      },
+      {
+        "id": "C",
+        "text": "The users are wrong, because 99% has been measured with a large test set",
+        "why": "The complaints concern cases that were never tested."
+      },
+      {
+        "id": "D",
+        "text": "The model has become worse since the test",
+        "why": "No comparison over time shows this."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Take failed conversations from production into the set each month. It then grows where your users have problems.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Converting user-reported failures into test cases ensures your suite reflects actual usage",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-14",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-1",
+    "stem": "An agent passes 100% of a capability test for three months. The team celebrates and continues to use only this test to plan improvements. What is the weakness?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The test should be deleted, because it is passed",
+        "why": "It is still useful as protection against regressions."
+      },
+      {
+        "id": "B",
+        "text": "A test with a result of 100% must contain an error in the programming of the grader",
+        "why": "This is possible but not a general rule."
+      },
+      {
+        "id": "C",
+        "text": "A saturated test no longer shows where to improve",
+        "why": "It needs harder tasks to give a direction."
+      },
+      {
+        "id": "D",
+        "text": "The agent is perfect, so no test is needed",
+        "why": "It is perfect only on these tasks."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Move the passed tasks to the regression suite and start a new capability set with tasks that fail today.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "An eval at 100% tracks regressions but provides no signal for improvement.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-15",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "test-1",
+    "stem": "A hotel booking agent says \"Your room is booked.\" The test marks the case as passed because this sentence appears. Later the team finds that no reservation exists. Which check matches the business process?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check in the booking system that the reservation exists",
+        "why": "The outcome counts, not the statement about it."
+      },
+      {
+        "id": "B",
+        "text": "Check that the agent answered within five seconds",
+        "why": "Speed does not prove a booking."
+      },
+      {
+        "id": "C",
+        "text": "Check that the sentence contains the name of the hotel and the date of the arrival",
+        "why": "The sentence can be complete and still false."
+      },
+      {
+        "id": "D",
+        "text": "Check that the agent used a polite form",
+        "why": "Politeness does not create a reservation."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use a test system that you can reset after each run. Old reservations could otherwise make a failed run look successful.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "the outcome is whether a reservation exists in the environment’s SQL database",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-16",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-1",
+    "stem": "A judge gives long answers higher scores, although experts rate short, exact answers higher. What is the best correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask all systems to write longer answers, so that experts and judge see the same kind of text",
+        "why": "This follows the bias and makes the product worse."
+      },
+      {
+        "id": "B",
+        "text": "Write in the rubric that extra text earns no points, and check it with rated cases",
+        "why": "The rubric names the bias, and the expert cases show whether it is gone."
+      },
+      {
+        "id": "C",
+        "text": "Give the judge a higher output limit",
+        "why": "The length of the judge's text is not the problem."
+      },
+      {
+        "id": "D",
+        "text": "Replace the experts with the judge",
+        "why": "The experts are the reference that revealed the error."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Build pairs of a short correct and a long incorrect answer. A good judge must prefer the short one every time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Tips for LLM-based grading",
+        "quote": "Purely qualitative evaluations are hard to assess quickly and at scale.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "closely calibrated with human experts",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-17",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-1",
+    "stem": "A team changes its judge model in March. In April, the scores of the unchanged product are 6 points higher. What happened, and how can the team avoid the wrong conclusion?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The users have become more satisfied; stop the test",
+        "why": "The scores come from the judge and not from users."
+      },
+      {
+        "id": "B",
+        "text": "The product has improved by itself, because the model learns; publish the result as a success",
+        "why": "Nothing in the product changed."
+      },
+      {
+        "id": "C",
+        "text": "The scores are random; use no judge at all",
+        "why": "A shift of all scores in one direction is not random."
+      },
+      {
+        "id": "D",
+        "text": "The scale moved with the judge; fix its version and score a reference set again",
+        "why": "The product is the same, so the change comes from the measurement."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Write the version of the judge and the rubric next to every score. A chart over time is honest only with this information.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Grade your evaluations",
+        "quote": "Test to ensure reliability first, then scale.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-18",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "test-1",
+    "stem": "An architect compares RAG with a full cached prompt. RAG was tested on questions from support, and the full prompt on questions from sales. Which change makes the comparison valid?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Test only the configuration that the team prefers",
+        "why": "This is not a comparison."
+      },
+      {
+        "id": "B",
+        "text": "Add the two results and divide them by two",
+        "why": "An average of different tests has no meaning."
+      },
+      {
+        "id": "C",
+        "text": "Use a different grader for each configuration, chosen by the team that built it",
+        "why": "This adds another difference."
+      },
+      {
+        "id": "D",
+        "text": "Run both configurations on the same questions",
+        "why": "Only then can the difference come from the configuration."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Mix the questions as they occur in real traffic. A test with equal parts of support and sales can lead to a different choice.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Measure on your own workload",
+        "quote": "Pull a few tasks from production logs, weighted like real traffic, and write outcome checks for each",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-19",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "test-1",
+    "stem": "A customer-facing agent solves 75% of the tasks in a single attempt. A manager says: \"With three attempts, it is nearly always right.\" The product shows only one answer, and customers return several times. Which metric fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The best result of the last month",
+        "why": "A single good result says nothing about reliability."
+      },
+      {
+        "id": "B",
+        "text": "The probability that all attempts succeed, which is about 42% for three",
+        "why": "Customers expect a good result every time."
+      },
+      {
+        "id": "C",
+        "text": "The probability that one of three attempts succeeds, which is about 98%",
+        "why": "This fits only if somebody can choose the good one."
+      },
+      {
+        "id": "D",
+        "text": "The average length of the answers",
+        "why": "It does not measure success."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Show both numbers to the sponsor. The gap between 98% and 42% explains better than any text why consistency needs work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "pass^k for agents where consistency is essential",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-20",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-1",
+    "stem": "An evaluation drops from 85% to 40% overnight, and the agent did not change. Many failed runs show \"disk full\". What is the most likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The test environment, because runs share a disk that is full",
+        "why": "The failures have one common cause outside the agent."
+      },
+      {
+        "id": "B",
+        "text": "The grader is too strict",
+        "why": "The runs failed before they could be graded."
+      },
+      {
+        "id": "C",
+        "text": "The agent has forgotten how to solve the tasks",
+        "why": "It did not change."
+      },
+      {
+        "id": "D",
+        "text": "The tasks have become more difficult",
+        "why": "They are the same as yesterday."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Start each run in a clean environment. Leftovers can also raise scores, for example when a run finds the solution of an earlier one.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "Each trial should be “isolated” by starting from a clean environment.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-21",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-1",
+    "stem": "A multi-step agent gives wrong totals. The trace shows correct tool results in step 2 and a wrong number in the summary of step 5. In between, the tool results were removed from the context to save tokens. What should be examined first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The retrieval index, because it is old",
+        "why": "No index is involved."
+      },
+      {
+        "id": "B",
+        "text": "The user interface, because it shows the total",
+        "why": "The number was wrong before it was displayed."
+      },
+      {
+        "id": "C",
+        "text": "The context management, because the needed numbers were gone",
+        "why": "The information was right and was lost later."
+      },
+      {
+        "id": "D",
+        "text": "The tool, because it probably returned wrong results that the trace does not show",
+        "why": "The trace shows that they were correct."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Keep key figures in a small, structured note before old results are removed. This costs little and protects the final step.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Tool result clearing",
+        "quote": "When activated, the API automatically clears the oldest tool results in chronological order.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-22",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-1",
+    "stem": "After a release, the cache-read share falls from 90% to 5%, and costs rise. The release added the user name to the first line of the system prompt. Which fix keeps the feature?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove all personalization from the product",
+        "why": "This solves the cost but loses the feature."
+      },
+      {
+        "id": "B",
+        "text": "Use the 1-hour cache for each user",
+        "why": "Each user would still have a separate prefix."
+      },
+      {
+        "id": "C",
+        "text": "Move the user name behind the shared part of the prompt",
+        "why": "All users can then share the same cached prefix again."
+      },
+      {
+        "id": "D",
+        "text": "Buy a higher rate limit",
+        "why": "This does not reduce the cost."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Add a test that compares the first part of two requests from different users. It must be identical, byte for byte.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Measure on your own workload",
+        "quote": "In agent loops most input tokens should be cache reads.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-23",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-1",
+    "stem": "An assistant must become faster. The team wants to change the model, shorten the prompt and add streaming on the first day of development, before the first good result exists. What does the guidance advise?",
+    "options": [
+      {
+        "id": "A",
+        "text": "First reach the wanted quality, then reduce the latency",
+        "why": "Early optimization can hide what the best quality looks like."
+      },
+      {
+        "id": "B",
+        "text": "Always begin with the smallest prompt",
+        "why": "A prompt can be so short that the quality suffers."
+      },
+      {
+        "id": "C",
+        "text": "Choose the fastest model and never change it",
+        "why": "The choice should follow from measured quality."
+      },
+      {
+        "id": "D",
+        "text": "Avoid streaming, because it reduces quality",
+        "why": "Streaming does not change the content."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Keep the slow, good version as a reference. Each faster version is then compared with it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "Reducing latency",
+        "quote": "It’s always better to first engineer a prompt that works well without model or prompt constraints, and then try latency reduction strategies afterward.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-24",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "test-1",
+    "stem": "A new model improves the average score from 88% to 90%. For the category \"medical dosage\", the score falls from 97% to 85%. What should the migration plan say?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reject the new model for all categories",
+        "why": "Other categories benefit from it."
+      },
+      {
+        "id": "B",
+        "text": "Switch everything, because the average is higher and one category is not important",
+        "why": "The critical category would become worse."
+      },
+      {
+        "id": "C",
+        "text": "Switch and stop measuring the category",
+        "why": "The loss would only be hidden."
+      },
+      {
+        "id": "D",
+        "text": "Do not switch this category until its old score is reached again",
+        "why": "An average gain does not cover a loss in a critical area."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Set a minimum value for each critical category before you test. The decision is then made by the rule and not by the mood of the meeting.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Capability vs. regression evals",
+        "quote": "a decline in score signals that something is broken and needs to be improved",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-25",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-2",
+    "stem": "A test task says: \"Write a script that cleans the data.\" The test expects the file at \"/out/clean.py\", but the task does not say so. All agents fail. What should be fixed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of attempts, because more attempts will find the path",
+        "why": "This tests luck."
+      },
+      {
+        "id": "B",
+        "text": "The task description, because it hides a condition that the test checks",
+        "why": "An agent cannot meet a condition it does not know."
+      },
+      {
+        "id": "C",
+        "text": "The model, because 0% shows that it is too weak",
+        "why": "A result of 0% usually points to a broken task."
+      },
+      {
+        "id": "D",
+        "text": "The agents, because they should guess the path",
+        "why": "Guessing is not the ability that is tested."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write a reference solution for each task. If it does not pass your own test, the task is not ready.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "is most often a signal of a broken task, not an incapable agent",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-26",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "test-2",
+    "stem": "A company wants to start with evaluations for its new agent. A consultant demands 5,000 labeled cases before the first test. What is the better start?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5,000 cases that were created without real examples",
+        "why": "This takes long and may not match real use."
+      },
+      {
+        "id": "B",
+        "text": "No tests until the agent is in production",
+        "why": "Problems would first be seen by customers."
+      },
+      {
+        "id": "C",
+        "text": "One case that is repeated 5,000 times",
+        "why": "It covers only a single situation."
+      },
+      {
+        "id": "D",
+        "text": "20 to 50 simple tasks from real failures and manual checks",
+        "why": "Early changes have large effects, so a small set already shows them."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Let two experts judge each task independently. If they disagree, the task is not clear enough.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "20-50 simple tasks drawn from real failures is a great start",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-27",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "test-2",
+    "stem": "For a complaints process, \"good\" means: right category, correct compensation, and a friendly letter. Which mix of graders fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A judge model for all three, because one method is simpler",
+        "why": "A model is slower and less certain than code for exact values."
+      },
+      {
+        "id": "B",
+        "text": "People for all three in every run",
+        "why": "This is reliable but too slow for frequent tests."
+      },
+      {
+        "id": "C",
+        "text": "Code checks for category and amount, and a calibrated judge model for the tone",
+        "why": "Exact values are checked exactly, and only the tone needs judgment."
+      },
+      {
+        "id": "D",
+        "text": "Code checks for all three, including a list of friendly words",
+        "why": "A word list cannot judge the tone well."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use people to check a sample of the judge's ratings. Their time is spent where it adds the most.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-28",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-2",
+    "stem": "A team uses the same model to write and to judge answers. It scores its own answers higher than equally good ones from other systems. Which step should come first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compare the judge's scores with blind human ratings",
+        "why": "This measures the self-preference and shows whether the judge can be used."
+      },
+      {
+        "id": "B",
+        "text": "Add 5 points to all other systems",
+        "why": "A fixed correction is a guess."
+      },
+      {
+        "id": "C",
+        "text": "Publish the scores with a note about the model",
+        "why": "A note does not correct the scores."
+      },
+      {
+        "id": "D",
+        "text": "Ask the judge in the prompt whether it is biased, and correct the scores if it agrees",
+        "why": "Its answer is not a measurement."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Then test a different model as the judge and hide which system wrote an answer. Keep the variant that agrees best with the people.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "Reserve systematic human studies for calibrating LLM graders or evaluating subjective outputs where human consensus serves as the reference standard.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-29",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-2",
+    "stem": "A judge must decide whether an answer is supported by a document. Sometimes the document is missing from the input, but the judge still answers \"supported\". What should be changed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Forbid the judge to answer \"not supported\"",
+        "why": "This increases the wrong positive results."
+      },
+      {
+        "id": "B",
+        "text": "Allow the answer \"unknown\" and define when it must be used",
+        "why": "The judge gets a correct way to react to missing information."
+      },
+      {
+        "id": "C",
+        "text": "Tell the judge to be more confident",
+        "why": "Confidence is already too high."
+      },
+      {
+        "id": "D",
+        "text": "Accept the errors, because they are rare and concern only missing documents",
+        "why": "They happen exactly when the input is defective."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Count the \"unknown\" results. If they increase, the pipeline that feeds the judge has a problem.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-30",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "test-2",
+    "stem": "A new configuration wins in the offline test. The architect wants evidence from real traffic without any effect on customers. Which step fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the offline test until the result is even better",
+        "why": "This does not use real traffic."
+      },
+      {
+        "id": "B",
+        "text": "Show both answers to each customer",
+        "why": "Customers would be affected and confused."
+      },
+      {
+        "id": "C",
+        "text": "Run it in shadow on a part of the traffic and compare the results",
+        "why": "Real requests are used, but customers see only the current version."
+      },
+      {
+        "id": "D",
+        "text": "Switch all customers and wait for complaints",
+        "why": "Customers would carry the risk."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Shadow runs must not execute actions such as payments or emails. Replace those tools with a recording version.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Measure on your own workload",
+        "quote": "Run the winner in shadow on a traffic slice before cutover, then keep the suite running.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-31",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-2",
+    "stem": "Logs show many answers that stop suddenly. The stop reason is \"max_tokens\" in all of these cases. The team wants to switch to a larger model. What is the correct diagnosis?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A configuration problem: the output limit is too low for these answers",
+        "why": "The stop reason names the cause directly."
+      },
+      {
+        "id": "B",
+        "text": "A capability problem: the model cannot write long texts",
+        "why": "The model was stopped and did not fail."
+      },
+      {
+        "id": "C",
+        "text": "A network problem: the connection was interrupted",
+        "why": "An interruption would not produce this stop reason."
+      },
+      {
+        "id": "D",
+        "text": "A retrieval problem: the documents are too short",
+        "why": "The stop reason has nothing to do with documents."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Thinking tokens count toward the same limit. After a change of model or effort, the old limit may be too small.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "Quick reference",
+        "quote": "The response reached your `max_tokens` limit.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-32",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-2",
+    "stem": "An agent takes a wrong decision in 1 of 50 runs. The final answer alone does not show why. What is the most useful next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase the number of runs to 5,000 per day",
+        "why": "More runs without analysis do not explain the error."
+      },
+      {
+        "id": "B",
+        "text": "Ignore it, because 98% is a high rate",
+        "why": "Whether 2% is acceptable depends on the damage."
+      },
+      {
+        "id": "C",
+        "text": "Rewrite the system prompt from the beginning, and see whether the error disappears",
+        "why": "Without a cause this is a guess that can create new errors."
+      },
+      {
+        "id": "D",
+        "text": "Read the transcripts of the failed runs and compare them with others",
+        "why": "The first step that differs leads to the cause."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Sort the failures by type before you fix anything. Often two types cause most of the errors.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-33",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-2",
+    "stem": "A team wants to add an advisor model and a router to improve quality. It has tested only one effort level of its current model. What should it do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add the router first and measure later",
+        "why": "Without a baseline nobody can see the benefit."
+      },
+      {
+        "id": "B",
+        "text": "Test all effort levels of the current model and compare score and cost",
+        "why": "A single change of a setting may reach the goal without extra complexity."
+      },
+      {
+        "id": "C",
+        "text": "Move to the most expensive model at the highest level",
+        "why": "This may be more than the task needs."
+      },
+      {
+        "id": "D",
+        "text": "Add both, because more models are always better",
+        "why": "Each extra model adds cost and new ways to fail."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A combination of models must beat the whole curve of the single model, not only its default setting.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Measure on your own workload",
+        "quote": "Baseline the model tiers across effort levels, not only the default, and plot score against spend.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-34",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-2",
+    "stem": "Finance compares the cost for each request of two versions. Version B costs 20% more per request, but it solves 95% of the cases in one request, while version A needs 1.6 requests on average. Which version is cheaper for each solved case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It cannot be calculated without the number of users",
+        "why": "The ratio does not depend on the number of users."
+      },
+      {
+        "id": "B",
+        "text": "Both cost the same",
+        "why": "1.2 divided by 0.95 is about 1.26, compared with 1.6 for A."
+      },
+      {
+        "id": "C",
+        "text": "Version A, because each request costs less, and requests are what is billed in the end",
+        "why": "This ignores the repeated requests."
+      },
+      {
+        "id": "D",
+        "text": "Version B, with about 1.26 against 1.6 units per solved case",
+        "why": "The extra attempts of A cost more than the higher price of B."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Add the cost of the unsolved cases, for example the time of an employee. This often makes the difference even larger.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Compare models on cost per task",
+        "quote": "because you pay for failed attempts too",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-35",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "test-2",
+    "stem": "Before moving to Claude Opus 5.6, an organization with a zero-data-retention arrangement reads the migration guide. Which point can stop the migration, whatever the test results are?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model has another default effort level, which changes the length of answers",
+        "why": "It can be set in the request."
+      },
+      {
+        "id": "B",
+        "text": "The model requires 30-day data retention by default",
+        "why": "A compliance condition comes before quality."
+      },
+      {
+        "id": "C",
+        "text": "The model needs a new account",
+        "why": "No new account is described as a requirement."
+      },
+      {
+        "id": "D",
+        "text": "The model has a new name",
+        "why": "A changed name is easy to handle."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check such conditions before you spend time on tests. One workspace with other rules can be a solution for workloads that allow it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "30-day data retention is required, except for eligible organizations",
+        "quote": "Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR).",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4-36",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "test-2",
+    "stem": "A newer model exists. The current model is active, fulfils all targets, and the team is in the busiest month of the year. The new model offers no needed function. Which decision is justified?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Migrate half of the traffic without a test",
+        "why": "This creates risk without information."
+      },
+      {
+        "id": "B",
+        "text": "Never migrate, because the system works",
+        "why": "Every model is retired at some time."
+      },
+      {
+        "id": "C",
+        "text": "Defer the migration and set a date for the next review",
+        "why": "There is no pressure now, and the date prevents forgetting."
+      },
+      {
+        "id": "D",
+        "text": "Migrate at once, because new models are always better and the busy month is a good test",
+        "why": "Better in general does not mean better for this workload."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Run the evaluation on the new model in the background. When the quiet month comes, the result is already there.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Overview",
+        "quote": "The model is fully supported and recommended for use.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Notifications",
+        "quote": "Anthropic gives at least 60 days’ notice before retirement",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

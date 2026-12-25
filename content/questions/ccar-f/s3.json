@@ -108,12 +108,12 @@
       },
       {
         "id": "C",
-        "text": "Combine the three searches into one long query",
+        "text": "Combine the three searches into one long query that covers every topic",
         "why": "A long query usually returns fewer useful results."
       },
       {
         "id": "D",
-        "text": "Let the coordinator start the three subagents in parallel, in one response",
+        "text": "Let the coordinator start the three subagents in parallel",
         "why": "The total time is then close to the time of the slowest search."
       }
     ],
@@ -142,7 +142,7 @@
     "options": [
       {
         "id": "A",
-        "text": "For each subagent: a goal, an output format, sources to use and clear limits of the task",
+        "text": "A goal, sources, an output format and clear limits for each subagent",
         "why": "Each subagent then has its own area."
       },
       {
@@ -152,7 +152,7 @@
       },
       {
         "id": "C",
-        "text": "The same general instruction for all subagents",
+        "text": "The same general instruction for all subagents, so that no one is treated differently",
         "why": "This is what causes the duplicated work."
       },
       {
@@ -196,12 +196,12 @@
       },
       {
         "id": "C",
-        "text": "Give the coordinator rules for matching the effort to the question",
+        "text": "Give the coordinator rules for matching the effort",
         "why": "A simple fact needs one agent and a few tool calls."
       },
       {
         "id": "D",
-        "text": "Block all questions with fewer than ten words",
+        "text": "Block all questions with fewer than ten words, because they are too simple",
         "why": "The length does not show how difficult a question is."
       }
     ],
@@ -235,7 +235,7 @@
       },
       {
         "id": "B",
-        "text": "Voting, with the same prompt run five times",
+        "text": "Voting, with the same prompt run five times and a decision by the majority",
         "why": "This compares answers to one question but does not explore new directions."
       },
       {
@@ -245,7 +245,7 @@
       },
       {
         "id": "D",
-        "text": "A coordinator that creates subtasks dynamically and adjusts them to the results",
+        "text": "A coordinator that creates subtasks and adjusts them to the results",
         "why": "The plan can change when new information appears."
       }
     ],
@@ -323,12 +323,12 @@
       },
       {
         "id": "B",
-        "text": "Rename the first tool to something like extract_web_results and describe the difference",
+        "text": "Rename the first tool, for example to extract_web_results",
         "why": "The name and description then show the purpose."
       },
       {
         "id": "C",
-        "text": "Leave both tools as they are and raise the effort level",
+        "text": "Leave both tools as they are, and raise the effort level of the agents that use them",
         "why": "The unclear descriptions would remain."
       },
       {
@@ -367,12 +367,12 @@
       },
       {
         "id": "B",
-        "text": "No report, and the whole research process stops",
+        "text": "No report at all, so that the whole research process stops at this point",
         "why": "One failure would destroy all other results."
       },
       {
         "id": "C",
-        "text": "The type of error, the query, the results found so far and possible alternatives",
+        "text": "The type of error, the query and the results found so far",
         "why": "The coordinator can decide how to continue."
       },
       {
@@ -406,12 +406,12 @@
     "options": [
       {
         "id": "A",
-        "text": "In the subagent, which tries again a limited number of times and reports only lasting errors",
+        "text": "In the subagent, which tries again and reports only lasting errors",
         "why": "The coordinator is not disturbed by problems that solve themselves."
       },
       {
         "id": "B",
-        "text": "In the final report, as a footnote for each attempt",
+        "text": "In the final report, as a footnote for each attempt that was necessary",
         "why": "Readers do not need this detail."
       },
       {
@@ -455,12 +455,12 @@
       },
       {
         "id": "B",
-        "text": "Require the subagents to return each statement with its source and quote, and keep this link in every step",
+        "text": "Require the subagents to return each statement with its source",
         "why": "The connection is not lost when results are combined."
       },
       {
         "id": "C",
-        "text": "Ask the report agent to look for suitable sources afterwards",
+        "text": "Ask the report agent to look for suitable sources after the text has been written",
         "why": "It could choose sources that were not used."
       },
       {
@@ -504,12 +504,12 @@
       },
       {
         "id": "C",
-        "text": "Use the average, 15.5 percent",
+        "text": "Use the average of 15.5 percent, because it is closest to both studies",
         "why": "No source supports this value."
       },
       {
         "id": "D",
-        "text": "Give both values with their sources and dates, and mark the difference",
+        "text": "Give both values with their sources and dates",
         "why": "The reader can judge the difference, for example different years."
       }
     ],
@@ -538,7 +538,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Regular saving of the state, so that the coordinator can continue from there",
+        "text": "Regular saving of the state, so that the run can continue",
         "why": "Finished work is preserved."
       },
       {
@@ -548,7 +548,7 @@
       },
       {
         "id": "C",
-        "text": "A limit of ten minutes for each research run",
+        "text": "A limit of ten minutes for each research run, so that errors become less likely",
         "why": "Complex topics could no longer be finished."
       },
       {
@@ -582,7 +582,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The search history in several messages",
+        "text": "The search history, but divided into several shorter messages",
         "why": "The total amount would not change."
       },
       {
@@ -626,12 +626,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A task in which every step depends on the previous one",
+        "text": "A task in which every step depends on the exact result of the previous step",
         "why": "Work that cannot be done in parallel gains little."
       },
       {
         "id": "B",
-        "text": "A valuable question with many independent directions and more information than fits into one context",
+        "text": "A valuable question with many independent directions",
         "why": "The parallel search and the separate contexts have a real benefit here."
       },
       {
@@ -719,12 +719,12 @@
       },
       {
         "id": "B",
-        "text": "Ask the synthesis subagent to guess the answer",
+        "text": "Ask the synthesis subagent to give the most probable answer without a source",
         "why": "A guess does not replace a source."
       },
       {
         "id": "C",
-        "text": "Start a targeted search for the gap and then repeat the synthesis",
+        "text": "Search again for the gap, and then repeat the synthesis",
         "why": "The effort is limited to what is missing."
       },
       {
@@ -1028,12 +1028,12 @@
     "options": [
       {
         "id": "A",
-        "text": "An error with the text \"Search failed\"",
+        "text": "An error with the text \"Search failed\", so that the agent notices the problem",
         "why": "The agent might repeat the same query."
       },
       {
         "id": "B",
-        "text": "A successful result that states that there were 0 hits for this query",
+        "text": "A successful result that says there were 0 hits",
         "why": "The agent knows that the search worked and can use broader terms."
       },
       {
@@ -1082,12 +1082,12 @@
       },
       {
         "id": "C",
-        "text": "Begin with short, broad queries and then narrow the search step by step",
+        "text": "Begin with short, broad queries and then narrow them",
         "why": "The agent first sees what is available."
       },
       {
         "id": "D",
-        "text": "Write the longest possible queries",
+        "text": "Write the longest possible queries, so that no detail of the task is lost",
         "why": "This is the cause of the problem."
       }
     ],
@@ -1116,7 +1116,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Explain in the descriptions and in the prompt which tool is right for which question",
+        "text": "Explain in the descriptions which tool is right for which question",
         "why": "The agents get a clear rule for choosing."
       },
       {
@@ -1131,7 +1131,7 @@
       },
       {
         "id": "D",
-        "text": "Call both tools for every question",
+        "text": "Call both tools for every question, and let the agent compare all the results",
         "why": "This doubles the effort and produces irrelevant results."
       }
     ],
@@ -1248,7 +1248,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The language of the sources",
+        "text": "The language of the sources and the country they come from",
         "why": "It does not explain different values."
       },
       {
@@ -1258,7 +1258,7 @@
       },
       {
         "id": "C",
-        "text": "The publication or survey dates in the results of the subagents",
+        "text": "The publication dates in the results of the subagents",
         "why": "With the dates, the difference can be recognized as a development over time."
       },
       {

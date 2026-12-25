@@ -103,7 +103,7 @@
       },
       {
         "id": "B",
-        "text": "Delete the existing tests first",
+        "text": "Delete the existing tests first, so that Claude is not influenced by them",
         "why": "They are good examples and still necessary."
       },
       {
@@ -113,7 +113,7 @@
       },
       {
         "id": "D",
-        "text": "Describe test standards, useful cases and available fixtures in CLAUDE.md",
+        "text": "Describe test standards and fixtures in CLAUDE.md",
         "why": "Claude then knows what a valuable test is in this project."
       }
     ],
@@ -142,7 +142,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Run the review only once per pull request",
+        "text": "Run the review only once per pull request, directly after it has been opened",
         "why": "New errors in later commits would be missed."
       },
       {
@@ -152,7 +152,7 @@
       },
       {
         "id": "C",
-        "text": "Provide the earlier findings and ask for new or still open problems only",
+        "text": "Provide the earlier findings and ask for new problems only",
         "why": "Claude can then tell known points from new ones."
       },
       {
@@ -186,12 +186,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Run the same review twice in the same session",
+        "text": "Run the same review twice in the same session, and compare the two answers",
         "why": "The context stays the same."
       },
       {
         "id": "B",
-        "text": "Have the review done by a new instance that has not seen how the code was written",
+        "text": "Have the review done by a new instance without this history",
         "why": "It judges the code without the earlier reasoning."
       },
       {
@@ -230,7 +230,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Check each file separately, and then check the interaction between the files in an extra pass",
+        "text": "Check each file separately, and then the interaction between them",
         "why": "Each pass has one clear focus."
       },
       {
@@ -284,12 +284,12 @@
       },
       {
         "id": "C",
-        "text": "\"Report a comment only if it claims a behavior that contradicts the code.\"",
+        "text": "\"Report a comment only if it contradicts the code.\"",
         "why": "The criterion can be checked for each case."
       },
       {
         "id": "D",
-        "text": "\"Report only findings with high confidence.\"",
+        "text": "\"Report only findings with high confidence, and be very careful with comments.\"",
         "why": "The model’s own confidence is not a clear standard."
       }
     ],
@@ -318,7 +318,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add a note that some findings may be wrong",
+        "text": "Add a note to each comment that some of the findings may be wrong",
         "why": "The developers would still have to check every comment."
       },
       {
@@ -333,7 +333,7 @@
       },
       {
         "id": "D",
-        "text": "Switch off the style findings until the prompt for them has been improved",
+        "text": "Switch off the style findings until they are better",
         "why": "Developers can trust the remaining findings again."
       }
     ],
@@ -362,7 +362,7 @@
     "options": [
       {
         "id": "A",
-        "text": "More levels of severity",
+        "text": "More levels of severity, for example ten in place of four",
         "why": "More levels without definitions make the choice harder."
       },
       {
@@ -416,12 +416,12 @@
       },
       {
         "id": "C",
-        "text": "Three to five examples of findings with location, problem, severity and suggestion",
+        "text": "Three to five examples of complete findings",
         "why": "Examples show the format directly."
       },
       {
         "id": "D",
-        "text": "The same description in a second language",
+        "text": "The same description of the format again, but in a second language",
         "why": "The description would remain just as open."
       }
     ],
@@ -465,7 +465,7 @@
       },
       {
         "id": "D",
-        "text": "As many cases as possible, without a reason",
+        "text": "As many cases as possible, but without a reason, because reasons need tokens",
         "why": "A long list is hard to generalize."
       }
     ],
@@ -538,12 +538,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A separate check of each finding against the code before it is posted",
+        "text": "A separate check of each finding against the code",
         "why": "Findings that cannot be confirmed are removed."
       },
       {
         "id": "B",
-        "text": "Posting all findings and deleting wrong ones later",
+        "text": "Posting all findings at first, and deleting the wrong ones when developers complain",
         "why": "The developers would already have been disturbed."
       },
       {
@@ -641,7 +641,7 @@
       },
       {
         "id": "D",
-        "text": "As a comment in the pull request",
+        "text": "As a comment in the pull request that is deleted after the run",
         "why": "Comments are visible to everyone who can see the pull request."
       }
     ],
@@ -851,7 +851,7 @@
       },
       {
         "id": "B",
-        "text": "Add an instruction that names these paths and tells Claude to skip them",
+        "text": "Tell Claude to skip these paths",
         "why": "Claude does not report findings for them any more."
       },
       {
@@ -944,12 +944,12 @@
       },
       {
         "id": "C",
-        "text": "Compare old and new results on a fixed set of cases with known errors and known harmless code",
+        "text": "Compare old and new results on a fixed set of known cases",
         "why": "Hits and false alarms can be measured."
       },
       {
         "id": "D",
-        "text": "Look at one new pull request",
+        "text": "Look at one new pull request, and decide whether the comments sound more helpful",
         "why": "One case can be a coincidence."
       }
     ],
@@ -978,7 +978,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Only code without a decision",
+        "text": "Only code without a decision, so that Claude can judge freely",
         "why": "The expected result would be missing."
       },
       {
@@ -993,7 +993,7 @@
       },
       {
         "id": "D",
-        "text": "The code, the decision and the reason why this branch does or does not need a test",
+        "text": "The code, the decision and the reason for it",
         "why": "Claude can apply the same reasoning to new code."
       }
     ],
@@ -1071,7 +1071,7 @@
       },
       {
         "id": "B",
-        "text": "The number of characters in the finding",
+        "text": "The number of characters in the finding, to see which ones are too long",
         "why": "The length says nothing about the cause."
       },
       {

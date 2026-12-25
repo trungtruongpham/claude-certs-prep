@@ -62,12 +62,12 @@
       },
       {
         "id": "C",
-        "text": "Compare the key figures in the final file with the source data",
+        "text": "Compare the key figures with the source data",
         "why": "Errors can enter at any step, and this checks the version that readers will see."
       },
       {
         "id": "D",
-        "text": "Ask Claude if the report is finished",
+        "text": "Ask Claude if the report is finished and if it is satisfied with it",
         "why": "This does not verify any figure."
       }
     ],
@@ -95,7 +95,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The approved result of the step, with the decisions and open questions",
+        "text": "The approved result, the decisions and the open questions",
         "why": "The next step then starts from a clear and checked base."
       },
       {
@@ -110,7 +110,7 @@
       },
       {
         "id": "D",
-        "text": "The whole chat, including rejected ideas",
+        "text": "The whole chat, including rejected ideas, so that nothing at all is lost",
         "why": "Rejected ideas can come back by mistake."
       }
     ],
@@ -186,12 +186,12 @@
       },
       {
         "id": "B",
-        "text": "Claude writes longer replies to serious cases",
+        "text": "Claude writes longer and more detailed replies to customers with serious cases",
         "why": "Length does not replace a person who listens and decides."
       },
       {
         "id": "C",
-        "text": "Claude drafts simple replies, and people handle serious or emotional cases",
+        "text": "Claude drafts simple replies, and people handle serious cases",
         "why": "Each part of the work goes to the one who is better at it."
       },
       {
@@ -267,12 +267,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A problem with the usage limit",
+        "text": "A technical problem, because the usage limit has been reached too often",
         "why": "The limit has nothing to do with judgment."
       },
       {
         "id": "B",
-        "text": "Over-delegation: the person has lost the skill needed to check the work",
+        "text": "Over-delegation: the skill to check the work is lost",
         "why": "Without that skill, the human review has no value."
       },
       {
@@ -315,7 +315,7 @@
       },
       {
         "id": "B",
-        "text": "Ask a different colleague each week",
+        "text": "Ask a different colleague each week, so that the results become more varied",
         "why": "This would add more variation."
       },
       {
@@ -325,7 +325,7 @@
       },
       {
         "id": "D",
-        "text": "Save a tested prompt or skill with fixed steps, format and an example",
+        "text": "Save a tested prompt or skill with fixed steps",
         "why": "The same instructions each week give more consistent results."
       }
     ],
@@ -421,12 +421,12 @@
       },
       {
         "id": "B",
-        "text": "Split it into separate skills, each for one workflow",
+        "text": "Split it into one skill for each workflow",
         "why": "Focused skills are easier to trigger, test and correct."
       },
       {
         "id": "C",
-        "text": "Add more examples for all four topics",
+        "text": "Add many more examples for all four topics to the same skill",
         "why": "The skill becomes even larger and less clear."
       },
       {
@@ -459,7 +459,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Agree, to keep the director interested",
+        "text": "Agree with the statement, to keep the director interested, and correct it when problems appear",
         "why": "A wrong expectation leads to wrong decisions later."
       },
       {
@@ -474,7 +474,7 @@
       },
       {
         "id": "D",
-        "text": "Explain that Claude can use only what is connected or provided, which is now the calendar",
+        "text": "Explain that Claude sees only the calendar at the moment",
         "why": "This corrects the expectation before decisions depend on it."
       }
     ],
@@ -512,12 +512,12 @@
       },
       {
         "id": "C",
-        "text": "Results depend on what Claude knows, what it can see now and how clear the instruction is",
+        "text": "It depends on Claude's knowledge, the context and the instruction",
         "why": "This gives the colleague three things to check."
       },
       {
         "id": "D",
-        "text": "It is random, and nothing can be done",
+        "text": "It is random, and nothing can be done, except to try the same prompt again several times",
         "why": "There is some variation, but causes can often be found."
       }
     ],
@@ -545,7 +545,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Errors can happen. We check key facts against the sources before anything goes out.\"",
+        "text": "\"Errors can happen. We check key facts against the sources.\"",
         "why": "It is honest and shows how the risk is controlled."
       },
       {
@@ -555,7 +555,7 @@
       },
       {
         "id": "C",
-        "text": "\"Then we cannot use Claude at all.\"",
+        "text": "\"If you need such a guarantee, then we cannot use Claude for any task at all.\"",
         "why": "Useful work is possible with the right checks."
       },
       {
@@ -593,7 +593,7 @@
       },
       {
         "id": "B",
-        "text": "Let Claude review its own paper and then publish it",
+        "text": "Let Claude review its own paper in the same chat, and then publish the paper at once",
         "why": "A person still needs to check the facts."
       },
       {
@@ -603,7 +603,7 @@
       },
       {
         "id": "D",
-        "text": "Research the facts, approve an outline, then draft and review section by section",
+        "text": "Research, approve an outline, then draft section by section",
         "why": "Facts and structure are settled before the long writing starts."
       }
     ],
@@ -638,7 +638,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Four separate accounts with no contact",
+        "text": "Four separate accounts without any contact, so that nobody is influenced by the others",
         "why": "This makes the differences larger."
       },
       {
@@ -648,7 +648,7 @@
       },
       {
         "id": "C",
-        "text": "A shared project with common instructions, a list of terms and one example section",
+        "text": "A shared project with common instructions and a list of terms",
         "why": "Everyone would have worked from the same base."
       },
       {
@@ -772,12 +772,12 @@
       },
       {
         "id": "B",
-        "text": "Claude should have written the form in more detail",
+        "text": "Claude should have written the form in more detail, so that people want to read it",
         "why": "Nobody would read the longer form either."
       },
       {
         "id": "C",
-        "text": "The process should have been redesigned, and useless steps removed first",
+        "text": "The process should have been redesigned first",
         "why": "Doing an unnecessary step faster has no value."
       },
       {
@@ -810,7 +810,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The employee, because responsibility stays with the person who uses and sends the work",
+        "text": "The employee, because they used and sent the work",
         "why": "A tool cannot take responsibility."
       },
       {
@@ -825,7 +825,7 @@
       },
       {
         "id": "D",
-        "text": "Nobody, because mistakes by AI are normal",
+        "text": "Nobody, because mistakes by AI are normal and every client should expect them today",
         "why": "Someone must answer for work that is delivered."
       }
     ],
@@ -863,7 +863,7 @@
       },
       {
         "id": "C",
-        "text": "Sorting meeting notes by topic",
+        "text": "Sorting the notes of ten meetings by topic and date",
         "why": "This is routine work and easy to check."
       },
       {
@@ -901,7 +901,7 @@
       },
       {
         "id": "B",
-        "text": "One shared, managed version, with one person who approves changes",
+        "text": "One shared version, with one person who approves changes",
         "why": "Everyone uses the same version, and improvements reach all."
       },
       {
@@ -911,7 +911,7 @@
       },
       {
         "id": "D",
-        "text": "Ten better private versions",
+        "text": "Ten better private versions, each one adapted to the taste of its user",
         "why": "The differences would continue to grow."
       }
     ],
@@ -982,12 +982,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Nobody understands how it is done today",
+        "text": "Nobody understands how it is done today, so a workflow would explain it",
         "why": "The steps must be understood before they can be written down."
       },
       {
         "id": "B",
-        "text": "It happens often, follows similar steps and has a clear result",
+        "text": "It happens often and follows similar steps",
         "why": "The effort to set it up pays back each time."
       },
       {
@@ -1030,12 +1030,12 @@
       },
       {
         "id": "B",
-        "text": "Claude knows only facts that are older than ten years",
+        "text": "Claude knows only facts that are older than ten years, because newer texts are not used",
         "why": "This makes the limit much larger than it is."
       },
       {
         "id": "C",
-        "text": "Claude's training ends at a certain date, so newer facts need search or a document",
+        "text": "Its training ends at a certain date; newer facts need a search",
         "why": "This explains the limit and offers a solution."
       },
       {
@@ -1075,8 +1075,8 @@
     "options": [
       {
         "id": "A",
-        "text": "\"It saves about two hours a week. A person checks the figures, and it cannot read scanned forms.\"",
-        "why": "It gives the benefit, the control and a limit."
+        "text": "\"It saves two hours a week, but a person checks the figures.\"",
+        "why": "It gives the benefit and says how the results are controlled."
       },
       {
         "id": "B",
@@ -1085,7 +1085,7 @@
       },
       {
         "id": "C",
-        "text": "\"It is a language model with many parameters.\"",
+        "text": "\"It is a large language model with many parameters, trained on a great amount of text.\"",
         "why": "This does not say what it does for them."
       },
       {
@@ -1123,7 +1123,7 @@
       },
       {
         "id": "B",
-        "text": "The assistant should have a family name too",
+        "text": "The assistant should have a family name too, so that it sounds more believable",
         "why": "This would make the deception worse."
       },
       {
@@ -1133,7 +1133,7 @@
       },
       {
         "id": "D",
-        "text": "It misleads customers, who must know that they are talking with AI",
+        "text": "Customers must know that they are talking with AI",
         "why": "People must not be deceived about this."
       }
     ],
@@ -1166,12 +1166,12 @@
       },
       {
         "id": "B",
-        "text": "Write the email, because it is the shortest part",
+        "text": "Write the follow-up email, because it is the shortest part and the participants are waiting",
         "why": "It would be written before the facts are clear."
       },
       {
         "id": "C",
-        "text": "Make correct minutes from the transcript, because tasks and email depend on them",
+        "text": "Make correct minutes, because the rest depends on them",
         "why": "Errors in the minutes would be copied into everything else."
       },
       {
@@ -1204,7 +1204,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Check what was done and compare the result with the goal",
+        "text": "Compare the result with the goal",
         "why": "Work done without supervision needs a review before it is used."
       },
       {
@@ -1219,7 +1219,7 @@
       },
       {
         "id": "D",
-        "text": "Forward the files to the client at once",
+        "text": "Forward the files to the client at once, because the task is finished",
         "why": "Mistakes would reach the client unseen."
       }
     ],
@@ -1297,12 +1297,12 @@
     "options": [
       {
         "id": "A",
-        "text": "It is fine if Claude is faster than people",
+        "text": "It is fine if Claude is faster than people and makes fewer mistakes in a test with old cases",
         "why": "Speed does not replace the required review."
       },
       {
         "id": "B",
-        "text": "A qualified person must review and be able to change each such decision, and customers must be told about the AI",
+        "text": "A qualified person must review each decision, and customers must be told",
         "why": "Credit decisions are a high-risk area with these requirements."
       },
       {
@@ -1390,7 +1390,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Give instructions to AI in a friendly tone",
+        "text": "Give instructions to AI in a friendly tone and with all of the necessary details",
         "why": "How you describe a task is part of Description."
       },
       {
@@ -1400,7 +1400,7 @@
       },
       {
         "id": "C",
-        "text": "Decide which work should be done by people, which by AI and which together",
+        "text": "Decide which work is done by people and which by AI",
         "why": "It is about dividing the work with thought."
       },
       {
@@ -1488,12 +1488,12 @@
       },
       {
         "id": "B",
-        "text": "The description that says what the skill does and when to use it",
+        "text": "The description of what it does and when to use it",
         "why": "Claude decides from the description whether the skill fits."
       },
       {
         "id": "C",
-        "text": "The number of files in the skill",
+        "text": "The number of files in the skill, because more files give better results",
         "why": "More files do not help Claude find it."
       },
       {
@@ -1581,7 +1581,7 @@
       },
       {
         "id": "B",
-        "text": "Claude should have guessed the right month",
+        "text": "Claude should have guessed the right month from the date of the request",
         "why": "Guessing leads to silent mistakes."
       },
       {
@@ -1591,7 +1591,7 @@
       },
       {
         "id": "D",
-        "text": "Values that change should be inputs and not a fixed part of the prompt",
+        "text": "Values that change should be inputs",
         "why": "A reusable prompt must work for every month."
       }
     ],
@@ -1624,12 +1624,12 @@
       },
       {
         "id": "B",
-        "text": "\"No, it cannot help with documents.\"",
+        "text": "\"No, it cannot help with documents, because documents always need a signature in the end.\"",
         "why": "This leaves out a useful function."
       },
       {
         "id": "C",
-        "text": "\"It can prepare the document, but a person must sign it in your signing system.\"",
+        "text": "\"It can prepare the document, but a person must sign it.\"",
         "why": "It says what works, what does not, and what to do."
       },
       {
@@ -1662,7 +1662,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Force everyone to use it from tomorrow",
+        "text": "Force everyone to use it from tomorrow, so that the fear disappears by itself",
         "why": "Fear does not disappear through pressure."
       },
       {
@@ -1677,7 +1677,7 @@
       },
       {
         "id": "D",
-        "text": "Show where it works well, where it fails and how to check its answers",
+        "text": "Show what works, what fails and how to check answers",
         "why": "A balanced picture lets people decide for themselves."
       }
     ],
@@ -1705,7 +1705,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Several agents that check each other",
+        "text": "Several agents that write the summary and check each other's work every week",
         "why": "This is far too much for one short summary."
       },
       {
@@ -1715,7 +1715,7 @@
       },
       {
         "id": "C",
-        "text": "A simple saved prompt, because it does the job with less cost and risk",
+        "text": "A simple saved prompt, because it is enough",
         "why": "The simplest solution that works is the best start."
       },
       {

@@ -9,7 +9,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Claude's role, the review steps that always apply and the output format",
+        "text": "Claude's role, the fixed review steps and the output format",
         "why": "These stay the same for every chat in the project."
       },
       {
@@ -24,7 +24,7 @@
       },
       {
         "id": "D",
-        "text": "The full text of all old contracts",
+        "text": "The full text of all old contracts that the team has reviewed so far",
         "why": "Documents belong in the project files."
       }
     ],
@@ -100,7 +100,7 @@
       },
       {
         "id": "B",
-        "text": "Claude does not see the project name and description, so the country must be in the instructions",
+        "text": "Claude does not see the project name, so the country is unknown",
         "why": "The name helps people, not Claude."
       },
       {
@@ -110,7 +110,7 @@
       },
       {
         "id": "D",
-        "text": "Claude cannot answer tax questions",
+        "text": "Claude cannot answer tax questions, because each country changes its rules every year",
         "why": "It answered, but for the wrong country."
       }
     ],
@@ -138,7 +138,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Claude can open files only during working hours",
+        "text": "Claude can open confidential files of the board only during the usual working hours",
         "why": "There is no such rule."
       },
       {
@@ -153,7 +153,7 @@
       },
       {
         "id": "D",
-        "text": "With the user's own login, Claude reaches only files that this user may already open",
+        "text": "Claude reaches only files that this user may open",
         "why": "The connector takes over the user's permissions."
       }
     ],
@@ -328,12 +328,12 @@
       },
       {
         "id": "B",
-        "text": "Units in the personal instructions for Claude, tone in the project instructions",
+        "text": "Units in the personal instructions, tone in the project instructions",
         "why": "Each instruction is placed where it should apply."
       },
       {
         "id": "C",
-        "text": "Both in the first message of each chat",
+        "text": "Both in the first message of each chat, so that Claude reads them at the right time",
         "why": "The user would have to repeat them each time."
       },
       {
@@ -373,7 +373,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The price list in the project files is out of date",
+        "text": "The price list in the project is out of date",
         "why": "The configuration stayed the same while the real prices changed."
       },
       {
@@ -388,7 +388,7 @@
       },
       {
         "id": "D",
-        "text": "The users write worse questions",
+        "text": "The users write worse questions than they did in January",
         "why": "The answers contain old facts, which is not caused by the questions."
       }
     ],
@@ -426,12 +426,12 @@
       },
       {
         "id": "C",
-        "text": "Add a rule that says which rule is the most important",
+        "text": "Add a new rule at the end that says which one of the other rules is the most important",
         "why": "The contradictions would still be there."
       },
       {
         "id": "D",
-        "text": "Review all rules, remove contradictions and old rules, and test the shorter version",
+        "text": "Remove contradictions and old rules, and test the result",
         "why": "Conflicting rules are the cause, so they must be resolved."
       }
     ],
@@ -509,12 +509,12 @@
     "options": [
       {
         "id": "A",
-        "text": "The current handbook, the list of contacts and an instruction to name the source",
+        "text": "The current handbook, the contacts and a rule to name the source",
         "why": "These are current, relevant and easy to check."
       },
       {
         "id": "B",
-        "text": "Every document that the company has ever written",
+        "text": "Every document that the company has ever written, so that no question stays open",
         "why": "Old and irrelevant documents make good answers less likely."
       },
       {
@@ -552,12 +552,12 @@
     "options": [
       {
         "id": "A",
-        "text": "They must start a new project each week",
+        "text": "They must start a new project each week and move the newest files into it by hand",
         "why": "A large project can continue to be used."
       },
       {
         "id": "B",
-        "text": "Nothing: on paid plans this starts automatically when the project is large",
+        "text": "Nothing, because this starts automatically",
         "why": "Claude then looks up the relevant parts instead of loading everything."
       },
       {
@@ -643,12 +643,12 @@
       },
       {
         "id": "B",
-        "text": "Do not connect it until the provider and the need for these permissions are checked",
+        "text": "Do not connect it until the provider has been checked",
         "why": "The connection would give real power over the files."
       },
       {
         "id": "C",
-        "text": "Connect it, because it can be removed later",
+        "text": "Connect it now and test it, because the connection can be removed again later",
         "why": "Files could be read or deleted before that."
       },
       {
@@ -767,7 +767,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Write about our new shop in Lyon today.\"",
+        "text": "\"Write about our new shop in Lyon today. The opening is on Friday, and the mayor will be there too.\"",
         "why": "This is a single task and belongs in the chat."
       },
       {
@@ -782,7 +782,7 @@
       },
       {
         "id": "D",
-        "text": "\"Put the main news in the first sentence. If a figure has no source, mark it with [CHECK].\"",
+        "text": "\"If a figure has no source, mark it with [CHECK].\"",
         "why": "It is concrete and also says what to do when something is missing."
       }
     ],
@@ -817,12 +817,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Update the skill with the new brand rules, test it, and share the new version",
+        "text": "Update the skill, test it, and share the new version",
         "why": "The skill still contains the old rules."
       },
       {
         "id": "B",
-        "text": "Tell Claude in each chat that the colors are new",
+        "text": "Tell Claude at the start of each chat that the logo and the colors are new",
         "why": "People would forget this, and the results would vary."
       },
       {
@@ -867,12 +867,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Look at the date when the project was created",
+        "text": "Look at the date when the project was created, and replace it after a year",
         "why": "Age alone does not show quality."
       },
       {
         "id": "B",
-        "text": "Ask a few fixed test questions every month and compare the answers",
+        "text": "Ask fixed test questions every month",
         "why": "A change in quality becomes visible before users complain."
       },
       {
@@ -910,7 +910,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Share it at once and wait for complaints",
+        "text": "Share it at once with the whole team, and wait for the first complaints",
         "why": "The team would lose trust in it."
       },
       {
@@ -920,7 +920,7 @@
       },
       {
         "id": "C",
-        "text": "Test it with typical and difficult questions, then adjust the instructions",
+        "text": "Test it with typical and difficult questions",
         "why": "Problems are found before the team relies on it."
       },
       {
@@ -996,7 +996,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Others can use the project, but the user's chats stay private unless they share them",
+        "text": "The user's chats stay private unless they share them",
         "why": "Access to a project is not the same as access to each person's chats."
       },
       {
@@ -1006,7 +1006,7 @@
       },
       {
         "id": "C",
-        "text": "Anyone on the internet can read them",
+        "text": "Anyone on the internet can read them, because the project is public now",
         "why": "\"Public\" here means within the organization."
       },
       {
@@ -1178,12 +1178,12 @@
       },
       {
         "id": "C",
-        "text": "Keep only general rules there, and put the finance rules in a finance project or skill",
+        "text": "Keep only general rules there, and move the finance rules",
         "why": "General rules reach everyone, and special rules reach those who need them."
       },
       {
         "id": "D",
-        "text": "Delete the general rules and keep the finance rules",
+        "text": "Delete the general rules, and keep the finance rules, because they are more detailed",
         "why": "Everyone would get rules that apply to one team."
       }
     ],
@@ -1264,12 +1264,12 @@
       },
       {
         "id": "C",
-        "text": "Nothing, because Claude finds changes by itself",
+        "text": "Nothing, because Claude finds changes of company rules by itself",
         "why": "Uploaded copies do not change on their own."
       },
       {
         "id": "D",
-        "text": "Project files, project instructions, skills and saved prompts that mention the policy",
+        "text": "Files, instructions, skills and prompts that mention it",
         "why": "The old rule can be stored in any of these places."
       }
     ],
@@ -1297,12 +1297,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A second person with editing rights and a short note about the purpose, sources and tests",
+        "text": "A second editor and a short note about sources and tests",
         "why": "The project can then be maintained by others."
       },
       {
         "id": "B",
-        "text": "Nothing, because projects maintain themselves",
+        "text": "Nothing, because projects maintain themselves as long as the team continues to use them",
         "why": "Files and rules become outdated without an owner."
       },
       {

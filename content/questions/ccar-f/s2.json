@@ -20,12 +20,12 @@
       },
       {
         "id": "C",
-        "text": "Repeat the standards at the start of every session",
+        "text": "Repeat the standards at the start of every session with a copied text block",
         "why": "This is manual work that the project file makes unnecessary."
       },
       {
         "id": "D",
-        "text": "Move the standards to CLAUDE.md in the repository and commit the file",
+        "text": "Move the standards to CLAUDE.md in the repository",
         "why": "Everyone who clones the project then gets the same instructions."
       }
     ],
@@ -54,7 +54,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Move topics that concern only part of the code into path-scoped files in .claude/rules/",
+        "text": "Move topics for a part of the code into path-scoped files in .claude/rules/",
         "why": "These rules load only when Claude works with matching files."
       },
       {
@@ -64,7 +64,7 @@
       },
       {
         "id": "C",
-        "text": "Split it into nine files and import them all into CLAUDE.md",
+        "text": "Split it into nine files, and import them all into CLAUDE.md so that they are always loaded",
         "why": "Imports are loaded together with the file, so the context stays the same size."
       },
       {
@@ -98,7 +98,7 @@
     "options": [
       {
         "id": "A",
-        "text": "CLAUDE.md in the project",
+        "text": "CLAUDE.md in the project, with the name of the developer above the text",
         "why": "This file is shared with the team."
       },
       {
@@ -196,7 +196,7 @@
       },
       {
         "id": "C",
-        "text": "In CLAUDE.md under the heading \"Commands\"",
+        "text": "In CLAUDE.md under the heading \"Commands\", with a text for each command",
         "why": "This would be an instruction and not a command."
       },
       {
@@ -274,7 +274,7 @@
     "options": [
       {
         "id": "A",
-        "text": "allowed-tools: Bash",
+        "text": "allowed-tools: Bash(deploy *)",
         "why": "This approves tools in advance and does not control who starts the skill."
       },
       {
@@ -318,7 +318,7 @@
     "options": [
       {
         "id": "A",
-        "text": "With direct edits, file by file, to see what happens",
+        "text": "With direct edits, file by file, to see what happens and to correct the design on the way",
         "why": "A wrong decision would become visible late and would cost a lot of work."
       },
       {
@@ -333,7 +333,7 @@
       },
       {
         "id": "D",
-        "text": "In plan mode, so that Claude explores the code and proposes an approach before it changes files",
+        "text": "In plan mode, so that Claude proposes an approach before it changes files",
         "why": "A mistake in the design is found before 45 files have been changed."
       }
     ],
@@ -362,7 +362,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Plan mode with a written design",
+        "text": "Plan mode with a written design and a review by a second developer",
         "why": "The change is so small that a plan costs more than it helps."
       },
       {
@@ -406,7 +406,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Add two or three examples of input with the exact expected output",
+        "text": "Add two or three examples with the exact expected output",
         "why": "Examples show the rule without room for interpretation."
       },
       {
@@ -421,7 +421,7 @@
       },
       {
         "id": "D",
-        "text": "Write the same description in more detail",
+        "text": "Write the same description again, but in more detail and with more adjectives",
         "why": "More prose can be interpreted in different ways again."
       }
     ],
@@ -587,12 +587,12 @@
       },
       {
         "id": "B",
-        "text": "Let Claude write key findings to a notes file and read this file for later questions",
+        "text": "Let Claude write key findings to a notes file and read it again later",
         "why": "Important facts survive, even after a compaction."
       },
       {
         "id": "C",
-        "text": "Ask the same question again with more emphasis",
+        "text": "Ask the same question again with more emphasis, and demand the concrete class names",
         "why": "The details are still buried in a full context."
       },
       {
@@ -641,7 +641,7 @@
       },
       {
         "id": "D",
-        "text": "/clear",
+        "text": "/clear, followed by the first prompt of the session",
         "why": "This removes the whole conversation, including the findings."
       }
     ],
@@ -670,7 +670,7 @@
     "options": [
       {
         "id": "A",
-        "text": "It loads only the project file",
+        "text": "It loads only the project file, because the project is always more important",
         "why": "All files that are found are loaded."
       },
       {
@@ -1022,7 +1022,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Clear the conversation and write a new prompt that includes what was learned",
+        "text": "Clear the conversation and write a better first prompt",
         "why": "The new start is free of the wrong approaches."
       },
       {
@@ -1037,7 +1037,7 @@
       },
       {
         "id": "D",
-        "text": "Let Claude repeat the answer several times",
+        "text": "Let Claude repeat the answer several times, until one version has no mistake",
         "why": "The same context leads to similar results."
       }
     ],
@@ -1297,12 +1297,12 @@
       },
       {
         "id": "B",
-        "text": "The project has too many files; delete some",
+        "text": "The project has too many files for one session; delete some, or move them to another folder",
         "why": "The number of files does not explain the slow fourth task."
       },
       {
         "id": "C",
-        "text": "Each request sends the history of all tasks; use /clear between unrelated tasks",
+        "text": "Each request sends the history of all tasks; use /clear between them",
         "why": "The next task then starts without the old content."
       },
       {

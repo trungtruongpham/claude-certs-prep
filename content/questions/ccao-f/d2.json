@@ -9,12 +9,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Not ready: it reads well but does not meet the real requirement",
+        "text": "Not ready: it does not meet the real requirement",
         "why": "Fitness for purpose depends on the content being right for the task, not only on style."
       },
       {
         "id": "B",
-        "text": "Ready: applicants can ask about the degree",
+        "text": "Ready: applicants who do not have the degree can ask about it",
         "why": "Suitable people may not apply at all."
       },
       {
@@ -57,12 +57,12 @@
       },
       {
         "id": "B",
-        "text": "Agree on specific criteria, such as correct facts, right tone and a clear next step, and score a sample",
+        "text": "Agree on specific criteria and score a sample",
         "why": "Shared criteria turn opinions into a check that anyone can repeat."
       },
       {
         "id": "C",
-        "text": "Ask the most senior person for an opinion",
+        "text": "Ask the most senior person in the team for an opinion, and follow it in all later cases",
         "why": "One opinion may be right but cannot be repeated by others."
       },
       {
@@ -148,12 +148,12 @@
       },
       {
         "id": "C",
-        "text": "Version B, because it is complete and correct, and its style can be improved later",
+        "text": "Version B, because its style can be improved later",
         "why": "Style is easier to add than missing content."
       },
       {
         "id": "D",
-        "text": "Version A, because readers prefer elegant text",
+        "text": "Version A, because readers prefer elegant text and will hardly notice the gap",
         "why": "Readers will notice that their question was not answered."
       }
     ],
@@ -459,7 +459,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Pass the statement to a qualified clinician before the leaflet is used",
+        "text": "Ask a qualified clinician before the leaflet is used",
         "why": "The question needs expertise that the assistant does not have."
       },
       {
@@ -474,7 +474,7 @@
       },
       {
         "id": "D",
-        "text": "Publish with a note that errors are possible",
+        "text": "Publish it with a note at the end that errors are possible in all texts",
         "why": "A note does not protect a patient who follows wrong advice."
       }
     ],
@@ -502,7 +502,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The full analysis in smaller print",
+        "text": "The full analysis in smaller print, so that it needs fewer pages and less scrolling on the phone",
         "why": "This keeps all the text and makes it harder to read."
       },
       {
@@ -512,7 +512,7 @@
       },
       {
         "id": "C",
-        "text": "The full analysis as a PDF attachment",
+        "text": "The full analysis as a PDF attachment, with a table of contents",
         "why": "It is hard to read on a phone between meetings."
       },
       {
@@ -545,7 +545,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A PDF report",
+        "text": "A PDF report with all figures of the current month",
         "why": "A PDF is for reading, not for monthly updates."
       },
       {
@@ -555,7 +555,7 @@
       },
       {
         "id": "C",
-        "text": "A table in the chat",
+        "text": "A table in the chat that everyone can copy",
         "why": "It cannot recalculate, and it stays in the chat."
       },
       {
@@ -588,7 +588,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Paste it and delete the symbols by hand each time",
+        "text": "Paste the answer as it is, and delete all the symbols by hand each time before it is saved",
         "why": "This works, but costs time on every use."
       },
       {
@@ -598,7 +598,7 @@
       },
       {
         "id": "C",
-        "text": "Tell Claude that the target is plain text and ask for short paragraphs without markup",
+        "text": "Ask for plain text with short paragraphs and no markup",
         "why": "Claude can then write for the place where the text will be used."
       },
       {
@@ -631,12 +631,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A comparison with a plan for office staff",
+        "text": "A comparison with a training plan for office staff that was a success last year",
         "why": "The needs are different."
       },
       {
         "id": "B",
-        "text": "An experienced cashier compares it with what new staff must be able to do",
+        "text": "An experienced cashier compares it with the real job",
         "why": "It is measured against the real need by someone who knows the job."
       },
       {
@@ -674,12 +674,12 @@
     "options": [
       {
         "id": "A",
-        "text": "Unusual cases, such as unclear, very long or off-topic questions",
+        "text": "Unusual cases, such as unclear or off-topic questions",
         "why": "Typical questions do not show how it handles difficult ones."
       },
       {
         "id": "B",
-        "text": "Nothing, because 20 of 20 is perfect",
+        "text": "Nothing, because 20 good answers out of 20 questions is a perfect result",
         "why": "The result is true only for the kind of question that was tested."
       },
       {
@@ -724,12 +724,12 @@
     "options": [
       {
         "id": "A",
-        "text": "\"Descriptions should be the best on the market.\"",
+        "text": "\"The descriptions should be the best on the market and convince every customer at once.\"",
         "why": "This cannot be checked by looking at the text."
       },
       {
         "id": "B",
-        "text": "\"Descriptions should be written by a good model.\"",
+        "text": "\"The descriptions should be written by a good model with a high effort level.\"",
         "why": "This describes the tool, not the result."
       },
       {
@@ -777,12 +777,12 @@
       },
       {
         "id": "C",
-        "text": "Consistency: similar questions must get the same facts",
+        "text": "Consistency: the facts must be the same",
         "why": "Each answer looks fine alone, and the problem appears only when they are compared."
       },
       {
         "id": "D",
-        "text": "Tone: one answer is less friendly",
+        "text": "Tone: one answer is less friendly than the other one",
         "why": "The scenario says that both sound professional."
       }
     ],
@@ -817,7 +817,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The answer may describe the old law, because the change is newer than Claude's training data",
+        "text": "It may describe the old law, because the change is so recent",
         "why": "Without a search, Claude cannot know about last week."
       },
       {
@@ -832,7 +832,7 @@
       },
       {
         "id": "D",
-        "text": "There is no risk, because the answer is detailed",
+        "text": "There is no risk, because the answer is detailed and names several paragraphs",
         "why": "Detail is not a sign that information is current."
       }
     ],
@@ -908,7 +908,7 @@
       },
       {
         "id": "B",
-        "text": "Ask a colleague whether the claim sounds realistic",
+        "text": "Ask an experienced colleague whether the claim in the summary sounds realistic to them",
         "why": "A claim can sound realistic and still not be in the report."
       },
       {
@@ -918,7 +918,7 @@
       },
       {
         "id": "D",
-        "text": "Ask Claude for the exact quote that supports the claim, then find it in the report",
+        "text": "Ask for the exact quote, then find it in the report",
         "why": "A quote can be searched for in the document in seconds."
       }
     ],
@@ -989,7 +989,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The order of the paragraphs",
+        "text": "The order of the paragraphs and the transitions between them",
         "why": "A weak order is visible and does little damage."
       },
       {
@@ -1004,7 +1004,7 @@
       },
       {
         "id": "D",
-        "text": "Specific facts such as names, dates, figures and references",
+        "text": "Specific facts such as names, dates and figures",
         "why": "These are often wrong in ways that sound right, and readers rely on them."
       }
     ],
@@ -1042,12 +1042,12 @@
       },
       {
         "id": "C",
-        "text": "Match the review to the risk: a quick look at notes and a full check of contracts",
+        "text": "Match the review to the risk of each document",
         "why": "Review time should go where mistakes cost most."
       },
       {
         "id": "D",
-        "text": "Review everything in full and accept the delay",
+        "text": "Review everything in full, as before, and accept the delay",
         "why": "The team already lacks the time to do this."
       }
     ],
@@ -1080,7 +1080,7 @@
       },
       {
         "id": "B",
-        "text": "Actions that change something or cannot be undone, such as deleting and sending",
+        "text": "Actions that change something or cannot be undone",
         "why": "These have consequences that are hard to reverse."
       },
       {
@@ -1090,7 +1090,7 @@
       },
       {
         "id": "D",
-        "text": "None, if Claude was accurate last week",
+        "text": "None, if Claude has worked accurately in the last few weeks",
         "why": "Past accuracy does not prevent the next mistake."
       }
     ],
@@ -1118,12 +1118,12 @@
     "options": [
       {
         "id": "A",
-        "text": "A person qualified in that legal field who can change it",
+        "text": "A person qualified in that legal field",
         "why": "Advice on a person's legal rights needs qualified review."
       },
       {
         "id": "B",
-        "text": "No one, if it includes a disclaimer",
+        "text": "No one, if the letter includes a clear disclaimer at the end",
         "why": "A disclaimer does not replace the required review."
       },
       {
@@ -1161,7 +1161,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Translate it into more formal language",
+        "text": "Translate it into more formal language, so that it makes a professional impression on customers",
         "why": "Formal language does not explain technical terms."
       },
       {
@@ -1176,7 +1176,7 @@
       },
       {
         "id": "D",
-        "text": "Add more technical data as proof",
+        "text": "Add more technical data and test results as proof of the quality",
         "why": "This makes it harder for customers to read."
       }
     ],
@@ -1204,7 +1204,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A paragraph in the chat",
+        "text": "A paragraph in the chat that describes every number in words",
         "why": "It is hard to find, edit and share later."
       },
       {
@@ -1219,7 +1219,7 @@
       },
       {
         "id": "D",
-        "text": "An artifact, because it can be edited, reopened and shared",
+        "text": "An artifact that can be edited and shared",
         "why": "Artifacts are made for work that people come back to."
       }
     ],
@@ -1338,12 +1338,12 @@
       },
       {
         "id": "B",
-        "text": "The new version with a text from another company",
+        "text": "The new version with a similar text from another company in the same industry",
         "why": "This would not show what was lost."
       },
       {
         "id": "C",
-        "text": "The new version with the original, to see whether any required content is missing",
+        "text": "The new version with the original, to find missing content",
         "why": "Editing can remove content as well as improve it."
       },
       {
@@ -1376,12 +1376,12 @@
     "options": [
       {
         "id": "A",
-        "text": "When it is longer than the last version",
+        "text": "When it is longer and more detailed than the last version that was used",
         "why": "Length does not measure quality."
       },
       {
         "id": "B",
-        "text": "When it meets the needs of the task and the checks that fit its risk",
+        "text": "When it meets the task and the checks that fit its risk",
         "why": "The standard comes from the use, not from perfection."
       },
       {
@@ -1419,7 +1419,7 @@
     "options": [
       {
         "id": "A",
-        "text": "The two articles may not exist, and the other six must be checked as well",
+        "text": "The two may not exist, and the other six need a check too",
         "why": "Claude can produce references that look real, and the list came from the same process."
       },
       {
@@ -1429,7 +1429,7 @@
       },
       {
         "id": "C",
-        "text": "The six others are correct, because they exist",
+        "text": "The other six are correct, because it was possible to find some of them",
         "why": "An article can exist and still not support the statement."
       },
       {
@@ -1467,7 +1467,7 @@
       },
       {
         "id": "B",
-        "text": "\"Give only findings that you are 100% sure about.\"",
+        "text": "\"Give only findings that you are 100% sure about, and leave out the others.\"",
         "why": "Claude's own certainty is not reliable proof."
       },
       {
@@ -1477,7 +1477,7 @@
       },
       {
         "id": "D",
-        "text": "\"For each finding, give the interview number and a word-for-word quote.\"",
+        "text": "\"Give the interview number and a quote for each finding.\"",
         "why": "Every finding can be traced to its source."
       }
     ],
@@ -1548,12 +1548,12 @@
     "options": [
       {
         "id": "A",
-        "text": "It checks every fact but sometimes reads too quickly",
+        "text": "It checks every fact in a database, but it sometimes reads the entries there too quickly",
         "why": "It does not check each fact against a source by default."
       },
       {
         "id": "B",
-        "text": "It produces text that is likely to fit, and this can sound right without being true",
+        "text": "It produces likely text, which can sound right without being true",
         "why": "A confident tone comes from how text is generated, not from a check of the facts."
       },
       {
@@ -1647,7 +1647,7 @@
     "options": [
       {
         "id": "A",
-        "text": "A stronger review by the product safety and legal teams before publishing",
+        "text": "A stronger review by product safety and legal",
         "why": "A wrong post could put people in danger, so the normal process is not enough."
       },
       {
@@ -1657,7 +1657,7 @@
       },
       {
         "id": "C",
-        "text": "No review, because the text is short",
+        "text": "No review, because the text is short and everyone can understand it",
         "why": "Short texts can also contain dangerous mistakes."
       },
       {
@@ -1695,12 +1695,12 @@
       },
       {
         "id": "B",
-        "text": "Stop all checks, because three months is long enough",
+        "text": "Stop all checks, because three months without an error is long enough to prove the quality",
         "why": "New kinds of input could appear and nobody would notice."
       },
       {
         "id": "C",
-        "text": "Reduce checks for low-risk items, but keep samples and full checks for high-risk ones",
+        "text": "Check less for low-risk items, but keep full checks for high-risk ones",
         "why": "Good results justify less checking, not none."
       },
       {
@@ -1738,7 +1738,7 @@
       },
       {
         "id": "B",
-        "text": "Tell the responsible person, stop new letters and find out which ones are affected",
+        "text": "Stop new letters and find out which ones are affected",
         "why": "The possible harm to customers must be limited first."
       },
       {
@@ -1748,7 +1748,7 @@
       },
       {
         "id": "D",
-        "text": "Correct the current letter and continue",
+        "text": "Correct the current letter, continue with the work, and watch for more errors",
         "why": "The 40 sent letters may still contain the error."
       }
     ],
@@ -1824,7 +1824,7 @@
       },
       {
         "id": "B",
-        "text": "More slides with the same paragraphs",
+        "text": "More slides that contain the same paragraphs, so that there is less text on each one",
         "why": "The text is spread out but still too long."
       },
       {
@@ -1834,7 +1834,7 @@
       },
       {
         "id": "D",
-        "text": "One main message per slide in a few words, with the details in the speaker notes",
+        "text": "One main message per slide, with details in the notes",
         "why": "Slides support a talk, so they need less text than a report."
       }
     ],

@@ -110,7 +110,7 @@
       },
       {
         "id": "D",
-        "text": "Add disable-model-invocation: true to the frontmatter of the command file",
+        "text": "Add disable-model-invocation: true to the command",
         "why": "This stops Claude from starting the command and keeps it available to people."
       }
     ],

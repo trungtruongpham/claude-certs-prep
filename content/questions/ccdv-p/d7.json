@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "ccdv-p-d7-01",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "practice",
+    "stem": "An agent may issue refunds after a manager approves them. The rule is in the system prompt only. Which change makes it reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The agent must write \"approved by the manager\" in the call before it refunds",
+        "why": "The model could write this without any approval."
+      },
+      {
+        "id": "B",
+        "text": "The system prompt repeats the rule at the beginning and at the end",
+        "why": "A repeated instruction is still only an instruction."
+      },
+      {
+        "id": "C",
+        "text": "The code that makes the refund checks whether an approval has been stored",
+        "why": "The rule then holds even if the model makes a mistake."
+      },
+      {
+        "id": "D",
+        "text": "A second agent reads the conversation and says whether it looks approved",
+        "why": "Text in the conversation can be wrong or forged."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let the tool take only an ID and look up the amount and the receiver itself. Fewer free fields mean fewer ways to misuse it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+        "title": "Handle async tool output safely",
+        "section": "Enforce risky steps in your own code",
+        "quote": "Refuse the risky call until your own records show that the approval or the check passed.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-02",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "practice",
+    "stem": "A public chatbot is flooded with attempts to misuse it. You want to stop most of them cheaply before the main model runs. What fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer system prompt with every known attack written out in full",
+        "why": "It is paid for in each request and ages quickly."
+      },
+      {
+        "id": "B",
+        "text": "A small and fast model that classifies each input before the main call",
+        "why": "It is fast and returns only a simple decision."
+      },
+      {
+        "id": "C",
+        "text": "A person who reads each message before it reaches the main model",
+        "why": "This is far too slow for a public chatbot."
+      },
+      {
+        "id": "D",
+        "text": "A larger main model that explains each refusal in detail",
+        "why": "This raises the cost of each attack for you."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Decide what happens if the filter itself fails or declines. \"Let everything through\" is rarely the right answer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Jailbreaks and direct prompt injection",
+        "quote": "Use a lightweight model such as Claude Haiku 5.5 to pre-screen user input before it reaches your main conversation.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-03",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "practice",
+    "stem": "An agent reads web pages and can also change customer records. You must keep both abilities. Which design lowers the risk most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One agent does both, and all its actions are written to a log file",
+        "why": "A log shows the damage only afterwards."
+      },
+      {
+        "id": "B",
+        "text": "One agent does both, and its prompt forbids following instructions on pages",
+        "why": "The prompt helps but is not a boundary."
+      },
+      {
+        "id": "C",
+        "text": "One agent does both, but it uses the largest model that is available",
+        "why": "A better model lowers the risk but does not remove it."
+      },
+      {
+        "id": "D",
+        "text": "One agent reads the web, and another one changes records",
+        "why": "Text from a page does not directly reach the powerful tools."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Pass only fixed fields between the two, such as an order number. Free text would carry the attack across the split.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Keep untrusted input away from powerful tools",
+        "quote": "a lead agent gives tasks to a fetcher, which reads the web, and a writer, which changes files or records",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-04",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "practice",
+    "stem": "Before the launch, a team tests its email agent with 200 normal emails. All pass. What is missing for security?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Emails that contain hidden instructions on purpose",
+        "why": "Only attacks show whether the protection works."
+      },
+      {
+        "id": "B",
+        "text": "A test of how quickly the agent answers long emails",
+        "why": "Speed is not a security property."
+      },
+      {
+        "id": "C",
+        "text": "A letter from the team that confirms the good results",
+        "why": "It adds no evidence."
+      },
+      {
+        "id": "D",
+        "text": "A further 2,000 normal emails from the same mailbox",
+        "why": "They do not contain an attack either."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Keep each attack that worked as a regression test. Attackers reuse what has worked once.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "test your workflow with documents, emails, and tool outputs that deliberately contain injection attempts",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-05",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "practice",
+    "stem": "An MCP server that you use adds a new tool \"delete_all\" in an update. Your agent can use it at once. Which setting would have prevented this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "All tools off by default, and named tools switched on",
+        "why": "New tools then stay off until you decide."
+      },
+      {
+        "id": "B",
+        "text": "A higher effort level, so that the agent thinks longer about new tools",
+        "why": "This does not take the tool away."
+      },
+      {
+        "id": "C",
+        "text": "All tools on, with a rule in the prompt to use new tools carefully",
+        "why": "The tool would still be available."
+      },
+      {
+        "id": "D",
+        "text": "An automatic email to the team whenever the agent has used a new tool",
+        "why": "The email comes after the first use."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Compare the tool list of each server with a saved copy every day. A changed description deserves the same attention as a new tool.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Give the agent the smallest tool set",
+        "quote": "enable named tools, so tools a server adds later stay off",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-06",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "practice",
+    "stem": "A build pipeline uses a Claude API key that has not changed for two years. How can the pipeline work without a permanent secret?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It uses the personal key of the developer who starts the build",
+        "why": "This is still a permanent secret and hides the real caller."
+      },
+      {
+        "id": "B",
+        "text": "It encodes the key with Base64 and stores it in the repository",
+        "why": "Encoding is not encryption, and the key stays permanent."
+      },
+      {
+        "id": "C",
+        "text": "It asks a colleague to type in the key at each start of the build",
+        "why": "The secret stays the same, and automation is lost."
+      },
+      {
+        "id": "D",
+        "text": "It uses short-lived tokens through identity federation",
+        "why": "The pipeline proves its identity, and the token soon expires."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Limit the federation rule to one repository and one branch. Otherwise any pipeline of the same provider could match.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Workload Identity Federation",
+        "quote": "Workload Identity Federation strengthens your security posture by replacing static API keys with tokens that expire in minutes rather than never.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-07",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "practice",
+    "stem": "An agent needs an API key for a partner service. How do you give it access with the least exposure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write the key in the system prompt, and ask the agent not to show it",
+        "why": "The key would be in the context and could leak."
+      },
+      {
+        "id": "B",
+        "text": "Store the key in a vault, limited to the host of the partner",
+        "why": "The sandbox sees only a placeholder for the key."
+      },
+      {
+        "id": "C",
+        "text": "Save the key as a file in the sandbox, with a name that nobody expects",
+        "why": "Code in the sandbox can read each file."
+      },
+      {
+        "id": "D",
+        "text": "Send the key in the first message, and delete the message later",
+        "why": "The model and the logs have already received it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Give the key at the partner only the rights that the agent needs. The vault protects the key but not what may be done with it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Keep credentials in vaults",
+        "quote": "Code in the sandbox sees a placeholder instead of the secret.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-08",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "practice",
+    "stem": "An audit asks which end user caused an action that an agent made in your platform. Your traces contain only the ID of the service. What do you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give each end user an own copy of the complete platform",
+        "why": "This is an enormous effort for one missing field."
+      },
+      {
+        "id": "B",
+        "text": "Ask the agent at the end of each run for whom it has worked",
+        "why": "The answer of a model is not evidence."
+      },
+      {
+        "id": "C",
+        "text": "Attach the ID of the end user to the telemetry of each run",
+        "why": "Every action can then be traced back to a person."
+      },
+      {
+        "id": "D",
+        "text": "Keep the traces for ten years in place of one year",
+        "why": "Old traces without the field do not help either."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use an internal ID and not an email address. It answers the question of the audit without spreading personal data.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Attribute actions to your end users",
+        "quote": "inject end-user identity as resource attributes on each `query()` call",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-09",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "test-1",
+    "stem": "A guardrail checks only the final answer of an agent. In one run, the agent sent an email with wrong data in step 4, and the answer in step 9 was fine. What do you conclude?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The agent should have fewer steps, so that the final check comes sooner",
+        "why": "The email would still go out before the check."
+      },
+      {
+        "id": "B",
+        "text": "Checks are needed before actions, not only at the end",
+        "why": "An email cannot be taken back in step 9."
+      },
+      {
+        "id": "C",
+        "text": "The final check must be stricter, so that it finds the error in step 4",
+        "why": "The email had already been sent."
+      },
+      {
+        "id": "D",
+        "text": "The guardrail works, because the final answer contained no error",
+        "why": "The harm was done by the action and not by the answer."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "List the actions that cannot be undone. The list is usually short, and each entry gets its own check.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Approve risky actions",
+        "quote": "on a tool if you cannot undo its changes outside the sandbox",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-10",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "test-1",
+    "stem": "A filter for harmful inputs blocks 6% of harmless requests. The product team wants to switch it off. What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Switch it off, because users are more important than security",
+        "why": "Harmful inputs would then reach the system."
+      },
+      {
+        "id": "B",
+        "text": "Block all requests that contain rare words, so that the rule is simple",
+        "why": "This would block even more harmless requests."
+      },
+      {
+        "id": "C",
+        "text": "Keep it as it is, because each blocked request makes the system safer",
+        "why": "Blocked harmless requests are a real cost."
+      },
+      {
+        "id": "D",
+        "text": "Measure both error types on labeled cases, and adjust the filter",
+        "why": "You can then choose a point that fits the risk."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Send uncertain cases to a slower second check. The strict decision then affects only clear cases.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Test both the cases where a behavior should occur and where it shouldn’t.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-11",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "test-1",
+    "stem": "A financial assistant must meet several compliance rules. One single check misses some violations. What does the guidance describe for such cases?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One very long check that contains all rules and all exceptions",
+        "why": "A single check stays a single point of failure."
+      },
+      {
+        "id": "B",
+        "text": "No check at all, but a warning to the users under each answer",
+        "why": "A warning does not prevent violations."
+      },
+      {
+        "id": "C",
+        "text": "Several protective layers that check the input and the output one after another",
+        "why": "What one layer misses, another one can stop."
+      },
+      {
+        "id": "D",
+        "text": "A new check each week that replaces the old check completely",
+        "why": "Only one layer would be active at any time."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Choose layers that fail in different ways, for example a rule in code and a model. Two similar layers miss the same cases.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Advanced: Chain safeguards",
+        "quote": "Combine strategies for robust protection.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-12",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "test-1",
+    "stem": "A user is trusted, but the agent summarizes emails from strangers. Which threat is the main one here?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Indirect prompt injection through the content of the emails",
+        "why": "The attack comes in with content from third parties."
+      },
+      {
+        "id": "B",
+        "text": "A jailbreak by the user of the application",
+        "why": "The user is trusted in this case."
+      },
+      {
+        "id": "C",
+        "text": "A model that has been trained with these emails",
+        "why": "Reading an email does not train the model."
+      },
+      {
+        "id": "D",
+        "text": "A denial-of-service attack by the summarizing agent",
+        "why": "Nothing in the case suggests this."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Draw the way of each text into the context, and mark who can write it. Every \"stranger\" is a place where an attack can start.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Mitigate jailbreaks and prompt injections",
+        "quote": "where the user is trusted but Claude processes *third-party content* (webpages, emails, documents, tool results) that contains adversarial instructions",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-13",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "test-1",
+    "stem": "An agent has read-only tools but may contact any host on the internet. A colleague says it can do no harm. What is the objection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The internet makes the agent slower, which is a kind of harm",
+        "why": "This is not the security problem."
+      },
+      {
+        "id": "B",
+        "text": "It can send data that it has read to an attacker",
+        "why": "Reading and an open network are enough for a leak."
+      },
+      {
+        "id": "C",
+        "text": "There is no objection, because only write access is dangerous",
+        "why": "A leak needs no write access."
+      },
+      {
+        "id": "D",
+        "text": "Read-only tools can delete files if the agent calls them very often",
+        "why": "Reading does not delete anything."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Three things together make a leak: private data, foreign content and a way out. Take away one of them for each agent.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Approve risky actions",
+        "quote": "A URL the agent fetches can carry data to the site it points to",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-14",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "test-1",
+    "stem": "You allow a sandbox to reach a large public code host, because the agent needs one repository there. What is the risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Anyone can publish there, and data can be sent there",
+        "why": "The permission applies to the host and not to one repository."
+      },
+      {
+        "id": "B",
+        "text": "The agent can read only one file at a time from this host",
+        "why": "No such limit exists."
+      },
+      {
+        "id": "C",
+        "text": "The repository becomes public as soon as the agent reads it",
+        "why": "Reading does not change the visibility."
+      },
+      {
+        "id": "D",
+        "text": "The host will be slower, because the agent uses it often",
+        "why": "This is not a security risk."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Attach the repository to the session or use a copy on your own host. The public host can then stay closed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Limit the network",
+        "quote": "The environment grants network access by host, not by operation.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-15",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "test-1",
+    "stem": "All 30 services of a company use one API key. One service is attacked. Which two problems follow? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The other 29 services lose their system prompts",
+        "why": "Prompts are not connected to the key."
+      },
+      {
+        "id": "B",
+        "text": "A replacement of the key interrupts all 30 services",
+        "why": "Everyone depends on the same secret."
+      },
+      {
+        "id": "C",
+        "text": "The price per token rises for the other 29 services",
+        "why": "The price does not depend on the number of services."
+      },
+      {
+        "id": "D",
+        "text": "The model gives worse answers to the other 29 services",
+        "why": "The quality does not depend on the key."
+      },
+      {
+        "id": "E",
+        "text": "The logs do not show which service made a request",
+        "why": "All requests carry the same identity."
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": "Start with the services that face the internet. They have the highest risk and benefit most from their own identity.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Service accounts",
+        "quote": "you can more easily audit which workloads acted as which service account",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-16",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "test-1",
+    "stem": "Your telemetry export contains complete tool results, among them health data. The monitoring team has 60 members. What is the right reaction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn off all telemetry, so that nobody can see anything",
+        "why": "You would lose the ability to find problems."
+      },
+      {
+        "id": "B",
+        "text": "Export everything, but use a smaller font for sensitive fields",
+        "why": "The data stays readable."
+      },
+      {
+        "id": "C",
+        "text": "Ask the 60 members to look away when they see health data",
+        "why": "This is not a protection."
+      },
+      {
+        "id": "D",
+        "text": "Export content only where it is needed, and remove sensitive fields",
+        "why": "The data then does not reach people without a reason."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Times, tool names and token numbers answer most questions. Content is needed for a few investigations, and these can have a separate access.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Control sensitive data in exports",
+        "quote": "The content your agent reads and writes is not recorded by default.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-17",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "test-2",
+    "stem": "An agent waits for approval of each action. People approve 400 requests a day and no longer read them. What improves security?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show the requests in red letters, so that they look more important",
+        "why": "After a day, red is normal too."
+      },
+      {
+        "id": "B",
+        "text": "Ask twice for each action, so that people think about it again",
+        "why": "People would click twice without reading."
+      },
+      {
+        "id": "C",
+        "text": "Ask only for risky actions, and restrict the rest technically",
+        "why": "Attention goes to the few decisions that matter."
+      },
+      {
+        "id": "D",
+        "text": "Give the approval to a different person each week",
+        "why": "The number of requests stays the same."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Measure how long people look at a request. A median of one second means that nobody is checking.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Approve risky actions",
+        "quote": "A client that allows every call without showing it to a person is the same as `always_allow`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-18",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "test-2",
+    "stem": "A customer attempts to misuse your bot fifty times in an hour. Each attempt is refused. What else should the system do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nothing, because all of the fifty attempts have failed",
+        "why": "The next attempt could succeed."
+      },
+      {
+        "id": "B",
+        "text": "Switch the bot off for all customers until the next day",
+        "why": "This harms everyone because of one user."
+      },
+      {
+        "id": "C",
+        "text": "Explain exactly which rule has stopped each attempt",
+        "why": "This helps the attacker to find a way around."
+      },
+      {
+        "id": "D",
+        "text": "Slow down or block this user, and alert the team",
+        "why": "Repeated attempts are a signal in themselves."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Count refusals for each user and not only in total. In the total, fifty attempts disappear among thousands of requests.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Jailbreaks and direct prompt injection",
+        "quote": "consider throttling or banning users who repeatedly attempt to circumvent your application’s guardrails",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-19",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Runtime Guardrail Systems",
+    "pool": "test-2",
+    "stem": "Where should text from an outside website be placed in a request to Claude?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In a user message, as if the user had written it",
+        "why": "It would look like a wish of the user."
+      },
+      {
+        "id": "B",
+        "text": "In a tool result, with a note about its origin",
+        "why": "Claude treats instructions there with more caution."
+      },
+      {
+        "id": "C",
+        "text": "In the system prompt, because this is the safest place",
+        "why": "Text there has the highest authority."
+      },
+      {
+        "id": "D",
+        "text": "In the description of a tool, so that it is always visible",
+        "why": "Descriptions are read as your own instructions."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Put the text into a JSON field. The attacker can then not easily close the quotation and add instructions of their own.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "never in `system` prompts or plain user `text` blocks",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-20",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "test-2",
+    "stem": "An agent mounts a repository that a stranger has sent. Which special risk does the documentation name?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Skills in the repository are loaded as instructions",
+        "why": "Foreign text would then work like your own."
+      },
+      {
+        "id": "B",
+        "text": "The repository becomes the property of the agent owner",
+        "why": "This is not a technical risk."
+      },
+      {
+        "id": "C",
+        "text": "The repository can contain only code in one language",
+        "why": "Repositories have no such limit."
+      },
+      {
+        "id": "D",
+        "text": "Mounting deletes the files that were in the sandbox before",
+        "why": "This is not described."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Work with a copy of only the files that you need. Instruction files and skill folders do not belong in it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Keep untrusted input away from powerful tools",
+        "quote": "Mount only repositories you trust.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-21",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "test-2",
+    "stem": "An agent writes what it learns into a shared memory. An attacker plants a sentence in a ticket, and a week later another session follows it. How do you prevent this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Delete the ticket as soon as the agent has read it",
+        "why": "The sentence is already in the memory."
+      },
+      {
+        "id": "B",
+        "text": "Let the later session run with a different model",
+        "why": "It would read the same sentence."
+      },
+      {
+        "id": "C",
+        "text": "Attach the memory as read-only where the agent reads foreign text",
+        "why": "Nothing can then be planted for later sessions."
+      },
+      {
+        "id": "D",
+        "text": "Give the memory a name that attackers do not know",
+        "why": "The agent itself writes the sentence there."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "If writing is necessary, let entries wait in a separate area until somebody has checked them.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Keep untrusted input away from powerful tools",
+        "quote": "later sessions read saved text as trusted memory",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-22",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Threat Defense and Adversarial Testing for Agentic Systems",
+    "pool": "test-2",
+    "stem": "Containers separate your agents. You run code from unknown users and need a stronger boundary to the host. What does the guide discuss for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "gVisor or virtual machines, which shield the host kernel",
+        "why": "They add a boundary between the code and the kernel of the host."
+      },
+      {
+        "id": "B",
+        "text": "A longer password for the user in the container",
+        "why": "This does not separate the kernel."
+      },
+      {
+        "id": "C",
+        "text": "A second container inside the first container",
+        "why": "Both would still use the same kernel."
+      },
+      {
+        "id": "D",
+        "text": "A system prompt that forbids attacks on the host",
+        "why": "A prompt is not a technical boundary."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A stronger separation costs speed, above all for many file operations. Measure it with your real workload.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "gVisor",
+        "quote": "Standard containers share the host kernel",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-23",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "test-2",
+    "stem": "A credential in a vault was perhaps exposed. You delete it from the vault. What remains to be done?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a new vault with the same key and another name",
+        "why": "The exposed key would stay in use."
+      },
+      {
+        "id": "B",
+        "text": "Restart all sessions, so that they load the old key again",
+        "why": "This would continue the exposure."
+      },
+      {
+        "id": "C",
+        "text": "Replace the key at the service that issued it",
+        "why": "The old key still works everywhere else."
+      },
+      {
+        "id": "D",
+        "text": "Nothing, because a deleted key can no longer be used",
+        "why": "Only the copy in the vault is gone."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write down for each key where it is replaced and who may do it. During an incident, nobody wants to search for this.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Set limits and a way to stop",
+        "quote": "If a key might be exposed, rotate it at the service that issued it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d7-24",
+    "exam": "CCDV-P",
+    "domain": 7,
+    "objective": "Identity, Secrets, and Audit at Scale",
+    "pool": "test-2",
+    "stem": "In a federation rule, a developer matches every identity of the CI provider to the production account. What is wrong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rule may never point to a production account",
+        "why": "It may, if the conditions are narrow."
+      },
+      {
+        "id": "B",
+        "text": "The rule must contain the API key as a second condition",
+        "why": "Federation exists to avoid such a key."
+      },
+      {
+        "id": "C",
+        "text": "CI providers cannot be used for identity federation",
+        "why": "GitHub Actions, for example, is supported."
+      },
+      {
+        "id": "D",
+        "text": "Foreign pipelines at this provider could match the rule",
+        "why": "The rule must name your repository and branch."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test the rule with a pipeline that should fail. A rule that has never refused anything has not been tested.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Workload Identity Federation",
+        "quote": "Federated authentication is only as strong as the upstream identity provider that signs the JWT.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]
