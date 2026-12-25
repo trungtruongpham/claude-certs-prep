@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --paper: #fafcfb;
+  --sheet: #e6f3ec;
+  --ink: #17694a;
+  --line: #a9d3bf;
+  --graphite: #26282d;
+  --muted: #565b64;
+  --marker: #ffe55e;
+  --on-marker: #26282d;
+  --wrong: #ad2318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #1d2125;
+    --sheet: #26332f;
+    --ink: #86d3ae;
+    --line: #47685a;
+    --graphite: #eceff0;
+    --muted: #b0b8bd;
+    --marker: #f2d43f;
+    --on-marker: #1d2125;
+    --wrong: #ff9d90;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-graphite: var(--graphite);
+  --color-muted: var(--muted);
+  --color-marker: var(--marker);
+  --color-on-marker: var(--on-marker);
+  --color-wrong: var(--wrong);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--graphite);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .button-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* The cited passage, drawn as a highlighter stroke that wraps with the text. */
+  .marked {
+    padding: 0.1em 0.3em;
+    background: var(--marker);
+    color: var(--on-marker);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}

@@ -1,0 +1,1328 @@
+[
+  {
+    "id": "ccar-f-s1-01",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "The team writes its own agent loop on the Messages API. How should the code decide that Claude has finished a customer’s request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stop as soon as the response contains any text",
+        "why": "Claude often writes text before it calls a tool."
+      },
+      {
+        "id": "B",
+        "text": "Stop when the text contains a phrase such as \"resolved\"",
+        "why": "The wording varies, so this check is unreliable."
+      },
+      {
+        "id": "C",
+        "text": "Always stop after three tool calls",
+        "why": "Some cases need more calls and would be cut off."
+      },
+      {
+        "id": "D",
+        "text": "Continue while stop_reason is \"tool_use\", and treat \"end_turn\" as the finished answer",
+        "why": "The stop reason is the signal the API provides for this decision."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Every response states why Claude stopped. A loop that reads this field does not have to guess from the text.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "Quick reference",
+        "quote": "Claude completed its response naturally.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-02",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "Claude calls lookup_order in the team’s own loop. The code runs the tool. What must the next request contain so that Claude can use the result?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The earlier messages, Claude’s response unchanged, and a user message with the matching tool_result block",
+        "why": "The result is linked to the call through its ID."
+      },
+      {
+        "id": "B",
+        "text": "Only the tool result, because the API remembers the earlier messages",
+        "why": "The Messages API is stateless, so the history must be sent again."
+      },
+      {
+        "id": "C",
+        "text": "The order data added to the system prompt",
+        "why": "The tool call would remain without a result, and untrusted data does not belong there."
+      },
+      {
+        "id": "D",
+        "text": "The earlier messages and a summary of Claude’s response",
+        "why": "The tool_use block would be missing, so the result would have no matching call."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Each tool_use block needs a tool_result block with the same ID in the message that follows immediately.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "keep the earlier messages and add the response's content unchanged as an assistant message",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-03",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Implement multi-step workflows with enforcement and handoff patterns",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "The rule is that process_refund may run only after get_customer has verified the customer. The system prompt says so, but Claude skips the check in a few cases. Which change enforces the rule?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the rule three times in the system prompt",
+        "why": "Instructions influence the model but do not guarantee the order."
+      },
+      {
+        "id": "B",
+        "text": "Add an example of a correct refund",
+        "why": "Examples improve the behavior but still allow exceptions."
+      },
+      {
+        "id": "C",
+        "text": "Add a PreToolUse hook that denies process_refund until the application has recorded a verified customer",
+        "why": "The check runs in code for every call, whatever Claude decides."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude at the end of the conversation whether it verified the customer",
+        "why": "The money would already have been refunded."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use code when a rule must hold every time, for example for money or identity. Use the prompt for guidance.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Intercept and control agent behavior with hooks",
+        "quote": "**Block dangerous operations** before they execute, like destructive shell commands or unauthorized file access",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-04",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "Refunds above 500 dollars need a human decision. A PreToolUse hook denies them. What should the hook also return so that the agent continues sensibly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An updated input with the amount reduced to 500 dollars",
+        "why": "This would silently pay the customer the wrong amount."
+      },
+      {
+        "id": "B",
+        "text": "A permissionDecisionReason that explains the limit and points to escalate_to_human",
+        "why": "Claude reads the reason and can choose the right next step."
+      },
+      {
+        "id": "C",
+        "text": "A systemMessage only",
+        "why": "This message is shown to the user and does not tell the model why the call was denied."
+      },
+      {
+        "id": "D",
+        "text": "Nothing else, because a denial ends the session",
+        "why": "A denial blocks the call; the agent can continue."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The decision stops the call, and the reason tells the model what to do instead.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Add context and block a tool",
+        "quote": "`permissionDecisionReason` tells the model why.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-05",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "Three MCP tools return dates in different formats: a Unix timestamp, an ISO date and text such as \"3 Mar\". Claude confuses them. The team cannot change the servers. What is the most reliable solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the dates from all tool results",
+        "why": "The agent needs them, for example to check return periods."
+      },
+      {
+        "id": "B",
+        "text": "Use a PostToolUse hook that converts the dates and returns the result in updatedToolOutput",
+        "why": "Claude then sees only one format, and the conversion is done in code."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude in the prompt to convert the dates carefully",
+        "why": "The conversion would still depend on the model each time."
+      },
+      {
+        "id": "D",
+        "text": "Use a PreToolUse hook that adds a date format to the tool input",
+        "why": "This runs before the tool and does not change its output."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "PostToolUse runs after the tool and can replace the output before Claude reads it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Outputs",
+        "quote": "To replace the tool's output before Claude sees it, set `updatedToolOutput`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-06",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "A customer writes: \"I was charged twice, my address is wrong, and I want to return the blue jacket.\" What is the best way for the agent to handle this message?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Escalate because the message contains several problems",
+        "why": "Several simple problems do not need a person."
+      },
+      {
+        "id": "B",
+        "text": "Answer only the first problem and ask the customer to open two more tickets",
+        "why": "This reduces first-contact resolution for no good reason."
+      },
+      {
+        "id": "C",
+        "text": "Split the message into three separate tasks, investigate each one, and give one combined answer",
+        "why": "Each task gets the right tools, and the customer gets one complete reply."
+      },
+      {
+        "id": "D",
+        "text": "Send the full message as the input of every tool",
+        "why": "The tools need specific inputs, such as an order number."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A support conversation often contains several tasks. Listing them separately ensures that none is forgotten.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
+        "title": "Customer support agent",
+        "section": "Break the interaction into unique tasks",
+        "quote": "Customer support chat is a collection of multiple different tasks",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-07",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "Claude often calls get_customer when the customer asks about an order. The descriptions are \"Retrieves customer information\" and \"Retrieves order details\". What should the team do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove get_customer from the agent",
+        "why": "The agent needs it to verify customers."
+      },
+      {
+        "id": "B",
+        "text": "Lower the effort setting",
+        "why": "This does not explain the difference between the tools."
+      },
+      {
+        "id": "C",
+        "text": "Add a separate model that chooses the tool",
+        "why": "This adds cost and complexity before the simple cause is fixed."
+      },
+      {
+        "id": "D",
+        "text": "Extend both descriptions with inputs, example requests, and when to use the other tool",
+        "why": "The descriptions are the main information Claude has for choosing a tool."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Two short, similar descriptions leave Claude to guess. Clear limits between the tools are the cheapest fix.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "When it should be used (and when it shouldn’t)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-08",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "To answer almost every question, the agent calls get_customer_by_id, list_transactions and list_notes one after another. What is a good improvement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Offer one get_customer_context tool that returns the relevant recent data together",
+        "why": "One call replaces a sequence that is always the same."
+      },
+      {
+        "id": "B",
+        "text": "Add a fourth tool that lists the other three",
+        "why": "This adds a call instead of removing some."
+      },
+      {
+        "id": "C",
+        "text": "Make all three tools return every field they have",
+        "why": "This fills the context with data the agent does not need."
+      },
+      {
+        "id": "D",
+        "text": "Give the three tools shorter names",
+        "why": "Shorter names do not reduce the number of calls."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If steps always occur together, one tool can combine them and return only what matters.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Choosing the right tools for agents",
+        "quote": "implement a get_customer_context tool which compiles all of a customer’s recent & relevant information all at once",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-09",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "process_refund fails in two ways: the payment service sometimes times out, and refunds after 90 days are not allowed. Both return \"Operation failed\". What should the errors contain? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "For the late refund: the rule that was broken, and that a repeat will not help",
+        "why": "The agent can explain the rule or escalate the case."
+      },
+      {
+        "id": "B",
+        "text": "For both: the text \"Please contact support\"",
+        "why": "The agent is the support channel and needs a usable reason."
+      },
+      {
+        "id": "C",
+        "text": "For both: the internal stack trace",
+        "why": "It uses context and does not tell the agent what to do."
+      },
+      {
+        "id": "D",
+        "text": "For the timeout: that it is temporary and the call can be repeated",
+        "why": "The agent can then try again instead of giving up."
+      },
+      {
+        "id": "E",
+        "text": "For both: an empty successful result",
+        "why": "The agent would believe that no problem occurred."
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": "The agent can choose the correct reaction only if it can tell a temporary failure from a business rule.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is\\_error",
+        "quote": "include what went wrong and what Claude should try next",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-10",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "A team builds its tools with the Agent SDK. In a handler, the order database is not reachable. How should the handler tell Claude about this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return a result with isError set to true and a clear message",
+        "why": "Claude sees that the call failed and can react to the message."
+      },
+      {
+        "id": "B",
+        "text": "Write the error to a log file only",
+        "why": "Claude would not know about the failure."
+      },
+      {
+        "id": "C",
+        "text": "End the process",
+        "why": "The conversation with the customer would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Return an empty list of orders",
+        "why": "Claude would tell the customer that there are no orders."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the handler throws an exception instead, Claude gets the raw exception text. A message you write yourself is more useful.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Quick reference",
+        "quote": "Return `isError: true` to compose the message instead of surfacing the raw exception.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-11",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "The team’s support agent runs on Claude Opus 5.6. The team sets tool_choice to {\"type\": \"tool\", \"name\": \"get_customer\"} for the first request, and the API returns a 400 error. What is the reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The tool name is too long",
+        "why": "The name is well below the limit of 128 characters."
+      },
+      {
+        "id": "B",
+        "text": "A forced tool needs at least two tools in the request",
+        "why": "There is no such requirement."
+      },
+      {
+        "id": "C",
+        "text": "This model does not accept forced tool use",
+        "why": "The team can keep \"auto\" and ask for the tool in the user message, or enforce the order in code."
+      },
+      {
+        "id": "D",
+        "text": "tool_choice works only with server tools",
+        "why": "It works with client tools too."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Some current models reject the types \"any\" and \"tool\". Check the model’s limits before you rely on a forced call.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Forcing tool use",
+        "quote": "Use an alternative to forced tool use on the following models, which return a 400 error for both types regardless of thinking settings",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-12",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "lookup_order returns more than 40 fields, but the agent needs five of them. After several lookups, the agent becomes slow and overlooks details. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convert the 40 fields from JSON to XML",
+        "why": "The format changes, but the amount of data does not."
+      },
+      {
+        "id": "B",
+        "text": "Tell Claude to ignore the other fields",
+        "why": "The fields would still use context and attention."
+      },
+      {
+        "id": "C",
+        "text": "Call lookup_order twice and compare the results",
+        "why": "This doubles the unnecessary data."
+      },
+      {
+        "id": "D",
+        "text": "Reduce the result to the relevant fields before it reaches Claude",
+        "why": "The context then contains only useful data."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Tool results stay in the conversation and are sent again with each request. Small results help every later step.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "include only the fields Claude needs to reason about its next step",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-13",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "In long conversations, older messages are summarized. Afterwards the agent says \"a refund of about 200 dollars\" although the exact amount was 187.40. How can the team prevent this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Summarize more often",
+        "why": "Each additional summary can lose more details."
+      },
+      {
+        "id": "B",
+        "text": "Keep amounts, dates and order numbers in a separate \"case facts\" block that is sent with every request",
+        "why": "The exact values are not part of the text that is summarized."
+      },
+      {
+        "id": "C",
+        "text": "Raise the max_tokens value",
+        "why": "This limits the length of the answer and does not affect the summary."
+      },
+      {
+        "id": "D",
+        "text": "Ask the customer to repeat the amount",
+        "why": "This is annoying, and the system already knows the value."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Notes outside the conversation history keep important facts exact, however often the history is compressed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Structured note-taking",
+        "quote": "maintaining critical context and dependencies that would otherwise be lost across dozens of tool calls",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-14",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design effective escalation and ambiguity resolution patterns",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "A customer writes: \"I do not want to talk to a bot. Please connect me to a person.\" The problem looks easy to solve. What should the agent do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hand the case to a person immediately, with a short summary",
+        "why": "An explicit request for a person is a clear reason to escalate."
+      },
+      {
+        "id": "B",
+        "text": "Explain that the agent is faster",
+        "why": "This argues with the customer instead of helping."
+      },
+      {
+        "id": "C",
+        "text": "Solve the problem first and then offer a person",
+        "why": "This ignores a clear request."
+      },
+      {
+        "id": "D",
+        "text": "Ask three questions to check whether a person is needed",
+        "why": "The customer has already decided."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Measure escalation in both directions: cases that should have gone to a person, and cases that did not need one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
+        "title": "Customer support agent",
+        "section": "Establish success criteria",
+        "quote": "recognize when a query needs human intervention and escalate appropriately",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-15",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design effective escalation and ambiguity resolution patterns",
+    "scenario": 1,
+    "pool": "practice",
+    "stem": "get_customer finds three customers with the name \"Maria Lopez\". What should the agent do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the first result",
+        "why": "The order of the results says nothing about who is writing."
+      },
+      {
+        "id": "B",
+        "text": "Ask for another identifier, such as the email address or order number",
+        "why": "This identifies the right customer without guessing."
+      },
+      {
+        "id": "C",
+        "text": "Escalate to a person at once",
+        "why": "One question can probably solve the problem."
+      },
+      {
+        "id": "D",
+        "text": "Use the customer with the most recent order",
+        "why": "This is a guess and could expose another person’s data."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If information is missing, Claude should get it before acting. A refund for the wrong customer is hard to undo.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+        "title": "Handle approvals and user input",
+        "section": "Handle clarifying questions",
+        "quote": "When Claude needs more direction on a task with multiple valid approaches, it calls the `AskUserQuestion` tool.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-16",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "In a custom loop, Claude returns three tool_use blocks in one response. The lookup of one order fails. What does the next user message need?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One tool_result block that combines all results",
+        "why": "Each result must refer to its own call through the ID."
+      },
+      {
+        "id": "B",
+        "text": "A text message that describes the failure, followed by the results",
+        "why": "Tool results must come first in the message."
+      },
+      {
+        "id": "C",
+        "text": "Three tool_result blocks, with the failed one marked as an error",
+        "why": "Each call gets an answer, and Claude knows which one failed."
+      },
+      {
+        "id": "D",
+        "text": "Results for the two successful calls only",
+        "why": "The API rejects a request in which a call has no result."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Every tool_use block needs its own tool_result block, even if the tool failed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "one `tool_result` block for each `tool_use` block in that content, even if the tool failed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-17",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "A few support sessions run for a long time and become expensive, because the agent keeps trying new searches. The team uses the Agent SDK. Which control limits this directly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lower max_tokens value for each response",
+        "why": "This shortens single answers but does not limit the number of turns."
+      },
+      {
+        "id": "B",
+        "text": "More MCP servers",
+        "why": "This gives the agent more ways to continue."
+      },
+      {
+        "id": "C",
+        "text": "A longer system prompt",
+        "why": "Instructions do not set a fixed limit and add tokens."
+      },
+      {
+        "id": "D",
+        "text": "A maximum number of turns and a maximum budget",
+        "why": "The SDK stops the loop when a limit is reached and reports which one."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Without limits, the loop runs until Claude finishes. Handle the limit result in the application, for example with an escalation.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Turns and messages",
+        "quote": "Setting a budget is a good default for production agents.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-18",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Implement multi-step workflows with enforcement and handoff patterns",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The agent escalates a case. The employee who takes over cannot see the conversation. What should escalate_to_human send?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The full transcript with all tool results",
+        "why": "The employee would have to search through a lot of irrelevant data."
+      },
+      {
+        "id": "B",
+        "text": "A rating of how angry the customer is",
+        "why": "This says nothing about the case itself."
+      },
+      {
+        "id": "C",
+        "text": "The customer ID only",
+        "why": "The employee would have to begin the investigation again."
+      },
+      {
+        "id": "D",
+        "text": "A structured summary: customer ID, problem, cause, what was tried, and the recommended action",
+        "why": "The employee can continue at once."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A handoff should contain the few facts the next person needs in order to act.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-19",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Implement multi-step workflows with enforcement and handoff patterns",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The agent needs approval from a manager for certain refunds. The answer can take several hours, and the process cannot run that long. Which Agent SDK feature fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A PreToolUse hook that returns the \"defer\" decision, so that the session can be resumed later",
+        "why": "The process can end and continue the call after the decision."
+      },
+      {
+        "id": "B",
+        "text": "A higher maximum number of turns",
+        "why": "Waiting for a person does not use turns, and the process would still have to run."
+      },
+      {
+        "id": "C",
+        "text": "The bypassPermissions mode",
+        "why": "This would remove the approval."
+      },
+      {
+        "id": "D",
+        "text": "A canUseTool callback that waits for the answer",
+        "why": "The process would have to keep running until the manager answers."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "With \"defer\", the turn ends with the stop reason tool_deferred. The saved session holds the state until the answer arrives.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+        "title": "Handle approvals and user input",
+        "section": "Detect when Claude needs input",
+        "quote": "register a `PreToolUse` hook that returns the `defer` decision instead",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-20",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "A security hook on process_refund calls an internal policy service. When the service is down, the hook throws an error, and the refund is processed anyway. How can the team make sure that the refund is blocked in this case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return the async output",
+        "why": "An asynchronous hook cannot block a call."
+      },
+      {
+        "id": "B",
+        "text": "Set onFailure to \"block\" for the hook’s matcher",
+        "why": "A failure of the callback then blocks the call."
+      },
+      {
+        "id": "C",
+        "text": "Use a PostToolUse hook instead",
+        "why": "This runs after the refund."
+      },
+      {
+        "id": "D",
+        "text": "Catch the error and return an empty object",
+        "why": "An empty object means that the hook has no opinion, so the call can continue."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "By default, a hook that fails does not stop the action. For a safety check, the safe result of a failure must be \"no\".",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Block the action when a callback fails",
+        "quote": "if a callback throws or returns output that fails validation, the action goes ahead",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-21",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "Two PreToolUse hooks run for the same process_refund call. The first returns \"allow\", the second returns \"deny\". What happens?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The call is allowed because \"allow\" was returned first",
+        "why": "The most restrictive decision applies."
+      },
+      {
+        "id": "B",
+        "text": "The hook that finishes first decides",
+        "why": "Hooks run in parallel, but the time does not decide."
+      },
+      {
+        "id": "C",
+        "text": "The call is denied",
+        "why": "\"deny\" has priority over all other decisions."
+      },
+      {
+        "id": "D",
+        "text": "The SDK reports a configuration error",
+        "why": "Different decisions are permitted."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Because of this rule, you can write independent checks. One objection is enough to stop the call.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Outputs",
+        "quote": "`deny` takes priority over `defer`, which takes priority over `ask`, which takes priority over `allow`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-22",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Manage session state, resumption, and forking",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The support application serves many customers from one working directory. A customer returns the next day and wants to continue the same case. How should the application restore the context?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Store the session ID with the case and pass it to \"resume\"",
+        "why": "This opens exactly the right conversation."
+      },
+      {
+        "id": "B",
+        "text": "Use \"continue\", which opens the most recent session",
+        "why": "The most recent session may belong to another customer."
+      },
+      {
+        "id": "C",
+        "text": "Fork the most recent session",
+        "why": "This also starts from the wrong conversation."
+      },
+      {
+        "id": "D",
+        "text": "Start a new session and hope that the agent remembers",
+        "why": "A new session does not contain the earlier history."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "\"Continue\" is fine for one conversation at a time. With several users, the application must keep track of the IDs.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Continue, resume, and fork",
+        "quote": "Required when you have multiple sessions (for example, one per user in a multi-user app)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-23",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The agent has one tool called manage_case with a free-text \"request\" field. It is used for lookups, refunds and escalations, and the calls are often wrong. What is the best redesign?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the tool and add a higher effort level",
+        "why": "The unclear interface would remain."
+      },
+      {
+        "id": "B",
+        "text": "Create a separate tool for every customer",
+        "why": "This creates far too many tools and no clear purpose."
+      },
+      {
+        "id": "C",
+        "text": "Keep the tool and rename the field to \"text\"",
+        "why": "The inputs would still be undefined."
+      },
+      {
+        "id": "D",
+        "text": "Use separate tools with clear purposes and typed parameters, such as order_id and amount",
+        "why": "Claude sees what each tool does and which inputs it needs."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Parameters with clear names and types prevent errors. Risky actions such as refunds can also be controlled separately.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Choosing the right tools for agents",
+        "quote": "Make sure each tool you build has a clear, distinct purpose.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-24",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "lookup_order finds no orders for a verified customer. The tool returns isError: true with the text \"No results\". The agent repeats the call five times. What is wrong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The tool should return the orders of a similar customer",
+        "why": "This would expose data of another person."
+      },
+      {
+        "id": "B",
+        "text": "The tool should return an empty successful result that says no orders were found",
+        "why": "The query worked. An empty answer is valid and does not need a repeat."
+      },
+      {
+        "id": "C",
+        "text": "The agent should repeat the call more often",
+        "why": "The answer will not change."
+      },
+      {
+        "id": "D",
+        "text": "The tool should throw an exception",
+        "why": "This would also be reported to Claude as an error."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Mark a result as an error only if the call failed. Otherwise the agent cannot tell a missing order from a broken system.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "Set to `true` if the tool failed or the call was invalid.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-25",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "A team adds 25 more tools from other departments to the support agent \"in case they are useful\". Afterwards the agent chooses the wrong tool more often. What is the best reaction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a list of all tools to the system prompt",
+        "why": "The agent already sees the tools. A second list does not reduce the choice."
+      },
+      {
+        "id": "B",
+        "text": "Rename all tools to tool_1, tool_2 and so on",
+        "why": "The names would no longer say what the tools do."
+      },
+      {
+        "id": "C",
+        "text": "Limit the agent to the tools it needs for support cases",
+        "why": "Fewer overlapping tools make the choice clearer."
+      },
+      {
+        "id": "D",
+        "text": "Add ten more tools that explain the others",
+        "why": "This makes the set larger still."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Every additional tool is another possible wrong choice. Give an agent only the tools for its role.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "bloated tool sets that cover too much functionality or lead to ambiguous decision points about which tool to use",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-26",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The support tools run in an MCP server with the key \"backend\" in the Agent SDK. The team wants to approve only lookup_order in advance, so that refunds still need a decision. What should it add to allowedTools?",
+    "options": [
+      {
+        "id": "A",
+        "text": "mcp__backend__*",
+        "why": "This approves every tool of the server, including refunds."
+      },
+      {
+        "id": "B",
+        "text": "mcp__backend__lookup_order",
+        "why": "This is the full name of exactly one tool."
+      },
+      {
+        "id": "C",
+        "text": "lookup_order",
+        "why": "MCP tools need the full name with the server."
+      },
+      {
+        "id": "D",
+        "text": "backend/lookup_order",
+        "why": "This is not the naming pattern of MCP tools."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Tools that are not listed remain available, but their calls go through the permission check.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Call a custom tool",
+        "quote": "That name follows the convention `mcp__{server_name}__{tool_name}`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-27",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "After an automatic compaction, the agent forgets the rule \"never promise a delivery date\", which was in the first user message. Where should such a rule be placed in an Agent SDK application?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the first message, but in capital letters",
+        "why": "The message can still be replaced by a summary."
+      },
+      {
+        "id": "B",
+        "text": "In the result of the first tool call",
+        "why": "Tool results are also summarized."
+      },
+      {
+        "id": "C",
+        "text": "In the final message of the previous session",
+        "why": "This would also be part of the history that is summarized."
+      },
+      {
+        "id": "D",
+        "text": "In a CLAUDE.md file that the application loads",
+        "why": "Its content is included in every request."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Compaction replaces older messages. Rules that must always apply belong outside the conversation history.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Automatic compaction",
+        "quote": "Persistent rules belong in CLAUDE.md (loaded via `settingSources`) rather than in the initial prompt",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-28",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design effective escalation and ambiguity resolution patterns",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "A customer wants the shop to match a competitor’s price. The policy covers price changes only on the shop’s own website and does not mention competitors. What should the agent do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Escalate the case, because the policy has a gap",
+        "why": "A person with the authority can decide."
+      },
+      {
+        "id": "B",
+        "text": "Give half of the difference as a compromise",
+        "why": "This is also an unauthorized decision."
+      },
+      {
+        "id": "C",
+        "text": "Refuse, because the policy does not mention competitors",
+        "why": "The agent would invent a rule."
+      },
+      {
+        "id": "D",
+        "text": "Agree, because the customer is important",
+        "why": "The agent would make a promise that it is not authorized to make."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the rules do not answer a question, the agent should not fill the gap by itself, especially when money is involved.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
+        "title": "Customer support agent",
+        "section": "Strengthen input and output guardrails",
+        "quote": "Ensure the agent doesn’t make promises or enter into agreements it’s not authorized to make.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-29",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design effective escalation and ambiguity resolution patterns",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The agent escalates easy cases and tries to solve cases that need a person. The prompt says \"Escalate when necessary\". Which change should the team make first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Escalate if Claude rates its own confidence below 7 out of 10",
+        "why": "The rating is not calibrated and is a poor measure of difficulty."
+      },
+      {
+        "id": "B",
+        "text": "Escalate whenever the customer sounds annoyed",
+        "why": "The mood does not show whether the agent can solve the case."
+      },
+      {
+        "id": "C",
+        "text": "Write explicit criteria for escalation and add a few examples of both decisions",
+        "why": "Claude gets concrete signals instead of a vague instruction."
+      },
+      {
+        "id": "D",
+        "text": "Train a separate classifier on old tickets",
+        "why": "This is a large effort before the prompt has been improved."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A small set of varied examples shows the limit better than a long list of special cases.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "curate a set of diverse, canonical examples that effectively portray the expected behavior of the agent",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s1-30",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 1,
+    "pool": "test",
+    "stem": "The team wants to route incoming messages: simple questions to a small, fast model, and complex billing disputes to a stronger model with more tools. Which pattern is this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Evaluator-optimizer",
+        "why": "There, one call checks and improves the output of another."
+      },
+      {
+        "id": "B",
+        "text": "Prompt chaining",
+        "why": "There, each step works on the output of the previous step."
+      },
+      {
+        "id": "C",
+        "text": "Parallelization by voting",
+        "why": "There, the same task runs several times."
+      },
+      {
+        "id": "D",
+        "text": "Routing",
+        "why": "An input is classified and sent to a specialized process."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Routing works well when the categories are clearly different and can be recognized reliably.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Routing",
+        "quote": "Routing classifies an input and directs it to a specialized followup task.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

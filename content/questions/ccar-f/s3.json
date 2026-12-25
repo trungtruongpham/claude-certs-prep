@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "ccar-f-s3-01",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The coordinator receives the topic \"AI in the creative industries\". It creates subtasks for painting, photography and graphic design only. The final report has nothing about music, film or writing. Every subagent worked correctly. Where is the error?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the search subagent, which should have looked for more topics",
+        "why": "It had a clear and limited task."
+      },
+      {
+        "id": "B",
+        "text": "In the coordinator’s decomposition, which was too narrow",
+        "why": "The subagents did exactly what they were asked to do."
+      },
+      {
+        "id": "C",
+        "text": "In the synthesis subagent, which should have invented the missing parts",
+        "why": "It can only combine the results it receives."
+      },
+      {
+        "id": "D",
+        "text": "In the report format",
+        "why": "The format cannot create missing content."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If a report has gaps, check the list of subtasks first. The coordinator is responsible for covering the whole topic.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-02",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The synthesis subagent writes a report without the results of the web search. The coordinator had received these results shortly before. What is the most likely reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The subagent ignored its memory of the coordinator’s conversation",
+        "why": "It never had access to that conversation."
+      },
+      {
+        "id": "B",
+        "text": "The subagent has too few tools",
+        "why": "It does not need a tool for text that it receives directly."
+      },
+      {
+        "id": "C",
+        "text": "The coordinator did not include the results in the prompt of the subagent",
+        "why": "A new subagent does not see the coordinator’s conversation."
+      },
+      {
+        "id": "D",
+        "text": "The results must be stored in CLAUDE.md first",
+        "why": "This is not necessary for passing on results."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Pass on everything the subagent needs: results, sources, decisions and the expected format. Only a fork inherits the conversation.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "What subagents inherit",
+        "quote": "The parent's full conversation history",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-03",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "Three searches are independent of each other, but the coordinator starts them one after another. How can the team reduce the time?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let each subagent start the next one",
+        "why": "This is still a sequence."
+      },
+      {
+        "id": "B",
+        "text": "Give the subagents a smaller context",
+        "why": "The order of the calls would stay the same."
+      },
+      {
+        "id": "C",
+        "text": "Combine the three searches into one long query",
+        "why": "A long query usually returns fewer useful results."
+      },
+      {
+        "id": "D",
+        "text": "Let the coordinator start the three subagents in parallel, in one response",
+        "why": "The total time is then close to the time of the slowest search."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Run independent tasks in parallel. Tasks that need the result of another task must wait.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Benefits of using subagents",
+        "quote": "independent subtasks finish in the time of the slowest one rather than the sum of all of them",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-04",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "Two search subagents return almost the same articles, while another part of the topic is not covered. What should the coordinator’s instructions contain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "For each subagent: a goal, an output format, sources to use and clear limits of the task",
+        "why": "Each subagent then has its own area."
+      },
+      {
+        "id": "B",
+        "text": "A request to work faster",
+        "why": "The speed is not the problem."
+      },
+      {
+        "id": "C",
+        "text": "The same general instruction for all subagents",
+        "why": "This is what causes the duplicated work."
+      },
+      {
+        "id": "D",
+        "text": "A larger number of subagents",
+        "why": "Without clear limits, there would be even more overlap."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Good delegation divides the topic. For example, one subagent covers news and another covers scientific papers.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-05",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "A user asks: \"In which year was the company founded?\" The system starts eleven subagents. What is the best improvement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the eleven subagents use a cheaper model",
+        "why": "Most of the work would still be unnecessary."
+      },
+      {
+        "id": "B",
+        "text": "Limit every question to one subagent",
+        "why": "Complex topics would no longer be covered well."
+      },
+      {
+        "id": "C",
+        "text": "Give the coordinator rules for matching the effort to the question",
+        "why": "A simple fact needs one agent and a few tool calls."
+      },
+      {
+        "id": "D",
+        "text": "Block all questions with fewer than ten words",
+        "why": "The length does not show how difficult a question is."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Without rules, agents find it hard to judge the right effort. Put examples of simple and complex questions in the prompt.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Simple fact-finding requires just 1 agent with 3-10 tool calls",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-06",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "A team has to investigate an open research question. The next steps depend on what the first searches find. Which design fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A fixed chain of five prompts",
+        "why": "The steps cannot be determined in advance."
+      },
+      {
+        "id": "B",
+        "text": "Voting, with the same prompt run five times",
+        "why": "This compares answers to one question but does not explore new directions."
+      },
+      {
+        "id": "C",
+        "text": "One single call with a long prompt",
+        "why": "The task needs several rounds of searching."
+      },
+      {
+        "id": "D",
+        "text": "A coordinator that creates subtasks dynamically and adjusts them to the results",
+        "why": "The plan can change when new information appears."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A fixed chain is good for predictable tasks. Open questions need a plan that can change.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Orchestrator-workers",
+        "quote": "subtasks aren't pre-defined, but determined by the orchestrator based on the specific input",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-07",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The synthesis subagent has all 18 tools of the system. It sometimes starts its own web searches instead of combining the results. What is the best change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give it only the tools it needs for synthesis",
+        "why": "It can then no longer leave its role."
+      },
+      {
+        "id": "B",
+        "text": "Ask it politely not to search",
+        "why": "This reduces the problem but does not exclude it."
+      },
+      {
+        "id": "C",
+        "text": "Remove web search from the whole system",
+        "why": "The search subagent needs it."
+      },
+      {
+        "id": "D",
+        "text": "Give the search subagent the same 18 tools",
+        "why": "This spreads the problem."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Set the tools for each subagent by its role. If one simple check is often needed, a narrow tool for it can be useful.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Benefits of using subagents",
+        "quote": "subagents can be limited to specific tools, reducing the risk of unintended actions",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-08",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The tools analyze_content and analyze_document have almost the same description. The agents often mix them up. One is for web pages, the other for uploaded files. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give both tools the same name",
+        "why": "They could no longer be told apart at all."
+      },
+      {
+        "id": "B",
+        "text": "Rename the first tool to something like extract_web_results and describe the difference",
+        "why": "The name and description then show the purpose."
+      },
+      {
+        "id": "C",
+        "text": "Leave both tools as they are and raise the effort level",
+        "why": "The unclear descriptions would remain."
+      },
+      {
+        "id": "D",
+        "text": "Choose one of the tools at random in the code",
+        "why": "This would be wrong in many cases."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Each tool needs its own purpose, which should be clear from the name and the description.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "each tool needs a distinct purpose and a clear description",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-09",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Implement error propagation strategies across multi-agent systems",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The web search subagent gets a timeout. Which report is most useful to the coordinator?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An empty list of results",
+        "why": "The coordinator would think that there are no sources."
+      },
+      {
+        "id": "B",
+        "text": "No report, and the whole research process stops",
+        "why": "One failure would destroy all other results."
+      },
+      {
+        "id": "C",
+        "text": "The type of error, the query, the results found so far and possible alternatives",
+        "why": "The coordinator can decide how to continue."
+      },
+      {
+        "id": "D",
+        "text": "\"Search unavailable\"",
+        "why": "The coordinator learns neither the cause nor the options."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With this information, the coordinator can repeat the search, change the query or continue with a note about the gap.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "letting the agent know when a tool is failing and letting it adapt works surprisingly well",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-10",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Implement error propagation strategies across multi-agent systems",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "A document source fails for a short time, and the error disappears after a second attempt. Where should this problem be handled?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the subagent, which tries again a limited number of times and reports only lasting errors",
+        "why": "The coordinator is not disturbed by problems that solve themselves."
+      },
+      {
+        "id": "B",
+        "text": "In the final report, as a footnote for each attempt",
+        "why": "Readers do not need this detail."
+      },
+      {
+        "id": "C",
+        "text": "By the user, who must confirm each new attempt",
+        "why": "This interrupts the user for a small technical problem."
+      },
+      {
+        "id": "D",
+        "text": "Nowhere, because all errors end the process",
+        "why": "This makes the system unreliable."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Handle temporary problems close to where they occur. Pass on lasting problems, together with what was tried.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "deterministic safeguards like retry logic and regular checkpoints",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-11",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The final report contains many correct statements, but nobody can say which source supports which one. The search results still contained the links. What is the best solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reduce the number of sources to one",
+        "why": "The report would become less reliable."
+      },
+      {
+        "id": "B",
+        "text": "Require the subagents to return each statement with its source and quote, and keep this link in every step",
+        "why": "The connection is not lost when results are combined."
+      },
+      {
+        "id": "C",
+        "text": "Ask the report agent to look for suitable sources afterwards",
+        "why": "It could choose sources that were not used."
+      },
+      {
+        "id": "D",
+        "text": "Add a list of all links to the end of the report",
+        "why": "It would still be unclear which link supports which statement."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Sources are usually lost when results are summarized. A fixed structure of statement and source prevents this.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+        "title": "Search results",
+        "section": "How it works",
+        "quote": "Claude cites the search results automatically when citations are enabled.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-12",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "Two reliable studies give different values for the same market: 12 percent and 19 percent. How should the system treat this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the higher value",
+        "why": "There is no reason for this choice."
+      },
+      {
+        "id": "B",
+        "text": "Leave out the topic",
+        "why": "The reader would not learn about an important uncertainty."
+      },
+      {
+        "id": "C",
+        "text": "Use the average, 15.5 percent",
+        "why": "No source supports this value."
+      },
+      {
+        "id": "D",
+        "text": "Give both values with their sources and dates, and mark the difference",
+        "why": "The reader can judge the difference, for example different years."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask for the publication date and the method as well. An apparent contradiction is often just a difference in time.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Effective evaluation of agents",
+        "quote": "factual accuracy (do claims match sources?)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-13",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Manage session state, resumption, and forking",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "A research run takes two hours and stops after 90 minutes because of a server error. The team wants to avoid a complete restart. What should the design include?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Regular saving of the state, so that the coordinator can continue from there",
+        "why": "Finished work is preserved."
+      },
+      {
+        "id": "B",
+        "text": "A longer prompt with a request not to stop",
+        "why": "A prompt cannot prevent a server error."
+      },
+      {
+        "id": "C",
+        "text": "A limit of ten minutes for each research run",
+        "why": "Complex topics could no longer be finished."
+      },
+      {
+        "id": "D",
+        "text": "Two identical runs at the same time",
+        "why": "This doubles the cost, and both can fail."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Save the plan, the completed subtasks and their results in a known place. The coordinator loads them when it continues.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "we built systems that can resume from where the agent was when the errors occurred",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-14",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "The coordinator’s context is almost full because each subagent returns its full search history. What should the subagents return instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The search history in several messages",
+        "why": "The total amount would not change."
+      },
+      {
+        "id": "B",
+        "text": "The search history in another language",
+        "why": "It would still be about the same length."
+      },
+      {
+        "id": "C",
+        "text": "Only the word \"done\"",
+        "why": "The coordinator would have no results."
+      },
+      {
+        "id": "D",
+        "text": "A short, structured summary with key facts and sources",
+        "why": "The details stay in the context of the subagent."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A separate context is one of the main advantages of subagents. It is lost if they return everything.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Sub-agent architectures",
+        "quote": "returns only a condensed, distilled summary of its work",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-15",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 3,
+    "pool": "practice",
+    "stem": "For which task is the additional cost of a multi-agent research system most likely to be worthwhile?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A task in which every step depends on the previous one",
+        "why": "Work that cannot be done in parallel gains little."
+      },
+      {
+        "id": "B",
+        "text": "A valuable question with many independent directions and more information than fits into one context",
+        "why": "The parallel search and the separate contexts have a real benefit here."
+      },
+      {
+        "id": "C",
+        "text": "Correcting the spelling of a short text",
+        "why": "One simple call is enough."
+      },
+      {
+        "id": "D",
+        "text": "A conversation with a customer about one order",
+        "why": "This needs one consistent context."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Multi-agent systems use many more tokens. The value of the result must justify the cost.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-16",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "A developer suggests that the search subagent should send its results directly to the report subagent, without the coordinator. What is the main disadvantage of this in a hub-and-spoke design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The search becomes slower",
+        "why": "A direct path could even be faster."
+      },
+      {
+        "id": "B",
+        "text": "Subagents are not able to produce text",
+        "why": "They return text as their result."
+      },
+      {
+        "id": "C",
+        "text": "The coordinator loses its overview of results, errors and gaps",
+        "why": "It can no longer check the coverage or start another search."
+      },
+      {
+        "id": "D",
+        "text": "The report subagent would need a larger model",
+        "why": "This has nothing to do with the path of the data."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "For large results, subagents can write to files and pass on a reference. The coordinator still keeps control.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Architecture overview for Research",
+        "quote": "The LeadResearcher synthesizes these results and decides whether more research is needed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-17",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "After the synthesis, the coordinator notices that one important question has no reliable source. What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Publish the report without mentioning the gap",
+        "why": "The reader would not know that something is missing."
+      },
+      {
+        "id": "B",
+        "text": "Ask the synthesis subagent to guess the answer",
+        "why": "A guess does not replace a source."
+      },
+      {
+        "id": "C",
+        "text": "Start a targeted search for the gap and then repeat the synthesis",
+        "why": "The effort is limited to what is missing."
+      },
+      {
+        "id": "D",
+        "text": "Start the complete research again",
+        "why": "Most of the results are already usable."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Repeat this cycle until the topic is covered or a limit is reached. Name any gaps that remain in the report.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Architecture overview for Research",
+        "quote": "it can create additional subagents or refine its strategy",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-18",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "A team defines a coordinator in the Agent SDK with allowedTools set to [\"Read\", \"WebSearch\"]. In the logs, calls to start subagents wait for approval. Which tool must be added so that these calls are approved in advance?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Agent",
+        "why": "Claude starts subagents with this tool."
+      },
+      {
+        "id": "B",
+        "text": "Grep",
+        "why": "This tool searches file contents."
+      },
+      {
+        "id": "C",
+        "text": "Skill",
+        "why": "This tool runs skills."
+      },
+      {
+        "id": "D",
+        "text": "TaskCreate",
+        "why": "This tool creates entries in a task list."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "In older versions, the tool was called \"Task\". If your code looks for calls in the messages, check for both names.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Programmatic definition (recommended)",
+        "quote": "Claude invokes subagents through the `Agent` tool.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-19",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "Claude rarely uses the document analysis subagent, even for suitable tasks. Which field of its AgentDefinition should the team check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "model",
+        "why": "This sets the model of the subagent."
+      },
+      {
+        "id": "B",
+        "text": "effort",
+        "why": "This sets the depth of reasoning of the subagent."
+      },
+      {
+        "id": "C",
+        "text": "maxTurns",
+        "why": "This limits the number of steps after the start."
+      },
+      {
+        "id": "D",
+        "text": "description",
+        "why": "Claude uses it to decide when to delegate a task."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The description should state which tasks the subagent is for. The prompt describes how it should work.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Automatic invocation",
+        "quote": "Claude automatically decides when to invoke subagents based on the task and each subagent's `description`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-20",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "A team worries that the system could start too many nested subagents and become very expensive. Which measures set fixed limits in the Agent SDK? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set a maximum budget for the query",
+        "why": "When the limit is reached, no more subagents are started."
+      },
+      {
+        "id": "B",
+        "text": "Limit the depth to which subagents can start other subagents",
+        "why": "This prevents a deep tree of agents."
+      },
+      {
+        "id": "C",
+        "text": "Return the results as JSON",
+        "why": "The format does not control the number of subagents."
+      },
+      {
+        "id": "D",
+        "text": "Write \"please be economical\" in the prompt",
+        "why": "An instruction is not a fixed limit."
+      },
+      {
+        "id": "E",
+        "text": "Give the subagents longer descriptions",
+        "why": "This helps with selection but does not limit the cost."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "Instructions guide the behavior, while limits are enforced. Use both in production.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Cap subagent depth, concurrency, and spend",
+        "quote": "how deeply subagents nest, how many run at once, and how much the whole query spends",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-21",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "Every report has to go through the same steps: outline, check of the outline, text, and translation. Which pattern is suitable for this part?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Voting",
+        "why": "This compares several answers to the same task."
+      },
+      {
+        "id": "B",
+        "text": "Prompt chaining with a check between the steps",
+        "why": "The task consists of fixed steps that build on one another."
+      },
+      {
+        "id": "C",
+        "text": "Orchestrator-workers with dynamic subtasks",
+        "why": "The steps are known, so dynamic planning is unnecessary."
+      },
+      {
+        "id": "D",
+        "text": "An agent without a fixed process",
+        "why": "This would be less predictable without any benefit."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A check after the outline prevents a mistake from being carried into the text and the translation.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-22",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "The coordinator should check whether a report meets clear quality criteria and send it back for improvement if necessary. Which pattern is this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Routing",
+        "why": "This sends an input to a specialized process."
+      },
+      {
+        "id": "B",
+        "text": "Retrieval",
+        "why": "This looks up information."
+      },
+      {
+        "id": "C",
+        "text": "Sectioning",
+        "why": "This divides a task into independent parts."
+      },
+      {
+        "id": "D",
+        "text": "Evaluator-optimizer",
+        "why": "One call creates the text, and another evaluates it in a loop."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The pattern is useful if the criteria are clear and feedback really improves the result. Limit the number of rounds.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Evaluator-optimizer",
+        "quote": "one LLM call generates a response while another provides evaluation and feedback in a loop",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-23",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "The team wants to record when each subagent finishes, without changing the prompts. Which Agent SDK feature is made for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A SubagentStop hook",
+        "why": "It runs when a subagent has finished."
+      },
+      {
+        "id": "B",
+        "text": "A PreToolUse hook on WebSearch",
+        "why": "This runs before each web search."
+      },
+      {
+        "id": "C",
+        "text": "A UserPromptSubmit hook",
+        "why": "This runs when a prompt is submitted."
+      },
+      {
+        "id": "D",
+        "text": "A larger maximum number of turns",
+        "why": "This is a limit and does not record anything."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use the async output if the hook only writes a log. The agent then does not have to wait.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Track subagent activity",
+        "quote": "Use `SubagentStop` hooks to monitor when subagents finish their work.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-24",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "A search tool finds no articles for a very specific query. The server works normally. What should the tool return to the agent?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An error with the text \"Search failed\"",
+        "why": "The agent might repeat the same query."
+      },
+      {
+        "id": "B",
+        "text": "A successful result that states that there were 0 hits for this query",
+        "why": "The agent knows that the search worked and can use broader terms."
+      },
+      {
+        "id": "C",
+        "text": "No answer at all",
+        "why": "The agent would wait or assume a failure."
+      },
+      {
+        "id": "D",
+        "text": "Articles on an unrelated topic",
+        "why": "The report could contain irrelevant sources."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "No results and no access are different situations and need different reactions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "Set to `true` if the tool failed or the call was invalid.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-25",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "Search subagents often write long, very specific queries and find almost nothing. What advice for the prompt comes from Anthropic’s experience?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat each query five times",
+        "why": "The same query gives similar results."
+      },
+      {
+        "id": "B",
+        "text": "Search only one website",
+        "why": "This limits the sources without improving the queries."
+      },
+      {
+        "id": "C",
+        "text": "Begin with short, broad queries and then narrow the search step by step",
+        "why": "The agent first sees what is available."
+      },
+      {
+        "id": "D",
+        "text": "Write the longest possible queries",
+        "why": "This is the cause of the problem."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Experienced researchers work in the same way: they get an overview first and look at the details later.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "prompting agents to start with short, broad queries, evaluate what’s available, then progressively narrow focus",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-26",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "Subagents have a general search tool and a special tool for the company’s own archive. They nearly always use the general tool, even for internal questions. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Explain in the descriptions and in the prompt which tool is right for which question",
+        "why": "The agents get a clear rule for choosing."
+      },
+      {
+        "id": "B",
+        "text": "Give the archive tool a random name",
+        "why": "This makes the choice harder."
+      },
+      {
+        "id": "C",
+        "text": "Remove the general tool",
+        "why": "It is needed for external topics."
+      },
+      {
+        "id": "D",
+        "text": "Call both tools for every question",
+        "why": "This doubles the effort and produces irrelevant results."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A useful rule is to prefer specialized tools and to use web search for broad external topics.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "prefer specialized tools over generic ones",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-27",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Implement error propagation strategies across multi-agent systems",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "One of five sources is not available, even after several attempts. The other four results are good. What should the final report do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It should be created without a comment",
+        "why": "Readers would think that the topic is fully covered."
+      },
+      {
+        "id": "B",
+        "text": "It should be created and state which part is not covered, and why",
+        "why": "Readers can judge how complete the report is."
+      },
+      {
+        "id": "C",
+        "text": "It should replace the missing source with an estimate",
+        "why": "An estimate without a source is misleading."
+      },
+      {
+        "id": "D",
+        "text": "It should not be created",
+        "why": "The good results would be lost."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A partial result with a clear note is more useful than no result or a hidden gap.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Effective evaluation of agents",
+        "quote": "completeness (are all requested aspects covered?)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-28",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "The team analyzes PDF contracts through the Messages API. Every statement must refer to a page, and the reference must be valid. Which approach is most reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude in the prompt to add page numbers",
+        "why": "The numbers could be wrong."
+      },
+      {
+        "id": "B",
+        "text": "Search for the statements in the PDF afterwards",
+        "why": "Wording that has been changed is hard to find."
+      },
+      {
+        "id": "C",
+        "text": "Add all page numbers at the end of the answer",
+        "why": "The connection to each statement would be missing."
+      },
+      {
+        "id": "D",
+        "text": "Activate the citations feature for the documents",
+        "why": "The API creates references to the actual text of the documents."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Citations and structured outputs cannot be used in the same request. If you need both, use two steps.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "How citations work",
+        "quote": "Citations reference specific locations in source documents.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-29",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "A source from 2022 gives 40 percent, and a source from 2026 gives 65 percent. The synthesis subagent reports a contradiction. What information was probably missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The language of the sources",
+        "why": "It does not explain different values."
+      },
+      {
+        "id": "B",
+        "text": "The length of the articles",
+        "why": "It has no influence on the values."
+      },
+      {
+        "id": "C",
+        "text": "The publication or survey dates in the results of the subagents",
+        "why": "With the dates, the difference can be recognized as a development over time."
+      },
+      {
+        "id": "D",
+        "text": "The name of the search tool",
+        "why": "It does not explain the difference."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Make the date a required field in the results of the subagents, together with the source and the quote.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "Citable versus non-citable content",
+        "quote": "the `context` field is useful for storing document metadata as text or stringified JSON",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s3-30",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 3,
+    "pool": "test",
+    "stem": "The synthesis subagent receives 80 pages of results as one long text. It uses mainly the beginning and the end. Which preparation helps? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put a summary of the key findings at the beginning",
+        "why": "The most important points are in a place that is used reliably."
+      },
+      {
+        "id": "B",
+        "text": "Remove all source references to save space",
+        "why": "The report could no longer be checked."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the complete text twice",
+        "why": "This doubles the amount of text."
+      },
+      {
+        "id": "D",
+        "text": "Divide the detailed results with clear headings",
+        "why": "The sections are easier to find and to distinguish."
+      },
+      {
+        "id": "E",
+        "text": "Mix the results in a random order",
+        "why": "This makes it harder to find related information."
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": "Shorter input is even better. Let the subagents return only relevant results.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "We recommend organizing prompts into distinct sections",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

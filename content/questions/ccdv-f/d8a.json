@@ -1,0 +1,905 @@
+[
+  {
+    "id": "ccdv-f-d8a-01",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "Claude often calls get_record when it should call find_customer. The description of get_record is \"Gets data\". What should the developer improve first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The length of the tool’s output",
+        "why": "The wrong tool is chosen before any output exists."
+      },
+      {
+        "id": "B",
+        "text": "The order of the tools in the request",
+        "why": "The order does not explain the purpose of each tool."
+      },
+      {
+        "id": "C",
+        "text": "The effort level of the request",
+        "why": "More reasoning cannot supply information that the description lacks."
+      },
+      {
+        "id": "D",
+        "text": "The description, so that it explains what the tool does, when to use it and what it returns",
+        "why": "Detailed descriptions have the greatest influence on how well Claude uses tools."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Write a description as if for a new colleague. Also say when the tool should not be used, and explain each parameter.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "This is by far the most important factor in tool performance.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-02",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "A booking tool sometimes hits a rate limit in an external system. It returns the text \"failed\", and Claude tells users that the booking is impossible. What should the tool return?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An empty result, so that Claude does not mention the error",
+        "why": "Claude would not know that the call failed."
+      },
+      {
+        "id": "B",
+        "text": "A success message, with the error in a log file",
+        "why": "Claude would confirm a booking that does not exist."
+      },
+      {
+        "id": "C",
+        "text": "A result marked as an error, with the cause and the next step, such as \"Rate limit reached. Try again in 60 seconds\"",
+        "why": "Claude can then choose a sensible recovery."
+      },
+      {
+        "id": "D",
+        "text": "The complete stack trace of the external system",
+        "why": "This uses many tokens, can expose internal details and does not say what to do."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An error message is an instruction for the next step. Set is_error to true, and limit the number of retries in your loop.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is\\_error",
+        "quote": "include what went wrong and what Claude should try next",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-03",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "An agent uses a list_contacts tool that returns all 9,000 contacts. It then reads the list to find one person. What is the better tool design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A search_contacts tool that returns only matching contacts",
+        "why": "The filtering happens in code, so the context contains only relevant data."
+      },
+      {
+        "id": "B",
+        "text": "The same tool, with a larger context window",
+        "why": "This makes room for unnecessary data and increases the cost."
+      },
+      {
+        "id": "C",
+        "text": "Nine tools that each return 1,000 contacts",
+        "why": "This adds calls and still returns mostly irrelevant data."
+      },
+      {
+        "id": "D",
+        "text": "The same tool, with the contacts in alphabetical order",
+        "why": "Claude would still have to read the complete list."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A tool for an agent should match the task, not simply expose an existing API. The context window is limited, while filtering in code is cheap.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Choosing the right tools for agents",
+        "quote": "you might choose to implement a search_contacts or message_contact tool instead of a list_contacts tool",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-04",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "practice",
+    "stem": "A developer has an MCP server that runs as a local process over stdio. The developer adds it to the mcp_servers parameter of the Messages API, but this does not work. What is the reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "MCP works only in Claude Code",
+        "why": "The Messages API can connect to remote MCP servers."
+      },
+      {
+        "id": "B",
+        "text": "The connector reaches only remote servers over HTTP",
+        "why": "A local stdio server has to be connected through an MCP client in the application or be exposed over HTTP."
+      },
+      {
+        "id": "C",
+        "text": "The server’s name must contain the word \"local\"",
+        "why": "The name does not change the transport."
+      },
+      {
+        "id": "D",
+        "text": "The server must have at least ten tools",
+        "why": "There is no minimum number of tools."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Anthropic’s servers cannot start or reach a process on your computer. Choose stdio for local use and HTTP for a shared remote service.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Limitations",
+        "quote": "Local STDIO servers cannot be connected directly.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-05",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "practice",
+    "stem": "A reporting assistant connects to an MCP server with 30 tools, including tools that delete data. It needs only two tools for reading, and new tools may be added to the server later. Which configuration is safest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enable all tools and tell Claude not to delete data",
+        "why": "An instruction does not remove the capability."
+      },
+      {
+        "id": "B",
+        "text": "Enable all tools and disable the delete tools",
+        "why": "New harmful tools would be enabled automatically."
+      },
+      {
+        "id": "C",
+        "text": "Connect the server twice to separate reading and writing",
+        "why": "Each connection would still offer all tools unless it is configured."
+      },
+      {
+        "id": "D",
+        "text": "Disable all tools by default and enable the two reading tools",
+        "why": "New tools on the server stay disabled until someone allows them."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "An allowlist is safer than a denylist when you do not control the server. It also reduces the number of tool definitions in the context.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Allowlist: enable only specific tools",
+        "quote": "Set `enabled: false` as the default, then explicitly enable specific tools",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-06",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "practice",
+    "stem": "An application asks Claude whether a message needs human help. It then uses a regular expression to find \"yes\" or \"escalate\" in the answer. The expression fails when the wording changes. What should the team use instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second regular expression that checks the first one",
+        "why": "Both depend on the same free text."
+      },
+      {
+        "id": "B",
+        "text": "A tool or an output schema with a field for the decision",
+        "why": "The decision arrives as a defined value, so the application does not have to interpret text."
+      },
+      {
+        "id": "C",
+        "text": "A higher max_tokens value",
+        "why": "The length of the answer is not the problem."
+      },
+      {
+        "id": "D",
+        "text": "A longer regular expression with more words",
+        "why": "Natural language will still produce wording that nobody expected."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Parsing prose for a decision is a sign that the structure belongs in a schema.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "When to use tools (and when not to)",
+        "quote": "if you’re writing a regex to extract a decision from model output, that decision should have been a tool call",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-07",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "practice",
+    "stem": "A developer plans to write a custom tool for editing text files. Anthropic already publishes a schema for this purpose. What is the main reason to use the published schema?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude has been trained on it, so it calls the tool more reliably",
+        "why": "The known schema also helps Claude to recover from errors."
+      },
+      {
+        "id": "B",
+        "text": "Anthropic’s servers run the edits, so no code is needed",
+        "why": "This tool is executed by the client, so the application still makes the changes."
+      },
+      {
+        "id": "C",
+        "text": "Calls to the tool are free of charge",
+        "why": "The tool definition and its results use tokens as usual."
+      },
+      {
+        "id": "D",
+        "text": "It works without the developer’s permission checks",
+        "why": "The application remains responsible for deciding what may be edited."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For common operations, prefer a schema that the model already knows. Write custom tools for your own business logic.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "Anthropic-schema tools (client-executed)",
+        "quote": "The reason to use an Anthropic-schema tool instead of defining your own equivalent is that these schemas are trained-in.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-08",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-1",
+    "stem": "Claude calls three tools in one response. One of them fails, and the application sends back only the two successful results. The API returns an error about tool_use ids without results. What should the application send?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The two results again after a short wait",
+        "why": "The third result is still missing."
+      },
+      {
+        "id": "B",
+        "text": "Only the failed result, because the others worked",
+        "why": "The two successful calls also need results."
+      },
+      {
+        "id": "C",
+        "text": "Three results in the next user message, with the failed one marked as an error",
+        "why": "Every tool call needs a result, even if the tool failed."
+      },
+      {
+        "id": "D",
+        "text": "Three separate user messages, each with one result",
+        "why": "The results for one assistant message belong together in the next message."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Match each result to its call by ID. A failed tool is normal information for Claude and should not be left out.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "one `tool_result` block for each `tool_use` block in that content, even if the tool failed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-09",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-1",
+    "stem": "A development agent has separate tools for creating, reviewing, updating, merging and closing pull requests. It often picks the wrong one. All five work on the same object. Which redesign does Anthropic’s guidance suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same five tools with shorter descriptions",
+        "why": "Less information increases confusion."
+      },
+      {
+        "id": "B",
+        "text": "Ten smaller tools with more specific names",
+        "why": "More similar tools make the choice harder."
+      },
+      {
+        "id": "C",
+        "text": "One pull request tool with an action parameter",
+        "why": "Fewer, more capable tools make the choice clearer."
+      },
+      {
+        "id": "D",
+        "text": "One tool that accepts any command for any system",
+        "why": "Such a tool is too general and difficult to use safely."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Group closely related operations. If one action is much riskier than the others, a separate tool can still be useful for an approval step.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "group them into a single tool with an `action` parameter",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-10",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-1",
+    "stem": "An agent has tools from three services, and all three services have a tool called search. How should the tools be named?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With random identifiers",
+        "why": "Random names give Claude no useful signal."
+      },
+      {
+        "id": "B",
+        "text": "With numbers, such as search1, search2 and search3",
+        "why": "Numbers say nothing about the purpose of a tool."
+      },
+      {
+        "id": "C",
+        "text": "All three should keep the name search",
+        "why": "Names must be distinct so that Claude and the application can tell them apart."
+      },
+      {
+        "id": "D",
+        "text": "With a prefix for each service, such as github_search and slack_search",
+        "why": "The names show which system each tool uses."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Clear prefixes become more important as the number of tools grows, especially with tool search.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "When your tools span multiple services or resources, prefix names with the service",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-11",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-1",
+    "stem": "An application needs the prompts and resources of an MCP server, not only its tools. The developer wants to use the Messages API. Which approach fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add the server to the mcp_servers parameter",
+        "why": "The connector supports only tool calls."
+      },
+      {
+        "id": "B",
+        "text": "Manage the MCP client in the application and use the SDK’s MCP helpers",
+        "why": "The helpers convert prompts and resources to the API’s format."
+      },
+      {
+        "id": "C",
+        "text": "Copy all resources into the tool descriptions",
+        "why": "This fills the context, and the copies become outdated."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to request the resources by URL",
+        "why": "Claude cannot use the MCP protocol by writing a URL in its answer."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The connector is the simplest choice for remote tools. Use your own client when you need local servers, prompts, resources or more control.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Client-side MCP helpers",
+        "quote": "Use the client-side helpers when you need local servers, prompts, resources, or more control over the connection with the base SDK.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-12",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-1",
+    "stem": "A partner changes the tools of its MCP server without notice. Long conversations in an application then fail or behave differently halfway through. How can the application keep the tools stable for each conversation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pin the server’s tool list",
+        "why": "The API then uses the recorded list, so later changes do not affect the conversation."
+      },
+      {
+        "id": "B",
+        "text": "Remove tool names from the conversation history",
+        "why": "This changes earlier turns and can cause further errors."
+      },
+      {
+        "id": "C",
+        "text": "Increase the timeout",
+        "why": "The problem is a changed tool list, not a slow response."
+      },
+      {
+        "id": "D",
+        "text": "Reconnect to the server before every message",
+        "why": "This would pick up the changes immediately."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A remote server is a dependency that can change at any time. Review the new tool list before you use it in new conversations.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Pin an MCP server’s tool list (beta)",
+        "quote": "a change to a server’s tools doesn’t change what Claude receives partway through a conversation",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-13",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-1",
+    "stem": "An MCP server gives Claude Code access to a company database. The connection works, but Claude does not know which tables hold current data or how the team writes queries. What should the team add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill with the schema notes and the query patterns",
+        "why": "The server provides access, and the skill provides knowledge about how to use it."
+      },
+      {
+        "id": "B",
+        "text": "A hook that runs after every query",
+        "why": "A hook automates an action but does not teach Claude the schema."
+      },
+      {
+        "id": "C",
+        "text": "More database permissions",
+        "why": "Claude already has access. It lacks guidance."
+      },
+      {
+        "id": "D",
+        "text": "A second MCP server for the same database",
+        "why": "This duplicates access and adds no knowledge."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "MCP answers the question \"What can Claude reach?\". A skill answers the question \"How should Claude do this here?\".",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Compare similar features",
+        "quote": "A skill might include your team's database schema and query patterns",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-14",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-1",
+    "stem": "An assistant has 80 tools from several systems. Each conversation needs only three or four, but all the definitions fill the context at the start. Which mechanism targets this problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prompt caching alone",
+        "why": "Caching lowers the price of the definitions, but they still occupy the context."
+      },
+      {
+        "id": "B",
+        "text": "Tool search",
+        "why": "It loads tool definitions only when they are needed."
+      },
+      {
+        "id": "C",
+        "text": "Longer descriptions for all 80 tools",
+        "why": "This uses even more context at the start."
+      },
+      {
+        "id": "D",
+        "text": "Clearing old tool results",
+        "why": "This removes outputs, not definitions."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "First find out whether definitions or results use the space. Each cause has its own solution.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+        "title": "Manage tool context",
+        "section": "The four approaches",
+        "quote": "Many tools (10+), most of which aren’t needed every turn",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-15",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-2",
+    "stem": "A workflow forces Claude to call classify_ticket by setting tool_choice to this tool. After the team moves to Claude Opus 5.6, the request returns a 400 error. The workflow needs a fixed JSON result. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the request again until it succeeds",
+        "why": "The request is invalid for this model."
+      },
+      {
+        "id": "B",
+        "text": "Turn off thinking and keep the forced call",
+        "why": "The error occurs whatever the thinking settings are."
+      },
+      {
+        "id": "C",
+        "text": "Change tool_choice to any",
+        "why": "This type also forces a tool call and returns the same error."
+      },
+      {
+        "id": "D",
+        "text": "Leave tool_choice on auto and use structured outputs for the result",
+        "why": "This model does not accept forced tool use, and a schema gives the fixed shape."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check parameter support during each migration. A forced tool call was often used only to get JSON, and structured outputs now cover that need.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Forcing tool use",
+        "quote": "which return a 400 error for both types regardless of thinking settings",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-16",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-2",
+    "stem": "A project tool returns 40 fields for each task, including internal database numbers and display colors. Claude needs only the title, status, owner and a stable ID. What should the developer change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to ignore the other 36 fields",
+        "why": "The fields would still use tokens on every call."
+      },
+      {
+        "id": "B",
+        "text": "Return all fields, but in a different order",
+        "why": "The irrelevant data would still fill the context."
+      },
+      {
+        "id": "C",
+        "text": "Return only the fields that Claude needs for its next step",
+        "why": "A small, relevant result saves context and is easier to use correctly."
+      },
+      {
+        "id": "D",
+        "text": "Return the result as an image",
+        "why": "This makes the data harder to use and does not select the relevant fields."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Design a tool’s output as carefully as its input. Stable and meaningful identifiers help Claude to make correct follow-up calls.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "include only the fields Claude needs to reason about its next step",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-17",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-2",
+    "stem": "After a tool call, an application sends a user message with the text \"Here is the result:\" followed by the tool result. The API returns a 400 error. How should the message be ordered?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The text inside the tool call’s ID",
+        "why": "The ID must match the original call exactly."
+      },
+      {
+        "id": "B",
+        "text": "The tool result first, and any text after it",
+        "why": "Tool results must be at the start of the content."
+      },
+      {
+        "id": "C",
+        "text": "The text in a separate user message before the tool result",
+        "why": "No message may come between the tool call and its result."
+      },
+      {
+        "id": "D",
+        "text": "The tool result in the system prompt",
+        "why": "Tool results belong in a user message."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The API checks the structure of the conversation strictly. The SDK’s tool runner can build these messages for you.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "the `tool_result` blocks must come FIRST in the content array",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-18",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-2",
+    "stem": "An application uses the MCP connector with a server that requires OAuth. It works for an hour, and then every call to the server fails with an authentication error. What is the application responsible for?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Getting the access token before the request and refreshing it when needed",
+        "why": "The connector uses the token that it receives and does not run the OAuth flow."
+      },
+      {
+        "id": "B",
+        "text": "Replacing the token with the Anthropic API key",
+        "why": "The API key does not give access to another company’s server."
+      },
+      {
+        "id": "C",
+        "text": "Sending the user’s password to Claude",
+        "why": "Credentials must never be part of the conversation."
+      },
+      {
+        "id": "D",
+        "text": "Restarting the MCP server every hour",
+        "why": "The server is running. The token has expired."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Plan the whole life of a token: getting it, storing it safely, refreshing it and revoking it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Authentication",
+        "quote": "Complete the OAuth flow to get the token before you call the API. Refresh the token as needed.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-19",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-2",
+    "stem": "A Jira MCP server is connected. A tester asks \"What is a Jira epic?\" and Claude answers without calling the server. The tester reports a defect. What is the correct assessment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude should call the server for every question that contains the word \"Jira\"",
+        "why": "This would add delay and cost without better answers."
+      },
+      {
+        "id": "B",
+        "text": "The server needs an epic definition tool",
+        "why": "Claude already knows the general concept."
+      },
+      {
+        "id": "C",
+        "text": "The connection to the server is broken",
+        "why": "The behavior does not show a connection problem."
+      },
+      {
+        "id": "D",
+        "text": "This is expected, because the question is about general knowledge",
+        "why": "A question about the user’s own data, such as \"Which epics are open?\", would lead to a tool call."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Write tests with questions that need live data and questions that do not. The system prompt can adjust how readily Claude uses the tools.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "When Claude uses MCP tools",
+        "quote": "Claude does **not** call an MCP tool for general knowledge questions about a connected service.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-20",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-2",
+    "stem": "A developer enables Anthropic’s web search tool and writes code to run each search and return a tool_result. The code never receives a normal tool call for the search. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The developer has to provide a search engine first",
+        "why": "The search runs on Anthropic’s side."
+      },
+      {
+        "id": "B",
+        "text": "The tool must be renamed before it can be used",
+        "why": "The tool is already in use. The application’s expectation is wrong."
+      },
+      {
+        "id": "C",
+        "text": "Anthropic’s servers run this tool, so the application only reads the results",
+        "why": "For server-executed tools, the application does not create tool results."
+      },
+      {
+        "id": "D",
+        "text": "Web search works only when max_tokens is above 10,000",
+        "why": "There is no such requirement."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Know where each tool runs: in your application or on Anthropic’s servers. This decides who runs the code and who handles errors.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "Server-executed tools",
+        "quote": "You never construct a `tool_result` block for these tools.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8a-21",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-2",
+    "stem": "A team wraps every request in a tool, including one called translate_text that sends the text to a small internal function and returns it unchanged for Claude to translate. The feature is slow. What is the best advice?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the tool to an MCP server",
+        "why": "The unnecessary call would remain and pass through another system."
+      },
+      {
+        "id": "B",
+        "text": "Add a second tool that checks the first one",
+        "why": "This adds another round trip."
+      },
+      {
+        "id": "C",
+        "text": "Remove the tool, because Claude can translate the text directly",
+        "why": "The task needs no external data or action, so the extra round trip only adds delay."
+      },
+      {
+        "id": "D",
+        "text": "Cache the tool definition",
+        "why": "This lowers the input cost but does not remove the round trip."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use a tool for actions, for fresh or private data, and for existing systems. Do not use one for work that the model can do from the text alone.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "When to use tools (and when not to)",
+        "quote": "Summarization, translation, and general-knowledge questions don’t need a tool round trip.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

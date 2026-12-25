@@ -1,0 +1,911 @@
+[
+  {
+    "id": "ccdv-f-d2a-01",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "After each tool result, an application adds a text block that says \"Continue\" to the same user message. Claude now often returns an empty response with the stop reason end_turn. What should the developer change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise max_tokens so that the response has more room",
+        "why": "The response ended naturally. It did not reach a token limit."
+      },
+      {
+        "id": "B",
+        "text": "Add a stop sequence that Claude must write before finishing",
+        "why": "A stop sequence ends generation. It does not encourage Claude to continue."
+      },
+      {
+        "id": "C",
+        "text": "Resend the empty response so that Claude can try again",
+        "why": "Claude has already decided that its turn is complete, so sending the same content back does not help."
+      },
+      {
+        "id": "D",
+        "text": "Send the tool results without a text block after them",
+        "why": "Text after every tool result creates a pattern in which Claude ends its turn to wait for the user."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Fix the message structure before adding workarounds. A continuation prompt in a new user message is a last resort.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "end_turn",
+        "quote": "Never add text blocks immediately after tool results",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-02",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "A response ends with the stop reason max_tokens. Its last block is a tool_use block with incomplete JSON. What should the application do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the request again with a higher max_tokens value",
+        "why": "The tool call was cut off, so the application needs a complete one before it can run the tool."
+      },
+      {
+        "id": "B",
+        "text": "Treat the turn as finished, because Claude chose to stop",
+        "why": "Claude did not choose to stop. The limit in the request ended the response."
+      },
+      {
+        "id": "C",
+        "text": "Return an error result for the tool and continue the conversation",
+        "why": "The tool was never called with valid input. The cause is the output limit, not the tool."
+      },
+      {
+        "id": "D",
+        "text": "Repair the JSON by closing the open brackets and run the tool",
+        "why": "The missing part may contain required values, so a guessed repair could trigger the wrong action."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check the stop reason before running a tool. A truncated tool call is not safe to execute.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "max_tokens",
+        "quote": "you’ll need to retry the request with a higher `max_tokens` value to get the full tool use",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-03",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "practice",
+    "stem": "Every Messages API request has returned HTTP 429 for an hour. The responses have no retry-after header, and automatic retries never succeed. The error code is enforced_spend_limit_reached. What is the correct response?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the same traffic to another API key in the organization",
+        "why": "The spend cap applies to the organization, so another key does not avoid it."
+      },
+      {
+        "id": "B",
+        "text": "Retry with a longer exponential backoff",
+        "why": "Backoff helps with a temporary rate limit. A spend cap lasts until the next month or until the limit is raised."
+      },
+      {
+        "id": "C",
+        "text": "Stop retrying and request a higher limit, or wait until access resumes",
+        "why": "The organization has reached its monthly spend cap, so repeated requests cannot succeed."
+      },
+      {
+        "id": "D",
+        "text": "Reduce max_tokens so that each request uses less output capacity",
+        "why": "The cap concerns money already spent. Smaller requests are still refused."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A 429 can have several causes. Use the error code to separate a spend cap from a rate limit, because only one of them responds to waiting a few seconds.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Reaching your spend cap",
+        "quote": "Retrying, including the SDK’s automatic retries, fails until access resumes.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-04",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "practice",
+    "stem": "A document assistant lets the browser send any file_id with a question. The server passes that ID to the Messages API using one shared workspace. What is the main risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file will be uploaded again each time and increase storage costs",
+        "why": "Referring to a file ID avoids uploading the file again."
+      },
+      {
+        "id": "B",
+        "text": "One user could submit another user’s file ID and read content from that file",
+        "why": "Files belong to the workspace, not to an end user, so the API does not check which user owns a file."
+      },
+      {
+        "id": "C",
+        "text": "File IDs expire after one request, so most questions will fail",
+        "why": "Files remain until they are deleted or reach an expiry date set at upload."
+      },
+      {
+        "id": "D",
+        "text": "The model will refuse questions about files that were uploaded earlier",
+        "why": "Using a file in later requests is the purpose of the Files API."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Keep file IDs on the server. Look up the files that belong to the signed-in user, and never trust an ID supplied by the client.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "How the Files API works",
+        "quote": "Never accept `file_id` values from end users or other untrusted sources",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-05",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "A batch job classifies 5,000 support tickets. The code saves the first result to the first ticket, the second result to the second ticket, and so on. Many tickets have the wrong label, although each label is sensible for some other ticket. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Batch results can arrive in any order and must be matched by custom_id",
+        "why": "The code relies on position, but the order of results is not guaranteed."
+      },
+      {
+        "id": "B",
+        "text": "Batch processing uses a less accurate model than the standard API",
+        "why": "A batch request runs on the model named in that request."
+      },
+      {
+        "id": "C",
+        "text": "The batch contained too many requests to classify accurately",
+        "why": "The number is far below the documented batch limit, and batch size does not affect accuracy."
+      },
+      {
+        "id": "D",
+        "text": "Requests in one batch share context, so the labels influenced each other",
+        "why": "Each request in a batch is processed independently."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Give every request a unique custom_id that maps to your own record, then use it to store the result.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Retrieving batch results",
+        "quote": "To correctly match results with their corresponding requests, always use the `custom_id` field.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-06",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "An application ends its messages with an assistant message containing \"{\" to force a JSON answer. After an upgrade to a current model, every request returns a 400 error. The answer must follow a fixed schema. What should replace this technique?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the \"{\" to the start of the user message",
+        "why": "This does not control how the response begins or what fields it contains."
+      },
+      {
+        "id": "B",
+        "text": "Retry the request until the model accepts the prefill",
+        "why": "A 400 error means the request itself is not valid for this model. Retrying sends the same invalid request."
+      },
+      {
+        "id": "C",
+        "text": "End with a user message and use structured outputs with the schema",
+        "why": "Newer models reject a prefilled response. Structured outputs make the answer follow the schema directly."
+      },
+      {
+        "id": "D",
+        "text": "Keep the prefill and add more examples of valid JSON",
+        "why": "The request is rejected before generation, so examples cannot help."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Plan for changes like this when you move between model generations. If the output must match a schema, state the schema in the request instead of steering the first character.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "Alternatives to a prefill",
+        "quote": "In place of a prefill, end `messages` with a `user` message.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-07",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "Halfway through a long cached conversation, an application needs to give Claude a new rule with the same authority as the system prompt. Changing the system field makes the next request reprocess the whole conversation. On a supported model, what should the developer do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put the rule in an assistant message so that Claude treats it as its own decision",
+        "why": "This presents an operator rule as something Claude said, which does not give it system authority."
+      },
+      {
+        "id": "B",
+        "text": "Put the rule in the next user message and label it as important",
+        "why": "User text does not have the same authority as a system instruction."
+      },
+      {
+        "id": "C",
+        "text": "Start a new conversation that contains only the new rule",
+        "why": "This loses the earlier context that the application still needs."
+      },
+      {
+        "id": "D",
+        "text": "Add a message with the role \"system\" after a user turn and keep it in later requests",
+        "why": "A mid-conversation system message has the same authority and leaves the cached content before it unchanged."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The top-level system field comes before the conversation, so editing it changes the cached prefix. Adding the instruction later in the conversation keeps that prefix intact.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "System role in messages",
+        "quote": "Adding one doesn’t invalidate the prompt cache for what comes before it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-08",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-1",
+    "stem": "A request that uses web search returns the stop reason pause_turn. How should the application let Claude finish the turn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Discard the response and repeat the original request",
+        "why": "This throws away completed work and may pause again at the same point."
+      },
+      {
+        "id": "B",
+        "text": "Add the response content unchanged as an assistant message and send the request again with the same tools",
+        "why": "This gives the API the unfinished turn so that it can continue."
+      },
+      {
+        "id": "C",
+        "text": "Add the response content, then a user message that says \"please continue\"",
+        "why": "No user message should follow the paused content."
+      },
+      {
+        "id": "D",
+        "text": "Run the web search in the application and return a tool_result block",
+        "why": "Web search is a server tool, so the API runs it. The application does not supply its result."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "pause_turn means that the server-side tool loop reached its limit for one request. The turn is incomplete, but nothing has failed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "pause_turn",
+        "quote": "Send the request with the same `tools` as before and no user message after the `assistant` message.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-09",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-1",
+    "stem": "A streaming client parses tool input by calling a JSON parser on every input_json_delta event. Most calls raise a parsing error. What is the simplest reliable approach?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read the tool input from the text_delta events instead",
+        "why": "Text deltas carry the written response, not the tool input."
+      },
+      {
+        "id": "B",
+        "text": "Join the partial strings and parse them when the content block stops",
+        "why": "Each delta holds a fragment of a JSON string. The full object is available only after the last fragment."
+      },
+      {
+        "id": "C",
+        "text": "Skip any delta that does not parse and use the ones that do",
+        "why": "Fragments are not complete objects, so skipping them loses input values."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to send smaller tool inputs so that each delta is valid",
+        "why": "The size of the input does not change the fact that deltas are fragments."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The SDK streaming helpers do this work for you. If you process events yourself, collect first and parse later.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Input JSON delta",
+        "quote": "You can accumulate the string deltas and parse the JSON once you receive a `content_block_stop` event",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-10",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-1",
+    "stem": "A team handles API failures by checking the HTTP status before reading a stream. During busy periods, some streams begin with status 200 and then stop with an overloaded error that the code never notices. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A higher max_tokens value",
+        "why": "An output limit produces a stop reason, not an overloaded error."
+      },
+      {
+        "id": "B",
+        "text": "A check for HTTP status 529 before the stream is opened",
+        "why": "The status was already 200 when the stream opened. The failure came later."
+      },
+      {
+        "id": "C",
+        "text": "A longer client timeout",
+        "why": "The server reported an error. The client did not run out of time."
+      },
+      {
+        "id": "D",
+        "text": "Handling for errors that arrive as events inside the stream",
+        "why": "Once a stream has started, a later failure cannot change the HTTP status, so it is sent as an event."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "With streaming, a 200 status means only that the response has started. Handle errors at connection time and again while you read events.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "HTTP errors",
+        "quote": "an error can occur after the API returns a 200 response",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-11",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-1",
+    "stem": "A developer calls the API without an SDK and is writing retry logic. Which failure should the code return to the caller without retrying the same request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A 400 invalid_request_error that names a missing field",
+        "why": "The request is wrong, so sending it again produces the same error."
+      },
+      {
+        "id": "B",
+        "text": "A 429 rate_limit_error with a retry-after header",
+        "why": "This is temporary. Wait for the stated time and try again."
+      },
+      {
+        "id": "C",
+        "text": "A 529 overloaded_error",
+        "why": "The API is temporarily busy, so a retry with backoff is reasonable."
+      },
+      {
+        "id": "D",
+        "text": "A connection error before any response arrives",
+        "why": "A network failure is often temporary, and the SDK retries it by default."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Retry failures that may succeed later, such as rate limits, overload and connection problems. Fix requests that are invalid.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Retries",
+        "quote": "the SDK retries connection errors, timeouts, and the statuses 408, 409, 429, and 500 and above",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-12",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-1",
+    "stem": "A legal team needs summaries of 40,000 archived documents by the end of the week. Nobody is waiting for individual results, and cost matters most. Which approach fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fast mode, so that the work finishes sooner",
+        "why": "Fast mode is for latency, which is not important here."
+      },
+      {
+        "id": "B",
+        "text": "One request that contains all 40,000 documents",
+        "why": "The documents would far exceed the context window, and one failure would affect the whole job."
+      },
+      {
+        "id": "C",
+        "text": "The Message Batches API",
+        "why": "It is designed for large jobs that do not need immediate responses, and it halves the token price."
+      },
+      {
+        "id": "D",
+        "text": "Streaming requests, so that each summary appears as it is written",
+        "why": "Streaming improves the experience for a person who is waiting. It does not reduce cost."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Start from the deadline. When results can wait up to a day, batch processing gives the same type of output at half the price.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Message Batches API",
+        "quote": "This approach is well-suited to tasks that do not require immediate responses",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-13",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-1",
+    "stem": "An upload feature sends .docx contracts to Claude as document blocks, and the API rejects them. The contracts contain only text. What should the application do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Change the file extension to .pdf before uploading",
+        "why": "Renaming a file does not change its format."
+      },
+      {
+        "id": "B",
+        "text": "Retry the upload, because file type errors are temporary",
+        "why": "The type mismatch is a problem with the request and will fail every time."
+      },
+      {
+        "id": "C",
+        "text": "Send the .docx file in an image block",
+        "why": "Image blocks accept image formats such as JPEG and PNG."
+      },
+      {
+        "id": "D",
+        "text": "Convert each contract to plain text and include the text in the message",
+        "why": "Document blocks support PDF and plain text, so a text-only .docx file should be converted first."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Match the file type to the content block. If a .docx file contains images that matter, convert it to PDF instead so that Claude can read the images.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "Working with other file formats",
+        "quote": "convert the files to plain text and include the content directly in your message",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-14",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-1",
+    "stem": "A scheduled job starts thousands of requests at 09:00. Many fail with 429 and the code ramp_limit_exceeded, although usage is well below the organization’s token limits. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send all the requests again immediately after the first failure",
+        "why": "Another burst is also a sharp increase and will fail in the same way."
+      },
+      {
+        "id": "B",
+        "text": "Start at a low rate and increase it gradually",
+        "why": "A ramp limit restricts how quickly usage can grow, so the job needs a gentler start."
+      },
+      {
+        "id": "C",
+        "text": "Ask for a higher monthly spend cap",
+        "why": "The error is about growth in usage, not the amount of money spent."
+      },
+      {
+        "id": "D",
+        "text": "Lower max_tokens on every request",
+        "why": "The limit concerns the growth in tokens used, and output counts only what the model generates."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "You can be under every rate limit and still grow too quickly. Spread scheduled work evenly, or use the Message Batches API, which has no ramp limit.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Ramp limits",
+        "quote": "Hold your traffic at a level where requests succeed, then increase it by at most one step per minute.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-15",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-2",
+    "stem": "A service sends the same 150,000-token reference document with every question and keeps reaching its input-tokens-per-minute limit. Which change raises throughput without a higher limit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache the document so that later requests read it from the cache",
+        "why": "Tokens read from the cache do not count toward the input-token limit."
+      },
+      {
+        "id": "B",
+        "text": "Split each request into two that each send the full document",
+        "why": "This doubles the number of document tokens sent."
+      },
+      {
+        "id": "C",
+        "text": "Lower max_tokens on every request",
+        "why": "The service is limited by input. Output has its own limit."
+      },
+      {
+        "id": "D",
+        "text": "Stream the responses",
+        "why": "Streaming changes how output is delivered. It does not reduce the input that is counted."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Only uncached input and cache writes count toward the limit. For a large repeated prefix, caching increases capacity as well as reducing cost.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Cache-aware ITPM",
+        "quote": "only `input_tokens` + `cache_creation_input_tokens` count toward your ITPM limit",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-16",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-2",
+    "stem": "A monitoring rule treats every HTTP 200 response from the Messages API as a completed answer. Support staff report that some users receive no useful reply, and no error is logged. The stop reason in those responses is refusal. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retry each refused request without changes on the same model until it succeeds",
+        "why": "Repeating the same request on the same model is not the documented recovery. Use a fallback model."
+      },
+      {
+        "id": "B",
+        "text": "Alert on HTTP 403, which is the status used for refusals",
+        "why": "A 403 means that the credential lacks permission. It is not used for refusals."
+      },
+      {
+        "id": "C",
+        "text": "Check the stop reason and handle refusals separately from completed answers",
+        "why": "A refusal arrives as a successful response, so the status code alone does not show it."
+      },
+      {
+        "id": "D",
+        "text": "Raise max_tokens so that Claude can finish its answer",
+        "why": "The response was declined. It was not cut off."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "HTTP status tells you whether the request was processed. The stop reason tells you what kind of answer you have.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "refusal",
+        "quote": "Safety classifiers return this stop reason as a normal HTTP 200 response, not an error.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-17",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-2",
+    "stem": "A cost dashboard adds the output token count from every message_delta event in a stream. When a stream has several of these events, the dashboard reports more tokens than were billed. What is the error?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Streaming responses are billed at a different rate from the reported count",
+        "why": "The mistake is in how the dashboard adds the numbers, not in the rate."
+      },
+      {
+        "id": "B",
+        "text": "The counts are running totals, so only the last one should be used",
+        "why": "Adding running totals counts the same tokens more than once."
+      },
+      {
+        "id": "C",
+        "text": "The dashboard should add the counts from ping events instead",
+        "why": "Ping events do not carry usage."
+      },
+      {
+        "id": "D",
+        "text": "The counts include tokens from other requests in the same workspace",
+        "why": "Usage in a stream describes only that message."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Read event fields carefully before you combine them. A cumulative value replaces the earlier one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Event types",
+        "quote": "The token counts shown in the `usage` field of the `message_delta` event are *cumulative*.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-18",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-2",
+    "stem": "A team updates its integration to API version 2026-10-21. Requests that worked before now return 400 errors. The only unusual setting is temperature: 0.2, which was added to make answers more consistent. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove temperature and guide consistency through the prompt",
+        "why": "From this API version, sending temperature, top_p or top_k returns an error on every model."
+      },
+      {
+        "id": "B",
+        "text": "Retry the requests with exponential backoff",
+        "why": "The request is invalid, so waiting does not help."
+      },
+      {
+        "id": "C",
+        "text": "Replace temperature with top_p",
+        "why": "top_p is rejected in the same way."
+      },
+      {
+        "id": "D",
+        "text": "Change temperature to 0, which is always accepted",
+        "why": "The parameter itself is rejected, whatever its value."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The API version is part of your configuration. Read what changes before you move to a new version, and run your tests against it first.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "Basic request and response",
+        "quote": "Starting with API version `2026-10-21`, sending any of them returns a 400 error on every model.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-19",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-2",
+    "stem": "A team submits a batch of 60,000 requests. Hours later the batch ends, and every request has failed because of the same misspelled parameter. How could the team have found this sooner?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Split the work into two batches with the same parameters",
+        "why": "Both batches would contain the same mistake."
+      },
+      {
+        "id": "B",
+        "text": "Poll the batch status more often",
+        "why": "Validation errors appear when the whole batch has ended, so faster polling does not reveal them early."
+      },
+      {
+        "id": "C",
+        "text": "Give each request a longer custom_id",
+        "why": "The custom_id identifies a request. It does not validate the parameters."
+      },
+      {
+        "id": "D",
+        "text": "Send one request with the same shape to the Messages API before creating the batch",
+        "why": "The standard API reports an invalid request immediately, while a batch reports it only when processing ends."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Creating a batch does not prove that its requests are valid. Test one request, then a small sample, before you submit the full job.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Prepare and create your batch",
+        "quote": "The API validates the `params` object of each message request asynchronously",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-20",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-2",
+    "stem": "An application uses code execution with other server tools. After a pause_turn response, it sends the content back correctly, but Claude reports that the chart file it created earlier no longer exists. What did the application leave out?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A new custom tool that saves files to the application server",
+        "why": "The files already existed in the container. The request only needed to return to it."
+      },
+      {
+        "id": "B",
+        "text": "A user message that describes the missing file",
+        "why": "No user message should follow the paused content, and a description would not restore the file."
+      },
+      {
+        "id": "C",
+        "text": "The container ID from the paused response",
+        "why": "Without the ID, the next request starts a new container that does not have the earlier files."
+      },
+      {
+        "id": "D",
+        "text": "A higher max_tokens value for the second request",
+        "why": "The output limit does not affect which files are available."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A paused turn can include state outside the message content. When a response contains a container, send its ID back.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "Implement retry logic for pause_turn",
+        "quote": "Without it, the next request starts a new container, and files from earlier in the turn are lost.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2a-21",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "test-2",
+    "stem": "A company runs one application on the Claude API for many client organizations. Each client’s uploaded files must be fully separated from every other client’s files. Which two measures provide that separation? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Access each client’s files only with a key scoped to that client’s workspace",
+        "why": "A scoped key cannot reach files in another client’s workspace."
+      },
+      {
+        "id": "B",
+        "text": "Add the client’s name to the start of each file name",
+        "why": "A naming rule does not limit who can use a file."
+      },
+      {
+        "id": "C",
+        "text": "Create a separate workspace for each client",
+        "why": "The workspace is the isolation boundary for files."
+      },
+      {
+        "id": "D",
+        "text": "Set the same expiry time on every file",
+        "why": "Expiry limits how long a file is available, not which client can use it."
+      },
+      {
+        "id": "E",
+        "text": "Tell Claude in the system prompt not to discuss other clients’ files",
+        "why": "An instruction to the model is not an access control."
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": "Use boundaries that the platform enforces. Any key with access to a workspace can use every file in it, so clients must not share a workspace.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "How the Files API works",
+        "quote": "The workspace is the isolation boundary for files",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

@@ -1,0 +1,389 @@
+[
+  {
+    "id": "ccdv-f-d3b-01",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "practice",
+    "stem": "A script runs claude -p \"Run the unit tests and summarize the failures\" with no other options. The summary says that the test command was denied. Nobody can answer prompts while the script runs. What is the narrowest fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tell Claude in the prompt that it has permission",
+        "why": "Text in a prompt does not grant permission to use a tool."
+      },
+      {
+        "id": "B",
+        "text": "Pre-approve the test command with --allowedTools",
+        "why": "An allow rule for this command lets it run and leaves other commands blocked."
+      },
+      {
+        "id": "C",
+        "text": "Run the script again in case the denial was temporary",
+        "why": "The denial follows from the configuration, so it happens every time."
+      },
+      {
+        "id": "D",
+        "text": "Add --dangerously-skip-permissions to the script",
+        "why": "This works but removes almost all permission checks for one command."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A non-interactive run cannot ask for approval. Decide in advance which calls it needs and allow only those.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Tool calls denied in `claude -p` and Agent SDK runs",
+        "quote": "Calls needing approval are denied unless you approve them with an allow rule, hook, `canUseTool` callback, or `--permission-prompt-tool`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-02",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A team has a skill, two hooks and an MCP server configuration in one repository. Four other repositories now need the same setup, with a single place to publish updates. What should the team create?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A plugin, distributed through a marketplace",
+        "why": "A plugin packages these extensions into one unit that other repositories can install."
+      },
+      {
+        "id": "B",
+        "text": "A longer CLAUDE.md file to copy into each repository",
+        "why": "CLAUDE.md cannot contain hooks or MCP servers, and the copies would drift apart."
+      },
+      {
+        "id": "C",
+        "text": "A user settings file for each developer",
+        "why": "This would have to be maintained separately on every machine."
+      },
+      {
+        "id": "D",
+        "text": "A subagent that sets up each repository when asked",
+        "why": "A subagent performs a task in its own context. It does not package or version extensions."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "When a second repository needs the same setup, package it. A plugin is the distribution layer for skills, hooks, subagents and MCP servers.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Match features to your goal",
+        "quote": "A plugin bundles skills, hooks, subagents, and MCP servers into a single installable unit.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-03",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A project has a deployment command in .claude/commands/deploy.md. During a discussion about releases, Claude started the command without being asked. The team wants it to run only when a person types /deploy. What should it do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the command text into CLAUDE.md",
+        "why": "Claude would then see the procedure in every session."
+      },
+      {
+        "id": "B",
+        "text": "Rename the command so that Claude does not recognize it",
+        "why": "Claude can still find and start a command with another name."
+      },
+      {
+        "id": "C",
+        "text": "Remove the description from the command file",
+        "why": "A missing description is not a control on who can start the command."
+      },
+      {
+        "id": "D",
+        "text": "Add disable-model-invocation: true to the frontmatter of the command file",
+        "why": "This stops Claude from starting the command and keeps it available to people."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Custom commands are now part of skills, so Claude can start them when they seem relevant. Turn this off for actions with side effects.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills",
+        "section": "Extend Claude with skills",
+        "quote": "add `disable-model-invocation: true` to the command file's frontmatter",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-04",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-1",
+    "stem": "A developer signs in to Claude Code with a subscription. A script works with claude -p, but it reports missing authentication after the developer adds --bare. What is the reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bare mode deletes the stored login",
+        "why": "It ignores the login and does not remove it."
+      },
+      {
+        "id": "B",
+        "text": "Bare mode cannot be combined with -p",
+        "why": "Using the two flags together is the recommended form for scripts that do not need hooks."
+      },
+      {
+        "id": "C",
+        "text": "Bare mode does not use the subscription login",
+        "why": "For the Anthropic API, it needs an API key in the environment or a configured key helper."
+      },
+      {
+        "id": "D",
+        "text": "Bare mode works only in cloud sessions",
+        "why": "Bare mode is intended for scripts and works locally."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Bare mode starts without most of the local environment, which makes runs more consistent. Provide what the script needs explicitly, including credentials.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "Set `ANTHROPIC_API_KEY` before running it, because bare mode doesn't use your subscription login",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-05",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-1",
+    "stem": "A repository’s .claude/settings.json sets permissions.defaultMode to \"bypassPermissions\". No other settings file sets a default mode. A new contributor clones the project and starts Claude Code in a terminal. In which mode does the session start?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bypass permissions mode",
+        "why": "A repository cannot turn off permission checks for the people who clone it."
+      },
+      {
+        "id": "B",
+        "text": "The session does not start until the file is corrected",
+        "why": "The file is valid. Only this value has no effect."
+      },
+      {
+        "id": "C",
+        "text": "Plan mode",
+        "why": "Nothing in this configuration selects plan mode."
+      },
+      {
+        "id": "D",
+        "text": "Manual mode",
+        "why": "This value has no effect when it comes from a project file, and the session starts in Manual mode."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Shared project files can restrict what Claude does, but they cannot silently give it the widest permissions on another person’s machine.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Which mode a session starts in",
+        "quote": "If you set `\"bypassPermissions\"` in one of those files and no other settings file sets `defaultMode`, the session starts in Manual mode.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-06",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-1",
+    "stem": "Before each change, Claude searches dozens of log files to find related incidents. The search output fills the conversation, although the developer needs only a short summary. Which extension fits this need?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rule for the log file paths",
+        "why": "A rule adds instructions when files match. It does not isolate the output."
+      },
+      {
+        "id": "B",
+        "text": "An output style that asks for short answers",
+        "why": "This changes how Claude writes. The tool results still use the context window."
+      },
+      {
+        "id": "C",
+        "text": "A subagent for the log search",
+        "why": "It works in a separate context window and returns only the summary to the main conversation."
+      },
+      {
+        "id": "D",
+        "text": "A skill that describes how to search the logs",
+        "why": "A skill adds instructions, but the search output would still enter the main conversation."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Choose a subagent when the problem is the amount of intermediate material, and a skill when the problem is missing knowledge.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Build your setup over time",
+        "quote": "A side task floods your conversation with output you won't reference again",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-07",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-2",
+    "stem": "A security team scans unknown repositories by running claude -p in each cloned folder. The repositories may contain their own hooks and MCP server settings. What should the team do to reduce the risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wait for the approval prompt for each MCP server",
+        "why": "A run with -p shows no approval prompt for the servers."
+      },
+      {
+        "id": "B",
+        "text": "Add --bare to the command",
+        "why": "Bare mode does not run the repository’s hooks or connect to its MCP servers."
+      },
+      {
+        "id": "C",
+        "text": "Rely on the workspace trust dialog",
+        "why": "A run with -p shows no trust dialog."
+      },
+      {
+        "id": "D",
+        "text": "Delete CLAUDE.md from each repository first",
+        "why": "Hooks and MCP servers are configured in other files, so they would still run."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Without bare mode, a non-interactive run loads a repository’s configuration even if nobody has trusted the folder. An isolated machine adds a second layer of protection.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "`claude -p` runs the hooks in a project's `.claude/settings.json` and connects the MCP servers in its `.mcp.json`, even in a folder you've never trusted",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-08",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-2",
+    "stem": "A team wants a linter to run after every file edit, without exception. A developer puts this instruction in a skill, and Claude runs the linter most of the time. What is the right mechanism?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A hook on the event that follows a tool call",
+        "why": "Claude Code runs the hook at each matching event, so it does not depend on the model’s decision."
+      },
+      {
+        "id": "B",
+        "text": "The same skill with a more detailed description",
+        "why": "A better description makes the skill load more often but does not guarantee it."
+      },
+      {
+        "id": "C",
+        "text": "A subagent that is responsible for linting",
+        "why": "Claude still has to decide to start the subagent."
+      },
+      {
+        "id": "D",
+        "text": "An output style that requires linting",
+        "why": "An output style is also an instruction that Claude may not follow every time."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look for the words \"every time\" in a requirement. They point to a hook, while \"when relevant\" points to a skill.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Match features to your goal",
+        "quote": "Automation that must run on every matching event",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3b-09",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-2",
+    "stem": "During onboarding, a new developer wants Claude to explain its reasoning alongside the code in every response. Later, the developer wants to turn this off again. Team conventions must not change. Which feature fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A line in the project’s CLAUDE.md file",
+        "why": "This would affect every teammate and stay active until someone removes it."
+      },
+      {
+        "id": "B",
+        "text": "A path-scoped rule",
+        "why": "Rules hold guidance for matching files and do not suit a response style that applies everywhere."
+      },
+      {
+        "id": "C",
+        "text": "An output style",
+        "why": "It sets how Claude responds for a session, and the developer can switch to another style at any time."
+      },
+      {
+        "id": "D",
+        "text": "A hook that runs after each response",
+        "why": "A hook automates an action at an event. It is not the simplest way to set tone or format."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "CLAUDE.md holds what Claude should know about the project. An output style controls how Claude replies.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Compare similar features",
+        "quote": "CLAUDE.md carries what Claude should know, and an output style sets how Claude responds.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

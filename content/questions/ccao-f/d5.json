@@ -1,0 +1,1333 @@
+[
+  {
+    "id": "ccao-f-d5-01",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "practice",
+    "stem": "A legal team sets up a project for contract reviews. Which content belongs in the project instructions?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude's role, the review steps that always apply and the output format",
+        "why": "These stay the same for every chat in the project."
+      },
+      {
+        "id": "B",
+        "text": "The question about today's contract",
+        "why": "This changes each time and belongs in the chat."
+      },
+      {
+        "id": "C",
+        "text": "The password of the contract database",
+        "why": "Secrets do not belong in instructions."
+      },
+      {
+        "id": "D",
+        "text": "The full text of all old contracts",
+        "why": "Documents belong in the project files."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A simple test: if a sentence is true for every chat in the project, it belongs in the instructions.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "title": "How do usage and length limits work?",
+        "section": "How can I increase the size of Claude’s context window?",
+        "quote": "Claude performs best when you use project instructions for general context around your project, key guidelines, and Claude's role.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-02",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "practice",
+    "stem": "A project on a Team plan has instructions that only two people should change, while 30 people use it. How should access be set?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Can edit\" for everyone",
+        "why": "All 30 people could then change the instructions."
+      },
+      {
+        "id": "B",
+        "text": "A separate copy of the project for each person",
+        "why": "The copies would soon be different from each other."
+      },
+      {
+        "id": "C",
+        "text": "\"Can edit\" for the two people and \"Can view\" for the others",
+        "why": "People who can view may still chat in the project, but they cannot change it."
+      },
+      {
+        "id": "D",
+        "text": "\"Can view\" for everyone, including the two",
+        "why": "Then the two people could not change the instructions either."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Tell the 30 users whom to ask for changes. Otherwise people build their own copies.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?",
+        "section": "Collaboration and sharing (Team and Enterprise plans only)",
+        "quote": "Members can see project contents, knowledge, and instructions, and chat within the project, but cannot edit it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-03",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "practice",
+    "stem": "A project name says \"Tax questions for Germany\", but Claude answers with rules from other countries. The instructions are empty. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The project needs more members",
+        "why": "Members do not affect the answers."
+      },
+      {
+        "id": "B",
+        "text": "Claude does not see the project name and description, so the country must be in the instructions",
+        "why": "The name helps people, not Claude."
+      },
+      {
+        "id": "C",
+        "text": "The project name must be longer",
+        "why": "Claude does not see it, whatever its length."
+      },
+      {
+        "id": "D",
+        "text": "Claude cannot answer tax questions",
+        "why": "It answered, but for the wrong country."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "After you create a project, ask it a test question that depends on the instructions. This shows whether the context is really there.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?",
+        "section": "How to create a project",
+        "quote": "Give your project a name and description (note that Claude will not have access to these details).",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-04",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "practice",
+    "stem": "A user connects Claude to the company's file storage. A colleague worries that Claude will now show the user secret files of the board. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude can open files only during working hours",
+        "why": "There is no such rule."
+      },
+      {
+        "id": "B",
+        "text": "Claude shows the files but hides their names",
+        "why": "This is not how it works."
+      },
+      {
+        "id": "C",
+        "text": "Claude can open every file in the company",
+        "why": "It is limited by the permissions of the person."
+      },
+      {
+        "id": "D",
+        "text": "With the user's own login, Claude reaches only files that this user may already open",
+        "why": "The connector takes over the user's permissions."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Connectors make it easier to find files that were shared too widely. Check important folders before many people connect.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "title": "Use connectors to extend Claude's capabilities",
+        "section": "What are connectors?",
+        "quote": "If someone can't access a specific file, channel, or record in the source system, the connector can't reach it from Claude either.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-05",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "practice",
+    "stem": "A project contains files named \"final.docx\", \"final2.docx\" and \"new.docx\". Claude often uses the wrong one. What are the best fixes? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a fourth version",
+        "why": "This increases the confusion."
+      },
+      {
+        "id": "B",
+        "text": "Tell users to ask more slowly",
+        "why": "Speed has no effect."
+      },
+      {
+        "id": "C",
+        "text": "Give the files clear names with topic and date",
+        "why": "Clear names help Claude find the right file."
+      },
+      {
+        "id": "D",
+        "text": "Change the font in the files",
+        "why": "The font does not help to find the right version."
+      },
+      {
+        "id": "E",
+        "text": "Remove the versions that are no longer valid",
+        "why": "Claude cannot use an outdated file that is not there."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "When you ask a question, you can also name the file. Claude then knows where to look.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+        "title": "Retrieval augmented generation (RAG) for projects",
+        "section": "Use clear, descriptive filenames",
+        "quote": "Well-named files help Claude understand and retrieve the right information more effectively.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "title": "How do usage and length limits work?",
+        "section": "How can I increase the size of Claude’s context window?",
+        "quote": "Regularly clean up files you're no longer actively using in your projects.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-06",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "practice",
+    "stem": "A user has 25 connectors, and long chats often reach the length limit. Which setting helps most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add more connectors",
+        "why": "This makes the problem worse."
+      },
+      {
+        "id": "B",
+        "text": "Reconnect all connectors every morning",
+        "why": "This does not reduce the space they use."
+      },
+      {
+        "id": "C",
+        "text": "Load connectors \"On demand\"",
+        "why": "Claude then loads only the connectors that it needs."
+      },
+      {
+        "id": "D",
+        "text": "Load all connectors as \"Always available\"",
+        "why": "This uses the most space from the start."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Also disconnect services that you no longer use. This saves space and reduces the access that Claude has.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access",
+        "title": "Manage Claude's tool access",
+        "section": "Tool access modes",
+        "quote": "Large connector libraries (10 or more), or when you're running into conversation length issues.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-07",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Persistent-Instruction Design",
+    "pool": "practice",
+    "stem": "An organization wants all answers from Claude in formal English. What is the best wording for the organization instructions?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Write as we always do.\"",
+        "why": "Claude does not know how the company always writes."
+      },
+      {
+        "id": "B",
+        "text": "Two pages about the history of the company's language",
+        "why": "Long text goes along with every message and hides the rule."
+      },
+      {
+        "id": "C",
+        "text": "\"Be professional.\"",
+        "why": "People understand this differently, and so may Claude."
+      },
+      {
+        "id": "D",
+        "text": "\"Respond in formal English. Don't use contractions, slang or emojis.\"",
+        "why": "It is short, concrete and easy to check."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "These instructions apply to everyone, so include only what is right for every department.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "Best practices",
+        "quote": "Instead of vague instructions like “be professional,” give concrete direction",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-08",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Persistent-Instruction Design",
+    "pool": "practice",
+    "stem": "A user wants Claude to use metric units in all chats, but wants a playful tone only in one project. Where do the two instructions belong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Both in the personal instructions",
+        "why": "The playful tone would appear in every chat."
+      },
+      {
+        "id": "B",
+        "text": "Units in the personal instructions for Claude, tone in the project instructions",
+        "why": "Each instruction is placed where it should apply."
+      },
+      {
+        "id": "C",
+        "text": "Both in the first message of each chat",
+        "why": "The user would have to repeat them each time."
+      },
+      {
+        "id": "D",
+        "text": "Both in the project instructions",
+        "why": "Metric units would be missing outside the project."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Choose the smallest place that covers the need. An instruction with too wide a reach is often noticed only in the wrong situation.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+        "title": "Use Claude's personalization features",
+        "section": "Choose the right feature",
+        "quote": "Use profile instructions for account-wide settings that affect all your interactions with Claude.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+        "title": "Use Claude's personalization features",
+        "section": "Project instructions",
+        "quote": "These instructions only apply to chats within that project.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-09",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Configuration Lifecycle and Degradation",
+    "pool": "practice",
+    "stem": "A project gave good answers in January. In June, Claude quotes prices that are no longer valid. The prompt has not changed. What is the most likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The price list in the project files is out of date",
+        "why": "The configuration stayed the same while the real prices changed."
+      },
+      {
+        "id": "B",
+        "text": "Claude has become less capable",
+        "why": "This would not produce exactly the old prices."
+      },
+      {
+        "id": "C",
+        "text": "The project has too few chats",
+        "why": "The number of chats does not affect the prices."
+      },
+      {
+        "id": "D",
+        "text": "The users write worse questions",
+        "why": "The answers contain old facts, which is not caused by the questions."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Write the date and the owner into each file that can become outdated. The next person can then see at once whether it is still valid.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?",
+        "section": "Add content to your project knowledge base",
+        "quote": "Claude will process this information and use it as context in your chats within the project.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-10",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Configuration Lifecycle and Degradation",
+    "pool": "practice",
+    "stem": "Over a year, twelve people added rules to a project's instructions. Some rules now contradict each other, and the answers vary. What should be done?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the best rules three times",
+        "why": "The text becomes longer, and the conflict remains."
+      },
+      {
+        "id": "B",
+        "text": "Delete all instructions",
+        "why": "Useful rules would be lost as well."
+      },
+      {
+        "id": "C",
+        "text": "Add a rule that says which rule is the most important",
+        "why": "The contradictions would still be there."
+      },
+      {
+        "id": "D",
+        "text": "Review all rules, remove contradictions and old rules, and test the shorter version",
+        "why": "Conflicting rules are the cause, so they must be resolved."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Name one owner for the instructions. When many people can add rules and nobody removes any, this problem comes back.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "Best practices",
+        "quote": "If your organization instructions contradict each other, Claude may not follow either one reliably",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "title": "How do usage and length limits work?",
+        "section": "How can I increase the size of Claude’s context window?",
+        "quote": "Keep your project instructions concise and focused on essential information.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-11",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "test-1",
+    "stem": "A user plans one project for three different clients, because \"it is easier\". What is the biggest problem with this plan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The project name would be too long",
+        "why": "The name is not a real problem."
+      },
+      {
+        "id": "B",
+        "text": "Projects can have only one file",
+        "why": "A project can hold many files."
+      },
+      {
+        "id": "C",
+        "text": "Information about one client could appear in work for another",
+        "why": "All files and instructions are used for every chat in the project."
+      },
+      {
+        "id": "D",
+        "text": "Claude can work for only one client per account",
+        "why": "There is no such rule."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "One project for each client also makes it easier to share, archive and delete the work at the end.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?",
+        "section": "What are projects?",
+        "quote": "self-contained workspaces with their own chat histories and knowledge bases",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-12",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "test-1",
+    "stem": "Which set of materials is the best start for a project that answers questions from new employees?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The current handbook, the list of contacts and an instruction to name the source",
+        "why": "These are current, relevant and easy to check."
+      },
+      {
+        "id": "B",
+        "text": "Every document that the company has ever written",
+        "why": "Old and irrelevant documents make good answers less likely."
+      },
+      {
+        "id": "C",
+        "text": "Private salary data of all employees",
+        "why": "New employees must not be able to see this."
+      },
+      {
+        "id": "D",
+        "text": "Only an instruction to be friendly",
+        "why": "Claude would have no company facts."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Start small and add documents when real questions show a gap. This keeps the knowledge easy to maintain.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+        "title": "Retrieval augmented generation (RAG) for projects",
+        "section": "Organize related content together",
+        "quote": "Group related documents in the same project",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-13",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "test-1",
+    "stem": "A project becomes very large, and Claude shows that it is now searching the project knowledge. The user asks what they must do. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They must start a new project each week",
+        "why": "A large project can continue to be used."
+      },
+      {
+        "id": "B",
+        "text": "Nothing: on paid plans this starts automatically when the project is large",
+        "why": "Claude then looks up the relevant parts instead of loading everything."
+      },
+      {
+        "id": "C",
+        "text": "They must write a search program",
+        "why": "No setup is needed."
+      },
+      {
+        "id": "D",
+        "text": "They must delete half of the files",
+        "why": "The search is made for large projects."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "With search, good file names and precise questions matter more, because Claude must first find the right part.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+        "title": "Retrieval augmented generation (RAG) for projects",
+        "section": "Do I need to do anything to enable RAG?",
+        "quote": "RAG activates automatically when needed. No setup or configuration is required.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-14",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "test-1",
+    "stem": "A tool runs only on a user's own computer and has no cloud version. How can it be connected to Claude?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With a remote connector in the browser",
+        "why": "A remote connector needs a service that can be reached online."
+      },
+      {
+        "id": "B",
+        "text": "By sharing a chat with the tool",
+        "why": "Sharing is for people, not for tools."
+      },
+      {
+        "id": "C",
+        "text": "With a desktop extension in the Claude Desktop app",
+        "why": "Desktop extensions are made for tools that run on the computer."
+      },
+      {
+        "id": "D",
+        "text": "By adding the tool's name to memory",
+        "why": "Memory gives no access to a tool."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The extension is then not available on the phone or in the browser. Plan this if people work on different devices.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors",
+        "title": "When to use desktop and web connectors",
+        "section": "Use a desktop extension when",
+        "quote": "The tool runs on your computer—local files, a database on localhost, a desktop application",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-15",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "test-1",
+    "stem": "A user wants to connect a new service from an unknown provider that asks for permission to read and delete all files. What is the best reaction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Connect it with a colleague's account",
+        "why": "The risk moves to the colleague."
+      },
+      {
+        "id": "B",
+        "text": "Do not connect it until the provider and the need for these permissions are checked",
+        "why": "The connection would give real power over the files."
+      },
+      {
+        "id": "C",
+        "text": "Connect it, because it can be removed later",
+        "why": "Files could be read or deleted before that."
+      },
+      {
+        "id": "D",
+        "text": "Connect it only at the weekend",
+        "why": "The day does not reduce the risk."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Ask whether the task needs the right to delete at all. Reading is often enough.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "title": "Use connectors to extend Claude's capabilities",
+        "section": "Connect a service to Claude",
+        "quote": "Only connect services you trust and need for your workflows.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-16",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "test-1",
+    "stem": "A Google Doc was added to a large project. It was changed ten minutes ago, but Claude uses the old text. What is the most likely explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude prefers the old text",
+        "why": "Claude uses the version that the project contains."
+      },
+      {
+        "id": "B",
+        "text": "Google Docs can never be updated in a project",
+        "why": "They are synced from Google Drive."
+      },
+      {
+        "id": "C",
+        "text": "The document was deleted",
+        "why": "Claude still uses its text, so it is available."
+      },
+      {
+        "id": "D",
+        "text": "The changes have not been synced to the project yet",
+        "why": "In large projects this can take a few hours."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "If you need the new text at once, paste the changed part into the chat and say that it replaces the older version.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "title": "Use Google Workspace connectors",
+        "section": "Add Google Drive files to projects",
+        "quote": "Google Docs added to projects sync from Google Drive. In large projects, changes can take a few hours to show.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-17",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Persistent-Instruction Design",
+    "pool": "test-1",
+    "stem": "An organization instruction says \"Always respond in formal English\". A user's own instruction says \"Use a casual tone\". What will Claude normally do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Answer formally, because the organization instruction comes first",
+        "why": "The rule of the organization wins when the two contradict each other."
+      },
+      {
+        "id": "B",
+        "text": "Change between the two styles",
+        "why": "This is not the intended result."
+      },
+      {
+        "id": "C",
+        "text": "Answer casually, because the user's instruction is more personal",
+        "why": "Personal instructions apply only where the organization has set nothing."
+      },
+      {
+        "id": "D",
+        "text": "Refuse to answer",
+        "why": "A conflict of tone does not stop Claude from answering."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The user usually cannot see the organization instructions. If Claude ignores a personal preference, this may be the reason.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "How organization and user instructions interact",
+        "quote": "When both are set, organization instructions take precedence.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-18",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Persistent-Instruction Design",
+    "pool": "test-1",
+    "stem": "Which instruction is the best one for a project that prepares press texts?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Write about our new shop in Lyon today.\"",
+        "why": "This is a single task and belongs in the chat."
+      },
+      {
+        "id": "B",
+        "text": "\"Never make mistakes.\"",
+        "why": "It gives no way to avoid mistakes."
+      },
+      {
+        "id": "C",
+        "text": "\"Write good press texts.\"",
+        "why": "It does not say what \"good\" means."
+      },
+      {
+        "id": "D",
+        "text": "\"Put the main news in the first sentence. If a figure has no source, mark it with [CHECK].\"",
+        "why": "It is concrete and also says what to do when something is missing."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Good persistent instructions describe what to do in the normal case and in the difficult case.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Claude responds well to clear, explicit instructions.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+        "title": "Use Claude's personalization features",
+        "section": "Project instructions",
+        "quote": "Set guidelines for a particular workflow",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-19",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Configuration Lifecycle and Degradation",
+    "pool": "test-1",
+    "stem": "A skill has formatted reports correctly for months. After the company's logo and colors change, the reports look wrong. What should be done?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Update the skill with the new brand rules, test it, and share the new version",
+        "why": "The skill still contains the old rules."
+      },
+      {
+        "id": "B",
+        "text": "Tell Claude in each chat that the colors are new",
+        "why": "People would forget this, and the results would vary."
+      },
+      {
+        "id": "C",
+        "text": "Wait until Claude learns the new colors",
+        "why": "A skill does not update itself."
+      },
+      {
+        "id": "D",
+        "text": "Correct the colors by hand in each report",
+        "why": "The problem would return every time."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Keep a short list of what depends on the brand rules. When they change again, you will know what must be updated.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization",
+        "title": "Provision and manage Skills for your organization",
+        "section": "Provision and manage Skills for your organization",
+        "quote": "Provisioning skills lets you distribute approved workflows and capabilities across your organization from one place.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+        "title": "How to create custom Skills",
+        "section": "Before uploading",
+        "quote": "Verify all referenced files exist in the correct locations.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-20",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Configuration Lifecycle and Degradation",
+    "pool": "test-1",
+    "stem": "How can a team notice early that a project is getting worse?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Look at the date when the project was created",
+        "why": "Age alone does not show quality."
+      },
+      {
+        "id": "B",
+        "text": "Ask a few fixed test questions every month and compare the answers",
+        "why": "A change in quality becomes visible before users complain."
+      },
+      {
+        "id": "C",
+        "text": "Wait for a serious mistake",
+        "why": "This is late and may be expensive."
+      },
+      {
+        "id": "D",
+        "text": "Count how many chats were started",
+        "why": "High use does not show good quality."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Use questions with a known correct answer, including one where the correct answer is \"this is not in our documents\".",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Compare performance against a baseline model or earlier version.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-21",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "test-2",
+    "stem": "A project will be used by a team for a year. What should its creator do right after the setup?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Share it at once and wait for complaints",
+        "why": "The team would lose trust in it."
+      },
+      {
+        "id": "B",
+        "text": "Upload the same files a second time",
+        "why": "Duplicates bring no benefit."
+      },
+      {
+        "id": "C",
+        "text": "Test it with typical and difficult questions, then adjust the instructions",
+        "why": "Problems are found before the team relies on it."
+      },
+      {
+        "id": "D",
+        "text": "Lock it so that nobody can ever change it",
+        "why": "It must be updated during the year."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let a future user ask the questions. The creator knows the content too well to ask like a beginner.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "How organization and user instructions interact",
+        "quote": "Test your instructions to confirm they produce the results you expect.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-22",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "test-2",
+    "stem": "A completed client project is no longer used but may be needed for questions later. What is the best action?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Leave it active and rename it \"old\"",
+        "why": "People could continue to use outdated content."
+      },
+      {
+        "id": "B",
+        "text": "Delete it to keep the list short",
+        "why": "Deleting is permanent, and the content may be needed."
+      },
+      {
+        "id": "C",
+        "text": "Archive it, and remove people who should no longer have access",
+        "why": "Archiving keeps everything, but it does not change who has access."
+      },
+      {
+        "id": "D",
+        "text": "Archive it, because this also removes all members",
+        "why": "Members and permissions stay the same."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check first whether your organization has rules on how long client data may be kept.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?",
+        "section": "How to archive projects",
+        "quote": "Archiving a project doesn't reset its sharing permissions or remove members.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-23",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Project Configuration",
+    "pool": "test-2",
+    "stem": "On a Team plan, a user makes a project public within the organization. They ask who can read their chats in it. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Others can use the project, but the user's chats stay private unless they share them",
+        "why": "Access to a project is not the same as access to each person's chats."
+      },
+      {
+        "id": "B",
+        "text": "Nobody else can use the project",
+        "why": "A public project can be used by all members."
+      },
+      {
+        "id": "C",
+        "text": "Anyone on the internet can read them",
+        "why": "\"Public\" here means within the organization."
+      },
+      {
+        "id": "D",
+        "text": "Everyone can read all chats in it",
+        "why": "Chats are not opened to others automatically."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The files and instructions, however, are visible to everyone who has access to the project. Check them before you share it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing",
+        "title": "Manage project visibility and sharing",
+        "section": "What are public projects?",
+        "quote": "Even if a project is public, your chats within that project will be private and inaccessible to other members of your organization",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-24",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "test-2",
+    "stem": "A service was connected for a project that ended last month. What should the user do with the connection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Share it with the whole team",
+        "why": "More people would have access that nobody needs."
+      },
+      {
+        "id": "B",
+        "text": "Disconnect it, because it is no longer needed",
+        "why": "Unused access is an unnecessary risk."
+      },
+      {
+        "id": "C",
+        "text": "Connect it a second time as a backup",
+        "why": "This makes no sense and adds access."
+      },
+      {
+        "id": "D",
+        "text": "Keep it, because it might be useful one day",
+        "why": "It can be connected again when it is needed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Set a reminder to look through your connections, for example every three months.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "title": "Use connectors to extend Claude's capabilities",
+        "section": "Security and privacy",
+        "quote": "Disconnect services you no longer need or use.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-25",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "test-2",
+    "stem": "A user uploads a Word document with photos of damage and asks Claude to describe the photos. Claude mentions only the text. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The photos were too colorful",
+        "why": "Color is not the reason."
+      },
+      {
+        "id": "B",
+        "text": "Claude refuses to describe damage",
+        "why": "There is no such rule."
+      },
+      {
+        "id": "C",
+        "text": "The document must first be shared publicly",
+        "why": "Sharing does not change how the file is read."
+      },
+      {
+        "id": "D",
+        "text": "From files that are not PDFs, Claude reads only the text",
+        "why": "The photos in the Word file were not visible to Claude."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Upload the photos as separate images, or save the document as a PDF with no more than 100 pages.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+        "title": "Upload files to Claude",
+        "section": "Tips for best results",
+        "quote": "Claude extracts text only from these files. If they contain embedded images, Claude won't be able to read or interpret them.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-26",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Connector and Knowledge Management",
+    "pool": "test-2",
+    "stem": "A Team plan owner has enabled a connector for the organization. A member still gets no data from it. What is the most likely missing step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The member must sign in to the service with their own account",
+        "why": "Enabling it for the organization does not sign in each person."
+      },
+      {
+        "id": "B",
+        "text": "The member must become an owner",
+        "why": "A normal member can use an enabled connector."
+      },
+      {
+        "id": "C",
+        "text": "The member must create a new project",
+        "why": "A project is not needed for this."
+      },
+      {
+        "id": "D",
+        "text": "The owner must share a password with the member",
+        "why": "Passwords should not be shared, and it is not needed."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the member has signed in and still sees nothing, check their rights in the service itself.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        "title": "Use connectors to extend Claude's capabilities",
+        "section": "Security and privacy",
+        "quote": "Users need to authenticate with the third-party service when first using the connector, even after an Owner or Primary Owner enables it",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-27",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Persistent-Instruction Design",
+    "pool": "test-2",
+    "stem": "A 2,900-character organization instruction includes detailed rules for the finance team only. What is the better design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add rules for all other teams too",
+        "why": "The text would become longer and less relevant."
+      },
+      {
+        "id": "B",
+        "text": "Ask other teams to ignore the finance part",
+        "why": "The text would still be sent with each of their messages."
+      },
+      {
+        "id": "C",
+        "text": "Keep only general rules there, and put the finance rules in a finance project or skill",
+        "why": "General rules reach everyone, and special rules reach those who need them."
+      },
+      {
+        "id": "D",
+        "text": "Delete the general rules and keep the finance rules",
+        "why": "Everyone would get rules that apply to one team."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The text goes along with every message of every person. Each sentence that applies to only a few people is a cost for all.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "Best practices",
+        "quote": "Organization instructions are included in every message sent by everyone in your organization, so shorter instructions help keep conversations efficient.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-28",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Persistent-Instruction Design",
+    "pool": "test-2",
+    "stem": "When is a skill a better choice than a project instruction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "When the instruction applies to every chat in one project",
+        "why": "This is what project instructions are for."
+      },
+      {
+        "id": "B",
+        "text": "When the same method is needed in many projects and chats",
+        "why": "A skill is not limited to one project."
+      },
+      {
+        "id": "C",
+        "text": "When the information is needed only once",
+        "why": "A normal prompt is enough for this."
+      },
+      {
+        "id": "D",
+        "text": "When a file must be stored for one client",
+        "why": "This belongs in that client's project."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "You can also use both together: the project holds the client's facts, and the skill holds the method.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are Skills?",
+        "section": "Skills vs. projects",
+        "quote": "Projects provide static background knowledge that's always loaded when you start chats within them.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-29",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Configuration Lifecycle and Degradation",
+    "pool": "test-2",
+    "stem": "A company changes its travel policy. Which places should the person responsible check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only the most recent chat",
+        "why": "The old rule would stay in the configuration."
+      },
+      {
+        "id": "B",
+        "text": "Only the intranet page",
+        "why": "Claude may use its own copies of the policy."
+      },
+      {
+        "id": "C",
+        "text": "Nothing, because Claude finds changes by itself",
+        "why": "Uploaded copies do not change on their own."
+      },
+      {
+        "id": "D",
+        "text": "Project files, project instructions, skills and saved prompts that mention the policy",
+        "why": "The old rule can be stored in any of these places."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "It is best to store a rule in one place and refer to it from others. Every extra copy must be updated by hand.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?",
+        "section": "Add content to project knowledge",
+        "quote": "Anything you upload to this space will be used across all of your chats within that project.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d5-30",
+    "exam": "CCAO-F",
+    "domain": 5,
+    "objective": "Configuration Lifecycle and Degradation",
+    "pool": "test-2",
+    "stem": "The person who built a team's most important project leaves the company. What should have been arranged before?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second person with editing rights and a short note about the purpose, sources and tests",
+        "why": "The project can then be maintained by others."
+      },
+      {
+        "id": "B",
+        "text": "Nothing, because projects maintain themselves",
+        "why": "Files and rules become outdated without an owner."
+      },
+      {
+        "id": "C",
+        "text": "A copy of all the person's private chats",
+        "why": "Private chats are not needed to maintain a project."
+      },
+      {
+        "id": "D",
+        "text": "A new project without any instructions",
+        "why": "The knowledge would be lost."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check the owner of each important project once a year. \"Nobody knows\" is a warning sign.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?",
+        "section": "Collaboration and sharing (Team and Enterprise plans only)",
+        "quote": "Members can modify project instructions and knowledge, add/remove members",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

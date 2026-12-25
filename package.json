@@ -1,0 +1,29 @@
+{
+  "name": "claude-certs-prep",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3417",
+    "build": "npm run check:questions && next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:questions": "node scripts/check-questions.mjs",
+    "check:citations": "node scripts/check-citations.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^25.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

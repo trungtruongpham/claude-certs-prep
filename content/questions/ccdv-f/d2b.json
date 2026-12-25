@@ -1,0 +1,303 @@
+[
+  {
+    "id": "ccdv-f-d2b-01",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "practice",
+    "stem": "While a Claude Code session is running, a developer changes the model key in settings.json. The session continues with the old model, although an edit to a permission rule took effect at once. What should the developer do to switch now?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the /model command in the session",
+        "why": "The model key is read only when a session starts, so a running session needs the command."
+      },
+      {
+        "id": "B",
+        "text": "Move the model key into CLAUDE.md",
+        "why": "CLAUDE.md contains instructions and cannot change the model."
+      },
+      {
+        "id": "C",
+        "text": "Save the file again until the change is detected",
+        "why": "The file is watched, but this key is not applied to a running session."
+      },
+      {
+        "id": "D",
+        "text": "Delete the permission rule, because it blocks the model change",
+        "why": "Permission rules do not affect model selection."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Most settings reload while you work, but a few are read once at the start. Know which type you are changing before you decide that it failed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "When edits take effect",
+        "quote": "Claude Code reads some keys only once, at session start, so an edit to one of them doesn't reach the running session.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2b-02",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "practice",
+    "stem": "A CI job runs claude -p in a repository. After someone adds a trailing comma to .claude/settings.json, the job still passes, but the project’s hooks no longer run. What happened?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Code repaired the file and removed the hooks",
+        "why": "Claude Code does not rewrite the file during the run."
+      },
+      {
+        "id": "B",
+        "text": "Hooks never run when Claude Code is started with -p",
+        "why": "The hooks ran before the file became invalid."
+      },
+      {
+        "id": "C",
+        "text": "Claude Code skipped the invalid file and continued without it",
+        "why": "A non-interactive run shows no dialog. It reports the problem and continues with the remaining settings."
+      },
+      {
+        "id": "D",
+        "text": "The job used a cached copy of the old settings",
+        "why": "If it had, the hooks would still have run."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A passing job does not prove that its configuration loaded. Validate settings files in CI, and check the error output for skipped settings.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "Broken settings in a -p run",
+        "quote": "Claude Code skips a broken user, project, or local file or its broken values and continues with the rest.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2b-03",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-1",
+    "stem": "A developer adds hooks to .claude/settings.json and tests them successfully. A teammate pulls the latest code, but the hooks do not exist in their copy. What is the most likely reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hooks can be defined only in user settings",
+        "why": "Hooks can be shared through the project settings file."
+      },
+      {
+        "id": "B",
+        "text": "The settings file was not committed",
+        "why": "Until it is in version control, the file exists only on the first developer’s machine."
+      },
+      {
+        "id": "C",
+        "text": "The teammate needs a managed settings file",
+        "why": "Managed settings are for organization policy and are not needed to share project hooks."
+      },
+      {
+        "id": "D",
+        "text": "Project settings apply only to the person who created them",
+        "why": "Shared project settings apply to everyone who works in the folder."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The project scope describes who a file can affect. Sharing it still depends on version control.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "Compare the scope of each settings file",
+        "quote": "It reaches your teammate's clone and the cloud session only if you commit the file to version control",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2b-04",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-1",
+    "stem": "A repository pins a model in .claude/settings.json. On one build server, Claude Code always uses a different model. The settings file is valid, and no flags are used. What should the team check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the server’s user settings contain a model key",
+        "why": "User settings have lower priority than the project file."
+      },
+      {
+        "id": "B",
+        "text": "Whether the repository has too many settings files",
+        "why": "The number of files does not change the model. The order of priority does."
+      },
+      {
+        "id": "C",
+        "text": "Whether CLAUDE.md mentions another model",
+        "why": "Text in CLAUDE.md does not select the model."
+      },
+      {
+        "id": "D",
+        "text": "Whether ANTHROPIC_MODEL is set in the build server’s environment",
+        "why": "This variable applies over the model key from any settings file."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "When one machine behaves differently, compare its environment as well as its files. Some environment variables take priority over settings.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "Settings precedence",
+        "quote": "`ANTHROPIC_MODEL` exported in your shell applies over the `model` key from any file",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2b-05",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-2",
+    "stem": "A CLAUDE.md file contains the line \"See `@docs/api-style.md` for API rules\", with the path inside backticks. Claude does not seem to know the rules in that file. What should the developer change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put the path in quotation marks as well",
+        "why": "A path in quotation marks is not imported either."
+      },
+      {
+        "id": "B",
+        "text": "Remove the backticks around the import",
+        "why": "Text inside a code span is not treated as an import, so the file never loaded."
+      },
+      {
+        "id": "C",
+        "text": "Move the file to the user’s home directory",
+        "why": "The location is valid. The formatting prevents the import."
+      },
+      {
+        "id": "D",
+        "text": "Rename the file to CLAUDE.md",
+        "why": "An import can point to any suitable file name."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Backticks are useful when you want to mention a path without importing it. Check which memory files loaded after you change an import.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Import additional files",
+        "quote": "Import parsing skips Markdown code spans and fenced code blocks.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2b-06",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-2",
+    "stem": "A security team must stop Claude Code from reading a secrets folder on every company machine. It also wants to remind developers how to describe customer data. How should it configure these two needs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A user settings file on each machine for both",
+        "why": "Developers can change their own user settings, so this is not enforced."
+      },
+      {
+        "id": "B",
+        "text": "A managed CLAUDE.md for both",
+        "why": "CLAUDE.md shapes behavior but does not block access to the folder."
+      },
+      {
+        "id": "C",
+        "text": "A managed CLAUDE.md for the folder, and a deny rule for the reminder",
+        "why": "This is the wrong way round. A deny rule blocks actions and cannot give guidance."
+      },
+      {
+        "id": "D",
+        "text": "A deny rule in managed settings for the folder, and a managed CLAUDE.md for the reminder",
+        "why": "Settings enforce the restriction, and CLAUDE.md gives guidance."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Decide whether each need is a control or an instruction. Controls belong in settings that the client enforces.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Deploy organization-wide CLAUDE.md",
+        "quote": "Use settings for technical enforcement and CLAUDE.md for behavioral guidance",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2b-07",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-2",
+    "stem": "A team wants to try a different setting in one CI job for a day. Other jobs and developers must keep the committed configuration. What is the least disruptive way to do this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pass the setting with --settings in that job",
+        "why": "The value applies to that session and is not written to any file."
+      },
+      {
+        "id": "B",
+        "text": "Change the managed settings for the organization",
+        "why": "This would affect every machine that receives the policy."
+      },
+      {
+        "id": "C",
+        "text": "Commit the change and revert it the next day",
+        "why": "Everyone who uses the repository would receive the change in the meantime."
+      },
+      {
+        "id": "D",
+        "text": "Edit the user settings on a shared build server",
+        "why": "Other jobs on that server would be affected, and the project file may override the value."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use the smallest scope that covers the experiment. A command-line value disappears when the job ends.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "The command line overrides your files for one session",
+        "quote": "`--settings` lasts one session and doesn't write to any file.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

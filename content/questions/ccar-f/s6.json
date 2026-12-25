@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "ccar-f-s6-01",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A program reads invoice data from Claude’s answer. About two percent of the answers are not valid JSON, although the prompt asks for JSON. What is the most reliable solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repair the text with search and replace",
+        "why": "New types of errors would keep appearing."
+      },
+      {
+        "id": "B",
+        "text": "Use a longer answer limit in all cases",
+        "why": "This helps only with answers that are cut off."
+      },
+      {
+        "id": "C",
+        "text": "Define a schema with structured outputs or a strict tool",
+        "why": "The output then follows the defined structure."
+      },
+      {
+        "id": "D",
+        "text": "Write \"Return only valid JSON!\" in the prompt twice",
+        "why": "A prompt reduces the errors but does not exclude them."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check the stop reason before you process the result. An answer can still end early.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "When to use structured outputs",
+        "quote": "Get invalid JSON, missing fields, inconsistent types, or other schema violations, even with careful prompting",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-02",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "Some contracts have no end date. The schema requires the field as a date, and Claude enters an invented date. What is the best change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the field required but also allow null",
+        "why": "Claude can state that the value is missing."
+      },
+      {
+        "id": "B",
+        "text": "Remove the field from the schema",
+        "why": "Real end dates would be lost."
+      },
+      {
+        "id": "C",
+        "text": "Fill the field with today’s date",
+        "why": "This would also be a wrong value."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude not to invent anything, without changing the schema",
+        "why": "The schema still demands a date."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A schema should offer an honest answer for missing information.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "A value is made up or missing",
+        "quote": "Keep the property required, and allow `null` if your input might lack a value for it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-03",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "All answers match the schema, but in some invoices the sum of the items is not equal to the total. What does this show?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Structured outputs do not work with numbers",
+        "why": "Numbers are supported."
+      },
+      {
+        "id": "B",
+        "text": "The invoices are too long",
+        "why": "Nothing in the description suggests this."
+      },
+      {
+        "id": "C",
+        "text": "The schema is faulty and must be made stricter",
+        "why": "A schema cannot check whether the values are correct."
+      },
+      {
+        "id": "D",
+        "text": "A schema ensures the structure but not the correctness of the content",
+        "why": "The sum must be checked by the program."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Distinguish between errors of form and errors of meaning. The second kind needs its own checks.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Considerations",
+        "quote": "The API doesn’t enforce string lengths or some nonstandard keywords. Check these values in your code.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-04",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The system receives invoices, contracts and forms, and the type is not known in advance. There is an extraction tool for each type. The model supports forced tool use. Which tool_choice ensures that one of the tools is called?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"auto\"",
+        "why": "Claude could also answer with text."
+      },
+      {
+        "id": "B",
+        "text": "\"any\"",
+        "why": "Claude must call a tool and chooses the right one."
+      },
+      {
+        "id": "C",
+        "text": "\"tool\" with the name of the invoice tool",
+        "why": "Contracts would also be processed as invoices."
+      },
+      {
+        "id": "D",
+        "text": "\"none\"",
+        "why": "Claude cannot call any tool."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Some current models reject forced calls. Use structured outputs with a type field there, or check the answer for a tool call.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Tool choice options",
+        "quote": "Claude must call one of the tools, and it picks which.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-05",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The check finds that the invoice date has the wrong format. What should the second request to Claude contain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only the error message without the document",
+        "why": "Claude could not look up the correct value."
+      },
+      {
+        "id": "B",
+        "text": "The same request again without a change",
+        "why": "Claude would not know what was wrong."
+      },
+      {
+        "id": "C",
+        "text": "The document, the faulty result and the exact error message",
+        "why": "Claude can correct the specific point."
+      },
+      {
+        "id": "D",
+        "text": "Only the sentence \"Try again\"",
+        "why": "The cause remains unknown."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Limit the number of attempts, and pass the case to a person after that.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is\\_error",
+        "quote": "Claude can then call the tool again with the missing information filled in.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-06",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "In which case does another attempt with an error message not help?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A number is in the wrong field",
+        "why": "Claude can move it."
+      },
+      {
+        "id": "B",
+        "text": "The tax number is only in an attachment that was not provided",
+        "why": "The information is missing, so no attempt can find it."
+      },
+      {
+        "id": "C",
+        "text": "The date is in the format DD.MM.YYYY instead of YYYY-MM-DD",
+        "why": "Claude can correct a format."
+      },
+      {
+        "id": "D",
+        "text": "A list contains one item twice",
+        "why": "Claude can remove the duplicate."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Before you repeat a request, ask whether the correct answer is in the input at all.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "The stop reason is `schema_enforcement_failed`",
+        "quote": "Sending it again might not help if the input lacks a value that your schema requires",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-07",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "How can the extraction reveal that an invoice contains an incorrect total?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Extract the stated total and a total calculated from the items, and mark any difference",
+        "why": "Contradictions in the document become visible."
+      },
+      {
+        "id": "B",
+        "text": "Extract only the total",
+        "why": "There would be nothing to compare it with."
+      },
+      {
+        "id": "C",
+        "text": "Reject all invoices with more than ten items",
+        "why": "The number of items is not an error."
+      },
+      {
+        "id": "D",
+        "text": "Always replace the stated total with the calculated one",
+        "why": "The error in the document would be hidden."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Let the program do the final calculation. It is exact and costs nothing.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Always validate critical information, especially for high-stakes decisions.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-08",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The extraction works for invoices with a table. For invoices that list the items in running text, the field remains empty. What should the team try first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rule that empty fields are forbidden",
+        "why": "Claude might then invent values."
+      },
+      {
+        "id": "B",
+        "text": "A second schema for running text only",
+        "why": "The result has the same structure in both cases."
+      },
+      {
+        "id": "C",
+        "text": "A new model for each format",
+        "why": "This is a large effort for a problem that a prompt can solve."
+      },
+      {
+        "id": "D",
+        "text": "Examples of both formats with the correct result",
+        "why": "Claude sees that the same information can appear in different forms."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose examples that cover the different forms of your documents.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Cover edge cases and vary enough that Claude doesn’t pick up unintended patterns.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-09",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "How many well-chosen examples does Anthropic’s prompting guide recommend for best results?",
+    "options": [
+      {
+        "id": "A",
+        "text": "At least 50",
+        "why": "This would use a lot of context."
+      },
+      {
+        "id": "B",
+        "text": "None, because current models do not need examples",
+        "why": "Examples are still one of the most reliable techniques."
+      },
+      {
+        "id": "C",
+        "text": "Exactly one",
+        "why": "One example does not show any variation."
+      },
+      {
+        "id": "D",
+        "text": "Three to five",
+        "why": "This number usually shows enough variation without making the prompt too long."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Quality matters more than quantity: the examples should be relevant, diverse and clearly marked.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Include 3–5 examples for best results.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-10",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A batch with 2,000 documents finishes. 40 requests failed because the documents were too long. What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ignore the 40 documents",
+        "why": "The data would be incomplete."
+      },
+      {
+        "id": "B",
+        "text": "Submit only the 40 failed documents again, divided into smaller parts",
+        "why": "The cause is removed, and the cost is limited."
+      },
+      {
+        "id": "C",
+        "text": "Submit the 40 documents again without a change",
+        "why": "They would fail for the same reason."
+      },
+      {
+        "id": "D",
+        "text": "Run the complete batch again",
+        "why": "1,960 successful requests would be paid for again."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The custom_id shows which documents are affected. Then combine the partial results.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Retrieving batch results",
+        "quote": "Request encountered an error and a message was not created.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-11",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The results must be available no later than 30 hours after a document arrives. A batch can take up to 24 hours. How often must the system submit batches at the least, if a small reserve is to remain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Once a week",
+        "why": "This is far beyond the limit."
+      },
+      {
+        "id": "B",
+        "text": "Every 12 hours",
+        "why": "In the worst case, a document would take 36 hours."
+      },
+      {
+        "id": "C",
+        "text": "Every 4 hours",
+        "why": "In the worst case, a document takes 28 hours."
+      },
+      {
+        "id": "D",
+        "text": "Every 24 hours",
+        "why": "In the worst case, a document would take 48 hours."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Add the longest waiting time before submission to the longest processing time: 4 + 24 = 28 hours.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "You can access batch results when all messages have completed or after 24 hours, whichever comes first.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-12",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The field \"delivery status\" is filled in differently for the same wording. The prompt only says \"Determine the status\". What improves the consistency?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A definition of each status and the wording that leads to it",
+        "why": "Each decision follows the same rule."
+      },
+      {
+        "id": "B",
+        "text": "A free text field instead of fixed values",
+        "why": "The variation would increase."
+      },
+      {
+        "id": "C",
+        "text": "Processing every document twice",
+        "why": "Both results could be wrong without a clear rule."
+      },
+      {
+        "id": "D",
+        "text": "A request to work more carefully",
+        "why": "The rule for the decision is still missing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If a colleague could not decide clearly with the prompt, Claude cannot do so either.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Show your prompt to a colleague with minimal context on the task and ask them to follow it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-13",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The system has an accuracy of 97 percent. The team wants to stop checking results by hand. What should it look at first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The average length of the documents",
+        "why": "It does not show where errors occur."
+      },
+      {
+        "id": "B",
+        "text": "The number of processed documents",
+        "why": "The volume does not prove the quality."
+      },
+      {
+        "id": "C",
+        "text": "The accuracy for each document type and each field",
+        "why": "A good average can hide a weak area."
+      },
+      {
+        "id": "D",
+        "text": "The costs per document",
+        "why": "They have nothing to do with the accuracy."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "For example, 99 percent for invoices and 70 percent for handwritten forms can still give a good average.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Most use cases need multidimensional evaluation along several success criteria.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-14",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The team can check only 5 percent of the results by hand. How should it use this time?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check only the shortest documents",
+        "why": "The length does not show the risk."
+      },
+      {
+        "id": "B",
+        "text": "Check the first 5 percent of each day",
+        "why": "This is easy to organize but not targeted."
+      },
+      {
+        "id": "C",
+        "text": "Check only the results that Claude is very sure about",
+        "why": "Most errors are probably in the uncertain cases."
+      },
+      {
+        "id": "D",
+        "text": "Check uncertain and contradictory cases, plus a random sample of the confident ones",
+        "why": "Known risks are covered, and new errors can also be found."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Without the random sample, errors in results that seem certain would go unnoticed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "You won't know if your graders are working well unless you read the transcripts and grades from many trials.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-15",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "An auditor asks where a certain amount in the database comes from. Only the extracted values are stored. What was missing in the design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer schema name",
+        "why": "It does not provide evidence."
+      },
+      {
+        "id": "B",
+        "text": "The location and the original text for each extracted value",
+        "why": "Every value can be checked in the document."
+      },
+      {
+        "id": "C",
+        "text": "A second database",
+        "why": "It would contain the same values."
+      },
+      {
+        "id": "D",
+        "text": "A higher accuracy",
+        "why": "Even a correct value needs evidence."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Store the document, page and quote together with the value.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Make Claude’s response auditable by having it cite quotes and sources for each of its claims.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-16",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "An extraction must return JSON according to a schema, and every value needs a reliable citation. A developer activates both functions in one request and gets a 400 error. What is a suitable solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use citations, let Claude answer with one line for each field, and convert the lines in the program",
+        "why": "Each value has a citation, and the program creates the structure."
+      },
+      {
+        "id": "B",
+        "text": "Leave out the schema and the citations",
+        "why": "Both requirements would be missed."
+      },
+      {
+        "id": "C",
+        "text": "Use a larger model",
+        "why": "The limitation does not depend on the size of the model."
+      },
+      {
+        "id": "D",
+        "text": "Repeat the request until it works",
+        "why": "The combination is not supported."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Citations need blocks within the text. A strict JSON schema does not leave room for them.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "Get structured data with citations",
+        "quote": "prompt Claude to answer with one line per field",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-17",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "Documents contain a type field that should be \"invoice\", \"credit note\" or \"reminder\". Sometimes the type cannot be determined. Which definition is best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An optional field without a description",
+        "why": "It would be open why the value is missing."
+      },
+      {
+        "id": "B",
+        "text": "A required enum with the three values and \"unclear\"",
+        "why": "Unclear cases are recognizable and can be checked."
+      },
+      {
+        "id": "C",
+        "text": "A required enum with the three values only",
+        "why": "Claude would have to guess in unclear cases."
+      },
+      {
+        "id": "D",
+        "text": "A free text field",
+        "why": "Many different spellings would appear."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Send documents with \"unclear\" to a person instead of processing them automatically.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Explicitly give Claude permission to admit uncertainty.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-18",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "The team uses a tool with strict: true for the extraction. The response ends with the stop reason \"max_tokens\". What should the program do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Switch off strict",
+        "why": "The limit would still be too low."
+      },
+      {
+        "id": "B",
+        "text": "Use the data, because strict guarantees a complete result",
+        "why": "The response was cut off and may be incomplete."
+      },
+      {
+        "id": "C",
+        "text": "Add the missing brackets and save the data",
+        "why": "Missing values would go unnoticed."
+      },
+      {
+        "id": "D",
+        "text": "Discard the result and repeat the request with a higher limit",
+        "why": "Only a complete response can be processed safely."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Process a tool call only if the stop reason is \"tool_use\".",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "A strict tool call is missing or cut off",
+        "quote": "Run tools only when the stop reason is `tool_use`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-19",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "Dates in the source documents have many different formats. The schema has a field of the type \"date\". Which additional measure makes sense?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rule in the prompt that explains how to convert each format, including ambiguous cases",
+        "why": "The schema sets the form, and the rule sets the meaning."
+      },
+      {
+        "id": "B",
+        "text": "A separate field for each possible format",
+        "why": "This only moves the problem to the next system."
+      },
+      {
+        "id": "C",
+        "text": "None, because the schema corrects all dates",
+        "why": "A schema cannot know whether 03/04 is in March or April."
+      },
+      {
+        "id": "D",
+        "text": "The instruction to leave out all dates",
+        "why": "Important information would be lost."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For example, define that the country of the supplier determines how a date is read.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Supported features",
+        "quote": "String formats: `date-time`, `time`, `date`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-20",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "Two places in the same document give different delivery dates. What should the extraction return?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The later date, to be safe",
+        "why": "There is no basis for this choice."
+      },
+      {
+        "id": "B",
+        "text": "No date and no message",
+        "why": "The information that there is a problem would be lost."
+      },
+      {
+        "id": "C",
+        "text": "Both values with their locations and a marker for the contradiction",
+        "why": "The next step or a person can decide."
+      },
+      {
+        "id": "D",
+        "text": "The first date that is found",
+        "why": "The contradiction would be hidden."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An extraction should reproduce what is in the document. Decisions about contradictions need a rule or a person.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Explicitly instruct Claude to only use information from provided documents and not its general knowledge.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-21",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "Which check belongs in the program and not in the prompt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether a sentence is a condition or an example",
+        "why": "This is a question of meaning."
+      },
+      {
+        "id": "B",
+        "text": "Whether the sum of the items is equal to the total",
+        "why": "This can be calculated exactly."
+      },
+      {
+        "id": "C",
+        "text": "Which of two names is the supplier",
+        "why": "This depends on the context."
+      },
+      {
+        "id": "D",
+        "text": "Which paragraph describes the payment terms",
+        "why": "This requires an understanding of the text."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Use exact code wherever a rule can be calculated. Use the model for understanding.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "choosing deterministic graders where possible, LLM graders where necessary",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-22",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "After three attempts with error messages, a document still fails the check. What is the right next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the document, the attempts and the errors to a person",
+        "why": "The case is solved and the cause can be examined."
+      },
+      {
+        "id": "B",
+        "text": "Continue until it works",
+        "why": "Each attempt costs money, and success is not certain."
+      },
+      {
+        "id": "C",
+        "text": "Save the last result without a comment",
+        "why": "Faulty data would get into the next system."
+      },
+      {
+        "id": "D",
+        "text": "Delete the document",
+        "why": "The information would be lost."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Collect such cases. They show which formats are missing in the prompt or in the examples.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "The stop reason is `schema_enforcement_failed`",
+        "quote": "log the request or send it to a person instead of dropping it",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-23",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "Quantities appear as \"a dozen\", \"approx. 20\" or \"2 boxes of 10\". Claude sometimes returns wrong numbers. What should the examples show?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Quantities with random results",
+        "why": "Claude would learn wrong relationships."
+      },
+      {
+        "id": "B",
+        "text": "Only the names of the products",
+        "why": "This does not solve the problem with the quantities."
+      },
+      {
+        "id": "C",
+        "text": "Only quantities written as digits",
+        "why": "These cases already work."
+      },
+      {
+        "id": "D",
+        "text": "Typical informal quantities with the expected value and the treatment of uncertainty",
+        "why": "Claude learns the rule for exactly these cases."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Decide in advance whether \"approx. 20\" should be the number 20 with a note or an unclear value.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Mirror your actual use case closely.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-24",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "A team wants to process 80,000 old documents as a batch. The prompt is new. What should it do before submitting them?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Shorten the documents to one page",
+        "why": "Important content would be lost."
+      },
+      {
+        "id": "B",
+        "text": "Start with the 40,000 largest documents",
+        "why": "An error would still be very expensive."
+      },
+      {
+        "id": "C",
+        "text": "Test the prompt on a varied sample and correct errors",
+        "why": "Errors are found before they occur 80,000 times."
+      },
+      {
+        "id": "D",
+        "text": "Submit everything at once and look at the errors later",
+        "why": "A systematic error would affect all documents."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test the format of the request with the Messages API too, because a batch reports such errors only at the end.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Prepare and create your batch",
+        "quote": "verify your request shape with the Messages API first",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-25",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "During an extraction, Claude should query a supplier database through the team’s own tool, receive the result and continue. A developer wants to do this within one batch request. What is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Batches do not support tools at all",
+        "why": "Requests with tool definitions are possible."
+      },
+      {
+        "id": "B",
+        "text": "Batches are limited to ten requests",
+        "why": "Much larger batches are possible."
+      },
+      {
+        "id": "C",
+        "text": "The team’s program would have to run its tool and send the result in a new request",
+        "why": "The batch request ends with the tool call. The program cannot step in while it is running."
+      },
+      {
+        "id": "D",
+        "text": "The database is too slow",
+        "why": "The speed is not the basic problem."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Load the data in advance and include it in the request, or use the normal API for these cases.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "How the Message Batches API works",
+        "quote": "The batch is then processed asynchronously, with each request handled independently.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-26",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "For critical fields, the team wants a second check that finds errors of the first extraction. Which design is most effective?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A separate request with the document and the extracted values, but without the first reasoning",
+        "why": "The check looks at the document independently."
+      },
+      {
+        "id": "B",
+        "text": "The check sees only the values and not the document",
+        "why": "It could not verify the values."
+      },
+      {
+        "id": "C",
+        "text": "The same conversation is asked: \"Are you sure?\"",
+        "why": "The earlier answer influences the check."
+      },
+      {
+        "id": "D",
+        "text": "The first result is saved twice",
+        "why": "A copy is not a check."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ask for a quote from the document as evidence for each confirmed value.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "have Claude verify each claim by finding a supporting quote after it generates a response",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-27",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "Claude returns a confidence value for each field. The team sends all fields below 0.8 to a person. How should it determine this threshold?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude which threshold is right",
+        "why": "Claude does not know the actual error rate."
+      },
+      {
+        "id": "B",
+        "text": "Compare the confidence values with the actual errors in a set of checked documents",
+        "why": "The threshold then matches the real error rate."
+      },
+      {
+        "id": "C",
+        "text": "Choose the threshold so that nobody has to check anything",
+        "why": "Errors would no longer be found."
+      },
+      {
+        "id": "D",
+        "text": "Take 0.8, because it is a common value",
+        "why": "The value could be too high or too low for this case."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A stated confidence is only useful after it has been compared with real results. Repeat this for each field.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "closely calibrated with human experts to gain confidence that there is little divergence",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-28",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "After three months without a problem, a supplier changes the layout of its invoices, and errors go unnoticed. Which measure would have revealed this? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An average over all suppliers",
+        "why": "The change could disappear in the average."
+      },
+      {
+        "id": "B",
+        "text": "Regular random checks, also of results with high confidence",
+        "why": "New types of errors become visible."
+      },
+      {
+        "id": "C",
+        "text": "A single check before the launch",
+        "why": "The change came later."
+      },
+      {
+        "id": "D",
+        "text": "Separate error rates for each supplier or document type",
+        "why": "A drop for one supplier stands out."
+      },
+      {
+        "id": "E",
+        "text": "A larger database",
+        "why": "It does not detect errors."
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "Quality can change even if your system does not. Your input can change at any time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Design evals that mirror your real-world task distribution.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-29",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "The team processes contracts with 150 pages. Details in the middle are often missed. Which prompt structure helps? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the document three times",
+        "why": "This increases the amount of text without adding information."
+      },
+      {
+        "id": "B",
+        "text": "Remove all headings from the document",
+        "why": "Headings help with orientation."
+      },
+      {
+        "id": "C",
+        "text": "Put the question in the middle of the document",
+        "why": "It would be easy to overlook."
+      },
+      {
+        "id": "D",
+        "text": "First ask for the relevant quotes and then for the extraction",
+        "why": "Claude concentrates on the important passages."
+      },
+      {
+        "id": "E",
+        "text": "Put the document at the beginning and the question at the end",
+        "why": "This order improves results with long inputs."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "If this is not enough, process each section separately and combine the results.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Long context prompting",
+        "quote": "Place your long documents and inputs near the top of your prompt, above your query, instructions, and examples.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6-30",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 6,
+    "pool": "test",
+    "stem": "A downstream tool saves the extracted data. It rejects a record because the supplier number does not exist. Which response helps Claude to solve the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An internal database error code",
+        "why": "Claude cannot derive an action from it."
+      },
+      {
+        "id": "B",
+        "text": "A success message, so that the process does not stop",
+        "why": "The record would be missing without anyone noticing."
+      },
+      {
+        "id": "C",
+        "text": "\"Saving failed\"",
+        "why": "The reason is missing."
+      },
+      {
+        "id": "D",
+        "text": "\"Supplier number 4711 not found. Search with find_supplier by name and try again.\"",
+        "why": "Claude knows the cause and the next step."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Set is_error to true as well, so that the failure is clear.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is\\_error",
+        "quote": "This gives Claude the context it needs to recover or adapt without guessing.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

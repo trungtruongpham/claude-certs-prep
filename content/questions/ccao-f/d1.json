@@ -1,0 +1,1496 @@
+[
+  {
+    "id": "ccao-f-d1-01",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "practice",
+    "stem": "Priya asks Claude to \"write something about our new expense policy\" and gets a generic page that no one can use. What change to the prompt would help most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask the same thing again until a better version appears",
+        "why": "Repeating a vague request gives more versions of the same generic text."
+      },
+      {
+        "id": "B",
+        "text": "State the audience, purpose, length and format, and paste in the policy text",
+        "why": "Claude only knows what the prompt gives it, so these details turn a vague topic into a clear task."
+      },
+      {
+        "id": "C",
+        "text": "Add \"please be as accurate and professional as you can\"",
+        "why": "Politeness and general quality words do not tell Claude what to write or for whom."
+      },
+      {
+        "id": "D",
+        "text": "Make the prompt shorter so Claude has more freedom",
+        "why": "Less detail makes the result less specific, not more useful."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A quick check is to imagine giving the prompt to a new contractor. If they would need to ask who it is for or what the policy says, the prompt is missing that information.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design",
+        "title": "Introduction to prompt design",
+        "section": "Introduction to prompt design",
+        "quote": "Give it very specific instructions about exactly what you’d like it to do.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Being specific about the output you want can help enhance results.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-02",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "practice",
+    "stem": "A manager wants Claude to write weekly updates in the same style as three updates the team already likes. What is the most reliable way to get that style?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for ten versions and pick the closest one",
+        "why": "This takes more effort each week and still does not teach Claude the style."
+      },
+      {
+        "id": "B",
+        "text": "Describe the style with words such as \"crisp\" and \"engaging\"",
+        "why": "Adjectives are open to interpretation, so results will vary."
+      },
+      {
+        "id": "C",
+        "text": "Tell Claude to copy the style of a famous business writer",
+        "why": "That gives a different style from the one the team uses."
+      },
+      {
+        "id": "D",
+        "text": "Include the three updates as examples in the prompt",
+        "why": "Examples show tone, length and structure directly."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose examples that differ from each other in content. If all three are about the same event, Claude may copy the topic as well as the style.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Examples are one of the most reliable ways to steer Claude’s output format, tone, and structure.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-03",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "practice",
+    "stem": "Tomas pastes a 60-page contract into a prompt together with a question about termination rights. Where should the question go?",
+    "options": [
+      {
+        "id": "A",
+        "text": "After the contract, at the end of the prompt",
+        "why": "For long inputs, putting the question last can improve the quality of the answer."
+      },
+      {
+        "id": "B",
+        "text": "Before the contract, so Claude knows what to look for",
+        "why": "This feels natural, but the guidance for long inputs is to put the documents first."
+      },
+      {
+        "id": "C",
+        "text": "In a separate chat, to keep the contract chat clean",
+        "why": "The other chat would not contain the contract."
+      },
+      {
+        "id": "D",
+        "text": "In the middle of the contract, near the termination clause",
+        "why": "This breaks up the document and may confuse the text with the question."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Asking Claude to quote the relevant clauses before it answers also helps, because it focuses the answer on the text that matters.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Long context prompting",
+        "quote": "Queries at the end can improve response quality by up to 30 percent in tests, especially with complex, multidocument inputs.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-04",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "practice",
+    "stem": "Claude keeps answering a customer support question with bullet points, although the prompt says \"do not use bullet points\". Which rewrite is most likely to work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Use your best judgment about the format.\"",
+        "why": "This removes the instruction, so the bullets will probably stay."
+      },
+      {
+        "id": "B",
+        "text": "\"DO NOT USE BULLET POINTS UNDER ANY CIRCUMSTANCES.\"",
+        "why": "A louder ban still does not say what the answer should look like."
+      },
+      {
+        "id": "C",
+        "text": "\"Write your answer as two or three short paragraphs of flowing prose.\"",
+        "why": "Telling Claude what to do gives it a clear target."
+      },
+      {
+        "id": "D",
+        "text": "\"Avoid lists, tables, headings, bold text and numbering.\"",
+        "why": "A longer list of bans still leaves the wanted format unstated."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The format of the prompt itself matters too. A prompt written mostly in bullets can lead Claude to answer in bullets.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Control the format of responses",
+        "quote": "Tell Claude what to do instead of what not to do",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-05",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "practice",
+    "stem": "Hana asks Claude in one prompt to analyze survey data, write a report, turn it into slides and draft an email to the board. The result is thin in every part. What should Hana do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Split the work into steps and check each result before the next one",
+        "why": "Each step gets full attention, and mistakes are caught before they spread."
+      },
+      {
+        "id": "B",
+        "text": "Send the same prompt to four separate chats",
+        "why": "Each chat would try to do all four jobs, with no shared result."
+      },
+      {
+        "id": "C",
+        "text": "Keep the single prompt but ask for more detail everywhere",
+        "why": "The prompt would still ask for four different deliverables at once."
+      },
+      {
+        "id": "D",
+        "text": "Ask only for the email and skip the other three parts",
+        "why": "This drops work that the board needs."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A natural order here is analysis, then report, then slides, then email, because each one uses the one before it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+        "title": "My prompt isn't giving me a helpful answer",
+        "section": "My prompt isn't giving me a helpful answer",
+        "quote": "Break down complex requests into substeps.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Chain prompts for complex tasks",
+        "quote": "Break down complex tasks into smaller, consistent subtasks.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-06",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "practice",
+    "stem": "A team wants Claude to write a 20-page proposal. They have been unhappy with the structure of earlier full drafts. Which sequence saves the most rework?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for each page in a random order, then join them",
+        "why": "Pages written without a plan will not connect well."
+      },
+      {
+        "id": "B",
+        "text": "Ask for three full drafts and join the best pages",
+        "why": "Three drafts with different structures are hard to combine."
+      },
+      {
+        "id": "C",
+        "text": "Ask for the full text, then ask for an outline of what was written",
+        "why": "The structure is already fixed in the draft by the time anyone reviews it."
+      },
+      {
+        "id": "D",
+        "text": "Ask for an outline, review it against the requirements, then ask for the full text",
+        "why": "Fixing the structure in an outline is much cheaper than fixing a finished draft."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This is a simple form of prompt chaining with a check between the steps. The check is where a person adds the most value.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "Writing an outline of a document, checking that the outline meets certain criteria, then writing the document based on the outline.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-07",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "practice",
+    "stem": "Which task is the best candidate for a single prompt instead of several steps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Creating a training course with lessons and quizzes",
+        "why": "Later parts depend on earlier ones, so a review between steps helps."
+      },
+      {
+        "id": "B",
+        "text": "Rewriting one paragraph in a friendlier tone",
+        "why": "It has one input, one goal and a result that is easy to check."
+      },
+      {
+        "id": "C",
+        "text": "Comparing 12 suppliers and writing a recommendation",
+        "why": "This needs data collection, comparison and judgment, with checks between them."
+      },
+      {
+        "id": "D",
+        "text": "Turning raw interview notes into a strategy paper",
+        "why": "Themes should be checked before a strategy is built on them."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Splitting a task has a cost, because each step takes time. Use it when a mistake early on would damage what follows.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-08",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "practice",
+    "stem": "Kofi needs four regional sales files summarized. The summaries do not depend on each other. After that, one overview is needed. How should the work be ordered?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Paste all four files and ask only for the overview",
+        "why": "The detail for each region would be lost, and it would be hard to check."
+      },
+      {
+        "id": "B",
+        "text": "Write the overview first, then summarize each file to match it",
+        "why": "The overview would be written before the facts are known."
+      },
+      {
+        "id": "C",
+        "text": "Summarize the four files independently, then write the overview from the summaries",
+        "why": "Independent parts can be done separately, and only the overview needs all of them."
+      },
+      {
+        "id": "D",
+        "text": "Summarize file 1, then use that summary to interpret file 2, and so on",
+        "why": "This creates a dependency that does not exist and can carry errors forward."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "To plan the order, ask of each step: \"What do I need before I can start this?\" Steps with no answer can run at the same time.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Parallelization",
+        "quote": "Sectioning: Breaking a task into independent subtasks run in parallel.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-09",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "practice",
+    "stem": "Claude writes a good summary, but it is four times longer than Mei wanted. The prompt did not mention length. What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start a new chat and rewrite the whole prompt",
+        "why": "This throws away a good result to fix one missing detail."
+      },
+      {
+        "id": "B",
+        "text": "Shorten it by hand and leave the prompt as it is",
+        "why": "This works once, but the same problem returns next time."
+      },
+      {
+        "id": "C",
+        "text": "Reply with the length needed and ask Claude to shorten the summary",
+        "why": "The content is right, so one clear follow-up instruction fixes the only problem."
+      },
+      {
+        "id": "D",
+        "text": "Switch to a more capable model",
+        "why": "A stronger model still cannot know the wanted length."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "If the prompt will be used again, add the length to it as well. A follow-up fixes this answer, and a prompt change fixes the next ones.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+        "title": "My prompt isn't giving me a helpful answer",
+        "section": "My prompt isn't giving me a helpful answer",
+        "quote": "you provide Claude with follow-up instructions, clarifications, or ask it to rewrite an answer",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-10",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "practice",
+    "stem": "A prompt for classifying customer emails works well for most emails but fails on those that mention two problems. What should the user change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rewrite the whole prompt from the beginning",
+        "why": "Most of it works, and a full rewrite may break those parts."
+      },
+      {
+        "id": "B",
+        "text": "Add an instruction and an example for emails with two problems",
+        "why": "The failure has a clear pattern, so the fix should address that pattern."
+      },
+      {
+        "id": "C",
+        "text": "Add \"be careful\" at the start of the prompt",
+        "why": "This does not say what to do with two problems."
+      },
+      {
+        "id": "D",
+        "text": "Remove those emails from the test set",
+        "why": "This hides the failure instead of fixing it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "After the change, test the emails that already worked too. A fix for one case can change the behavior in others.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Cover edge cases and vary enough that Claude doesn’t pick up unintended patterns.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-11",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "practice",
+    "stem": "Before improving a prompt, a colleague asks how you will know that the new version is better. What should you have ready? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer version of the prompt",
+        "why": "Length is not evidence of quality."
+      },
+      {
+        "id": "B",
+        "text": "A clear definition of what a good result looks like",
+        "why": "Without this, \"better\" is only an opinion."
+      },
+      {
+        "id": "C",
+        "text": "A few real test cases to run both versions on",
+        "why": "The same cases make the comparison fair."
+      },
+      {
+        "id": "D",
+        "text": "A list of prompts found online",
+        "why": "These were written for other goals and do not measure yours."
+      },
+      {
+        "id": "E",
+        "text": "The newest available model",
+        "why": "Changing the model as well makes it unclear what caused a difference."
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": "Even five typical inputs and two difficult ones are enough to show whether an everyday prompt has improved.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+        "title": "Prompt engineering overview",
+        "section": "Before prompt engineering",
+        "quote": "A clear definition of the success criteria for your use case",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+        "title": "Prompt engineering overview",
+        "section": "Before prompt engineering",
+        "quote": "Some ways to empirically test against those criteria",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-12",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-1",
+    "stem": "An HR specialist tells Claude: \"Never use the word 'terminate' in this letter.\" Claude follows the rule but uses other harsh words. What addition would help most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Explain why: the letter goes to people who are losing their jobs, so the tone must be kind",
+        "why": "With the reason, Claude can apply the same idea to words the rule did not list."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude to use a thesaurus",
+        "why": "Other words for the same idea can be just as harsh."
+      },
+      {
+        "id": "C",
+        "text": "Add 30 more words to the banned list",
+        "why": "The list will never cover every harsh phrase."
+      },
+      {
+        "id": "D",
+        "text": "Repeat the rule at the start and at the end",
+        "why": "The rule was already followed, so repeating it changes nothing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A reason is often shorter than a full list of rules, and it covers cases you did not think of.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Add context to improve performance",
+        "quote": "Providing context or motivation behind your instructions",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Add context to improve performance",
+        "quote": "Claude can generalize from the explanation.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-13",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-1",
+    "stem": "A prompt mixes instructions, a customer email and a sample reply in one block of text. Claude sometimes treats the sample reply as the email. What is the best fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Delete the email and describe it instead",
+        "why": "Claude needs the real email to answer it."
+      },
+      {
+        "id": "B",
+        "text": "Move the sample reply to the top without a label",
+        "why": "The parts are still mixed, only in a different order."
+      },
+      {
+        "id": "C",
+        "text": "Write the instructions in capital letters",
+        "why": "This marks only the instructions, not the email or the sample."
+      },
+      {
+        "id": "D",
+        "text": "Put each part in its own labeled tag, such as <email> and <sample_reply>",
+        "why": "Clear labels show Claude which text is which."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The names of the tags are your choice. What matters is that they describe the content and that you use the same names each time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Structure prompts with XML tags",
+        "quote": "XML tags help Claude parse complex prompts unambiguously, especially when your prompt mixes instructions, context, examples, and variable inputs.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-14",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-1",
+    "stem": "Which prompt is most likely to give a useful first draft?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Write an email about shifts, but not too long, not too short, not too formal.\"",
+        "why": "It says what to avoid without giving a target."
+      },
+      {
+        "id": "B",
+        "text": "\"You are the world's best writer. Write a shift email.\"",
+        "why": "A role helps with tone, but the facts and the goal are missing."
+      },
+      {
+        "id": "C",
+        "text": "\"Draft a 150-word email to our 40 warehouse staff about the new shift times below. Plain language, friendly tone, one clear action: reply by Friday.\"",
+        "why": "It gives the audience, length, content, tone and wanted action."
+      },
+      {
+        "id": "D",
+        "text": "\"Write an email about shifts. Make it good.\"",
+        "why": "It does not say who reads it, what changed or what they should do."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Notice that the good prompt also includes the source facts (\"the new shift times below\"). Without them, Claude would have to invent the times.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Be specific about the output format and constraints you want.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-15",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-1",
+    "stem": "A colleague says: \"Claude knows our company, so I don't need to explain our approval process in the prompt.\" This is a new chat with no files and no project. What should you tell them?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is fine, because Claude will ask if it needs anything",
+        "why": "Claude may instead fill the gap with a plausible but wrong process."
+      },
+      {
+        "id": "B",
+        "text": "Claude will find the process on the company intranet by itself",
+        "why": "It cannot reach internal systems that are not connected."
+      },
+      {
+        "id": "C",
+        "text": "Claude learned the process from other employees' chats",
+        "why": "Chats of other people are not available in this one."
+      },
+      {
+        "id": "D",
+        "text": "Claude starts without knowledge of the process, so it must be described or attached",
+        "why": "Nothing in this chat gives Claude that information."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "If the team explains the same process often, a project with that document attached saves everyone the repetition.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design",
+        "title": "Introduction to prompt design",
+        "section": "Introduction to prompt design",
+        "quote": "It doesn’t have any context about you, your task, or your organization.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-16",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "test-1",
+    "stem": "Lena wants Claude to translate a product brochure into Spanish and also improve its marketing message. Which plan gives the most reliable result?",
+    "options": [
+      {
+        "id": "A",
+        "text": "First improve the text in the original language, approve it, then translate it",
+        "why": "Each step has one goal, and the approved text is the base for the translation."
+      },
+      {
+        "id": "B",
+        "text": "Do both in separate chats and join them",
+        "why": "Two separate versions will not match each other."
+      },
+      {
+        "id": "C",
+        "text": "Translate and improve in one step",
+        "why": "If the result is wrong, it is hard to tell whether the message or the translation failed."
+      },
+      {
+        "id": "D",
+        "text": "Translate first, then improve the Spanish version",
+        "why": "The original and the translation would then say different things."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The same approved source can then be translated into any other language without repeating the message work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "Generating Marketing copy, then translating it into a different language.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-17",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "test-1",
+    "stem": "Claude must carry out a monthly close checklist in which the order of the steps matters. How should the instructions be written?",
+    "options": [
+      {
+        "id": "A",
+        "text": "As a list of goals without an order",
+        "why": "The order matters here, so it must be stated."
+      },
+      {
+        "id": "B",
+        "text": "As a numbered list of steps in the required order",
+        "why": "Numbers make both the order and the completeness clear."
+      },
+      {
+        "id": "C",
+        "text": "As several examples of finished reports",
+        "why": "Examples show the result, not the order of the steps."
+      },
+      {
+        "id": "D",
+        "text": "As one long paragraph that mentions all steps",
+        "why": "Steps in a long paragraph are easy to miss or reorder."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A numbered list also makes review easier, because you can point to \"step 4\" when something goes wrong.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Provide instructions as sequential steps using numbered lists or bullet points when the order or completeness of steps matters.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-18",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "test-1",
+    "stem": "In a three-step process, step 1 extracts figures from invoices and step 3 writes a payment report. The report contains a wrong total. Where should a check be added to catch this kind of error earliest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Before step 1, by asking Claude to be accurate",
+        "why": "A request for accuracy does not verify any result."
+      },
+      {
+        "id": "B",
+        "text": "Right after step 1, comparing the figures with the invoices",
+        "why": "Later steps rely on these figures, so an error here spreads."
+      },
+      {
+        "id": "C",
+        "text": "After the report is sent, based on feedback from readers",
+        "why": "The mistake has already reached other people."
+      },
+      {
+        "id": "D",
+        "text": "Only at the end, when the report is complete",
+        "why": "The error is found late, and all three steps may need to be repeated."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Place checks where a mistake would be copied forward. In this process that is the point where data leaves the source document.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "You can add programmatic checks (see \"gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-19",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-1",
+    "stem": "Claude's answers about a new product are vague. You notice that the prompt is clear but contains no facts about the product. What type of problem is this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrong format: ask for a table",
+        "why": "A table of vague statements is still vague."
+      },
+      {
+        "id": "B",
+        "text": "Weak instructions: rewrite the request",
+        "why": "The request is already clear."
+      },
+      {
+        "id": "C",
+        "text": "Wrong model: choose a larger one",
+        "why": "No model knows a product that it was never told about."
+      },
+      {
+        "id": "D",
+        "text": "Missing context: attach the product information",
+        "why": "The instruction is fine, and only the facts are missing."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Diagnose before you edit. Ask whether Claude lacked information, misunderstood the task, or used the wrong format. Each cause has a different fix.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+        "title": "My prompt isn't giving me a helpful answer",
+        "section": "My prompt isn't giving me a helpful answer",
+        "quote": "Make sure that your prompt contains as much context as possible.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-20",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-1",
+    "stem": "A long answer from Claude stops before the last section. What is the best next prompt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to continue from where it stopped, with the earlier answer still in the chat",
+        "why": "Claude can see what it already wrote and can pick up from there."
+      },
+      {
+        "id": "B",
+        "text": "Send the original prompt again in a new chat",
+        "why": "This starts over and may stop at the same point."
+      },
+      {
+        "id": "C",
+        "text": "Ask why it stopped",
+        "why": "An explanation does not complete the answer."
+      },
+      {
+        "id": "D",
+        "text": "Say that the answer was bad",
+        "why": "This does not tell Claude what is missing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For very long deliverables, ask for one section at a time from the beginning. You can then review each section as it arrives.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8114518-claude-s-response-to-my-prompt-is-too-brief",
+        "title": "Claude's response to my prompt is too brief",
+        "section": "Claude's response to my prompt is too brief",
+        "quote": "We recommend giving Claude the previous prompt and response when writing your next prompt to pick up where it left off.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-21",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-1",
+    "stem": "After six rounds of small corrections, a chat contains many instructions that contradict each other, and the answers get worse. What should the user do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a seventh correction that repeats the most important rule",
+        "why": "The older conflicting instructions are still in the chat."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude to ignore everything that was said before",
+        "why": "The earlier text stays in the chat and can still influence the answers."
+      },
+      {
+        "id": "C",
+        "text": "Start a new chat with one clean prompt that includes what was learned",
+        "why": "A single consistent prompt removes the conflicts."
+      },
+      {
+        "id": "D",
+        "text": "Accept the last answer, because more rounds are not possible",
+        "why": "A clean start is quick and often solves the problem."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Before you leave the old chat, ask Claude to list the requirements you agreed on. That list is a good start for the new prompt.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices",
+        "title": "Usage limit best practices",
+        "section": "2. Be specific and concise",
+        "quote": "Provide clear, detailed instructions or questions in each message.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+        "title": "Prompt engineering overview",
+        "section": "Before prompt engineering",
+        "quote": "A first draft prompt you want to improve",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-22",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-1",
+    "stem": "You show your prompt to a coworker who does not know the project. They ask three questions before they can start. What does this tell you?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The coworker is not the right person for the test",
+        "why": "Their lack of context is exactly what makes the test useful."
+      },
+      {
+        "id": "B",
+        "text": "Claude probably lacks the same three answers, so add them to the prompt",
+        "why": "A person without context is a good test for a prompt."
+      },
+      {
+        "id": "C",
+        "text": "The prompt should be shortened until there are no questions",
+        "why": "Shortening removes information and creates more questions."
+      },
+      {
+        "id": "D",
+        "text": "The prompt is fine, because Claude is more capable than a person",
+        "why": "Capability does not replace missing information."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "This test takes two minutes and finds gaps that the author can no longer see.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "If they’d be confused, Claude will be too.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-23",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-2",
+    "stem": "A finance analyst wants Claude to explain a budget variance to department heads who are not accountants. Which instruction improves the result most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"The readers manage departments and don't know accounting terms. Explain each term in one short phrase.\"",
+        "why": "It describes the readers and what they need."
+      },
+      {
+        "id": "B",
+        "text": "\"Write as much as possible, so nothing is missed.\"",
+        "why": "Length does not help readers who do not know the terms."
+      },
+      {
+        "id": "C",
+        "text": "\"Explain it like an expert.\"",
+        "why": "This may lead to more technical language."
+      },
+      {
+        "id": "D",
+        "text": "\"Use simple words and do not make mistakes.\"",
+        "why": "This is better than nothing, but it does not say who reads it or which terms need help."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Describing the reader does more work than describing the style, because Claude can decide for itself which terms need an explanation.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "The more precisely you explain what you want, the better the result.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-24",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-2",
+    "stem": "A user wants all replies to complaints to follow the pattern \"thanks, facts, solution, next step\". Claude follows it only sometimes. What should the user add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer description of the company's history",
+        "why": "This context does not affect the structure."
+      },
+      {
+        "id": "B",
+        "text": "A request to be creative within the rules",
+        "why": "Creativity increases variation, and the goal is consistency."
+      },
+      {
+        "id": "C",
+        "text": "A template with the four parts and two finished examples",
+        "why": "The template fixes the structure, and the examples show how to fill it in."
+      },
+      {
+        "id": "D",
+        "text": "The sentence \"always follow our usual pattern\"",
+        "why": "Claude does not know the usual pattern unless it is shown."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Choose one simple complaint and one difficult complaint as examples. Two similar examples would teach less.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Constrain with examples",
+        "quote": "Provide examples of the output you want. This is more effective than abstract instructions.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Specify the output format you want",
+        "quote": "Precisely define the output format you want",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-25",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-2",
+    "stem": "Samir wants Claude to review a job advertisement for clarity and also to suggest improvements. The prompt says \"Can you look at this ad?\" Claude replies with a short opinion. What should Samir write instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Can you look at this ad more carefully?\"",
+        "why": "It is still unclear what \"look at\" should produce."
+      },
+      {
+        "id": "B",
+        "text": "\"Is this ad good or bad?\"",
+        "why": "This leads to an even shorter answer."
+      },
+      {
+        "id": "C",
+        "text": "\"What do you really think of this ad?\"",
+        "why": "This asks for another opinion, not for improvements."
+      },
+      {
+        "id": "D",
+        "text": "\"Review this ad for unclear wording, then rewrite each unclear sentence and explain the change.\"",
+        "why": "It names both tasks and the expected output."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Claude tends to do what the words ask. If you want changes made, use a verb such as \"rewrite\", and not only \"look at\" or \"suggest\".",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "If you want Claude to do more than the task strictly requires, explicitly request it",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-26",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Construction",
+    "pool": "test-2",
+    "stem": "Which two additions make a prompt for long documents more reliable? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the full documents twice",
+        "why": "This uses more space without adding information."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude to answer as quickly as possible",
+        "why": "Speed is not what makes a long-document answer correct."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude to quote the relevant passages before it answers",
+        "why": "Quotes focus the answer on the real text and make it easy to check."
+      },
+      {
+        "id": "D",
+        "text": "Label each document with its name and source",
+        "why": "Labels help Claude keep the documents apart."
+      },
+      {
+        "id": "E",
+        "text": "Tell Claude that the documents are very important",
+        "why": "Importance does not help Claude find the right passage."
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": "With labeled documents you can also ask for the source of each statement by name, which makes the review faster.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Long context prompting",
+        "quote": "For long document tasks, ask Claude to quote relevant parts of the documents first before carrying out its task.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Long context prompting",
+        "quote": "When using multiple documents, wrap each document in",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-27",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "test-2",
+    "stem": "A policy handbook of 300 pages must be checked for outdated phone numbers and for unclear rules. Which plan is better?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude which pages are probably wrong and check only those",
+        "why": "Claude would be guessing before reading."
+      },
+      {
+        "id": "B",
+        "text": "Check only the first 50 pages and assume the rest is similar",
+        "why": "Outdated numbers can be anywhere."
+      },
+      {
+        "id": "C",
+        "text": "Ask for everything about the whole handbook in one prompt",
+        "why": "Two goals over a very long text make missed items more likely."
+      },
+      {
+        "id": "D",
+        "text": "Do two separate passes over smaller sections, one pass for each question",
+        "why": "Each pass has one focus, and small sections are easier to check."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Keep a simple list of finished sections. It shows what has been covered if the work is interrupted.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Parallelization",
+        "quote": "LLMs generally perform better when each consideration is handled by a separate LLM call",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+        "title": "Upload files to Claude",
+        "section": "Tips for best results",
+        "quote": "consider dividing them into smaller sections to stay within limits",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-28",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "test-2",
+    "stem": "Incoming requests at a help desk are of three very different kinds: refunds, technical faults and general questions. One long prompt handles all three, and a change for refunds makes the technical answers worse. What is the better design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep one prompt and add more rules for every kind",
+        "why": "More rules in one place increase the chance of conflicts."
+      },
+      {
+        "id": "B",
+        "text": "Write one very general prompt without rules for any kind",
+        "why": "All three kinds would get weaker answers."
+      },
+      {
+        "id": "C",
+        "text": "First sort each request by kind, then use a separate prompt for each kind",
+        "why": "Each prompt can be improved without affecting the others."
+      },
+      {
+        "id": "D",
+        "text": "Handle only refunds and ignore the rest",
+        "why": "Two kinds of customers would get no help."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "This works only if the sorting step is reliable. Test it on real requests first, especially those that could belong to two kinds.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Routing",
+        "quote": "Without this workflow, optimizing for one kind of input can hurt performance on other inputs.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-29",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Task Decomposition and Sequencing",
+    "pool": "test-2",
+    "stem": "Diego plans a market report in five steps with Claude. Which step should a person approve before the next one starts?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The spelling in the first notes",
+        "why": "Notes are rewritten later, so this has little effect."
+      },
+      {
+        "id": "B",
+        "text": "The list of competitors and questions that the research will cover",
+        "why": "A wrong scope would make all later steps useless."
+      },
+      {
+        "id": "C",
+        "text": "The font of the final report",
+        "why": "This is easy to change at the end."
+      },
+      {
+        "id": "D",
+        "text": "The file name of the draft",
+        "why": "A file name does not affect the content."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Spend review time on decisions that are expensive to reverse. Scope is usually the first of these.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "by making each LLM call an easier task",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-30",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-2",
+    "stem": "A prompt gives good results on Monday's data and poor results on Tuesday's data. The prompt did not change. What should you check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "How Tuesday's data differs, for example a new column or missing values",
+        "why": "The input is the only thing that changed."
+      },
+      {
+        "id": "B",
+        "text": "Whether Claude is tired of the task",
+        "why": "Claude does not get tired between chats."
+      },
+      {
+        "id": "C",
+        "text": "Whether another department has a better prompt",
+        "why": "This does not explain why your own prompt failed."
+      },
+      {
+        "id": "D",
+        "text": "Whether the prompt needs a friendlier tone",
+        "why": "Tone would not explain a difference between two days."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Once you know the difference, add that kind of input to your test cases. It will then be checked each time the prompt changes.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Don’t forget to factor in edge cases!",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-31",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-2",
+    "stem": "To improve a prompt, Yuki changes the examples, the format rules and the model at the same time. The results improve. What is the weakness of this approach?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Three changes are not allowed in one prompt",
+        "why": "There is no such rule."
+      },
+      {
+        "id": "B",
+        "text": "Examples should never be changed",
+        "why": "Changing examples is a normal way to improve a prompt."
+      },
+      {
+        "id": "C",
+        "text": "The results will get worse again after a day",
+        "why": "Nothing suggests that the improvement is temporary."
+      },
+      {
+        "id": "D",
+        "text": "It is not clear which change helped, so the next problem will be harder to diagnose",
+        "why": "Changing one thing at a time shows cause and effect."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "If you must make several changes at once to meet a deadline, remove them one by one later, to see which ones are needed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define success criteria and build evaluations",
+        "quote": "This cycle is central to prompt engineering.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+        "title": "Prompt engineering overview",
+        "section": "When to prompt engineer",
+        "quote": "Not every success criterion or failing eval is best solved by prompt engineering.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-32",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-2",
+    "stem": "Claude gives a surprising answer. What is the most useful reaction, according to Anthropic's course on AI capabilities and limitations?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Press \"retry\" until the answer looks right",
+        "why": "A generic retry does not remove the cause."
+      },
+      {
+        "id": "B",
+        "text": "Stop using Claude for this topic",
+        "why": "One surprising answer does not show that the whole topic is unsuitable."
+      },
+      {
+        "id": "C",
+        "text": "Work out what kind of problem it is and apply a fix that fits it",
+        "why": "Different causes, such as missing knowledge or a vague instruction, need different fixes."
+      },
+      {
+        "id": "D",
+        "text": "Accept it, because Claude usually has a reason",
+        "why": "A confident answer can still be wrong."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Useful questions are: did Claude have the information, was the text too long to keep in view, and was the instruction clear?",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+        "title": "Ai capabilities and limitations",
+        "section": "Ai capabilities and limitations",
+        "quote": "respond with a targeted fix instead of a generic retry",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d1-33",
+    "exam": "CCAO-F",
+    "domain": 1,
+    "objective": "Prompt Diagnosis and Iteration",
+    "pool": "test-2",
+    "stem": "Claude follows a format rule in short chats but forgets it near the end of a very long chat. What should the user do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Make the rule more complicated",
+        "why": "A complicated rule is harder to follow."
+      },
+      {
+        "id": "B",
+        "text": "Restate the rule close to the current request, or continue in a new chat with the rule at the start",
+        "why": "This brings the rule back into focus."
+      },
+      {
+        "id": "C",
+        "text": "Conclude that Claude cannot follow format rules",
+        "why": "It follows the rule in short chats, so the length is the likely cause."
+      },
+      {
+        "id": "D",
+        "text": "Send longer messages so that the rule is covered",
+        "why": "Longer messages make the chat even longer."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If you need the rule in every chat, put it in project instructions so that you do not have to repeat it.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+        "title": "Ai capabilities and limitations",
+        "section": "Ai capabilities and limitations",
+        "quote": "what it's paying attention to right now, and what falls off the edge",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

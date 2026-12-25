@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "ccar-f-s4-01",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An engineer asks the agent: \"Find all places where calculateTax is called.\" Which built-in tool fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read",
+        "why": "It reads one file, so the location must already be known."
+      },
+      {
+        "id": "B",
+        "text": "Glob",
+        "why": "It searches for file names, not for contents."
+      },
+      {
+        "id": "C",
+        "text": "Write",
+        "why": "It creates or overwrites files."
+      },
+      {
+        "id": "D",
+        "text": "Grep",
+        "why": "It searches the contents of files for a pattern."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Remember: Grep looks inside files, and Glob looks at their names and paths.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Grep tool behavior",
+        "quote": "The Grep tool searches file contents for patterns.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-02",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "The agent needs a list of all files that end in \".config.yaml\", in any folder. Which tool and pattern are suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read with \"**/*.config.yaml\"",
+        "why": "Read needs the path of one file."
+      },
+      {
+        "id": "B",
+        "text": "Glob with \"**/*.config.yaml\"",
+        "why": "The pattern matches file names in all subfolders."
+      },
+      {
+        "id": "C",
+        "text": "Grep with \"config.yaml\"",
+        "why": "This finds files that contain the text."
+      },
+      {
+        "id": "D",
+        "text": "Edit with \"*.config.yaml\"",
+        "why": "Edit changes the content of a file."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The two asterisks stand for any number of folders.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Glob tool behavior",
+        "quote": "The Glob tool finds files by name pattern.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-03",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An Edit call fails because the old text occurs four times in the file. Only the second place should change. What should the agent do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set replace_all to true",
+        "why": "This would change all four places."
+      },
+      {
+        "id": "B",
+        "text": "Delete the other three places",
+        "why": "This would change code that should stay."
+      },
+      {
+        "id": "C",
+        "text": "Use a longer old text that includes unique lines around the second place",
+        "why": "The text then identifies exactly one place."
+      },
+      {
+        "id": "D",
+        "text": "Repeat the same call",
+        "why": "The text would still occur four times."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "If no unique text can be found, the agent can read the file and write it again in full.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Edit tool behavior",
+        "quote": "supplies a longer string with enough surrounding context to pin down one occurrence",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-04",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An engineer wants to understand how a request passes through an unfamiliar system of 2,000 files. How should the agent proceed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Search for the entry point, read this file, and then follow the calls step by step",
+        "why": "Each step shows which file is needed next."
+      },
+      {
+        "id": "B",
+        "text": "Read all 2,000 files and then answer",
+        "why": "This uses a lot of context for mostly irrelevant content."
+      },
+      {
+        "id": "C",
+        "text": "Read the 20 largest files",
+        "why": "The size does not show whether a file is relevant."
+      },
+      {
+        "id": "D",
+        "text": "Guess the process from the folder names",
+        "why": "The answer would not be based on the code."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The agent builds its understanding gradually and loads only what it needs.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Context retrieval and agentic search",
+        "quote": "allows agents to incrementally discover relevant context through exploration",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-05",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An agent often makes many calls only to find out which documents and database tables exist. The team runs its own MCP server. What could the server offer in addition to tools?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A tool that returns a random document",
+        "why": "This gives no overview."
+      },
+      {
+        "id": "B",
+        "text": "One tool for each table",
+        "why": "This makes the number of tools very large."
+      },
+      {
+        "id": "C",
+        "text": "A longer server name",
+        "why": "The name cannot hold a catalog."
+      },
+      {
+        "id": "D",
+        "text": "A resource that lists the available documents and tables",
+        "why": "The agent can see what exists without exploratory calls."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Tools perform actions. Resources provide content, for example a table of contents or a database schema.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Use MCP resources",
+        "quote": "Claude Code automatically provides tools to list and read MCP resources when servers support them",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-06",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "The agent uses Grep for code searches although a connected MCP server has a much better search tool. The tool’s description is \"Searches code\". What should the team change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove Grep from all projects",
+        "why": "Grep is still useful for simple searches."
+      },
+      {
+        "id": "B",
+        "text": "Add a second tool with the same description",
+        "why": "This makes the choice harder."
+      },
+      {
+        "id": "C",
+        "text": "Describe what the MCP tool can do better, what it returns and when it should be used",
+        "why": "Claude can then see a reason to choose it."
+      },
+      {
+        "id": "D",
+        "text": "Give the MCP server a different port",
+        "why": "This does not affect the choice."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Claude knows its built-in tools well. A new tool needs a description that explains its advantage.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Prompt-engineering your tool descriptions",
+        "quote": "think of how you would describe your tool to a new hire on your team",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-07",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An engineer wants to try an experimental MCP server without affecting the team. Which scope should they use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Local scope",
+        "why": "The server stays private and is loaded only in this project."
+      },
+      {
+        "id": "B",
+        "text": "Managed configuration",
+        "why": "This is for administrators."
+      },
+      {
+        "id": "C",
+        "text": "Project scope",
+        "why": "The configuration would be shared with the team."
+      },
+      {
+        "id": "D",
+        "text": "No scope is possible for experiments",
+        "why": "Local scope is made for this."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the experiment is successful, the team can move the server to .mcp.json.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Local scope",
+        "quote": "Use local scope for personal development servers, experimental configurations, or servers with credentials you don’t want in version control.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-08",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "The agent should analyze code but never change it. How should the subagent for this be configured?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With Read, Write and Bash",
+        "why": "Write and Bash can change files."
+      },
+      {
+        "id": "B",
+        "text": "With Read, Grep and Glob only",
+        "why": "Without tools for writing or running commands, it cannot make changes."
+      },
+      {
+        "id": "C",
+        "text": "With a small maximum number of turns",
+        "why": "Changes would still be possible within the limit."
+      },
+      {
+        "id": "D",
+        "text": "With all tools and the instruction \"Do not change anything\"",
+        "why": "An instruction alone does not prevent changes."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Note that Bash can also change files, for example with sed or mv.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Common tool combinations",
+        "quote": "Can examine code but not modify or execute",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-09",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "The task is: \"Add good tests to this old system.\" Nobody knows its structure. How should the agent divide the work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Examine the structure first, find the important areas, and then adjust the plan as it learns more",
+        "why": "The plan follows from what is found."
+      },
+      {
+        "id": "B",
+        "text": "Write one test that covers everything",
+        "why": "Such a test is hard to maintain and shows little about the cause of an error."
+      },
+      {
+        "id": "C",
+        "text": "Set a fixed plan with 20 steps before looking at the code",
+        "why": "The plan would be based on assumptions."
+      },
+      {
+        "id": "D",
+        "text": "Write tests for all files in alphabetical order",
+        "why": "Important parts might come last."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For open tasks, a plan has to be adaptable. Dependencies often become visible only during the work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Orchestrator-workers",
+        "quote": "This workflow is well-suited for complex tasks where you can’t predict the subtasks needed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-10",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An agent built with the Agent SDK is asked to fix a failing test. It reads the code, changes it and runs the test again. Who decides which tool is used next?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The application, with a fixed sequence of calls",
+        "why": "That would be a workflow and not an agent."
+      },
+      {
+        "id": "B",
+        "text": "The engineer, before each step",
+        "why": "This is not necessary in the loop, although approvals are possible."
+      },
+      {
+        "id": "C",
+        "text": "The MCP server",
+        "why": "It provides tools but does not control the process."
+      },
+      {
+        "id": "D",
+        "text": "Claude, based on the results so far",
+        "why": "Each tool result is input for the next decision."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This is the difference between an agent and a workflow with fixed code paths.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "The loop at a glance",
+        "quote": "Each set of tool results feeds back to Claude for the next decision.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-11",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An engineer asks the main agent to explore three modules. The subagent gets the prompt \"Look at the modules we talked about\". It asks which modules are meant. What was missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A larger context window",
+        "why": "The information was never passed on."
+      },
+      {
+        "id": "B",
+        "text": "Permission to use Read",
+        "why": "The problem occurred before any file was read."
+      },
+      {
+        "id": "C",
+        "text": "The names of the modules in the subagent’s prompt",
+        "why": "A new subagent does not know the earlier conversation."
+      },
+      {
+        "id": "D",
+        "text": "A second subagent",
+        "why": "It would have the same question."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write the prompt for a subagent as you would for a colleague who has just arrived.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "What subagents inherit",
+        "quote": "include any file paths, error messages, or decisions it needs in the Agent tool's prompt string",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-12",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "The agent must never write to files under infra/production. It has Write, Edit and Bash. Which hook design covers the most cases?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A PreToolUse hook for Write only",
+        "why": "Changes with Edit or Bash would still be possible."
+      },
+      {
+        "id": "B",
+        "text": "A PreToolUse hook for Write and Edit that checks the path, combined with a sandbox rule for Bash",
+        "why": "The file tools and shell commands are both covered."
+      },
+      {
+        "id": "C",
+        "text": "A Notification hook",
+        "why": "It forwards messages and does not block anything."
+      },
+      {
+        "id": "D",
+        "text": "A PostToolUse hook that reports the change",
+        "why": "The change would already have happened."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A matcher checks the name of the tool. The path has to be checked in the hook itself.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "How hooks work",
+        "quote": "The `Write|Edit` matcher limits this hook to the Write and Edit tools.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-13",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "A monorepo has 30 packages with different conventions. The CLAUDE.md in the root folder describes all of them. What is a better structure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No instructions at all",
+        "why": "Claude would miss important conventions."
+      },
+      {
+        "id": "B",
+        "text": "General rules in the root file, and special rules in a CLAUDE.md in each package",
+        "why": "Claude loads only what applies to the current work."
+      },
+      {
+        "id": "C",
+        "text": "One file with the rules of all packages, but in alphabetical order",
+        "why": "It would still be loaded as a whole."
+      },
+      {
+        "id": "D",
+        "text": "30 copies of the complete file",
+        "why": "Each package would again load all the rules."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The team that owns a package can also maintain its file.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/large-codebases",
+        "title": "Set up Claude Code in a monorepo or large codebase",
+        "section": "Layer CLAUDE.md files by directory",
+        "quote": "A root file sets repository-wide rules and each subdirectory adds its own.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-14",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Create and configure custom slash commands and skills",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "The team often generates the same kind of boilerplate for new services. The steps, a template and a script belong together. What is the best form for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill with a SKILL.md, the template and the script",
+        "why": "A skill can contain instructions and supporting files."
+      },
+      {
+        "id": "B",
+        "text": "An MCP resource with the text of the steps",
+        "why": "This needs a server for something that a file can do."
+      },
+      {
+        "id": "C",
+        "text": "A long entry in CLAUDE.md",
+        "why": "It would be loaded in every session."
+      },
+      {
+        "id": "D",
+        "text": "A hook that runs after every edit",
+        "why": "The procedure is needed only for new services."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Create a skill when you find yourself pasting the same procedure again and again.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills",
+        "section": "Extend Claude with skills",
+        "quote": "Create a skill when you keep pasting the same instructions, checklist, or multi-step procedure into chat",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-15",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Determine when to use plan mode vs direct execution",
+    "scenario": 4,
+    "pool": "practice",
+    "stem": "An engineer wants the agent to explore a legacy system without filling the main context. Claude Code has a built-in subagent for this. Which one is it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "statusline-setup",
+        "why": "It configures the status line."
+      },
+      {
+        "id": "B",
+        "text": "claude-code-guide",
+        "why": "It answers questions about Claude Code."
+      },
+      {
+        "id": "C",
+        "text": "general-purpose, because it is the only one with Read",
+        "why": "Explore can read files as well and is made for this task."
+      },
+      {
+        "id": "D",
+        "text": "Explore",
+        "why": "It searches and analyzes code without making changes."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Explore returns its findings, and the individual search results stay in its own context.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "title": "Create custom subagents",
+        "section": "Built-in subagents",
+        "quote": "Claude delegates to Explore when it needs to search or understand a codebase without making changes.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-16",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "The agent should change one line in a file of 3,000 lines. Which tool is the most suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grep, in content mode",
+        "why": "It shows matches and does not change them."
+      },
+      {
+        "id": "B",
+        "text": "Write, with the complete new content",
+        "why": "The whole file would have to be generated again."
+      },
+      {
+        "id": "C",
+        "text": "Edit, with the exact old text and the new text",
+        "why": "Only the affected place is changed."
+      },
+      {
+        "id": "D",
+        "text": "Glob",
+        "why": "It finds files and does not change them."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Edit saves tokens and reduces the risk of changing something else by mistake.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Write tool behavior",
+        "quote": "For partial changes to an existing file, Claude uses Edit instead of Write.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-17",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "A function is exported by one module and then exported again under a different name by a second module. How does the agent find all callers reliably?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read only the test files",
+        "why": "Not every caller has to be in a test."
+      },
+      {
+        "id": "B",
+        "text": "Search only for the original name",
+        "why": "Callers that use the other name would be missed."
+      },
+      {
+        "id": "C",
+        "text": "Search for the file name of the module",
+        "why": "This does not show whether the function is called."
+      },
+      {
+        "id": "D",
+        "text": "Find all exported names first, and then search for each name",
+        "why": "The search covers every way of using the function."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check how code is made available before you conclude that nobody uses it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Grep tool behavior",
+        "quote": "matching lines with file and line number",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-18",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "The agent has Read, Edit and Grep but no Bash. What can it NOT do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Change a line in a file",
+        "why": "Edit can do this."
+      },
+      {
+        "id": "B",
+        "text": "Search for a function name",
+        "why": "Grep can do this."
+      },
+      {
+        "id": "C",
+        "text": "Run the test suite",
+        "why": "This needs a tool that runs commands."
+      },
+      {
+        "id": "D",
+        "text": "View an image in the project",
+        "why": "Read can open images."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Before you remove a tool, consider which steps the agent needs in order to check its own work.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Bash tool behavior",
+        "quote": "The Bash tool lets Claude run shell commands, such as builds, tests, and `git` commands.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-19",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "A team uses the Agent SDK and sets settingSources explicitly to [\"user\"]. The project’s .mcp.json is now ignored. What is the reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The servers must first be converted to skills",
+        "why": "Servers and skills are different things."
+      },
+      {
+        "id": "B",
+        "text": "The source \"project\" is missing from the list",
+        "why": "The file belongs to the project settings."
+      },
+      {
+        "id": "C",
+        "text": "The file must be in the home directory",
+        "why": "It belongs in the root folder of the project."
+      },
+      {
+        "id": "D",
+        "text": ".mcp.json works only in the terminal",
+        "why": "The SDK can load the file as well."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If you set the list yourself, it replaces the default. Name every source that you need.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+        "title": "Connect to external tools with MCP",
+        "section": "Add a server from a config file",
+        "quote": "If you set `settingSources` explicitly, include `\"project\"` for this file to load.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-20",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "An engineer connects eight MCP servers with a total of 150 tools. How does Claude Code prevent all the definitions from filling the context by default?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It postpones the definitions and lets Claude search for suitable tools",
+        "why": "At the start, only names and server instructions are loaded."
+      },
+      {
+        "id": "B",
+        "text": "It shortens all tool names",
+        "why": "This would save little and cause confusion."
+      },
+      {
+        "id": "C",
+        "text": "It removes servers that are rarely used",
+        "why": "It does not remove servers by itself."
+      },
+      {
+        "id": "D",
+        "text": "It loads only the first ten tools",
+        "why": "There is no such fixed limit."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "It is still worth removing servers that nobody needs. This also makes the choice clearer.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Scale with MCP tool search",
+        "quote": "Tool search keeps MCP context usage low by deferring tool definitions until Claude needs them.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-21",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "A custom tool of the team queries the ticket system. The query contains an unknown project code. Which error message helps the agent most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The complete Java stack trace",
+        "why": "It is long and written for the developers of the system."
+      },
+      {
+        "id": "B",
+        "text": "\"Unknown project code ABX. Valid codes are ABC, DEF and GHI.\"",
+        "why": "The agent can correct the input immediately."
+      },
+      {
+        "id": "C",
+        "text": "\"Error 400\"",
+        "why": "The code does not say what is wrong."
+      },
+      {
+        "id": "D",
+        "text": "\"Please try again later\"",
+        "why": "A later attempt with the same code will also fail."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Treat error messages as instructions for the agent: say what is wrong and what a valid input looks like.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "clearly communicate specific and actionable improvements, rather than opaque error codes or tracebacks",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-22",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "The team’s own search tool only reads data. The agent still runs several calls one after another. Which setting allows it to run them in parallel?",
+    "options": [
+      {
+        "id": "A",
+        "text": "readOnlyHint: true in the annotations of the tool",
+        "why": "The SDK can run tools that only read at the same time."
+      },
+      {
+        "id": "B",
+        "text": "A higher maximum number of turns",
+        "why": "This allows more steps but does not make them parallel."
+      },
+      {
+        "id": "C",
+        "text": "A shorter tool name",
+        "why": "The name has no influence."
+      },
+      {
+        "id": "D",
+        "text": "destructiveHint: true",
+        "why": "This marks a tool that can cause damage."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Set this annotation only if the tool really changes nothing. It is not checked.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Parallel tool execution",
+        "quote": "To enable parallel execution for a custom tool, set `readOnlyHint` in its annotations.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-23",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Manage session state, resumption, and forking",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "An agent ends with the result error_max_turns. The work so far is good. How can the engineer continue without starting over?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Switch to a different working directory",
+        "why": "This does not solve the problem with the limit."
+      },
+      {
+        "id": "B",
+        "text": "Delete the session file",
+        "why": "This removes the history."
+      },
+      {
+        "id": "C",
+        "text": "Resume the session by its ID, with a higher limit",
+        "why": "The agent continues with the full context."
+      },
+      {
+        "id": "D",
+        "text": "Start a new query with the same prompt",
+        "why": "The analysis would be repeated from the beginning."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The result message contains the session ID, even in case of an error. Save it if a task can take a long time.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Resume by ID",
+        "quote": "resume with a higher limit",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-24",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Manage session state, resumption, and forking",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "Two forked sessions work in the same folder and change the same files. The engineer is surprised that the changes affect each other. What is the explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A fork shares all future messages",
+        "why": "The histories are separate after the fork."
+      },
+      {
+        "id": "B",
+        "text": "The files were locked",
+        "why": "Then the changes would not have affected each other."
+      },
+      {
+        "id": "C",
+        "text": "A fork works only with read access",
+        "why": "Forked sessions can change files."
+      },
+      {
+        "id": "D",
+        "text": "A fork copies the conversation but not the files",
+        "why": "Both sessions work with the same files on the disk."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use separate Git worktrees if both branches are to change code.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Fork to explore alternatives",
+        "quote": "Forking branches the conversation history, not the filesystem.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-25",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "The agent has allowedTools [\"Read\", \"Grep\"] and runs without a person, in the mode \"default\" and without a canUseTool callback. It tries to use Bash to delete a file. What happens?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Code removes Bash from the session",
+        "why": "The tool remains available, but the call is not approved."
+      },
+      {
+        "id": "B",
+        "text": "The command runs because Bash is a built-in tool",
+        "why": "Built-in tools also need permission for such actions."
+      },
+      {
+        "id": "C",
+        "text": "The call is denied because nobody can approve it",
+        "why": "Claude is told about this and can try another way."
+      },
+      {
+        "id": "D",
+        "text": "The process waits forever",
+        "why": "Without a callback, the call is denied."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "allowedTools approves tools in advance. It does not hide the other tools.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Permission mode",
+        "quote": "trigger your `canUseTool` callback; no callback means deny",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-26",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "An engineer wants a security check, a style check and a test coverage check for the same code. The checks do not depend on each other. What is the most suitable design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Three specialized subagents that run at the same time",
+        "why": "Each one has a clear task, and the total time is short."
+      },
+      {
+        "id": "B",
+        "text": "Three subagents that wait for one another",
+        "why": "There is no dependency that requires waiting."
+      },
+      {
+        "id": "C",
+        "text": "One subagent that does all checks in sequence",
+        "why": "This is slower and mixes three roles."
+      },
+      {
+        "id": "D",
+        "text": "One prompt chain with the security check at the end",
+        "why": "The order adds no benefit here."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Afterwards, the main agent combines the three results.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Benefits of using subagents",
+        "quote": "you can run `style-checker`, `security-scanner`, and `test-coverage` subagents simultaneously instead of sequentially",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-27",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "An engineer starts Claude Code in shop/api/. When is the file shop/api/tests/CLAUDE.md loaded?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only after a restart in tests/",
+        "why": "A restart is not necessary."
+      },
+      {
+        "id": "B",
+        "text": "When Claude reads, writes or edits another file in tests/",
+        "why": "Files in subfolders are loaded when they are needed."
+      },
+      {
+        "id": "C",
+        "text": "At the start, together with the other files",
+        "why": "Only files in the current folder and in the folders above it are loaded at the start."
+      },
+      {
+        "id": "D",
+        "text": "Never, because only the root file counts",
+        "why": "Files in subfolders are supported."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "/context all shows which files are loaded at the moment.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "How CLAUDE.md files load",
+        "quote": "Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-28",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "Claude ignores a project convention, although it is in a CLAUDE.md file. What should the engineer check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the convention is written in capital letters",
+        "why": "Emphasis does not help if the file is missing."
+      },
+      {
+        "id": "B",
+        "text": "Whether the computer has enough memory",
+        "why": "This does not affect which instructions are loaded."
+      },
+      {
+        "id": "C",
+        "text": "Whether the model has to be changed",
+        "why": "The simplest cause should be ruled out first."
+      },
+      {
+        "id": "D",
+        "text": "Whether the file was loaded in this session",
+        "why": "If it was not loaded, better wording will not help."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "If the file was loaded, check whether the rule is specific and whether another rule contradicts it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/large-codebases",
+        "title": "Set up Claude Code in a monorepo or large codebase",
+        "section": "Layer CLAUDE.md files by directory",
+        "quote": "To confirm which files loaded, run `/context all` and check the list under **Memory files**.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-29",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Create and configure custom slash commands and skills",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "A skill for reports should be able to run git log without asking each time. All other rules should remain as they are. Which frontmatter field is meant for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "allowed-tools",
+        "why": "It approves the listed tools while the skill is in use."
+      },
+      {
+        "id": "B",
+        "text": "context",
+        "why": "It determines whether the skill runs in a subagent."
+      },
+      {
+        "id": "C",
+        "text": "metadata",
+        "why": "Claude Code does not act on its contents."
+      },
+      {
+        "id": "D",
+        "text": "disallowed-tools",
+        "why": "It blocks the listed tools."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Name only the commands that are needed, for example Bash(git log *).",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills",
+        "section": "Frontmatter reference",
+        "quote": "Tools Claude can temporarily use without asking permission once this skill is invoked.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4-30",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Determine when to use plan mode vs direct execution",
+    "scenario": 4,
+    "pool": "test",
+    "stem": "An engineer wants to replace a library that is used in 80 files. There are several ways to migrate. They already know the goal but not the best path. Which sequence is suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Change all files at once and review only the result",
+        "why": "A review of 80 files at the end is difficult."
+      },
+      {
+        "id": "B",
+        "text": "Execute directly, and plan if something breaks",
+        "why": "The errors would already be spread over many files."
+      },
+      {
+        "id": "C",
+        "text": "Plan each of the 80 files in a separate plan",
+        "why": "The common approach would be missing."
+      },
+      {
+        "id": "D",
+        "text": "Explore and plan first, review the plan, then implement it step by step with tests",
+        "why": "The decision is made before the large change."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Combine both ways of working: plan mode for the decision and direct execution for the implementation.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Analyze before you edit with plan mode",
+        "quote": "Plan mode tells Claude to research and propose changes before starting the work.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

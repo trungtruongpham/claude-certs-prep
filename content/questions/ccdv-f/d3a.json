@@ -1,0 +1,389 @@
+[
+  {
+    "id": "ccdv-f-d3a-01",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "practice",
+    "stem": "A team commits a .claude/settings.json file that sets a default model. One developer wants a different model in this project only, without affecting teammates. Where should the developer set it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In ~/.claude/settings.json",
+        "why": "User settings have lower priority than the shared project file, so the team’s value would still apply."
+      },
+      {
+        "id": "B",
+        "text": "In the committed .claude/settings.json",
+        "why": "This would change the model for every teammate."
+      },
+      {
+        "id": "C",
+        "text": "In the project’s CLAUDE.md file",
+        "why": "CLAUDE.md gives Claude instructions. It does not select the model."
+      },
+      {
+        "id": "D",
+        "text": "In .claude/settings.local.json inside the project",
+        "why": "Local settings apply to one person in one project and take priority over the shared project file."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose the file by asking who should be affected. For one person in one project, use the local file.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "Keep personal settings out of a repository",
+        "quote": "Claude Code applies that file over the committed `.claude/settings.json`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-02",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A CLAUDE.md file says \"Never edit files in db/migrations\". Claude usually follows the rule but edited a migration last week. The team needs a guarantee. What should it add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same rule in capital letters at the top of CLAUDE.md",
+        "why": "CLAUDE.md is context for the model. Emphasis does not turn it into enforcement."
+      },
+      {
+        "id": "B",
+        "text": "A second copy of the rule in ~/.claude/CLAUDE.md",
+        "why": "Repeating an instruction does not make it binding, and this copy would apply to only one person."
+      },
+      {
+        "id": "C",
+        "text": "A PreToolUse hook that denies changes to that folder",
+        "why": "A hook runs as code before the tool call, so it applies whatever Claude decides."
+      },
+      {
+        "id": "D",
+        "text": "A skill that explains why migrations matter",
+        "why": "A skill also gives guidance and loads only when it is relevant."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use CLAUDE.md for guidance and hooks or permission rules for requirements that must always hold.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "CLAUDE.md vs auto memory",
+        "quote": "To block an action regardless of what Claude decides, use a PreToolUse hook instead.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-03",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A CLAUDE.md file has grown to 700 lines, and Claude often misses instructions. A developer moves sections into separate files and imports them with @. Nothing improves. Most sections apply to only one part of the codebase. What should the developer do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Split the imports into even smaller files",
+        "why": "All imported files load with CLAUDE.md, so the total amount of context stays the same."
+      },
+      {
+        "id": "B",
+        "text": "Move those sections into path-scoped rules",
+        "why": "Path-scoped rules load only when Claude works with matching files, so less irrelevant text is in context."
+      },
+      {
+        "id": "C",
+        "text": "Import the files from the home directory instead",
+        "why": "The location changes, but the content still loads in full."
+      },
+      {
+        "id": "D",
+        "text": "Repeat the most important instructions in every imported file",
+        "why": "This makes the context longer and can create conflicting copies."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Imports help people organize text. They do not reduce what Claude has to read. To reduce context, make instructions load only when they matter.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Write effective instructions",
+        "quote": "Imports help you organize a long file but don't reduce its context cost",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-04",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-1",
+    "stem": "A developer starts Claude Code at the root of a repository. The file payments/CLAUDE.md is missing from the list of loaded memory files. The developer has not yet asked about any payment code. What is happening?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file will load when Claude works with another file in payments/",
+        "why": "CLAUDE.md files in subdirectories load on demand, not when the session starts."
+      },
+      {
+        "id": "B",
+        "text": "Claude Code reads only one CLAUDE.md file in each repository",
+        "why": "Several files can load, including files in parent directories and subdirectories."
+      },
+      {
+        "id": "C",
+        "text": "The file must be imported in the user’s home directory first",
+        "why": "No import is needed for a CLAUDE.md file inside the project."
+      },
+      {
+        "id": "D",
+        "text": "The file must be renamed to CLAUDE.local.md before it can load",
+        "why": "CLAUDE.local.md is for personal notes. The shared name is correct."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Loading on demand keeps instructions for unrelated parts of the codebase out of the context window.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "How CLAUDE.md files load",
+        "quote": "Instead of loading them at launch, Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-05",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-1",
+    "stem": "A company’s managed settings turn off a feature. A developer starts Claude Code with --settings and JSON that turns the feature on, but it stays off. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Managed settings take priority over the command line",
+        "why": "A value set by the organization cannot be replaced by a flag or a personal file."
+      },
+      {
+        "id": "B",
+        "text": "Settings from the command line take effect in the next session",
+        "why": "They apply only to the current session."
+      },
+      {
+        "id": "C",
+        "text": "The --settings flag is read only when a new project is created",
+        "why": "The flag applies to the session it starts."
+      },
+      {
+        "id": "D",
+        "text": "User settings take priority over the command line",
+        "why": "The command line has higher priority than user, project and local files."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Managed settings are at the top of the order so that an organization’s policy holds on every machine. Run /status to see which sources are active.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "Settings precedence",
+        "quote": "Nothing in your own settings files or `--settings` overrides a managed key.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-06",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-1",
+    "stem": "A path-scoped rule for *.sql files requires a comment on every query. Claude updated 30 SQL files with one sed command and added no comments. The rule works when Claude uses the Edit tool. What explains this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Path-scoped rules stop working after ten matching files",
+        "why": "There is no such limit."
+      },
+      {
+        "id": "B",
+        "text": "The rule needs to be stored in the same folder as the SQL files",
+        "why": "A project rule can match files across the project by using a glob pattern."
+      },
+      {
+        "id": "C",
+        "text": "Rules apply only to files that Claude created",
+        "why": "A rule applies to matching files whoever created them."
+      },
+      {
+        "id": "D",
+        "text": "Changing a matching file through a shell command does not load the rule",
+        "why": "The rule loads when Claude reads, writes or edits a matching file with its file tools, or views one with a simple read command."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "If a convention must also cover changes made from the shell, put it in a rule that loads at the start of every session. If it must never be broken, check it with a hook or in CI.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Path-specific rules",
+        "quote": "If Claude changes a matching file with a shell command such as `sed -i`, the path-scoped rule doesn't load.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-07",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-2",
+    "stem": "A CLAUDE.md file includes a 60-line release procedure that is used twice a month. The team wants Claude to follow it during releases without loading it in every session. Where should it go?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In a rule without a paths field",
+        "why": "A rule without paths loads at the start of every session."
+      },
+      {
+        "id": "B",
+        "text": "In a skill",
+        "why": "A skill loads when it is invoked or relevant, which suits an occasional procedure with several steps."
+      },
+      {
+        "id": "C",
+        "text": "In managed settings",
+        "why": "Managed settings hold configuration and policy, not a team’s step-by-step procedure."
+      },
+      {
+        "id": "D",
+        "text": "In CLAUDE.local.md",
+        "why": "This file is personal and also loads in every session, so teammates would not have it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Keep CLAUDE.md for facts that matter in every session. Move occasional procedures into skills.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "When to add to CLAUDE.md",
+        "quote": "If an entry is a multi-step procedure or only matters for one part of the codebase, move it to a skill or a path-scoped rule instead.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-08",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-2",
+    "stem": "A developer’s personal rule asks for tabs. The project’s rule asks for spaces. Claude uses spaces on some days and tabs on others. Which statement explains the behavior?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Code ignores both rules when they conflict",
+        "why": "Both rules stay in context."
+      },
+      {
+        "id": "B",
+        "text": "The personal rule always wins because it belongs to the user",
+        "why": "User rules load first, but this does not give them priority."
+      },
+      {
+        "id": "C",
+        "text": "Neither rule overrides the other, so Claude may follow either one",
+        "why": "Both rules are loaded as context. Conflicting instructions lead to inconsistent results."
+      },
+      {
+        "id": "D",
+        "text": "The project rule always wins, so the tabs must come from a formatter",
+        "why": "Loading later does not make the project rule an override."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Settings files have a strict order of priority, but instructions do not. Remove conflicts instead of relying on load order, and let a formatter enforce style.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "User-level rules",
+        "quote": "if a user rule and a project rule conflict, Claude may follow either one",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3a-09",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-2",
+    "stem": "A user settings file allows Bash(npm test). The project’s shared settings file allows Bash(npm run lint). Neither file has any deny rules. What can Claude run without asking in this project?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Both commands",
+        "why": "Permission lists from different files are combined."
+      },
+      {
+        "id": "B",
+        "text": "Only npm run lint, because project settings replace user settings",
+        "why": "A single value in the project file would replace the user value, but lists are merged."
+      },
+      {
+        "id": "C",
+        "text": "Only npm test, because personal rules are more specific",
+        "why": "Personal rules do not remove the project’s rules."
+      },
+      {
+        "id": "D",
+        "text": "Neither command, because the two files conflict",
+        "why": "The rules cover different commands and do not conflict."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Remember the difference between values and lists. The highest level wins for a single value, while permission lists from all files add together.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/settings",
+        "title": "Settings files and precedence",
+        "section": "Lists merge instead of overriding",
+        "quote": "Claude Code combines the lists instead of picking one",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

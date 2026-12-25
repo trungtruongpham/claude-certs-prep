@@ -1,0 +1,1769 @@
+[
+  {
+    "id": "ccar-p-d1-01",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "practice",
+    "stem": "An insurer maps its claims process: intake, document extraction, coverage check, payout decision and customer letter. Denied claims lead to legal disputes. Which assignment best fits the stakes and reversibility of each step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude decides denials, and adjusters handle only approvals",
+        "why": "The risky decision and the harmless one are exchanged."
+      },
+      {
+        "id": "B",
+        "text": "Claude runs every step, and an adjuster samples 5% of denials each month",
+        "why": "Most denials would take effect without any qualified review."
+      },
+      {
+        "id": "C",
+        "text": "Claude extracts data and drafts the letter; a qualified adjuster reviews every denial before it takes effect",
+        "why": "Low-risk steps are automated, and the step with legal effect keeps an accountable person."
+      },
+      {
+        "id": "D",
+        "text": "Adjusters run every step, and Claude checks spelling in the letters",
+        "why": "This ignores safe gains in extraction and drafting."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Record for each step who is accountable and how a mistake is undone. If a step has no answer to either, it is not ready to be delegated.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-02",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "practice",
+    "stem": "A proposed support platform has one stateless API tier, one shared vector index for all tenants, and a post-filter in the prompt: \"Only use documents of tenant {id}.\" Each tenant is contractually isolated. Which component fails first, and why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The API tier, because stateless services cannot scale",
+        "why": "Stateless tiers are usually the easiest part to scale."
+      },
+      {
+        "id": "B",
+        "text": "The feedback loop, because tenants rate answers differently",
+        "why": "Different ratings do not break isolation."
+      },
+      {
+        "id": "C",
+        "text": "The output step, because answers might be too long",
+        "why": "Length is not an isolation problem."
+      },
+      {
+        "id": "D",
+        "text": "Retrieval, because isolation depends on an instruction to the model instead of an enforced filter",
+        "why": "A model can be misled, and another tenant's text is already in its context."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Apply the tenant filter in the retrieval query, using an identity taken from the session. The model should never be able to choose the tenant.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Least privilege",
+        "quote": "you can restrict the agent to only the capabilities required for its specific task",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Limit Claude’s access to sensitive data and actions.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-03",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "practice",
+    "stem": "An architecture sends every nightly report request (40,000 items, results needed by 8 a.m.) through the synchronous API with a pool of 200 workers. Load tests show many 429 errors. Which change addresses the design flaw?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Submit the reports through the Message Batches API and collect results before 8 a.m.",
+        "why": "The work is asynchronous, so it does not need synchronous capacity, and it costs half as much."
+      },
+      {
+        "id": "B",
+        "text": "Increase the pool to 800 workers",
+        "why": "More parallel requests produce more 429 errors."
+      },
+      {
+        "id": "C",
+        "text": "Remove the retry logic so that errors return faster",
+        "why": "Reports would be lost instead of delayed."
+      },
+      {
+        "id": "D",
+        "text": "Move the workers to larger machines",
+        "why": "The limit is on API throughput, not on the workers' hardware."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Batches can expire after 24 hours, so submit early enough to resubmit failures and still meet the deadline.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Message Batches API",
+        "quote": "most batches finishing in less than 1 hour while reducing costs by 50 percent and increasing throughput",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "Batches expire if processing does not complete within 24 hours.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-04",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "practice",
+    "stem": "A bank must answer loan-status questions. The steps are fixed: verify identity, look up the loan, format the answer. Auditors want the same path every time. Which pattern fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An orchestrator with a subagent for each step",
+        "why": "Coordination adds cost and variance to three known steps."
+      },
+      {
+        "id": "B",
+        "text": "A workflow with predefined steps in code and one Claude call for the wording",
+        "why": "Fixed steps give the predictability that auditors ask for."
+      },
+      {
+        "id": "C",
+        "text": "An autonomous agent that chooses among all banking tools",
+        "why": "The path would vary, which conflicts with the audit requirement."
+      },
+      {
+        "id": "D",
+        "text": "Three agents that vote on the loan status",
+        "why": "The status is a database value, and voting adds nothing."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Choose an agent when you cannot write down the steps in advance. Here you can, so code should own the control flow.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-05",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "practice",
+    "stem": "Six product teams each keep their own copy of a 4,000-word \"contract review\" prompt. The copies have drifted apart. Reviews are needed in Claude apps, in Claude Code and through the API. Which pattern meets the reuse and governance needs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A separate agent for each team",
+        "why": "This multiplies the thing that has to be governed."
+      },
+      {
+        "id": "B",
+        "text": "A shared document from which teams copy the prompt",
+        "why": "Copies drift apart again."
+      },
+      {
+        "id": "C",
+        "text": "A longer system prompt in each product",
+        "why": "Every request pays for it, and there are still six copies."
+      },
+      {
+        "id": "D",
+        "text": "One versioned Skill with an owner, reviewed before each release",
+        "why": "The procedure is packaged once and loads only when it is relevant."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check each target surface before you commit. Skills do not sync automatically between surfaces, so the release process must cover all of them.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Security review and vetting",
+        "quote": "Deploying Skills in an enterprise requires answering two distinct questions",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-06",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "practice",
+    "stem": "An orchestrator tells three subagents: \"Research the battery market.\" All three return overlapping reports about the same two companies, and recycling is not covered. What is the root cause in the decomposition?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Three subagents are too few for the topic",
+        "why": "More subagents with the same vague task would produce more overlap."
+      },
+      {
+        "id": "B",
+        "text": "The orchestrator uses a model that is too small",
+        "why": "No evidence points to model capability, and the instruction is clearly vague."
+      },
+      {
+        "id": "C",
+        "text": "The task descriptions lack separate objectives and boundaries",
+        "why": "Without clear boundaries, subagents duplicate work and leave gaps."
+      },
+      {
+        "id": "D",
+        "text": "The subagents run in parallel instead of one after another",
+        "why": "Parallel work is fine when the tasks are distinct."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Give each subagent an objective, an output format, sources to use and what to leave out. Then check the plan for gaps before any subagent starts.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-07",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "practice",
+    "stem": "A 50-minute research run with an orchestrator and eight subagents fails at minute 45 because one search tool returns errors. The system restarts from the beginning. Which change best meets the requirement \"recover without repeating finished work\"?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the search tool from all subagents",
+        "why": "The research task needs it."
+      },
+      {
+        "id": "B",
+        "text": "Save checkpoints of the plan and finished results, resume from there, and tell the agent which tool is failing",
+        "why": "Finished work is kept, and the agent can adapt to the broken tool."
+      },
+      {
+        "id": "C",
+        "text": "Run two complete copies and use the first one that finishes",
+        "why": "This doubles the cost, and both copies depend on the same tool."
+      },
+      {
+        "id": "D",
+        "text": "Raise the overall timeout to 90 minutes",
+        "why": "A longer timeout does not preserve finished work."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Store results outside the orchestrator's context. If its context is lost or shortened, the results are still available.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "we built systems that can resume from where the agent was when the errors occurred",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-08",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "practice",
+    "stem": "A sponsor can fund one feature. Option A: a chat assistant for 40 analysts, saving about 5 minutes a day each. Option B: automatic extraction for 9,000 invoices a week, now 4 minutes each by hand. Both cost the same and meet the quality bar. Which one should the architect recommend for the \"efficiency\" pillar?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Option B, because about 600 hours a week far exceed the roughly 17 hours of option A",
+        "why": "The measured saving is many times larger at the same cost."
+      },
+      {
+        "id": "B",
+        "text": "Neither, until both can be funded",
+        "why": "The sponsor asked for a choice between two workable options."
+      },
+      {
+        "id": "C",
+        "text": "Option A, because analysts are paid more per hour",
+        "why": "A higher wage does not close a gap of about 35 times."
+      },
+      {
+        "id": "D",
+        "text": "Option A, because chat is more visible to staff",
+        "why": "Visibility is not the stated value pillar."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Show the arithmetic in the recommendation: 9,000 × 4 minutes, and 40 × 5 minutes × 5 days. Sponsors can then test your assumptions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Align your criteria with your application’s purpose and user needs.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-09",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "practice",
+    "stem": "A multi-agent design improves a research quality score from 81 to 84 but uses about four times as many tokens as a single agent. The business requires a score of at least 80 and wants the lowest cost. What should the architect choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The multi-agent design with a smaller budget cap",
+        "why": "Capping it removes the effect that produces the gain."
+      },
+      {
+        "id": "B",
+        "text": "The multi-agent design, because the score is higher",
+        "why": "The requirement is a floor plus the lowest cost, not the maximum score."
+      },
+      {
+        "id": "C",
+        "text": "The single agent, because it meets the quality floor at a quarter of the token use",
+        "why": "Extra quality above the floor has no stated value here."
+      },
+      {
+        "id": "D",
+        "text": "Both, with random routing",
+        "why": "This mixes the costs without a benefit."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write down what would change the decision, for example a new floor of 85. The rejected option then stays useful.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-10",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "practice",
+    "stem": "A company needs agents that run for hours with a sandbox and stored session state. It has no platform team and no zero-data-retention or HIPAA requirement. Which runtime is the best fit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A custom loop on the Messages API",
+        "why": "This is the most work, because everything must be built."
+      },
+      {
+        "id": "B",
+        "text": "Claude Managed Agents, because Anthropic operates the loop, the sandbox and the session state",
+        "why": "It removes the work that the company cannot staff."
+      },
+      {
+        "id": "C",
+        "text": "Headless Claude Code on a developer laptop",
+        "why": "A laptop is not a production host."
+      },
+      {
+        "id": "D",
+        "text": "A self-hosted Agent SDK on Kubernetes",
+        "why": "Somebody would have to run the containers, storage and scaling."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "It is a beta service with stored sessions. Record both facts as accepted risks in the decision.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "When to use Claude Managed Agents",
+        "quote": "No need to build your own agent loop, sandbox, or tool execution layer",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-11",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "practice",
+    "stem": "A hospital group plans an agent under a HIPAA Business Associate Agreement. The team proposes Claude Managed Agents with Anthropic-hosted sessions. What is the decisive problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Managed Agents cannot use tools",
+        "why": "It includes tools such as shell, files and web access."
+      },
+      {
+        "id": "B",
+        "text": "Managed Agents works only with one model",
+        "why": "It is available on every model."
+      },
+      {
+        "id": "C",
+        "text": "Managed Agents cannot run long tasks",
+        "why": "Long-running tasks are one of its main uses."
+      },
+      {
+        "id": "D",
+        "text": "Managed Agents is not eligible for BAA coverage, because sessions store history and state",
+        "why": "The runtime conflicts with the compliance requirement, whatever its other benefits."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check eligibility for each feature, not only for the API as a whole. The Messages API can be eligible while a feature on top of it is not.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Beta access",
+        "quote": "Managed Agents is not currently eligible for Zero Data Retention or HIPAA Business Associate Agreement (BAA) coverage",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-12",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "practice",
+    "stem": "A team hosts the Agent SDK in containers. After each scale-down, users lose their conversations. What explains this, and what is the fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Session transcripts live on the container's local disk; configure a session store that persists them",
+        "why": "The state disappears with the container unless it is stored elsewhere."
+      },
+      {
+        "id": "B",
+        "text": "The API deletes sessions after each response; send requests more often",
+        "why": "The Messages API does not hold these sessions."
+      },
+      {
+        "id": "C",
+        "text": "The containers have too little memory; double it",
+        "why": "More memory does not make local files survive."
+      },
+      {
+        "id": "D",
+        "text": "The model forgets after a pause; use a larger model",
+        "why": "The files are lost, which has nothing to do with the model."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Memory files and other work files need their own storage plan. A session store covers only the transcripts.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "State that lives on local disk",
+        "quote": "None of them survive a container restart, a scale-down, or a move to a different node.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "State that lives on local disk",
+        "quote": "To persist transcripts across hosts, configure a `SessionStore` adapter.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-13",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "practice",
+    "stem": "A regulator requires that no personnel of the model provider can access the inference infrastructure, and the company already works inside AWS. Which two statements support choosing Claude in Amazon Bedrock? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "It runs on AWS-managed infrastructure without operator access by Anthropic",
+        "why": "This matches the regulator's requirement directly."
+      },
+      {
+        "id": "B",
+        "text": "It keeps the shape of the Messages API",
+        "why": "The application code needs fewer changes."
+      },
+      {
+        "id": "C",
+        "text": "It always receives every new Claude feature first",
+        "why": "Partner platforms can differ in features and timing."
+      },
+      {
+        "id": "D",
+        "text": "It lets the team set the inference region with inference_geo",
+        "why": "On Bedrock the region follows from the endpoint or inference profile."
+      },
+      {
+        "id": "E",
+        "text": "Anthropic becomes the data processor there",
+        "why": "On Bedrock the cloud provider is the data processor."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "List the features your design uses and check each one for this platform before you sign off. Feature gaps are the usual price of this choice.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+        "title": "Claude in Amazon Bedrock (bedrock-mantle)",
+        "section": "Claude in Amazon Bedrock (bedrock-mantle)",
+        "quote": "Claude in Amazon Bedrock runs on AWS-managed infrastructure with zero operator access",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+        "title": "Claude in Amazon Bedrock (bedrock-mantle)",
+        "section": "Claude in Amazon Bedrock (bedrock-mantle)",
+        "quote": "with the same Messages API shape you use with the Claude API",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-14",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "test-1",
+    "stem": "A retailer wants Claude to handle price changes. Preparing a proposal is reversible. Publishing prices to 900 shops takes effect at once and cannot be recalled for two hours. Where should the boundary be?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A manager prepares proposals, and Claude publishes them without limits",
+        "why": "The time-consuming part stays manual, and the risky part has no gate."
+      },
+      {
+        "id": "B",
+        "text": "Claude prepares and checks proposals; a price manager approves before publishing",
+        "why": "The irreversible step gets the human gate."
+      },
+      {
+        "id": "C",
+        "text": "Claude publishes, and a manager reviews the prices the next day",
+        "why": "Customers would already have bought at wrong prices."
+      },
+      {
+        "id": "D",
+        "text": "Claude does both if its proposals were correct last month",
+        "why": "Past accuracy does not make an irreversible action safe."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Enforce the gate in the publishing service, not in the prompt. A prompt can be ignored or misread, and a missing approval record cannot.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions",
+        "section": "How permissions are evaluated",
+        "quote": "If no earlier step resolves the request, call your `canUseTool` callback for a decision.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Agents",
+        "quote": "Agents can then pause for human feedback at checkpoints or when encountering blockers",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-15",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "test-1",
+    "stem": "A team argues that a hiring recommendation from Claude is \"only advice\" because a recruiter clicks \"confirm\" on 300 cases a day. What is the strongest objection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A person who cannot meaningfully review or change each case is not a real control",
+        "why": "The human step exists on paper only."
+      },
+      {
+        "id": "B",
+        "text": "The team should confirm 300 cases once a month instead",
+        "why": "This makes a meaningful review even less likely."
+      },
+      {
+        "id": "C",
+        "text": "Claude should confirm the cases itself",
+        "why": "This removes even the formal control."
+      },
+      {
+        "id": "D",
+        "text": "Recruiters should use a faster computer",
+        "why": "Speed of the computer does not create time to judge."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Measure how often reviewers change a recommendation and how long they need. A change rate near zero with a few seconds per case shows automatic approval.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "High-risk AI Recommendations",
+        "quote": "screening, ranking, advancing, or rejecting candidates",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "A qualified person must meaningfully review a High-risk AI Recommendation",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-16",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-1",
+    "stem": "A design states: \"Peak load 3,000 requests per minute, each with the same 60,000-token manual.\" The input-token limit is far below 180 million tokens per minute. Which design change removes the bottleneck with the least effort?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Shorten the answers",
+        "why": "Output length does not reduce input tokens."
+      },
+      {
+        "id": "B",
+        "text": "Send the manual in two halves in two requests",
+        "why": "The same tokens are sent, and each request lacks half of the manual."
+      },
+      {
+        "id": "C",
+        "text": "Cache the manual, because cache reads do not count toward the input-token limit on current models",
+        "why": "Only the short question counts, so the same limit serves far more requests."
+      },
+      {
+        "id": "D",
+        "text": "Queue all requests for one hour",
+        "why": "The average token volume stays above the limit."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Keep the manual at the start of the prompt and byte-identical in every request. One changing date in front of it breaks the cache for everyone.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Cache-aware ITPM",
+        "quote": "The API’s default ITPM rate limits count only uncached input tokens.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-17",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-1",
+    "stem": "A feedback loop writes user corrections directly into the knowledge base that Claude reads. Anyone with an account can submit a correction. What is the main weakness of this architecture?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The knowledge base will become too accurate",
+        "why": "Accuracy is not a weakness."
+      },
+      {
+        "id": "B",
+        "text": "Users will stop submitting corrections",
+        "why": "This may happen but does not harm other users."
+      },
+      {
+        "id": "C",
+        "text": "Corrections will make answers slower",
+        "why": "Speed is not the main risk."
+      },
+      {
+        "id": "D",
+        "text": "Untrusted users can plant content that later influences answers for others",
+        "why": "The loop has no trust check between input and shared knowledge."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Put corrections into a review queue with the author and source recorded. This also makes it possible to remove all entries from one bad source.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "An attacker who can influence that content might embed instructions that try to redirect Claude.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-18",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-1",
+    "stem": "A support team wants to answer questions from 80 pages of stable product documentation. Volume is moderate, and the answers need no actions. The team proposes a multi-agent system. What should the architect recommend first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An orchestrator with one subagent for each chapter",
+        "why": "This adds coordination cost for a small, stable text."
+      },
+      {
+        "id": "B",
+        "text": "A fine-tuned model for each chapter",
+        "why": "This is far more effort and harder to update."
+      },
+      {
+        "id": "C",
+        "text": "An agent with web access",
+        "why": "The answers are in the documentation, not on the web."
+      },
+      {
+        "id": "D",
+        "text": "One Claude call with the documentation in a cached prompt",
+        "why": "The text fits into the context, so neither retrieval nor agents are needed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "State the size at which this choice should be reviewed. Around 200,000 tokens, retrieval becomes worth a look.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "A note on simply using a longer prompt",
+        "quote": "you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "optimizing single LLM calls with retrieval and in-context examples is usually enough",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-19",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-1",
+    "stem": "A workflow translates legal texts. The first draft is good, but reviewers can always name concrete improvements, and applying them clearly raises quality. Which pattern fits this observation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Routing: send each text to a different model",
+        "why": "The texts are not of different kinds."
+      },
+      {
+        "id": "B",
+        "text": "Evaluator-optimizer: one call drafts, and another gives feedback in a loop",
+        "why": "Clear criteria and measurable improvement are the signs for this pattern."
+      },
+      {
+        "id": "C",
+        "text": "Sectioning: translate each sentence independently",
+        "why": "Legal terms must be consistent across sentences."
+      },
+      {
+        "id": "D",
+        "text": "A single call with a higher output limit",
+        "why": "The problem is refinement, not missing length."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Set a maximum number of rounds and a stop condition. Without them the loop can continue to change text that is already good.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Evaluator-optimizer",
+        "quote": "This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-20",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-1",
+    "stem": "A team splits a software change into five subagents: data model, API, client, tests and docs. All five work at the same time. The results do not fit together. What is the flaw in this decomposition?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The parts depend on shared decisions, so they are not independent tasks",
+        "why": "Tightly coupled work is a poor fit for parallel subagents."
+      },
+      {
+        "id": "B",
+        "text": "Subagents cannot write code",
+        "why": "They can, but here they decide things without knowing each other's choices."
+      },
+      {
+        "id": "C",
+        "text": "The orchestrator should write the docs itself",
+        "why": "This does not solve the mismatch between data model, API and client."
+      },
+      {
+        "id": "D",
+        "text": "Five subagents are not enough for a software change",
+        "why": "More parallel parts would create more mismatches."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Fix the shared contract first, for example the API schema. After that, tests, client and docs can often run in parallel.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-21",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-1",
+    "stem": "In an orchestrator system, users report wrong final answers. Logs contain only the final answer and the total token count. Which addition would show whether delegation, tools or synthesis failed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A daily average of the token count",
+        "why": "An average hides single failures."
+      },
+      {
+        "id": "B",
+        "text": "A user rating from 1 to 5",
+        "why": "It shows that something is wrong, not where."
+      },
+      {
+        "id": "C",
+        "text": "Traces of the whole run: each delegated task, tool call, subagent result and the synthesis input",
+        "why": "The failing step becomes visible."
+      },
+      {
+        "id": "D",
+        "text": "A longer final answer",
+        "why": "It gives the user more text but no insight into the steps."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Give every subagent span the ID of its parent run. Without that link, the pieces of one failure are scattered over many logs.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "Adding full production tracing let us diagnose why agents failed and fix issues systematically.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-22",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-1",
+    "stem": "An assistant must answer within 2 seconds. Option A reaches 94% accuracy in 6 seconds. Option B reaches 89% in 1.5 seconds. The minimum accuracy is 88%. Which option should be selected?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Option A with a loading animation",
+        "why": "The answer still takes 6 seconds."
+      },
+      {
+        "id": "B",
+        "text": "Option B, because it meets both limits",
+        "why": "Option A misses a hard limit, so its higher accuracy cannot be used."
+      },
+      {
+        "id": "C",
+        "text": "Neither, because B is less accurate than A",
+        "why": "B is above the required minimum."
+      },
+      {
+        "id": "D",
+        "text": "Option A, because accuracy always comes first",
+        "why": "The SLA makes the response time a hard limit."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Sort the requirements into limits and goals first. Remove options that break a limit, and only then compare the goals.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Establish key criteria",
+        "quote": "How quickly does the model need to respond in your application?",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-23",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-1",
+    "stem": "A company spends most of its Claude budget on an agent that resends a long history in each turn. Quality is good. Finance asks for a 40% cut without lower quality. What should be examined first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Shorter answers for users",
+        "why": "Most of the cost here comes from the repeated input."
+      },
+      {
+        "id": "B",
+        "text": "A smaller model for all steps",
+        "why": "This can lower the quality, which is not allowed."
+      },
+      {
+        "id": "C",
+        "text": "Fewer users",
+        "why": "This reduces the business value, not the unit cost."
+      },
+      {
+        "id": "D",
+        "text": "Prompt caching and removal of unneeded tokens",
+        "why": "These reduce cost without changing the quality."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Measure the share of input that is read from the cache before and after. It tells you whether the change works, before the invoice does.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Start here",
+        "quote": "Turn on prompt caching and trim unneeded tokens; both are free",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Why caching comes first",
+        "quote": "by default every turn of an agentic task resends the entire growing conversation",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-24",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-1",
+    "stem": "A company must keep tool execution and files on its own servers but does not want to operate the agent loop. Sessions may be stored by Anthropic. Which option fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Claude apps with uploaded files",
+        "why": "The files would leave the company's servers."
+      },
+      {
+        "id": "B",
+        "text": "Claude Managed Agents with a cloud sandbox",
+        "why": "Files and tool execution would be on Anthropic's side."
+      },
+      {
+        "id": "C",
+        "text": "Claude Managed Agents with a self-hosted sandbox",
+        "why": "Anthropic runs the loop, and tools run on the company's infrastructure."
+      },
+      {
+        "id": "D",
+        "text": "A Messages API loop written by the company",
+        "why": "The company would then operate the loop itself."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Draw the data flow for this option. Tool results still go to the model as part of the conversation, although the files stay local.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Core concepts",
+        "quote": "Configuration for where sessions run: an Anthropic-managed cloud sandbox, or a self-hosted sandbox on your own infrastructure",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-25",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-1",
+    "stem": "A US customer requires that model inference runs only in the United States. The team uses the Claude API and current models. Which design enforces this for all requests of a workspace, even if a developer forgets the parameter?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Restrict the workspace's allowed inference geos to \"us\" and set the default to \"us\"",
+        "why": "Requests without the parameter use the default, and other values are rejected."
+      },
+      {
+        "id": "B",
+        "text": "Ask developers to add the parameter to each request",
+        "why": "One forgotten request breaks the rule."
+      },
+      {
+        "id": "C",
+        "text": "Write \"Only run in the US\" in the system prompt",
+        "why": "A prompt cannot control where inference runs."
+      },
+      {
+        "id": "D",
+        "text": "Host the web application in a US region",
+        "why": "The location of the application does not decide the location of inference."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "US-only inference costs more per token than global routing on current models. Put this into the cost model from the start.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+        "title": "Data residency",
+        "section": "Workspace-level restrictions",
+        "quote": "If a request specifies an `inference_geo` not in this list, the API returns a 400 error.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+        "title": "Data residency",
+        "section": "Workspace-level restrictions",
+        "quote": "Sets the fallback geo when `inference_geo` is omitted from a request.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-26",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-1",
+    "stem": "A customer support agent is active for a few minutes, then idle for days until the user returns. Hosting 5,000 such sessions in always-on containers is too expensive. Which Agent SDK hosting pattern fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One container that holds all 5,000 sessions in memory",
+        "why": "Each session needs its own process, so this does not scale."
+      },
+      {
+        "id": "B",
+        "text": "Ephemeral without any storage",
+        "why": "The history would be lost when the user returns."
+      },
+      {
+        "id": "C",
+        "text": "Hybrid: short-lived containers that load the session from a store and save it back",
+        "why": "Compute is paid only while the user is active, and the history survives."
+      },
+      {
+        "id": "D",
+        "text": "Long-running: one container for each user",
+        "why": "This is the expensive setup that must be replaced."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Measure the time needed to load a session. It becomes part of the first response time for a returning user.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Hybrid sessions",
+        "quote": "Best for sessions that span many interactions but sit idle between them.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-27",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "test-2",
+    "stem": "A legal department wants to automate contract work. Which division best reflects reversibility, stakes and accountability?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude compares clauses with the standard and marks deviations; a lawyer decides on them and signs off",
+        "why": "Claude does the search, and the lawyer keeps the judgment and the responsibility."
+      },
+      {
+        "id": "B",
+        "text": "Claude accepts deviations below a risk score that it assigns itself",
+        "why": "Claude would define and apply its own limit without control."
+      },
+      {
+        "id": "C",
+        "text": "A lawyer marks deviations, and Claude decides on them",
+        "why": "The judgment and the search are exchanged."
+      },
+      {
+        "id": "D",
+        "text": "Claude does all the work, and the department head reads a monthly summary",
+        "why": "Contracts would be signed before anybody looks."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Keep a sample of contracts in which Claude found nothing. Missed deviations are invisible if people review only the marked ones.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "High-risk AI Recommendations",
+        "quote": "preparing legal documents for them to sign or file",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "The qualified person remains responsible for the accuracy and appropriateness of what is delivered or decided.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-28",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-2",
+    "stem": "An agent platform runs updates by replacing all servers at once. Agent runs last up to three hours. What will fail first after a deployment, and what is the better design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model forgets its training; use a fixed prompt",
+        "why": "A deployment does not change the model."
+      },
+      {
+        "id": "B",
+        "text": "Running agents break in the middle of their work; keep old and new versions running and shift traffic gradually",
+        "why": "Long, stateful runs cannot be switched at one moment."
+      },
+      {
+        "id": "C",
+        "text": "Nothing fails, because agents restart by themselves",
+        "why": "A restart loses hours of work."
+      },
+      {
+        "id": "D",
+        "text": "The database fails; deploy only at night",
+        "why": "Three-hour runs can also be active at night."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Set a limit for how long an old version may stay alive. Otherwise you will maintain several versions for ever.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "we use rainbow deployments to avoid disrupting running agents, by gradually shifting traffic from old to new versions while keeping both running simultaneously",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-29",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-2",
+    "stem": "A design gives one agent access to customer records, lets it read incoming emails from anyone, and lets it send emails to any address. Which trust condition makes this architecture fail?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An employee opens the agent on a phone",
+        "why": "The device does not create this risk."
+      },
+      {
+        "id": "B",
+        "text": "A customer writes in another language",
+        "why": "Language does not give an attacker access."
+      },
+      {
+        "id": "C",
+        "text": "Two customers send an email at the same time",
+        "why": "This is a load question and not a trust problem."
+      },
+      {
+        "id": "D",
+        "text": "A malicious email can instruct the agent to send customer records to an attacker",
+        "why": "Private data, untrusted input and an outgoing channel are combined in one agent."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Remove at least one of the three parts. Limiting recipients to the verified customer of the case is often the cheapest way.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Threat model",
+        "quote": "Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Apply the principle of least privilege so that a successful injection can do minimal damage",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-30",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-2",
+    "stem": "A research task has no fixed number of steps: each finding decides what to look at next. The result can be checked against sources. Risk is low. Which pattern fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One call without tools",
+        "why": "The information must be found first."
+      },
+      {
+        "id": "B",
+        "text": "An agent with search tools, a step limit and a source check at the end",
+        "why": "The path cannot be known in advance, and the limits control cost and quality."
+      },
+      {
+        "id": "C",
+        "text": "A fixed chain of five prompts",
+        "why": "The number and order of steps are not known."
+      },
+      {
+        "id": "D",
+        "text": "Routing to one of three fixed answers",
+        "why": "Research questions do not have fixed answers."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Log the number of steps for each task. A sudden increase often shows that a source has changed or disappeared.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Agents",
+        "quote": "Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-31",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-2",
+    "stem": "A company with strict governance wants to use third-party Skills. Which boundary should the pattern establish?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each Skill is reviewed in full, tested in a sandbox and pinned to an approved version",
+        "why": "A Skill can run code and direct tools, so it is treated like software."
+      },
+      {
+        "id": "B",
+        "text": "Skills are allowed for managers only",
+        "why": "The role of the user does not make a Skill safe."
+      },
+      {
+        "id": "C",
+        "text": "Skills are allowed if their description sounds harmless",
+        "why": "The description does not show what the files do."
+      },
+      {
+        "id": "D",
+        "text": "Skills are blocked, but employees may paste their content into the chat",
+        "why": "The same instructions enter without any review."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Record a checksum for each approved version. An update then cannot arrive without a new review.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Review checklist",
+        "quote": "Treat Skill installation with the same rigor as installing software on production systems.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-32",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-2",
+    "stem": "An orchestrator creates 50 subagents for a simple question. Costs are high, and the answer is no better. Which correction fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hide the costs from the team",
+        "why": "The waste would continue."
+      },
+      {
+        "id": "B",
+        "text": "Use a larger model for all 50 subagents",
+        "why": "This increases the cost of unnecessary work."
+      },
+      {
+        "id": "C",
+        "text": "Give the orchestrator rules that match the number of subagents and tool calls to the difficulty",
+        "why": "The orchestrator cannot judge the right effort by itself."
+      },
+      {
+        "id": "D",
+        "text": "Limit every question to one subagent",
+        "why": "Complex questions would suffer."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Add a hard limit in code as well. Rules in the prompt shape normal behavior, and the limit protects you from the exception.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Simple fact-finding requires just 1 agent with 3-10 tool calls, direct comparisons might need 2-4 subagents with 10-15 calls each",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-33",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-2",
+    "stem": "An orchestrator waits for all six subagents before it continues. One subagent often takes ten times longer than the others. Which statement describes the control-flow problem correctly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The orchestrator has too many tokens",
+        "why": "The delay comes from waiting, not from context size."
+      },
+      {
+        "id": "B",
+        "text": "Subagents always need the same time",
+        "why": "The scenario shows the opposite."
+      },
+      {
+        "id": "C",
+        "text": "Parallel subagents cannot be used with an orchestrator",
+        "why": "This is the usual combination."
+      },
+      {
+        "id": "D",
+        "text": "Synchronous waiting lets the slowest subagent block the whole run",
+        "why": "All others are idle until the last one is done."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Set a time limit for each subagent and let the orchestrator continue with partial results. The final answer should say what is missing.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "the entire system can be blocked while waiting for a single subagent to finish searching",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-34",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-2",
+    "stem": "A team compares two models only by price per token. The cheaper model needs three attempts for most tasks, and the other needs one. Which measure should decide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Number of tokens per answer",
+        "why": "Fewer tokens can still mean more attempts."
+      },
+      {
+        "id": "B",
+        "text": "The age of the model",
+        "why": "Age says nothing about the cost of a result."
+      },
+      {
+        "id": "C",
+        "text": "Cost per successfully completed task",
+        "why": "It includes retries and shows the real cost of the result."
+      },
+      {
+        "id": "D",
+        "text": "Price per input token",
+        "why": "It ignores output and failed attempts."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Include the cost of human correction as well. It is often higher than the cost of all tokens together.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Start here",
+        "quote": "Compare on cost per completed task, not per token",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-35",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-2",
+    "stem": "Two features compete for budget. Feature X supports the \"transformation\" pillar with a benefit nobody can measure yet. Feature Y supports \"productivity\" with a measured pilot result. The sponsor asks for a measurable outcome this year. What should the architect recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wait until X can be measured",
+        "why": "Nothing would be delivered this year."
+      },
+      {
+        "id": "B",
+        "text": "Fund X, because transformation sounds more important",
+        "why": "The sponsor asked for a measurable outcome."
+      },
+      {
+        "id": "C",
+        "text": "Split the budget in half",
+        "why": "Both features might remain unfinished."
+      },
+      {
+        "id": "D",
+        "text": "Fund Y now, and define a small test with a clear measure for X",
+        "why": "It meets the request and keeps the larger idea alive."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Agree in advance which result of the small test would release money for X. The decision is then not a matter of opinion next year.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Use quantitative metrics or well-defined qualitative scales.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-36",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-2",
+    "stem": "A company needs zero data retention. Its design uses the Messages API, prompt caching, the Files API and the code execution tool. Which parts of the design must change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Messages API, because no API is eligible",
+        "why": "The Messages API is eligible."
+      },
+      {
+        "id": "B",
+        "text": "The Files API and code execution, because they store data and are not eligible",
+        "why": "Both keep files or container data on the server."
+      },
+      {
+        "id": "C",
+        "text": "Prompt caching, because it stores the prompt text permanently",
+        "why": "It is eligible, and prompts and outputs are not stored."
+      },
+      {
+        "id": "D",
+        "text": "Nothing, because the agreement covers all features",
+        "why": "Eligibility is decided for each feature."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Send documents inside the request and run code in your own sandbox. This keeps the function and removes the server-side storage.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+        "title": "API and data retention",
+        "section": "What Legacy ZDR covers",
+        "quote": "Features that use `/v1/messages` but are marked “No” in the table (such as code execution) are not covered.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-37",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-2",
+    "stem": "A team wants the earliest access to new Claude features and has no constraint on the cloud provider. Another team in the same company must stay inside its AWS boundary. What should the architect propose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Claude API for the first team and Amazon Bedrock for the second, with the platform differences documented",
+        "why": "Each team's binding constraint decides its surface."
+      },
+      {
+        "id": "B",
+        "text": "Amazon Bedrock for both, to have only one platform",
+        "why": "The first team would lose what it needs most."
+      },
+      {
+        "id": "C",
+        "text": "The Claude API for both, because the features are better",
+        "why": "The second team would break its boundary."
+      },
+      {
+        "id": "D",
+        "text": "Two copies of each application on both platforms",
+        "why": "This doubles the work without a need."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Hide the provider behind a small internal interface. Teams can then share prompts and tests, although their platforms differ.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Claude Managed Agents overview",
+        "quote": "On these platforms, some features and session behavior differ from the Claude API.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+        "title": "Claude in Amazon Bedrock (bedrock-mantle)",
+        "section": "Claude in Amazon Bedrock (bedrock-mantle)",
+        "quote": "You can build sensitive applications entirely inside the AWS security boundary",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-38",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-2",
+    "stem": "An architect sizes a host for the Agent SDK. The service must run 60 sessions at the same time. Which fact is decisive?",
+    "options": [
+      {
+        "id": "A",
+        "text": "All sessions share one process",
+        "why": "The SDK starts a process for each session."
+      },
+      {
+        "id": "B",
+        "text": "Sessions use no local resources, because the model runs elsewhere",
+        "why": "The process owns a shell, a directory and files."
+      },
+      {
+        "id": "C",
+        "text": "Only the number of CPU cores of the model server matters",
+        "why": "The model server is not on this host."
+      },
+      {
+        "id": "D",
+        "text": "Each session has its own process with its own transcript file and state",
+        "why": "Capacity must be planned for 60 processes, not for 60 light requests."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Give each session its own working directory. By default they share one, and sessions could then overwrite each other's files.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "The subprocess model",
+        "quote": "Running N concurrent sessions takes N subprocesses, each with its own process tree and transcript file.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1-39",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-2",
+    "stem": "Which workload is the best reason to build a custom loop on the Messages API and not use a ready-made agent runtime?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A team that wants to avoid all infrastructure work",
+        "why": "A managed runtime fits better."
+      },
+      {
+        "id": "B",
+        "text": "A product that needs full control over each step, for example its own approval and context rules",
+        "why": "Fine-grained control is the main strength of the Messages API."
+      },
+      {
+        "id": "C",
+        "text": "An agent that needs a sandbox by tomorrow",
+        "why": "The sandbox would have to be built first."
+      },
+      {
+        "id": "D",
+        "text": "A scheduled report without special rules",
+        "why": "A managed schedule needs less code."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Count the parts you will own: loop, retries, context handling, tools, sandbox and state. Each one needs a maintainer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Claude Managed Agents overview",
+        "quote": "Custom agent loops and fine-grained control",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

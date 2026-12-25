@@ -1,0 +1,604 @@
+[
+  {
+    "id": "ccdv-f-d2c-01",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "An application reads the answer from content[0].text. After the team moves to a model that thinks by default, the code sometimes finds no answer there. What is the correct fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read content[1].text instead",
+        "why": "Claude does not always think, so this index fails when the answer is the first block."
+      },
+      {
+        "id": "B",
+        "text": "Loop through the content blocks and read those of type text",
+        "why": "A thinking block can come before the answer, so the position of the answer is not fixed."
+      },
+      {
+        "id": "C",
+        "text": "Retry the request until the first block contains text",
+        "why": "The response is already valid. Retrying adds cost and does not fix the parser."
+      },
+      {
+        "id": "D",
+        "text": "Join all the blocks into one string, including thinking blocks",
+        "why": "This mixes the answer with content that is not part of it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A response is a list of typed blocks. Code that selects blocks by type keeps working when thinking, tool calls or citations are added.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "Get a response with thinking",
+        "quote": "read the response by block type, because the first block isn’t always the answer",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-02",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "practice",
+    "stem": "Users of a support chat attach photos early in a conversation. The application sends each photo as base64, and every later turn becomes slower to send. What change addresses the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Upload each photo with the Files API and refer to it by file_id",
+        "why": "The history then carries a short reference instead of the full image bytes on every turn."
+      },
+      {
+        "id": "B",
+        "text": "Move the photos into the system prompt",
+        "why": "The bytes would still be sent on every turn."
+      },
+      {
+        "id": "C",
+        "text": "Send the photos only in the first turn and leave them out of the history afterwards",
+        "why": "The API needs the full history on each request, so Claude would lose access to the photos."
+      },
+      {
+        "id": "D",
+        "text": "Turn on streaming for the responses",
+        "why": "Streaming changes how the response arrives. The size of the request stays the same."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Each request resends the conversation. Anything large that is embedded in the history is sent again on every turn.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "title": "Vision",
+        "section": "Files API image example",
+        "quote": "If images are base64-encoded, the full image bytes are included in the payload on every turn",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-03",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "practice",
+    "stem": "A reviewer objects to claude-sonnet-4-6 in a production configuration. They say the ID has no date, so the model could change without notice. What is the correct reply?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model stays fixed only if the request sets an API version",
+        "why": "The API version controls the API’s behavior. The model ID identifies the snapshot."
+      },
+      {
+        "id": "B",
+        "text": "The ID always points to the newest Sonnet model",
+        "why": "It is not a pointer to the latest version."
+      },
+      {
+        "id": "C",
+        "text": "The reviewer is right, so the team should add today’s date to the ID",
+        "why": "An invented date would not be a valid model ID."
+      },
+      {
+        "id": "D",
+        "text": "The ID refers to one fixed snapshot, and an updated model gets a new ID",
+        "why": "From the 4.6 generation onward, IDs without a date are pinned in the same way as dated IDs."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Pinning protects against changes in the model itself. You still need to follow the retirement schedule for each ID.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+        "title": "Model IDs and versioning",
+        "section": "Dateless IDs are pinned snapshots",
+        "quote": "Anthropic does not update the weights or configuration of an existing model ID.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-04",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "A developer wants to show users a summary of Claude’s reasoning. The response contains a thinking block with a signature, but its text is empty. What should the developer do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to write its private reasoning in the answer",
+        "why": "This is not the supported way to show reasoning and can lead to a refusal."
+      },
+      {
+        "id": "B",
+        "text": "Raise max_tokens so that the text fits",
+        "why": "The text is empty because of the display setting, not because of a length limit."
+      },
+      {
+        "id": "C",
+        "text": "Set display to \"summarized\" in the thinking configuration",
+        "why": "The text is hidden by default. This setting fills the block with a readable summary."
+      },
+      {
+        "id": "D",
+        "text": "Decode the signature to get the text",
+        "why": "The signature is an encrypted copy for Claude to use later. The application cannot read it."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An empty thinking block is normal. Choose the summary when users or developers need to see the reasoning.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "Show a summary of the thinking",
+        "quote": "Set `display` to `\"summarized\"` to fill each thinking block with a readable summary.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-05",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "practice",
+    "stem": "A help desk tool sends animated GIF screen recordings to Claude and asks which step fails. Claude describes only the opening screen. What is the best correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convert the GIF to an animated WebP file",
+        "why": "Animations are not supported in either format."
+      },
+      {
+        "id": "B",
+        "text": "Send the GIF as base64 instead of a URL",
+        "why": "The source type does not make the later frames available."
+      },
+      {
+        "id": "C",
+        "text": "Extract the important frames and send them as separate labeled images",
+        "why": "Only the first frame of an animation is used, so later steps have to be sent as images."
+      },
+      {
+        "id": "D",
+        "text": "Increase the effort level so that Claude watches the whole recording",
+        "why": "Claude never receives the later frames, so more effort cannot help."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check what the model actually received before you change the prompt. Here the missing information was lost during ingestion.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "title": "Vision",
+        "section": "Supported formats",
+        "quote": "Animations are unsupported, and only the first frame is used.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-06",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-1",
+    "stem": "A browser agent resends its full history, including screenshots. The first requests succeed. Later, the API returns invalid_request_error with a message about many-image requests, although each screenshot is well under 8000x8000 pixels. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The API is overloaded, so the request should be sent again",
+        "why": "An invalid request fails again in the same form."
+      },
+      {
+        "id": "B",
+        "text": "The request now has more than 20 images, so a stricter size limit applies to every image",
+        "why": "Images from earlier turns and inside tool results count toward this threshold."
+      },
+      {
+        "id": "C",
+        "text": "One of the latest screenshots is corrupted",
+        "why": "The message is about the number of images in the request, not about a damaged file."
+      },
+      {
+        "id": "D",
+        "text": "The account has reached its rate limit for images",
+        "why": "A rate limit returns a 429 error, not an invalid request error."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Resize screenshots before sending them, or remove old ones from the history. Retrying without a change cannot help.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "title": "Vision",
+        "section": "Request limits",
+        "quote": "If a single API request contains more than 20 images, a stricter per-image dimension limit applies to every image in that request.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-07",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-1",
+    "stem": "A production service has used the same pinned model ID for months. This week its tests show small differences in behavior, but no code, prompt or configuration changed. What is the most likely explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The serving infrastructure around the model was updated",
+        "why": "Weights are fixed for an ID, but components such as routers and safety classifiers can change."
+      },
+      {
+        "id": "B",
+        "text": "The model learned from the service’s own traffic",
+        "why": "A pinned model does not change in response to requests."
+      },
+      {
+        "id": "C",
+        "text": "The model ID expired and was redirected to a newer model",
+        "why": "An updated model has its own ID and does not take over an existing one."
+      },
+      {
+        "id": "D",
+        "text": "The weights behind the model ID were replaced",
+        "why": "Anthropic does not update the weights of an existing ID."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Pinning removes the largest source of change but not every source. Run regression tests on a schedule, not only at migration time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+        "title": "Model IDs and versioning",
+        "section": "Model weights versus serving infrastructure",
+        "quote": "If you notice unexpected behavioral differences on a previously stable model ID, an infrastructure update is the most likely cause.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-08",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-1",
+    "stem": "A developer writes a tool loop. To save space, the code removes thinking blocks from the assistant message before it sends the tool result. What should the code do instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove only the thinking blocks that have no visible text",
+        "why": "Blocks without text still hold the signature that Claude needs."
+      },
+      {
+        "id": "B",
+        "text": "Replace the thinking blocks with a short summary written by the application",
+        "why": "Changed blocks cannot be used in place of the originals."
+      },
+      {
+        "id": "C",
+        "text": "Send only the tool result and leave out the assistant message",
+        "why": "The result would have no matching tool call in the conversation."
+      },
+      {
+        "id": "D",
+        "text": "Send the assistant message back with its thinking blocks unchanged",
+        "why": "The blocks are required with tool results and let Claude keep its earlier reasoning."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Treat the assistant’s content as opaque and append all of it. Use the API’s context features when you need to free space.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "Continue the conversation",
+        "quote": "Send the blocks unchanged, even the empty ones. The blocks are required when you return tool results",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-09",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-1",
+    "stem": "A pipeline runs claude -p in five steps, and each step uses --resume with the same session. It adds the total_cost_usd values from all five JSON outputs and reports a cost that is far too high. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each value already includes the cost of the earlier steps",
+        "why": "A resumed run reports the total for the whole conversation, so adding the values counts earlier steps again."
+      },
+      {
+        "id": "B",
+        "text": "Resumed sessions are charged at a higher price",
+        "why": "The error comes from how the pipeline adds the values."
+      },
+      {
+        "id": "C",
+        "text": "The value is in cents, not dollars",
+        "why": "The field gives the cost in US dollars."
+      },
+      {
+        "id": "D",
+        "text": "The JSON output includes the cost of other users in the organization",
+        "why": "The value covers only this conversation."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For a chain of resumed runs, use the value from the last step. It is an estimate made by the client and can differ from the bill.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Pipe data through Claude",
+        "quote": "the run reports the conversation's whole total, earlier runs' spend included",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-10",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-1",
+    "stem": "A computer use integration returns full-resolution 4K screenshots as tool results. The API rejects them with a validation error. The same images are accepted when a user attaches them to a message. What should the developer do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the same tool result again after a short wait",
+        "why": "The image is still too large, so the same error returns."
+      },
+      {
+        "id": "B",
+        "text": "Return the screenshots as base64 text inside a text block",
+        "why": "Claude would receive a long string instead of an image."
+      },
+      {
+        "id": "C",
+        "text": "Convert the screenshots from PNG to GIF",
+        "why": "Changing the format does not reduce the dimensions."
+      },
+      {
+        "id": "D",
+        "text": "Resize the screenshots in the application before returning them",
+        "why": "Oversized images in these tool results are rejected instead of being scaled down automatically."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Automatic resizing would move the coordinates that Claude clicks on. The application needs to control the size and scale the coordinates itself.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "title": "Vision",
+        "section": "Resolution and token cost",
+        "quote": "the API rejects a `tool_result` image that exceeds the model’s limits with a validation error instead of downscaling it",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-11",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-2",
+    "stem": "A developer estimates the input cost of images that are 560 pixels wide and 840 pixels high. They are below every resizing limit. About how many visual tokens does each image use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "16,800",
+        "why": "This divides the number of pixels by 28 once. Each patch is 28 pixels in both directions."
+      },
+      {
+        "id": "B",
+        "text": "1,400",
+        "why": "This adds the width and the height. The cost depends on the number of patches."
+      },
+      {
+        "id": "C",
+        "text": "600",
+        "why": "The image is 20 patches wide and 30 patches high, and 20 × 30 = 600."
+      },
+      {
+        "id": "D",
+        "text": "470,400",
+        "why": "This is the number of pixels. Claude processes patches, not single pixels."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Divide each side by 28, round up, and multiply the two results.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "title": "Vision",
+        "section": "Resolution and token cost",
+        "quote": "Each patch is a 28×28-pixel block of the image, referred to as a visual token.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-12",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-2",
+    "stem": "A regulated service calls the Claude API with the ID claude-haiku-4-5. The auditor requires a model identifier that can never point to a different snapshot. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the ID, because every model ID is a fixed snapshot",
+        "why": "This is true for full model IDs, but claude-haiku-4-5 is an alias."
+      },
+      {
+        "id": "B",
+        "text": "Use the ID that includes the snapshot date",
+        "why": "For models before the 4.6 generation, the short form is an alias for the most recent dated snapshot."
+      },
+      {
+        "id": "C",
+        "text": "Add -latest to the ID",
+        "why": "This does not create a pinned identifier."
+      },
+      {
+        "id": "D",
+        "text": "Save the model name from each response and leave the request as it is",
+        "why": "A log shows which model answered but does not prevent a change."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The naming rule changed with the 4.6 generation. Check which generation a model belongs to before you decide that a short ID is pinned.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+        "title": "Model IDs and versioning",
+        "section": "Before the 4.6 generation",
+        "quote": "Each alias points to the most recent dated snapshot for its minor version.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-13",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-2",
+    "stem": "A nightly claude -p job exits with code 0, but the report lacks the section that a background subagent was preparing. Standard error contains a line that starts with \"Background tasks still running\". What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Increase max_tokens for the main response",
+        "why": "The main response was not cut off. The background work was stopped."
+      },
+      {
+        "id": "B",
+        "text": "Ignore standard error, because the job succeeded",
+        "why": "The line explains why the section is missing."
+      },
+      {
+        "id": "C",
+        "text": "Retry the job whenever the exit code is 0",
+        "why": "A successful exit code does not identify this problem, and the same cap would apply again."
+      },
+      {
+        "id": "D",
+        "text": "Raise the limit on how long the run waits for background work",
+        "why": "The run reached its 10-minute cap and stopped the subagent before it finished."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "An exit code of 0 does not guarantee that all background work finished. Set CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS to match the expected duration, and check standard error.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Check whether `claude -p` stopped waiting for a subagent",
+        "quote": "That line means that Claude Code reached the 10-minute cap on waiting for background work and stopped the work that the line names.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2c-14",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "test-2",
+    "stem": "An application asks Claude for the pixel coordinates of defects in very large photos. The marks appear in the wrong places, but only for photos above the model’s maximum resolution. Which change makes this problem visible instead of silent?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Lower the quality of the JPEG files",
+        "why": "This reduces the file size but can also hide details. The dimensions stay the same."
+      },
+      {
+        "id": "B",
+        "text": "Place the photo after the question in the message",
+        "why": "The order of the content does not affect the coordinate scale."
+      },
+      {
+        "id": "C",
+        "text": "Configure the image block to reject oversized images with an error",
+        "why": "Without this setting, a large image is scaled down and the coordinates refer to the smaller version."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to double-check every coordinate",
+        "why": "Claude sees only the smaller image, so checking again does not reveal the difference in scale."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An error at the boundary is safer than a silent change to the input. The application can then resize the image and map the coordinates back.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "title": "Vision",
+        "section": "Image quality guidance",
+        "quote": "To have an oversized image rejected with an error instead of resized (important for coordinate workflows), mark the image block with `\"oversized_image\": \"error\"`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

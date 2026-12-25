@@ -1,0 +1,2013 @@
+[
+  {
+    "id": "ccar-p-d3-01",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "practice",
+    "stem": "An agent writes weekly sales summaries from a CRM. Its MCP server offers 34 tools, including \"delete_account\" and \"merge_contacts\". Which configuration follows least privilege?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enable all tools and log every call for a weekly review by the team",
+        "why": "The log shows the deletion after it has happened."
+      },
+      {
+        "id": "B",
+        "text": "Disable all tools by default and enable only the read tools that the summary needs",
+        "why": "New or dangerous tools stay off unless somebody enables them."
+      },
+      {
+        "id": "C",
+        "text": "Enable all tools and say in the system prompt that deletion is forbidden",
+        "why": "A prompt is guidance, and a wrong or injected step can still call the tool."
+      },
+      {
+        "id": "D",
+        "text": "Disable only \"delete_account\" and leave the other 33 tools enabled",
+        "why": "Merging contacts is also destructive, and later additions would be enabled."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An allowlist also protects you when the server adds a tool next month. With a denylist, the new tool is available at once.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Allowlist: enable only specific tools",
+        "quote": "Set `enabled: false` as the default, then explicitly enable specific tools",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Least privilege",
+        "quote": "you can restrict the agent to only the capabilities required for its specific task",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-02",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "practice",
+    "stem": "An Agent SDK configuration lists \"Read\" and \"Grep\" in allowed_tools. A reviewer states: \"So the agent cannot use Bash.\" What is wrong with this conclusion?",
+    "options": [
+      {
+        "id": "A",
+        "text": "allowed_tools works only for tools from MCP servers",
+        "why": "It also works for built-in tools."
+      },
+      {
+        "id": "B",
+        "text": "allowed_tools is ignored if hooks are configured",
+        "why": "Hooks run first, but the allow rules still apply."
+      },
+      {
+        "id": "C",
+        "text": "allowed_tools approves the listed tools in advance; it does not remove the others",
+        "why": "Bash is still offered and is decided by the later permission steps."
+      },
+      {
+        "id": "D",
+        "text": "Read and Grep always include Bash commands",
+        "why": "They are separate tools."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "To remove a tool, use the setting that restricts available tools or a deny rule. Then test it: ask the agent to run a harmless command.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions",
+        "section": "Allow and deny rules",
+        "quote": "Any other tool not listed in `allowed_tools` is still available to Claude",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-03",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "practice",
+    "stem": "A CI pipeline calls the Claude API with a static API key that is stored in 14 repositories and has not been changed for two years. Which design best reduces this exposure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Workload Identity Federation: the pipeline's own identity is exchanged for a short-lived token",
+        "why": "No long-lived secret is left to leak or rotate."
+      },
+      {
+        "id": "B",
+        "text": "One new API key for all repositories, changed once a year",
+        "why": "It is still a shared, long-lived secret in many places."
+      },
+      {
+        "id": "C",
+        "text": "An Admin API key, because it has more rights",
+        "why": "It cannot call Claude, and more rights increase the damage."
+      },
+      {
+        "id": "D",
+        "text": "The same key, encoded in Base64 in each repository",
+        "why": "Encoding is not protection, because anyone can reverse it."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Limit the federation rule to the exact repository and branch. A rule that accepts every token from the provider would replace one wide key with another.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Workload Identity Federation",
+        "quote": "There are no static secrets to mint, store in CI, rotate, or leak.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/authentication",
+        "title": "Authentication",
+        "section": "Workload Identity Federation",
+        "quote": "call the API without a stored secret",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-04",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "practice",
+    "stem": "An agent calls an internal billing API. The API key is an environment variable inside the agent's container. A security review objects. Which design meets the objection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The key in a hidden file in the working directory",
+        "why": "The agent can read files in its directory."
+      },
+      {
+        "id": "B",
+        "text": "The key in the system prompt with the note \"confidential\"",
+        "why": "The key would be in the context and could be repeated in an answer."
+      },
+      {
+        "id": "C",
+        "text": "The key split into two environment variables",
+        "why": "The agent can read both and combine them."
+      },
+      {
+        "id": "D",
+        "text": "A proxy outside the container that adds the key to permitted requests",
+        "why": "The agent can use the API but can never read the key."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The proxy is also the right place for an allowlist and a log. One component then answers who called what, and when.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "The proxy pattern",
+        "quote": "run a proxy outside the agent's security boundary that injects credentials into outgoing requests",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-05",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "practice",
+    "stem": "A RAG answer takes 9 seconds: retrieval 0.4, reranking 0.3, a first model call that rewrites the question 1.2, and the final call 7.1 with a 1,800-token answer. Users need three sentences. Which change relieves the binding constraint?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove reranking to save 0.3 seconds",
+        "why": "The gain is small, and the quality may fall."
+      },
+      {
+        "id": "B",
+        "text": "Ask for an answer of about three sentences and stream it",
+        "why": "The long generation takes most of the time, and users do not need it."
+      },
+      {
+        "id": "C",
+        "text": "Replace the vector database with a faster one",
+        "why": "Retrieval is only 0.4 of the 9 seconds."
+      },
+      {
+        "id": "D",
+        "text": "Cache the answers for 24 hours",
+        "why": "This helps only if the same question returns, which nothing suggests."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Work on the largest part first, then measure again. After this change another step may be the largest one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "2. Optimize prompt and output length",
+        "quote": "The fewer tokens the model has to process and generate, the faster the response will be.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-06",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "practice",
+    "stem": "An Agent SDK service reports only success and failure counts. The business criterion is \"cost per resolved case under 0.40 USD\". Which instrumentation gap must be closed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Token and cost data per run, linked to the case and its final status",
+        "why": "Without this link nobody can calculate cost for each resolved case."
+      },
+      {
+        "id": "B",
+        "text": "A list of all prompts, printed once a month",
+        "why": "It has no cost or status and comes too late."
+      },
+      {
+        "id": "C",
+        "text": "The number of characters in each user message",
+        "why": "It is not a measure of cost or of resolution."
+      },
+      {
+        "id": "D",
+        "text": "CPU load of the web server in one-second steps",
+        "why": "It does not show the cost of model use."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Define \"resolved\" before you build the dashboard. If a case that is reopened still counts as resolved, the number looks better than it is.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "How telemetry flows from the SDK",
+        "quote": "Counters for tokens, cost, sessions, lines of code, and tool decisions",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-07",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "practice",
+    "stem": "A team enabled telemetry for its agent service. Dashboards stay empty, but the agent reports no error. Which explanation should be checked first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Telemetry appears only after 30 days of data collection",
+        "why": "Export happens within seconds or minutes."
+      },
+      {
+        "id": "B",
+        "text": "The agent needs a larger model to create telemetry",
+        "why": "Telemetry does not depend on the model."
+      },
+      {
+        "id": "C",
+        "text": "The export fails without a message, for example because the collector cannot be reached",
+        "why": "The agent continues to run, and the telemetry is dropped."
+      },
+      {
+        "id": "D",
+        "text": "The agent has not made any model calls since the start",
+        "why": "The service is running and answering users."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Add an alert for \"no data received\". Missing monitoring looks exactly like a quiet system.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Enable telemetry export",
+        "quote": "The CLI fails silently on export errors by default",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-08",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "practice",
+    "stem": "A service desk has 2 million short tickets. Users search for exact codes such as \"E-4471\" and also describe problems in their own words. Which retrieval design fits both query types?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Embeddings only, with a larger number of results",
+        "why": "Exact codes can still be missed."
+      },
+      {
+        "id": "B",
+        "text": "Keyword search only, with a list of synonyms",
+        "why": "Free descriptions often share no words with the ticket."
+      },
+      {
+        "id": "C",
+        "text": "All tickets in the context window of one call",
+        "why": "Two million tickets do not fit."
+      },
+      {
+        "id": "D",
+        "text": "Hybrid search: embeddings for meaning plus BM25 for exact terms, then a merged ranking",
+        "why": "Each method covers the weakness of the other."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test the two query types separately. An average score can hide the fact that one of them does not work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "A primer on RAG: scaling to larger knowledge bases",
+        "quote": "BM25 works by building upon the TF-IDF",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Conclusion",
+        "quote": "Embeddings+BM25 is better than embeddings on their own",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-09",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "practice",
+    "stem": "In a legal knowledge base, retrieved chunks say: \"The limit is raised to 5 million.\" Nobody can see which contract is meant, and answers mix up clients. Which measure addresses the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retrieve 100 chunks instead of 20 for each question",
+        "why": "More chunks without context increase the confusion."
+      },
+      {
+        "id": "B",
+        "text": "Ask users to write longer questions",
+        "why": "The gap is in the chunks and not in the questions."
+      },
+      {
+        "id": "C",
+        "text": "Lower the effort level of the answering model",
+        "why": "Less reasoning does not restore missing context."
+      },
+      {
+        "id": "D",
+        "text": "Add a short text to each chunk that explains its document and place before indexing",
+        "why": "The chunk then carries the context that was lost in splitting."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Store client and contract as metadata as well and filter on them. This is a separate protection for data that must never be mixed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Introducing Contextual Retrieval",
+        "quote": "prepending chunk-specific explanatory context to each chunk before embedding",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-10",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "practice",
+    "stem": "An application on the Messages API must use a partner's MCP server. The server runs only as a local STDIO process on an employee's computer. Which statement is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The MCP connector cannot reach it; use your own MCP client or publish the server over HTTPS",
+        "why": "The connector needs a server that is reachable over HTTP."
+      },
+      {
+        "id": "B",
+        "text": "The MCP connector starts the local process by itself",
+        "why": "It connects to remote servers only."
+      },
+      {
+        "id": "C",
+        "text": "The connector works if the file path is given as the URL",
+        "why": "The URL must start with https."
+      },
+      {
+        "id": "D",
+        "text": "Local servers work if the model is large enough",
+        "why": "Reachability has nothing to do with the model."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If you publish the server, add authentication first. A tool that was safe on one computer is then open to the network.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Limitations",
+        "quote": "Local STDIO servers cannot be connected directly.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-11",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "practice",
+    "stem": "One internal application needs a single function: \"get today's exchange rate\". No other product will use it. What is the simplest suitable connection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A Skill that contains a table with today's rates",
+        "why": "The table is wrong tomorrow."
+      },
+      {
+        "id": "B",
+        "text": "A new MCP server with its own deployment and monitoring",
+        "why": "This pays for reuse that nobody has asked for."
+      },
+      {
+        "id": "C",
+        "text": "A custom tool that is defined in the application and calls the rate service",
+        "why": "One function for one application needs no extra server."
+      },
+      {
+        "id": "D",
+        "text": "A subagent that searches the web for the rate",
+        "why": "It is slower, costs more and can return a wrong rate."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write down what would justify an MCP server later, for example a third application that needs the same function.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "Design tool responses to return only high-signal information.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-12",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Progressive Discovery vs. Monolithic Context Loading",
+    "pool": "practice",
+    "stem": "An agent loads 58,000 tokens of tool definitions from five MCP servers before each request. Selection errors have increased. Which redesign addresses both problems?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove all descriptions and keep only the tool names",
+        "why": "Without descriptions the selection becomes worse."
+      },
+      {
+        "id": "B",
+        "text": "Keep the 3 to 5 most used tools loaded and defer the rest behind tool search",
+        "why": "The context shrinks, and Claude chooses from a short list."
+      },
+      {
+        "id": "C",
+        "text": "Write all definitions in capital letters",
+        "why": "This does not reduce tokens or choices."
+      },
+      {
+        "id": "D",
+        "text": "Load all definitions twice for better attention",
+        "why": "The cost doubles, and the choice stays difficult."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Search quality depends on names and descriptions. Test whether typical requests find the right tool before you defer it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+        "title": "Tool search tool",
+        "section": "Deferred tool loading",
+        "quote": "Keep your 3–5 most frequently used tools non-deferred so Claude can call them without searching first.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+        "title": "Tool search tool",
+        "section": "Tool search tool",
+        "quote": "degrades once you exceed 30–50 available tools",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-13",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "practice",
+    "stem": "A client retries every failed call immediately and without a limit. During a short overload the number of requests increases tenfold. Which control is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Backoff with a retry limit that also respects the retry-after header",
+        "why": "The load falls while the service recovers."
+      },
+      {
+        "id": "B",
+        "text": "A shorter timeout with more retries",
+        "why": "More attempts start in the same time."
+      },
+      {
+        "id": "C",
+        "text": "A larger number of parallel workers",
+        "why": "This increases the load further."
+      },
+      {
+        "id": "D",
+        "text": "A second API key in the same organization",
+        "why": "The limits are set for the organization, so a second key does not help."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check whether your SDK already retries. If your own code retries as well, the attempts multiply.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Retries",
+        "quote": "use backoff and a retry limit",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "About rate limits",
+        "quote": "Limits are set at the organization level",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-14",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "practice",
+    "stem": "An application shows empty answers for some requests in a security product. HTTP status is 200, and no error was logged. What should the reliability design add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A higher rate limit for the workspace",
+        "why": "No limit was reached."
+      },
+      {
+        "id": "B",
+        "text": "A check of the stop reason, with a fallback to another permitted model on a refusal",
+        "why": "A refusal is a successful response, so error handling does not see it."
+      },
+      {
+        "id": "C",
+        "text": "A larger connection pool",
+        "why": "The connection worked."
+      },
+      {
+        "id": "D",
+        "text": "A retry of the same request on the same model",
+        "why": "The same model usually declines again."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Count refusals as a metric of their own. In an error-rate dashboard they do not exist.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "What refusals and fallback do",
+        "quote": "The HTTP status is still 200, so error handlers and automatic retries don’t catch it.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-15",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "practice",
+    "stem": "A payment tool sometimes times out although the payment was made. The agent then calls it again, and customers pay twice. Which two controls belong in the design? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "An automatic retry in the network layer",
+        "why": "It would repeat the payment even faster."
+      },
+      {
+        "id": "B",
+        "text": "A system prompt that says \"Pay only once\"",
+        "why": "The agent cannot know that the first call worked."
+      },
+      {
+        "id": "C",
+        "text": "A higher effort level for the agent",
+        "why": "More reasoning does not reveal the missing status."
+      },
+      {
+        "id": "D",
+        "text": "An idempotency key for each payment, checked by the payment service",
+        "why": "A repeated call with the same key has no second effect."
+      },
+      {
+        "id": "E",
+        "text": "A status check before a payment is tried again",
+        "why": "The agent learns that the first call succeeded."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Return a clear result such as \"status unknown, check first\" from the tool. A bare timeout message invites a repetition.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "you can prompt-engineer your error responses to clearly communicate specific and actionable improvements",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "We combine the adaptability of AI agents built on Claude with deterministic safeguards like retry logic and regular checkpoints.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-16",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-1",
+    "stem": "A read-only analysis agent has a \"run_sql\" tool with the rights of the database owner. The prompt says \"Only SELECT statements\". Which change is the most effective?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rename the tool to \"run_select_only\"",
+        "why": "The name does not change its rights."
+      },
+      {
+        "id": "B",
+        "text": "Let a second prompt check the agent's intention",
+        "why": "A model check can miss a harmful statement."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the rule at the start and the end of the prompt",
+        "why": "It is still only an instruction."
+      },
+      {
+        "id": "D",
+        "text": "Give the tool a database account with read-only rights on the needed views",
+        "why": "The database refuses writes, whatever the agent sends."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Limit views and rows too. Read-only access to all salaries is still more than a sales analysis needs.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Apply the principle of least privilege so that a successful injection can do minimal damage",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-17",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-1",
+    "stem": "In Managed Agents, a team connects an MCP server and wants every write call to be approved by a person. A developer sets the policy \"auto\". Why is this wrong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"auto\" disables all tools of the server",
+        "why": "It decides for each call, and the tools stay enabled."
+      },
+      {
+        "id": "B",
+        "text": "\"auto\" sends the approval to Anthropic staff",
+        "why": "No staff approve your calls."
+      },
+      {
+        "id": "C",
+        "text": "\"auto\" can run a call without approval; \"always_ask\" makes each call wait",
+        "why": "The requirement is a person for every call."
+      },
+      {
+        "id": "D",
+        "text": "\"auto\" is valid only for built-in tools",
+        "why": "It can also be set for MCP toolsets."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Separate read tools from write tools in the configuration. If people must approve harmless reads as well, they soon click without looking.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies",
+        "title": "Permission policies",
+        "section": "MCP toolset permissions",
+        "quote": "If a person must approve each call, use `always_ask`, not the `auto` policy, which can run a call without approval.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-18",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-1",
+    "stem": "An agent platform serves many customers. Each customer connects their own calendar account. The audit asks: \"On behalf of which user did the agent act?\" Which design answers this in Managed Agents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Credentials in the agent definition",
+        "why": "Every session of the agent would share them."
+      },
+      {
+        "id": "B",
+        "text": "Credentials typed into the chat by each user",
+        "why": "Secrets would enter the context and the history."
+      },
+      {
+        "id": "C",
+        "text": "A vault for each user, referenced when the session is created",
+        "why": "Credentials belong to one user, and each session names its vault."
+      },
+      {
+        "id": "D",
+        "text": "One service account with access to all calendars",
+        "why": "All actions would appear under the same identity."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Store your own user ID as metadata of the vault. Without it the audit has to match names by hand.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/vaults",
+        "title": "Authenticate with vaults",
+        "section": "Authenticate with vaults",
+        "quote": "lose track of which end user an agent acted on behalf of",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-19",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-1",
+    "stem": "Three services share one workspace API key. One service is compromised. What is the main weakness of this posture, and which design is better?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The key is in one workspace; copy it to three workspaces",
+        "why": "The same secret would be in more places."
+      },
+      {
+        "id": "B",
+        "text": "The key is used too often; let two services pause",
+        "why": "The compromised service could continue."
+      },
+      {
+        "id": "C",
+        "text": "The key is too short; create a longer key for all three",
+        "why": "Length does not solve the sharing."
+      },
+      {
+        "id": "D",
+        "text": "Nobody can tell the services apart or stop only one; give each its own service account",
+        "why": "Separate identities allow separate rights, logs and revocation."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Practise the revocation once. Teams often find out during an incident that nobody knows where a key is used.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Service accounts",
+        "quote": "Because each workload authenticates as a named service account, you can more easily audit which workloads acted as which service account.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-20",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-1",
+    "stem": "A nightly job takes 5 hours. Of this, 4.5 hours are 20 independent document analyses that run one after another. Rate limits are far from reached. Which change has the greatest effect?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a faster storage system for the final report",
+        "why": "Storage is not the long part."
+      },
+      {
+        "id": "B",
+        "text": "Run the independent analyses in parallel, within the rate limits",
+        "why": "The waiting time of the longest part shrinks."
+      },
+      {
+        "id": "C",
+        "text": "Write a shorter system prompt",
+        "why": "It saves some seconds in each call but keeps the sequence."
+      },
+      {
+        "id": "D",
+        "text": "Start the job one hour earlier",
+        "why": "The job still takes 5 hours."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Increase the number of parallel calls step by step and watch for 429 errors. The best number is usually found by measuring.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "These changes cut research time by up to 90% for complex queries",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-21",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-1",
+    "stem": "An interactive agent feels slow. Time to the first token is 6 seconds, and generation itself is fast. Each request begins with 90,000 identical tokens that are not cached. What is the most effective measure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache the identical prefix",
+        "why": "The model does not process the 90,000 tokens again, so the answer starts sooner."
+      },
+      {
+        "id": "B",
+        "text": "Move the 90,000 tokens to the end of the prompt",
+        "why": "They would still be processed each time and could no longer be cached well."
+      },
+      {
+        "id": "C",
+        "text": "Limit the output to 100 tokens",
+        "why": "Generation is already fast."
+      },
+      {
+        "id": "D",
+        "text": "Split each answer into two requests",
+        "why": "Each request would process the prefix again."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Warm the cache before the first user arrives, for example at the start of the working day.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "How prompt caching works",
+        "quote": "This significantly reduces processing time and costs for repetitive tasks or prompts with consistent elements.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-22",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-1",
+    "stem": "A multi-agent system must show which subagent caused a slow run. Which signal is the right one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A counter of all tokens in the last hour",
+        "why": "A sum does not show single runs."
+      },
+      {
+        "id": "B",
+        "text": "The average latency for each day",
+        "why": "An average hides the slow run and its cause."
+      },
+      {
+        "id": "C",
+        "text": "Traces, because spans show the nested calls with their durations",
+        "why": "The delegation chain and the slow step are visible."
+      },
+      {
+        "id": "D",
+        "text": "A log of user logins",
+        "why": "It says nothing about subagents."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Tracing in the Agent SDK has its own switch. If you turn on only metrics, the spans will be missing when you need them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Read agent traces",
+        "quote": "each step of the agent loop becomes a span you can inspect in your tracing backend",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-23",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-1",
+    "stem": "Success is defined as \"95% of answers cite a valid source\". The monitoring shows uptime, latency and token use. All are green, but complaints grow. What is the gap?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Uptime should be measured each second",
+        "why": "Availability is not the problem."
+      },
+      {
+        "id": "B",
+        "text": "Nothing measures the quality criterion itself, for example the share of answers with a valid citation",
+        "why": "Technical signals can be green while the answers are bad."
+      },
+      {
+        "id": "C",
+        "text": "Token use should be shown in a second currency",
+        "why": "Currency does not reveal the quality."
+      },
+      {
+        "id": "D",
+        "text": "The latency chart has the wrong scale",
+        "why": "A better chart still does not measure citations."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Run an automatic check on a sample of live answers and compare it with complaints. If both disagree, the check is wrong.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Use quantitative metrics or well-defined qualitative scales.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "Adding full production tracing let us diagnose why agents failed",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-24",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-1",
+    "stem": "A knowledge base has 120,000 tokens and changes once a month. The team plans a vector database with nightly indexing. What should the architect ask first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the whole text can simply go into a cached prompt",
+        "why": "At this size retrieval may not be needed."
+      },
+      {
+        "id": "B",
+        "text": "How many chunks each question should return",
+        "why": "This is a detail of a design that may be unnecessary."
+      },
+      {
+        "id": "C",
+        "text": "Which vector database is the fastest",
+        "why": "This assumes that one is needed."
+      },
+      {
+        "id": "D",
+        "text": "Whether indexing should run every hour",
+        "why": "The content changes only once a month."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Compare both on real questions. A full prompt cannot miss a document, but it costs more for each call if the cache is cold.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "A note on simply using a longer prompt",
+        "quote": "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-25",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-1",
+    "stem": "A coding agent must answer questions about a repository that changes every few minutes. A vector index is always slightly out of date. Which retrieval strategy fits the freshness requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Answer from the model's training knowledge",
+        "why": "The model does not know the current files."
+      },
+      {
+        "id": "B",
+        "text": "Rebuild the whole index once a week",
+        "why": "The index would be even older."
+      },
+      {
+        "id": "C",
+        "text": "Put the complete repository into each request",
+        "why": "This is expensive and may not fit."
+      },
+      {
+        "id": "D",
+        "text": "Let the agent search and read the files directly when it needs them",
+        "why": "It always sees the current state."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The price is time: exploring takes longer than a lookup. A small map of the repository in the context reduces the search steps.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Context retrieval and agentic search",
+        "quote": "runtime exploration is slower than retrieving pre-computed data",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-26",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-1",
+    "stem": "Five products in a company need the same ticket system, each with its own framework. The interface changes often. Which connection mechanism reduces maintenance?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shared account for the web interface and screenshots",
+        "why": "This is fragile and hard to control."
+      },
+      {
+        "id": "B",
+        "text": "One MCP server for the ticket system that all products use",
+        "why": "The interface is maintained in one place."
+      },
+      {
+        "id": "C",
+        "text": "A custom integration in each product",
+        "why": "Every change must be made five times."
+      },
+      {
+        "id": "D",
+        "text": "A weekly export of tickets into five Skills",
+        "why": "The data would be old, and actions would be impossible."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Give the server an owner and a version policy. Shared infrastructure without an owner becomes everybody's problem.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+        "title": "Connect to external tools with MCP",
+        "section": "Connect to external tools with MCP",
+        "quote": "The Model Context Protocol (MCP) is an open standard for connecting AI agents to external tools and data sources.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-27",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Progressive Discovery vs. Monolithic Context Loading",
+    "pool": "test-1",
+    "stem": "A support agent receives a 70-page handbook in every request, although most questions need one page. Accuracy falls for details in the middle. Which strategy is best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the handbook twice, so that it is noticed",
+        "why": "More text makes the problem worse."
+      },
+      {
+        "id": "B",
+        "text": "Ask the user to name the page number",
+        "why": "Users do not know the handbook."
+      },
+      {
+        "id": "C",
+        "text": "Send only the first ten pages",
+        "why": "Answers from the other pages would be missing."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent a short index and let it load the page it needs",
+        "why": "The context holds only what matters for the question."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test the index with questions in the words of customers. If the titles use only internal terms, the agent will open the wrong page.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Context retrieval and agentic search",
+        "quote": "allows agents to incrementally discover relevant context through exploration",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-28",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-1",
+    "stem": "A daily summary has an SLA of two hours. A single step calls Claude and may fail with status 529. The current code stops the job at the first error. Which design meets the SLA best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retry with growing waiting times and save finished items, so the job continues from there",
+        "why": "A short overload costs minutes and no finished work is lost."
+      },
+      {
+        "id": "B",
+        "text": "Stop the job and inform the team by email",
+        "why": "Someone would have to react within two hours, also at night."
+      },
+      {
+        "id": "C",
+        "text": "Skip the failed items without a message",
+        "why": "The summary would be incomplete and nobody would know."
+      },
+      {
+        "id": "D",
+        "text": "Restart the complete job after each error",
+        "why": "Finished work is repeated and adds load."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Set an alert at half of the SLA time. An alarm at two hours only documents the failure.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "HTTP errors",
+        "quote": "The API is temporarily overloaded.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "we built systems that can resume from where the agent was when the errors occurred",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-29",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-1",
+    "stem": "Answers of a report generator sometimes end in the middle of a sentence. The API returns no error. What should the application do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Retry the same request without a change",
+        "why": "The same limit applies again."
+      },
+      {
+        "id": "B",
+        "text": "Add \"Please finish your sentences\" to the prompt",
+        "why": "The model does not control the limit."
+      },
+      {
+        "id": "C",
+        "text": "Check for the stop reason max_tokens, then raise the limit or continue the answer",
+        "why": "The answer was cut off by the output limit."
+      },
+      {
+        "id": "D",
+        "text": "Treat the answer as complete if it has more than 500 words",
+        "why": "Length does not show that it is complete."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Log the stop reason for every call. A growing share of cut answers shows that reports have become longer than planned.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "Quick reference",
+        "quote": "Raise `max_tokens` or continue the response.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-30",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-1",
+    "stem": "A 15-minute generation without streaming often fails with network timeouts. Which change follows the documented guidance?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Open two connections for the same request",
+        "why": "Both can fail, and the cost doubles."
+      },
+      {
+        "id": "B",
+        "text": "Increase max_tokens so that the answer is ready sooner",
+        "why": "A higher limit does not speed up generation."
+      },
+      {
+        "id": "C",
+        "text": "Use streaming, or the Message Batches API if the result can wait",
+        "why": "Both avoid a long idle connection."
+      },
+      {
+        "id": "D",
+        "text": "Turn off TCP keep-alive on the client",
+        "why": "Idle connections would be dropped even sooner."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The SDK can collect a stream and return the complete message. You get the stable connection without handling single events.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Long requests",
+        "quote": "Consider using the streaming Messages API or Message Batches API for long-running requests, especially those over 10 minutes.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-31",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-2",
+    "stem": "A team runs its agent with \"bypassPermissions\" in production, \"because the container is isolated\". The agent must never delete backups. Which control still works in this mode?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A note in the project description",
+        "why": "It is guidance and not a control."
+      },
+      {
+        "id": "B",
+        "text": "The canUseTool callback",
+        "why": "In this mode most calls are approved before the callback is asked."
+      },
+      {
+        "id": "C",
+        "text": "An allow rule for all other commands",
+        "why": "It approves commands and does not block any."
+      },
+      {
+        "id": "D",
+        "text": "A deny rule for the deletion command",
+        "why": "Deny rules are checked before the mode and stay effective."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Put a second barrier at the storage: backups that the agent's identity cannot delete. A rule for one command does not catch every other way.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions",
+        "section": "How permissions are evaluated",
+        "quote": "The call is denied this way even in `bypassPermissions` mode and when a hook returned `allow`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-32",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-2",
+    "stem": "An agent for internal documents gets the web search tool \"just in case\". Nobody has a use case for it. What is the best assessment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove it, because it adds an attack path and a way out for data without any benefit",
+        "why": "Every capability must be justified by the task."
+      },
+      {
+        "id": "B",
+        "text": "Keep it, because unused tools have no effect",
+        "why": "The agent can use it at any time, and its definition is in the context."
+      },
+      {
+        "id": "C",
+        "text": "Keep it, but do not document it",
+        "why": "Hidden capabilities are harder to control."
+      },
+      {
+        "id": "D",
+        "text": "Replace it with three specialized search tools",
+        "why": "This increases the unneeded surface."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ask for each tool: which user story fails without it? If nobody can name one, leave it out.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Least privilege",
+        "quote": "you can restrict the agent to only the capabilities required for its specific task",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-33",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-2",
+    "stem": "An MCP server accepts a user's token and passes the same token to other internal services. Another team wants to connect Claude to it. What should the architect require?",
+    "options": [
+      {
+        "id": "A",
+        "text": "All services accept any token of the company",
+        "why": "This removes the separation completely."
+      },
+      {
+        "id": "B",
+        "text": "Each service gets its own token with the smallest scope, issued for that service",
+        "why": "A stolen or misused token then works in one place only."
+      },
+      {
+        "id": "C",
+        "text": "The user's token gets a longer lifetime",
+        "why": "A longer life increases the damage of a leak."
+      },
+      {
+        "id": "D",
+        "text": "The token is written into the conversation for transparency",
+        "why": "Secrets must not enter the context."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check how the server behaves with a token that was issued for another service. It must refuse it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Least privilege",
+        "quote": "Inject via proxy rather than exposing directly",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-34",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-2",
+    "stem": "A federation rule accepts every token from the company's GitHub organization and maps it to the production service account. What is the flaw?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Any repository or branch can act as production; match the exact subject",
+        "why": "The trust is far wider than the one workload that needs it."
+      },
+      {
+        "id": "B",
+        "text": "GitHub tokens cannot be used for federation",
+        "why": "GitHub Actions is a supported issuer."
+      },
+      {
+        "id": "C",
+        "text": "The production account needs a static key as well",
+        "why": "A static key would add another risk."
+      },
+      {
+        "id": "D",
+        "text": "The rule should accept other companies too",
+        "why": "This would make the flaw worse."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Test the rule with a token from another repository. A rule that has only been tested with the right token has not been tested.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Federation rules",
+        "quote": "The conditions an incoming JWT must satisfy.",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Workload Identity Federation",
+        "quote": "Federated authentication is only as strong as the upstream identity provider that signs the JWT.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-35",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-2",
+    "stem": "A service has reached its output-token limit, while requests and input tokens are far below their limits. Which measure relieves the binding limit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache the system prompt",
+        "why": "Caching affects the input side."
+      },
+      {
+        "id": "B",
+        "text": "Reduce the length of answers, or move work that can wait to batches",
+        "why": "Both reduce the output that counts toward this limit."
+      },
+      {
+        "id": "C",
+        "text": "Send fewer but larger requests with the same answers",
+        "why": "The number of output tokens stays the same."
+      },
+      {
+        "id": "D",
+        "text": "Lower the max_tokens value for safety",
+        "why": "Only produced tokens count, so a lower limit just cuts answers."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Response headers show the remaining amount for each limit. Log them, and you will know the binding one before users notice.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Rate limits",
+        "quote": "OTPM limits apply in real time and count only the tokens that the model generates.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-36",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-2",
+    "stem": "An agent makes 30 model calls to compare 30 files, one after the other. Each call only reads a file and passes on a number. Which design reduces both latency and tokens?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a larger model for each of the 30 calls",
+        "why": "The number of calls and tokens stays the same."
+      },
+      {
+        "id": "B",
+        "text": "Add a pause between the calls",
+        "why": "This makes the run longer."
+      },
+      {
+        "id": "C",
+        "text": "Ask the user to upload the files one by one",
+        "why": "This moves the work to the user."
+      },
+      {
+        "id": "D",
+        "text": "Let Claude write code that calls the read tool in a loop and returns the comparison",
+        "why": "The model is not needed between the calls."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This works best with tools that have clear, structured results. Free text is hard to process in code.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+        "title": "Programmatic tool calling",
+        "section": "How programmatic tool calling works",
+        "quote": "Filter or aggregate tool results before they reach Claude’s context.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-37",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-2",
+    "stem": "Short agent tasks run in containers that are stopped right after the result. In the tracing system, the last steps are often missing. What is the likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model stops reporting at the end",
+        "why": "The model does not send the telemetry."
+      },
+      {
+        "id": "B",
+        "text": "The tracing system deletes short runs",
+        "why": "Nothing suggests this, and earlier steps are visible."
+      },
+      {
+        "id": "C",
+        "text": "Telemetry is sent in batches, and the container ends before the last batch leaves",
+        "why": "Data that has not been sent is lost when the process is killed."
+      },
+      {
+        "id": "D",
+        "text": "The last steps of an agent are never recorded",
+        "why": "They are recorded like all others."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Shorten the export interval and end the process cleanly. Do both, because a clean exit also waits only for a limited time.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Flush telemetry from short-lived calls",
+        "quote": "The CLI batches telemetry and exports on an interval.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-38",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-2",
+    "stem": "After a prompt change, costs rise by 45% within one day, and nobody notices for three weeks. Which monitoring would have shown the problem best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A survey among users at the end of the quarter",
+        "why": "Users do not see the costs."
+      },
+      {
+        "id": "B",
+        "text": "An alert on cost per task and cache-read share, compared with the previous version",
+        "why": "It connects the change with its effect at once."
+      },
+      {
+        "id": "C",
+        "text": "A test that the service is reachable",
+        "why": "The service was reachable."
+      },
+      {
+        "id": "D",
+        "text": "A monthly invoice sent to the finance team",
+        "why": "It arrives weeks later and has no link to the change."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write the prompt version into every log entry. Without it you can see the rise but not its reason.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "What breaks the cache",
+        "quote": "After a cache-invalidating change, confirm cache reads have not dropped",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-39",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-2",
+    "stem": "A search over 5 million documents returns 150 candidates. The right one is usually among them, but rarely in the first 10 that go to the model. Which step should be added?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second vector database with the same embeddings",
+        "why": "It would return the same order."
+      },
+      {
+        "id": "B",
+        "text": "A longer system prompt for the answering model",
+        "why": "The model cannot use a document it never receives."
+      },
+      {
+        "id": "C",
+        "text": "A reranking step that sorts the 150 candidates by relevance to the question",
+        "why": "The right document is found and only needs a better position."
+      },
+      {
+        "id": "D",
+        "text": "Larger chunks for all documents",
+        "why": "This changes the index but does not solve the order."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Reranking adds a little time to each request. Try different numbers of candidates and measure both quality and delay.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Further boosting performance with Reranking",
+        "quote": "Reranking is a commonly used filtering technique to ensure that only the most relevant chunks are passed to the model.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-40",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-2",
+    "stem": "A compliance team wants each statement in an answer to point to the exact passage in the source. The documents are already retrieved by your own search. Which design is the most reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let a second model guess the sources afterwards",
+        "why": "A guess is not evidence."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude in the prompt to add page numbers from memory",
+        "why": "Page numbers could be invented."
+      },
+      {
+        "id": "C",
+        "text": "Add a list of all documents at the end of each answer",
+        "why": "It does not connect statements with passages."
+      },
+      {
+        "id": "D",
+        "text": "Pass the passages as search results or documents with citations enabled",
+        "why": "The API returns citations that point to the given text."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A valid pointer does not prove that the conclusion is right. Keep a check that the cited passage supports the statement.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "Citations",
+        "quote": "citations are guaranteed to contain valid pointers to the provided documents",
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+        "title": "Search results",
+        "section": "Search results",
+        "quote": "each citation carries the source and title you provided",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-41",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-2",
+    "stem": "A company wants Claude to follow its method for risk reports. The method is pure knowledge: steps, templates and wording. No external system is involved. Which mechanism fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A Skill",
+        "why": "It packages instructions and files, which load when they are needed."
+      },
+      {
+        "id": "B",
+        "text": "An MCP server",
+        "why": "It connects systems, and here no system must be connected."
+      },
+      {
+        "id": "C",
+        "text": "A vault with credentials",
+        "why": "There is nothing to authenticate against."
+      },
+      {
+        "id": "D",
+        "text": "A larger model tier",
+        "why": "A larger model does not know the internal method."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the reports later need live figures, combine both: the Skill explains the method, and a tool delivers the data.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "title": "Agent Skills",
+        "section": "Agent Skills",
+        "quote": "Agent Skills are modular capabilities that extend Claude’s functionality.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-42",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-2",
+    "stem": "Claude runs in a customer's network without access to the public internet, and the MCP server is in the same network. The team wants to use the MCP connector of the Messages API. What is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The connector supports only servers written in Python",
+        "why": "The language of the server does not matter."
+      },
+      {
+        "id": "B",
+        "text": "The connector calls the server from outside, so a server without public access cannot be reached",
+        "why": "Your own client inside the network can reach it."
+      },
+      {
+        "id": "C",
+        "text": "The connector needs a new model for each server",
+        "why": "One request can use several servers."
+      },
+      {
+        "id": "D",
+        "text": "MCP servers are not allowed in private networks",
+        "why": "They are common there, with a suitable client."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Draw who opens the connection to whom. Most integration errors of this kind are visible in that drawing.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Limitations",
+        "quote": "The server must be publicly exposed through HTTP",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-43",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Progressive Discovery vs. Monolithic Context Loading",
+    "pool": "test-2",
+    "stem": "When is it better to load all context at the start than to discover it step by step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "When the content is small, stable and needed in nearly every request",
+        "why": "Discovery would add steps without saving anything."
+      },
+      {
+        "id": "B",
+        "text": "When each request concerns another part of a large archive",
+        "why": "Most of the loaded content would be useless."
+      },
+      {
+        "id": "C",
+        "text": "When documents change every hour",
+        "why": "Loading at the time of need gives fresher content."
+      },
+      {
+        "id": "D",
+        "text": "When there are hundreds of tools and most are rarely used",
+        "why": "This is the typical case for loading on demand."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Mixed designs are common: a small core is always present, and the rest is loaded when needed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Context retrieval and agentic search",
+        "quote": "retrieving some data up front for speed, and pursuing further autonomous exploration at its discretion",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-44",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-2",
+    "stem": "A design has a primary model and a fallback model for refusals. In a test, the main request path works, but background jobs still return empty results. What was probably forgotten?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Refusals happen only in the user interface",
+        "why": "They can occur in every request."
+      },
+      {
+        "id": "B",
+        "text": "Background jobs cannot use a second model",
+        "why": "They can, if the request or code provides it."
+      },
+      {
+        "id": "C",
+        "text": "The fallback model needs the same name as the primary model",
+        "why": "It is a different model with its own name."
+      },
+      {
+        "id": "D",
+        "text": "The fallback must be set on every request path, also in background jobs and subagents",
+        "why": "Each path sends its own requests and needs its own handling."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Search the code for all places that call the model. In most systems there are more than the team expects.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "Best practices",
+        "quote": "Retry handlers, background workers, subagents, and model calls inside your tools each need their own fallback.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3-45",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-2",
+    "stem": "A tool returns \"Error 422\" to an agent. The agent repeats the same call five times. Which change in the integration improves reliability most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return the complete stack trace of the server",
+        "why": "It is long, hard to use and may reveal internal details."
+      },
+      {
+        "id": "B",
+        "text": "Hide the error and return an empty result",
+        "why": "The agent would believe that no data exists."
+      },
+      {
+        "id": "C",
+        "text": "Return an error text that says what is wrong and how to correct the input",
+        "why": "The agent can correct its next call."
+      },
+      {
+        "id": "D",
+        "text": "Allow 20 repetitions instead of five",
+        "why": "The same wrong call fails 20 times."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Read the errors in your traces regularly. The most frequent one shows which tool description needs work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "clearly communicate specific and actionable improvements, rather than opaque error codes or tracebacks",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

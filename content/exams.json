@@ -1,0 +1,100 @@
+[
+  {
+    "code": "CCAO-F",
+    "slug": "ccao-f",
+    "name": "Claude Certified Associate – Foundations",
+    "guideVersion": "1.1, effective December 7, 2026",
+    "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "questionCount": 70,
+    "minutes": 120,
+    "domains": [
+      { "id": 1, "name": "Task Definition and Prompting", "weight": 15 },
+      { "id": 2, "name": "Output Evaluation and Quality Control", "weight": 20 },
+      { "id": 3, "name": "Capability, Model, and Context Selection", "weight": 15 },
+      { "id": 4, "name": "Workflow Design and Integration", "weight": 18 },
+      { "id": 5, "name": "Configuration and Knowledge Management", "weight": 15 },
+      { "id": 6, "name": "Responsible Use, Data Protection, and Governance", "weight": 17 }
+    ]
+  },
+  {
+    "code": "CCDV-F",
+    "slug": "ccdv-f",
+    "name": "Claude Certified Developer – Foundations",
+    "guideVersion": "1.1, effective December 7, 2026",
+    "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "questionCount": 70,
+    "minutes": 120,
+    "domains": [
+      { "id": 1, "name": "Agents and Workflows", "weight": 17 },
+      { "id": 2, "name": "Applications and Integration", "weight": 20 },
+      { "id": 3, "name": "Claude Code", "weight": 8 },
+      { "id": 4, "name": "Eval, Testing, and Debugging", "weight": 10 },
+      { "id": 5, "name": "Model Selection and Optimization", "weight": 12 },
+      { "id": 6, "name": "Prompt and Context Engineering", "weight": 15 },
+      { "id": 7, "name": "Security and Safety", "weight": 8 },
+      { "id": 8, "name": "Tools and MCP", "weight": 10 }
+    ]
+  },
+  {
+    "code": "CCDV-P",
+    "slug": "ccdv-p",
+    "name": "Claude Certified Developer – Professional",
+    "guideVersion": "1.0, effective November 2026",
+    "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+    "questionCount": 70,
+    "minutes": 120,
+    "domains": [
+      { "id": 1, "name": "Advanced Agent Architecture and Orchestration", "weight": 17 },
+      { "id": 2, "name": "Production Integration, Reliability, and Knowledge Grounding", "weight": 20 },
+      { "id": 3, "name": "Observability and Production Monitoring", "weight": 12 },
+      { "id": 4, "name": "Advanced Debugging and Incident Response", "weight": 10 },
+      { "id": 5, "name": "Evaluation Engineering and Quality Assurance", "weight": 12 },
+      { "id": 6, "name": "Cost and Latency Optimization at Scale", "weight": 8 },
+      { "id": 7, "name": "Runtime Guardrails and Production Security", "weight": 11 },
+      { "id": 8, "name": "Agent Fleet Operations for Software Delivery", "weight": 10 }
+    ]
+  },
+  {
+    "code": "CCAR-F",
+    "slug": "ccar-f",
+    "name": "Claude Certified Architect – Foundations",
+    "guideVersion": "1.1, effective November 2026",
+    "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+    "questionCount": 60,
+    "minutes": 120,
+    "scenariosPerTest": 4,
+    "domains": [
+      { "id": 1, "name": "Agentic Architecture & Orchestration", "weight": 27 },
+      { "id": 2, "name": "Tool Design & MCP Integration", "weight": 18 },
+      { "id": 3, "name": "Claude Code Configuration & Workflows", "weight": 20 },
+      { "id": 4, "name": "Prompt Engineering & Structured Output", "weight": 20 },
+      { "id": 5, "name": "Context Management & Reliability", "weight": 15 }
+    ],
+    "scenarios": [
+      { "id": 1, "name": "Customer Support Resolution Agent", "summary": "A support team is building an agent with the Claude Agent SDK to handle returns, billing disputes and account problems. It reaches backend systems through custom MCP tools and must know when to hand a case to a person." },
+      { "id": 2, "name": "Code Generation with Claude Code", "summary": "A development team uses Claude Code to write, refactor, debug and document code. It needs shared configuration, custom commands and a clear rule for when to plan before editing." },
+      { "id": 3, "name": "Multi-Agent Research System", "summary": "A coordinator agent delegates web search, document analysis, synthesis and report writing to specialized subagents. The system must produce complete reports with traceable citations." },
+      { "id": 4, "name": "Developer Productivity with Claude", "summary": "An internal tools team is building an Agent SDK assistant that helps engineers explore unfamiliar code, understand legacy systems and automate repetitive work with built-in tools and MCP servers." },
+      { "id": 5, "name": "Claude Code for Continuous Integration", "summary": "A platform team runs Claude Code in its CI/CD pipeline to review pull requests and generate tests. Feedback must be actionable, with few false positives." },
+      { "id": 6, "name": "Structured Data Extraction", "summary": "A data team uses Claude to extract information from unstructured documents, validate it against JSON schemas and pass it to downstream systems with high accuracy." }
+    ]
+  },
+  {
+    "code": "CCAR-P",
+    "slug": "ccar-p",
+    "name": "Claude Certified Architect – Professional",
+    "guideVersion": "1.1, effective December 7, 2026",
+    "guideUrl": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+    "questionCount": 70,
+    "minutes": 120,
+    "domains": [
+      { "id": 1, "name": "Solution Design and Architecture", "weight": 18 },
+      { "id": 2, "name": "Claude Models, Prompting, and Context Engineering", "weight": 13 },
+      { "id": 3, "name": "Integration", "weight": 21 },
+      { "id": 4, "name": "Evaluation, Testing, and Optimization", "weight": 17 },
+      { "id": 5, "name": "Governance, Safety, and Risk Management", "weight": 16 },
+      { "id": 6, "name": "Stakeholder Communication and Lifecycle Management", "weight": 7 },
+      { "id": 7, "name": "Developer Productivity and Operational Enablement", "weight": 8 }
+    ]
+  }
+]

@@ -1,0 +1,782 @@
+[
+  {
+    "id": "ccdv-f-d1b-01",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "practice",
+    "stem": "A team wants to replace one coding agent with five agents that edit the same module at the same time. Each change depends on the others, and every agent needs to know about all the decisions. What is the best advice?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use ten agents so that each one makes a smaller change",
+        "why": "More agents increase the coordination problem."
+      },
+      {
+        "id": "B",
+        "text": "Keep one agent for this work",
+        "why": "Tasks with shared context and many dependencies are a poor fit for several agents."
+      },
+      {
+        "id": "C",
+        "text": "Use five agents and give each one the full history of the others",
+        "why": "This multiplies the token cost, and the agents still have to coordinate every change."
+      },
+      {
+        "id": "D",
+        "text": "Use five agents, because parallel work is always faster",
+        "why": "Parallel work helps when the parts are independent. Here the agents would wait for or undo each other’s changes."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Several agents work best on independent directions, such as broad research. Check for shared context and dependencies before you split the work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-02",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "practice",
+    "stem": "A support agent talks with each customer a few times over several days and is idle in between. The company does not want to pay for idle containers, but the agent must remember the earlier conversation. Which hosting pattern fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One container in which all customers share a session",
+        "why": "This would mix the conversations of different customers."
+      },
+      {
+        "id": "B",
+        "text": "A new container for each message, without stored sessions",
+        "why": "The agent would lose the conversation after every message."
+      },
+      {
+        "id": "C",
+        "text": "One permanent container for each customer",
+        "why": "This keeps the conversation but pays for many idle containers."
+      },
+      {
+        "id": "D",
+        "text": "Temporary containers that load the session from a shared store and save it back",
+        "why": "The container can stop during idle time, and the store keeps the transcript."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This is the hybrid session pattern. The session store is a required part of it, because the local transcript disappears with the container.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Hybrid sessions",
+        "quote": "Best for sessions that span many interactions but sit idle between them.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-03",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "practice",
+    "stem": "A developer forks an Agent SDK session to try a risky refactoring. The original session then sees the changed source files, although its conversation is unchanged. What explains this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Forked sessions merge their files back when they end",
+        "why": "There is no merge. The files were never separate."
+      },
+      {
+        "id": "B",
+        "text": "The original session has to be closed before it is forked",
+        "why": "Forking does not change the original session, so there is no such requirement."
+      },
+      {
+        "id": "C",
+        "text": "A fork copies the conversation, not the files",
+        "why": "Both sessions work in the same directory, so file changes are visible to both."
+      },
+      {
+        "id": "D",
+        "text": "The fork reused the original session ID by mistake",
+        "why": "A fork gets its own ID. The unchanged conversation confirms that the sessions are separate."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use file checkpointing or a separate working directory when the files also have to be isolated.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Fork to explore alternatives",
+        "quote": "Forking branches the conversation history, not the filesystem.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-04",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "practice",
+    "stem": "A lead agent sends three subagents the instruction \"Look into battery recycling\". All three run nearly the same searches, and nobody covers regulation. Which two additions to the instructions address the cause? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The full transcript of the other subagents",
+        "why": "This fills the context and shows overlap only after it has happened."
+      },
+      {
+        "id": "B",
+        "text": "A separate objective and clear boundaries for each subagent",
+        "why": "Boundaries tell each subagent what to cover and what to leave to the others."
+      },
+      {
+        "id": "C",
+        "text": "The expected output format and the sources to use",
+        "why": "This tells each subagent what to return and where to look, which reduces gaps and guessing."
+      },
+      {
+        "id": "D",
+        "text": "A higher limit on the number of turns",
+        "why": "More turns allow more duplicate searches."
+      },
+      {
+        "id": "E",
+        "text": "A request to work faster",
+        "why": "Speed is not the problem, and it does not divide the work."
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": "A subagent knows only what it is told. Vague tasks lead to duplicate work and gaps.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-05",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "practice",
+    "stem": "A research agent starts twelve subagents to answer \"When was this company founded?\". For broad market studies, the same agent works well. What change corrects the behavior without harming the broad studies?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add rules to the lead agent’s prompt that match the effort to the complexity of the question",
+        "why": "Explicit guidelines tell the agent when one agent is enough and when more are justified."
+      },
+      {
+        "id": "B",
+        "text": "Increase the token budget for simple questions",
+        "why": "This allows more waste and does not reduce it."
+      },
+      {
+        "id": "C",
+        "text": "Replace the lead agent’s model with a smaller one",
+        "why": "The problem is missing guidance on effort. A smaller model may judge effort less well."
+      },
+      {
+        "id": "D",
+        "text": "Limit the system to one subagent for every request",
+        "why": "This would harm the broad studies, which benefit from parallel work."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Agents find it hard to judge how much effort a task deserves. Give them concrete ranges for simple, medium and complex requests.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Agents struggle to judge appropriate effort for different tasks, so we embedded scaling rules in the prompts.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-06",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "practice",
+    "stem": "An Agent SDK service has run without problems for weeks. Then one session with a confused agent runs for nine hours before someone stops it. The team assumed that the SDK would end long sessions. What should it configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer system prompt that asks the agent to finish quickly",
+        "why": "An instruction may help but is not a guaranteed limit."
+      },
+      {
+        "id": "B",
+        "text": "A smaller container",
+        "why": "Less memory may cause a crash but does not give a controlled stop."
+      },
+      {
+        "id": "C",
+        "text": "A session store",
+        "why": "A store keeps transcripts and does not limit how long a session runs."
+      },
+      {
+        "id": "D",
+        "text": "A limit on the number of turns for each session",
+        "why": "Sessions do not time out on their own, so the application must set a bound."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Every autonomous loop needs a stop condition that the application enforces.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Known limitations",
+        "quote": "A session doesn't time out on its own.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-07",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-1",
+    "stem": "A company’s chat assistant uses about 6,000 tokens for a typical question. It wants to estimate the usage of a multi-agent research version before building it. According to Anthropic’s published experience, which estimate is a reasonable starting point?",
+    "options": [
+      {
+        "id": "A",
+        "text": "About 90,000 tokens",
+        "why": "Multi-agent systems used about 15 times as many tokens as chats, and 15 × 6,000 = 90,000."
+      },
+      {
+        "id": "B",
+        "text": "About 6,000 tokens, because the work is only divided",
+        "why": "Each agent has its own context and tool results, so total usage grows."
+      },
+      {
+        "id": "C",
+        "text": "About 3,000 tokens, because subagents have shorter contexts",
+        "why": "Shorter contexts for each agent do not reduce the total across all agents."
+      },
+      {
+        "id": "D",
+        "text": "About 24,000 tokens",
+        "why": "This uses the figure of about 4 times, which is for single agents."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The value of the task has to justify the extra cost. Measure your own system before you commit to a budget.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "multi-agent systems use about 15× more tokens than chats",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-08",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-1",
+    "stem": "A server runs many Agent SDK sessions at the same time. The team needs to decide how many sessions each host can take. Which measurement should it use first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of HTTP requests that the load balancer can handle",
+        "why": "The sessions reach the memory limit long before this matters."
+      },
+      {
+        "id": "B",
+        "text": "The memory of a new session that is idle",
+        "why": "An idle session shows the minimum, so the host would be overloaded later."
+      },
+      {
+        "id": "C",
+        "text": "The peak memory of a representative session at its full length",
+        "why": "Each session is a separate process whose memory grows with length and tool activity."
+      },
+      {
+        "id": "D",
+        "text": "The number of CPU cores, with one core for each user in the database",
+        "why": "Registered users are not active sessions, and memory is the main limit."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Running a number of sessions takes the same number of subprocesses. Measure under a realistic tool load, then leave a margin.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Scaling and concurrency",
+        "quote": "concurrency on a host is bounded by how many subprocesses its RAM can hold",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-09",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-1",
+    "stem": "A shared container serves several customers through the Agent SDK. The code sets settingSources to an empty list, but facts from one customer’s earlier sessions still appear in another customer’s session. What is the most likely source?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Training on the first customer’s messages",
+        "why": "The model does not learn from one session and use it in the next."
+      },
+      {
+        "id": "B",
+        "text": "Auto memory, which loads whatever the settingSources value is",
+        "why": "It has to be turned off separately, or each customer needs a separate configuration directory."
+      },
+      {
+        "id": "C",
+        "text": "The user’s settings.json file",
+        "why": "This is also excluded by the empty list."
+      },
+      {
+        "id": "D",
+        "text": "The project’s CLAUDE.md file",
+        "why": "An empty settingSources list already excludes this file."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Isolation between tenants needs several measures together: settings, memory, the configuration directory, the working directory and network rules.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Multi-tenant isolation",
+        "quote": "loads into the system prompt regardless of `settingSources`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-10",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-1",
+    "stem": "A web application gives each user a multi-turn agent. All sessions run in the same directory, and each new request uses the continue option. Users sometimes receive answers about another user’s work. What should the developer change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to ignore messages from other users",
+        "why": "The wrong history would still be loaded and exposed."
+      },
+      {
+        "id": "B",
+        "text": "Fork the session before every request",
+        "why": "A fork of the wrong session still contains the wrong history."
+      },
+      {
+        "id": "C",
+        "text": "Save the session ID for each user and pass it to resume",
+        "why": "Resume selects one specific session, which is needed when several sessions exist."
+      },
+      {
+        "id": "D",
+        "text": "Reduce the number of turns for each request",
+        "why": "The number of turns does not affect which session is selected."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Continue selects the most recent session in the directory. With several users, that may belong to anyone.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Continue, resume, and fork",
+        "quote": "Required when you have multiple sessions (for example, one per user in a multi-user app)",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-11",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-1",
+    "stem": "A trace shows an agent searching for \"2025 quarterly revenue impact of lithium supply delays on mid-size German electric bus makers\". It gets no results, then tries an even longer query. What guidance corrects this pattern?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start with short, broad queries, look at what exists, and then narrow the search",
+        "why": "This lets the agent learn which sources exist before it adds details."
+      },
+      {
+        "id": "B",
+        "text": "Answer from general knowledge after the first empty result",
+        "why": "This gives up on the sources and risks an unsupported answer."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the same query until a result appears",
+        "why": "The query is too specific, so repeating it does not help."
+      },
+      {
+        "id": "D",
+        "text": "Add more conditions to the query to make it precise",
+        "why": "Extra conditions reduce the number of matches further."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Agents often begin with queries that are too long. Give them the search strategy of an experienced researcher.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "start with short, broad queries, evaluate what’s available, then progressively narrow focus",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-12",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-1",
+    "stem": "A document-processing agent works for up to two hours. If one tool call fails near the end, the application starts the whole task again. Costs are high, and users complain. Which design corrects this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask users to submit shorter documents",
+        "why": "This avoids the problem for some users but leaves the design unchanged."
+      },
+      {
+        "id": "B",
+        "text": "Restart automatically up to ten times",
+        "why": "This repeats the expensive work and makes the cost problem worse."
+      },
+      {
+        "id": "C",
+        "text": "Remove error handling so that the agent never stops",
+        "why": "The failure would remain hidden and could damage later steps."
+      },
+      {
+        "id": "D",
+        "text": "Save progress regularly and resume from the last good point",
+        "why": "The agent keeps the finished work, and only the failed part is repeated."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Long-running agents hold state, so errors are expensive. Combine checkpoints and retries with telling the agent that a tool has failed, so that it can adapt.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "we built systems that can resume from where the agent was when the errors occurred",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-13",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-2",
+    "stem": "A company runs agents that work for hours. When it releases a new prompt and new tools, agents that are in the middle of a task start to fail. Which release method reduces this problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Update all agents at the same moment",
+        "why": "Agents in the middle of a task would suddenly get tools and instructions that do not match their state."
+      },
+      {
+        "id": "B",
+        "text": "Keep both versions running and move traffic gradually to the new one",
+        "why": "Running agents can finish on the version they started with."
+      },
+      {
+        "id": "C",
+        "text": "Stop all running agents before each release",
+        "why": "This loses the work in progress."
+      },
+      {
+        "id": "D",
+        "text": "Release only at night",
+        "why": "Agents that run for hours can still be active at night."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An agent can be at any point in its work during a release. Treat a change to a prompt or tool as a change to a running, stateful system.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "gradually shifting traffic from old to new versions while keeping both running simultaneously",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-14",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-2",
+    "stem": "A service keeps several long-running agent sessions in each container. A load balancer sends each request to a random container, and follow-up messages often reach one without the active session. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send every request to all containers",
+        "why": "Several agents could then act on the same message."
+      },
+      {
+        "id": "B",
+        "text": "Reduce the containers to one session each and keep random routing",
+        "why": "Random routing would still select the wrong container."
+      },
+      {
+        "id": "C",
+        "text": "Route by session ID so that each session stays with one container",
+        "why": "The follow-up message then reaches the process that is already running for this session."
+      },
+      {
+        "id": "D",
+        "text": "Add more containers behind the same random balancer",
+        "why": "With more containers, the chance of reaching the right one falls."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An agent session is tied to a process and local state, unlike a stateless web request. The routing has to respect that.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Scaling and concurrency",
+        "quote": "pin each session to one container using consistent hashing on `sessionId`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-15",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-2",
+    "stem": "A team adds a SessionStore adapter and moves its agents to temporary containers. Resumed sessions remember the conversation, but reports that the agent wrote to its working directory are gone. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The store copies transcripts only, so other files need their own storage",
+        "why": "Working-directory files disappear with the container unless they are saved separately."
+      },
+      {
+        "id": "B",
+        "text": "The adapter lost some batches of data",
+        "why": "Lost batches would leave gaps in the conversation, but the conversation is complete."
+      },
+      {
+        "id": "C",
+        "text": "The agent has to be asked to remember its files",
+        "why": "An instruction cannot restore files that no longer exist."
+      },
+      {
+        "id": "D",
+        "text": "Resumed sessions delete old files for security",
+        "why": "The files were lost when the first container stopped."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "List every kind of state before you move to temporary containers: transcripts, memory files and working files. Each one needs a storage plan.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Session and state persistence",
+        "quote": "`SessionStore` mirrors transcripts, not `CLAUDE.md` memory files or other working-directory artifacts.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-16",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-2",
+    "stem": "One type of subagent sometimes keeps working long after it has enough information. The developer looks for a setting that ends a subagent after ten minutes and finds none. What is the documented way to bound each subagent?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rely on the stall timeout variable",
+        "why": "It fires when a subagent stops producing output. This subagent is still active."
+      },
+      {
+        "id": "B",
+        "text": "Set maxTurns in the definition of the subagent",
+        "why": "This limits the number of turns for this subagent. There is no time limit for each subagent."
+      },
+      {
+        "id": "C",
+        "text": "Ask the subagent to check the time after each step",
+        "why": "This depends on the model and is not an enforced limit."
+      },
+      {
+        "id": "D",
+        "text": "Set maxTurns only for the main agent",
+        "why": "This does not directly bound the work of one subagent."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Distinguish between a stalled agent and a busy agent that does not stop. They need different controls.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Known limitations",
+        "quote": "Cap each subagent with `maxTurns` in its `AgentDefinition`.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-17",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-2",
+    "stem": "A research agent produces good reports but takes 25 minutes. The trace shows eight independent searches, one after another. What change is most likely to reduce the time without reducing coverage?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for a shorter report",
+        "why": "The trace shows that the time is spent on searches, not on writing."
+      },
+      {
+        "id": "B",
+        "text": "Combine all eight topics into one long query",
+        "why": "A long, mixed query tends to return fewer useful results."
+      },
+      {
+        "id": "C",
+        "text": "Remove half of the searches",
+        "why": "This saves time but reduces coverage."
+      },
+      {
+        "id": "D",
+        "text": "Run independent searches in parallel",
+        "why": "The searches do not depend on each other, so they do not have to wait."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Look for steps in the trace that wait without needing each other’s results. Both subagents and tool calls can run in parallel.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "These changes cut research time by up to 90% for complex queries",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1b-18",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-2",
+    "stem": "Users report that an agent \"misses obvious information\". The team cannot reproduce it, because the agent takes a different path on every run. What should the team add first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rule that the agent must follow the same steps every time",
+        "why": "This removes the flexibility that the task needs and does not explain the failures."
+      },
+      {
+        "id": "B",
+        "text": "Tracing of the agent’s decisions and tool calls in production",
+        "why": "Traces show whether the cause is a poor query, a poor source or a failed tool."
+      },
+      {
+        "id": "C",
+        "text": "A larger model",
+        "why": "This raises the cost before anyone knows what failed."
+      },
+      {
+        "id": "D",
+        "text": "A new instruction that tells the agent to be thorough",
+        "why": "This is a guess, because the cause is still unknown."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Agents can behave differently with the same prompt. Diagnosis needs a record of the run that failed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "Adding full production tracing let us diagnose why agents failed and fix issues systematically.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]

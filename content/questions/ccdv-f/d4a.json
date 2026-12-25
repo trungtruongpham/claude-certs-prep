@@ -1,0 +1,905 @@
+[
+  {
+    "id": "ccdv-f-d4a-01",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "practice",
+    "stem": "An agent completes a task correctly in 80% of runs. The runs are independent. A customer uses it three times in a row and expects success every time. What is the approximate probability of three successes?",
+    "options": [
+      {
+        "id": "A",
+        "text": "51%",
+        "why": "All three runs must succeed, so the probability is 0.8 × 0.8 × 0.8 = 0.512."
+      },
+      {
+        "id": "B",
+        "text": "80%",
+        "why": "This is the rate for one run. The chance that every run succeeds falls as runs are added."
+      },
+      {
+        "id": "C",
+        "text": "99%",
+        "why": "This is the chance of at least one success in three runs."
+      },
+      {
+        "id": "D",
+        "text": "27%",
+        "why": "This divides 80% by three. Independent probabilities must be multiplied."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The chance that all k runs succeed is called pass^k. It shows why an acceptable single-run rate can still feel unreliable to customers.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "pass^k measures the probability that all k trials succeed.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-02",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "practice",
+    "stem": "A team tests whether its assistant calls the order lookup tool. All 60 test cases need the tool, and the assistant passes 98% of them. In production, it also calls the tool for greetings and general questions. What is wrong with the test set?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The tool should be tested without the assistant",
+        "why": "The tool works. The decision to call it is the problem."
+      },
+      {
+        "id": "B",
+        "text": "It has no cases in which the tool should not be called",
+        "why": "A test of only one direction rewards an assistant that always calls the tool."
+      },
+      {
+        "id": "C",
+        "text": "The pass mark should be 100%",
+        "why": "A stricter mark does not add the missing behavior."
+      },
+      {
+        "id": "D",
+        "text": "It has too few cases to detect any problem",
+        "why": "More cases of the same kind would still not reveal the unnecessary calls."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "For any behavior that depends on a condition, include cases in which it should happen and cases in which it should not.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Test both the cases where a behavior should occur and where it shouldn't.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-03",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "practice",
+    "stem": "A travel agent is evaluated by checking whether its last message says that the hotel is booked. It scores 95%, but many customers have no reservation. What should the evaluation check instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the conversation has fewer than ten turns",
+        "why": "A short conversation can also end without a booking."
+      },
+      {
+        "id": "B",
+        "text": "Whether the agent sounds confident",
+        "why": "Confidence does not show that the booking was made."
+      },
+      {
+        "id": "C",
+        "text": "Whether the message contains a hotel name",
+        "why": "This is still a check of what the agent said."
+      },
+      {
+        "id": "D",
+        "text": "Whether the reservation exists in the booking system",
+        "why": "The final state of the environment shows whether the task was done."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Distinguish between the transcript, which records what the agent said and did, and the outcome, which is the resulting state.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "The outcome is the final state in the environment at the end of the trial.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-04",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "practice",
+    "stem": "A capable model fails one evaluation task in all 100 trials, although it passes similar tasks. What should the team check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether a larger model is available",
+        "why": "The model passes similar tasks, so its ability is not the first suspect."
+      },
+      {
+        "id": "B",
+        "text": "Whether 100 more trials give a different result",
+        "why": "More trials of a broken task give the same result."
+      },
+      {
+        "id": "C",
+        "text": "The task description and the grader",
+        "why": "A pass rate of zero over many trials usually points to a broken task."
+      },
+      {
+        "id": "D",
+        "text": "Whether the task can be removed from the report",
+        "why": "Removing it hides a problem that could also affect other tasks."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write a reference solution for each task. If the known correct answer fails the grader, the evaluation is at fault.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "is most often a signal of a broken task, not an incapable agent",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-05",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "practice",
+    "stem": "An internal assistant answers questions from company policies. When the policies do not cover a question, it invents a plausible rule. Which prompt change addresses this failure most directly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for longer answers with more detail",
+        "why": "More detail gives more room for invented content."
+      },
+      {
+        "id": "B",
+        "text": "Repeat the question at the end of the prompt",
+        "why": "This can help focus but does not permit an \"unknown\" answer."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude to answer in the style of a policy expert",
+        "why": "This changes the tone and may make an invented rule more convincing."
+      },
+      {
+        "id": "D",
+        "text": "Tell Claude that it may say it does not know when the documents lack the answer",
+        "why": "Without this option, Claude may try to be helpful by filling the gap."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Permission to express uncertainty is a basic defense against hallucination. Combine it with a rule to use only the supplied documents.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Explicitly give Claude permission to admit uncertainty.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-06",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "practice",
+    "stem": "A classifier must label each message as positive, negative or neutral. The team has 1,000 messages with human labels. Which grading method should it choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask a second model to judge each label",
+        "why": "This adds cost and variation to a check that code can do."
+      },
+      {
+        "id": "B",
+        "text": "Compare each output with the label in code",
+        "why": "The answers are clear categories, so an exact match is fast, cheap and reliable."
+      },
+      {
+        "id": "C",
+        "text": "Measure how similar the wording is to a reference text",
+        "why": "This suits free text. A label is either right or wrong."
+      },
+      {
+        "id": "D",
+        "text": "Ask experts to read every output again",
+        "why": "The human labels already exist, so this repeats slow work."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Choose the fastest and most reliable method that can measure the goal. Use a model as judge only when the answer needs judgment.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Grade your evaluations",
+        "quote": "Fastest and most reliable, extremely scalable, but also lacks nuance",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-07",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "practice",
+    "stem": "A coding agent’s score rises during an evaluation run, although nothing about the agent changes. The team finds that all trials use the same folder and that solutions from earlier trials remain there. What should it do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Report the average of the first and last trial",
+        "why": "An average still includes the invalid trials."
+      },
+      {
+        "id": "B",
+        "text": "Run the trials in a different order",
+        "why": "The order does not remove the shared files."
+      },
+      {
+        "id": "C",
+        "text": "Start every trial in a clean environment and run the evaluation again",
+        "why": "Leftover solutions can help later trials, so the current scores are not valid."
+      },
+      {
+        "id": "D",
+        "text": "Keep the higher score, because the agent has learned the task",
+        "why": "The agent does not learn between trials. It can read the old solutions."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Shared state can raise scores through leaked answers or lower them through conflicts. In both cases, the score no longer measures the agent.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "Shared state can also artificially inflate performance.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-08",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-1",
+    "stem": "A team uses Claude as a judge to rate the helpfulness of support answers. It wants to replace weekly human review with this judge. What should it do before it relies on the scores?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compare the judge’s scores with expert ratings on the same answers and refine the rubric",
+        "why": "The judge needs evidence that it agrees with the people whose judgment it replaces."
+      },
+      {
+        "id": "B",
+        "text": "Check that the judge gives the same score twice",
+        "why": "Consistent scores can still be consistently wrong."
+      },
+      {
+        "id": "C",
+        "text": "Choose the judge that gives the highest average score",
+        "why": "A high average may show leniency, not accuracy."
+      },
+      {
+        "id": "D",
+        "text": "Use the judge on ten times as many answers",
+        "why": "A larger sample does not correct a judge that is not calibrated."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Calibrate first, then scale. After that, occasional human review can confirm that the judge still agrees with experts.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "LLM-as-judge graders should be closely calibrated with human experts",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-09",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-1",
+    "stem": "One judge prompt rates accuracy, tone, completeness and policy compliance together and returns one number. The team cannot tell why scores change. What is the best improvement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Average the scores of three identical judge calls",
+        "why": "This reduces variation, but the score still mixes four criteria."
+      },
+      {
+        "id": "B",
+        "text": "Remove the rubric so that the judge can use its own judgment",
+        "why": "Without a rubric, the scores become harder to interpret."
+      },
+      {
+        "id": "C",
+        "text": "Ask the judge for a number with two decimal places",
+        "why": "More digits do not show which dimension changed."
+      },
+      {
+        "id": "D",
+        "text": "Grade each dimension separately with its own clear rubric",
+        "why": "Separate scores show which quality changed and reduce confusion between criteria."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A useful evaluation tells you what to fix. A single mixed score often cannot.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "grade each dimension with an isolated LLM-as-judge rather than using one to grade all dimensions",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-10",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-1",
+    "stem": "A finance agent’s score drops to 45%. The transcripts show correct answers such as \"$1,250.00\", but the expected value is stored as \"1250\". What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tell the agent to write numbers without symbols in production",
+        "why": "This changes useful output to satisfy a faulty test."
+      },
+      {
+        "id": "B",
+        "text": "Move to a larger model",
+        "why": "The answers are already correct."
+      },
+      {
+        "id": "C",
+        "text": "Fix the grader so that it compares the numeric values",
+        "why": "The agent is right, and the string comparison is too strict."
+      },
+      {
+        "id": "D",
+        "text": "Lower the pass mark to 45%",
+        "why": "This accepts a meaningless score and hides real failures."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Read transcripts before you react to a score. A low score can come from the grader, the harness or an unclear task.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "low scores even with good agent performance",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-11",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-1",
+    "stem": "An evaluation requires an agent to call search, then read_file, then edit_file, in this order. A new version solves more issues but fails the evaluation because it sometimes reads the file first. How should the team change the evaluation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grade the result, for example with tests for the fixed issue",
+        "why": "Agents can reach a correct result by different valid paths."
+      },
+      {
+        "id": "B",
+        "text": "Go back to the old version, because it passes",
+        "why": "The old version solves fewer issues. The evaluation measures the wrong thing."
+      },
+      {
+        "id": "C",
+        "text": "Add every possible order of tool calls to the expected list",
+        "why": "The list would be long, incomplete and hard to maintain."
+      },
+      {
+        "id": "D",
+        "text": "Force the agent to follow the required order",
+        "why": "This limits a version that performs better."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check specific tool calls only when they are real requirements, such as verifying identity before a refund.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "it's often better to grade what the agent produced, not the path it took",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-12",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-1",
+    "stem": "A set of difficult tasks helped a team improve its agent. The agent now passes 98% of them. How should the team use this set from now on?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep using it as the main measure of improvement",
+        "why": "There is almost no room left for the score to rise."
+      },
+      {
+        "id": "B",
+        "text": "Run it continuously as a regression suite and create harder tasks for improvement",
+        "why": "A high pass rate makes the set a good detector of lost abilities but a poor guide for progress."
+      },
+      {
+        "id": "C",
+        "text": "Delete it, because it no longer provides information",
+        "why": "It can still show when a change breaks something that worked."
+      },
+      {
+        "id": "D",
+        "text": "Make the grader stricter until the score falls",
+        "why": "This changes the measurement without testing a new ability."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Capability tests ask what the agent can learn to do. Regression tests ask whether it can still do it.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Capability vs. regression evals",
+        "quote": "capability evals with high pass rates can “graduate” to become a regression suite",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-13",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-1",
+    "stem": "A judge model rates whether an answer is supported by its sources. When a transcript does not include the sources, the judge still returns \"supported\" or \"not supported\". What change makes the grading more trustworthy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the reasoning step from the judge prompt",
+        "why": "Less reasoning does not supply the missing sources."
+      },
+      {
+        "id": "B",
+        "text": "Allow the judge to return \"Unknown\" when information is missing",
+        "why": "The judge no longer has to guess, and the team can find incomplete records."
+      },
+      {
+        "id": "C",
+        "text": "Tell the judge to choose \"supported\" when it is not sure",
+        "why": "This turns missing evidence into passing scores."
+      },
+      {
+        "id": "D",
+        "text": "Run the judge several times and use the most common answer",
+        "why": "Repeated guesses are still guesses."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A forced choice can make a judge invent a verdict. Give it a way to report that it cannot decide.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "when it doesn't have enough information",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-14",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-1",
+    "stem": "An extraction service uses JSON structured outputs. About 3% of responses fail to parse, and all of these end with stop_reason \"max_tokens\". Where does the problem originate, and what should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the parser, because it is too strict. Accept incomplete JSON",
+        "why": "This passes damaged records to the next system."
+      },
+      {
+        "id": "B",
+        "text": "In the model, because it cannot follow the schema. Add more examples",
+        "why": "The other 97% follow the schema, and the stop reason names the cause."
+      },
+      {
+        "id": "C",
+        "text": "In the integration, because the output limit is too low. Raise it and check the stop reason before parsing",
+        "why": "The JSON is incomplete because generation stopped early, not because Claude ignored the schema."
+      },
+      {
+        "id": "D",
+        "text": "In the schema, because it is invalid. Rewrite it",
+        "why": "An invalid schema is rejected before any output is generated."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check the stop reason first. It often separates integration problems from model behavior. Thinking also counts toward the output limit.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "The JSON is cut off",
+        "quote": "A response that is cut off this way has `stop_reason: \"max_tokens\"`",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-15",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-2",
+    "stem": "A team has just released its first agent and has no evaluations. An engineer says that they need at least 500 test cases before evaluations are useful. What is the best response?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start now with a few dozen simple tasks taken from real failures",
+        "why": "Early changes have large effects, so a small set can already show them."
+      },
+      {
+        "id": "B",
+        "text": "Generate 500 random prompts today",
+        "why": "Random prompts may not reflect the tasks or failures that matter."
+      },
+      {
+        "id": "C",
+        "text": "Skip evaluations and rely on user complaints",
+        "why": "The team would learn about problems only after they reach users."
+      },
+      {
+        "id": "D",
+        "text": "Wait until 500 cases have been written",
+        "why": "Evaluations become harder to build with time, and the team has no measurement until then."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use the bug tracker, the support queue and existing manual checks as the first sources of test cases. Add more as the agent matures.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "20-50 simple tasks drawn from real failures is a great start",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-16",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-2",
+    "stem": "A product manager proposes four success criteria for an email classifier. Which one gives the team the clearest basis for a release decision?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The classifier should be better than people at everything",
+        "why": "This is not specific and may not be achievable."
+      },
+      {
+        "id": "B",
+        "text": "The classifier should use the newest model",
+        "why": "This describes the implementation, not the quality of the result."
+      },
+      {
+        "id": "C",
+        "text": "The classifier should understand emails well",
+        "why": "Nobody can measure this or agree on when it is met."
+      },
+      {
+        "id": "D",
+        "text": "An F1 score of at least 0.90 on 2,000 held-out emails from real customers",
+        "why": "It names the metric, the target and a realistic test set."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Good criteria are specific, measurable, achievable and relevant. Most applications need several, such as quality, latency and cost.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Clearly define what you want to achieve.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-17",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-2",
+    "stem": "A FAQ assistant should give answers with the same meaning when customers phrase a question in different ways. The exact words may vary. Which measure fits this goal?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The time to the first token",
+        "why": "This measures speed, not consistency."
+      },
+      {
+        "id": "B",
+        "text": "An exact match between the answers",
+        "why": "This fails whenever the wording differs, even if the meaning is the same."
+      },
+      {
+        "id": "C",
+        "text": "The number of tokens in each answer",
+        "why": "Answers of equal length can have different meanings."
+      },
+      {
+        "id": "D",
+        "text": "Similarity between sentence embeddings of the answers",
+        "why": "It compares meaning, so different wording can still score well."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "First decide what must stay the same, then choose the metric. Here it is the meaning, not the text.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Example evals",
+        "quote": "similar questions should yield semantically similar answers, even if the wording varies",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-18",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-2",
+    "stem": "A developer runs the same factual question ten times. Claude gives four different dates for the same event. No documents are supplied. What does this result suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The most frequent date must be correct",
+        "why": "The majority can also be wrong."
+      },
+      {
+        "id": "B",
+        "text": "The answer may be a hallucination and needs a reliable source",
+        "why": "Disagreement between runs is a warning sign that the answer is not well grounded."
+      },
+      {
+        "id": "C",
+        "text": "The question is too short for the model to process",
+        "why": "Length is not the problem. The model lacks verified information."
+      },
+      {
+        "id": "D",
+        "text": "The API has a caching error",
+        "why": "Different outputs for the same prompt are normal and do not indicate a cache problem."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Comparing several runs helps to detect a problem but does not confirm the truth. Supply a source and ask for citations.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Inconsistencies across outputs could indicate hallucinations.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-19",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-2",
+    "stem": "A support agent must identify the problem, verify the customer and process a refund. The evaluation gives 0 unless all three steps succeed. Two versions both score 40%, although one usually completes two steps and the other usually completes none. What should change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Report only the best score from several runs",
+        "why": "This makes both versions look better without showing where they fail."
+      },
+      {
+        "id": "B",
+        "text": "Run only the tasks that both versions pass",
+        "why": "This hides the difference completely."
+      },
+      {
+        "id": "C",
+        "text": "Give partial credit for each completed component",
+        "why": "The scores will then show the real difference between the versions."
+      },
+      {
+        "id": "D",
+        "text": "Remove the refund step from the test",
+        "why": "The refund is an important part of the task."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A single pass or fail result can hide progress on tasks with several parts. Keep the full success rate as well, because customers need the complete result.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "For tasks with multiple components, build in partial credit.",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-20",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-2",
+    "stem": "Claude summarizes 80-page contracts. Some summaries contain clauses that are not in the contract. The full contract is in the prompt. Which change is most likely to correct this failure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to extract exact quotes first and base the summary on them",
+        "why": "This ties the summary to the actual text before Claude starts to rephrase it."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude to be more creative",
+        "why": "This encourages content that goes beyond the contract."
+      },
+      {
+        "id": "C",
+        "text": "Remove the headings from the contract",
+        "why": "Structure helps Claude to find the relevant passages."
+      },
+      {
+        "id": "D",
+        "text": "Request the summary in a different language",
+        "why": "The language does not affect whether the clauses exist."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For long documents, collecting quotes gives both Claude and the reviewer something to check. Remove any claim without a supporting quote.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "ask Claude to extract word-for-word quotes first before performing its task",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4a-21",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-2",
+    "stem": "Two products use the same agent. Product A shows five drafts, and the user picks one. Product B changes customer accounts without review. Which reliability measures should the team report?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The chance of at least one success for A, and the chance that every run succeeds for B",
+        "why": "A needs one good draft. B needs consistent success."
+      },
+      {
+        "id": "B",
+        "text": "The average number of tokens for both",
+        "why": "This measures cost, not reliability."
+      },
+      {
+        "id": "C",
+        "text": "The chance of at least one success for both",
+        "why": "For B, one success does not make up for a wrong account change."
+      },
+      {
+        "id": "D",
+        "text": "The chance that every run succeeds for A, and the chance of at least one success for B",
+        "why": "This is the wrong way round and would hide the risk in B."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "These measures are called pass@k and pass^k. They move in opposite directions as the number of runs grows, so the product’s needs decide which one matters.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "pass@k for tools where one success matters, pass^k for agents where consistency is essential",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  }
+]
