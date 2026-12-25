@@ -1,0 +1,143 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+type Bank = { id: string; stem: string; pool: string; correct: string[]; options: { id: string }[] }[];
+
+const exams: { slug: string; questionCount: number; scenarios?: unknown[] }[] = JSON.parse(
+  readFileSync('content/exams.json', 'utf8'),
+);
+
+function readBank(slug: string): Bank {
+  const folder = `content/questions/${slug}`;
+  return readdirSync(folder).flatMap((file) => {
+    const data = JSON.parse(readFileSync(`${folder}/${file}`, 'utf8'));
+    return Array.isArray(data) ? data : data.questions;
+  });
+}
+
+const savedTest = (page: Page, slug: string) =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), `cited-prep:test:${slug}`);
+
+/** The inputs are visually hidden, so a learner clicks the label. */
+async function choose(page: Page, question: Bank[number], ids: string[]) {
+  for (const id of ids) {
+    await page.locator('fieldset label').nth(question.options.findIndex((o) => o.id === id)).click();
+  }
+}
+
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  return errors;
+}
+
+for (const exam of exams) {
+  test(`${exam.slug}: a perfect full test scores 100% and has no repeated question`, async ({ page }) => {
+    const errors = watchErrors(page);
+    const bank = new Map(readBank(exam.slug).map((q) => [q.id, q]));
+    await page.goto(`/${exam.slug}/test/`);
+    await page.getByRole('button', { name: /^Start full test/i }).first().click();
+    await expect(page.getByRole('timer')).toHaveText(/^(2:00:00|1:59:5\d)$/);
+
+    const { questionIds } = await savedTest(page, exam.slug);
+    expect(new Set(questionIds).size).toBe(exam.questionCount);
+
+    for (const [index, id] of questionIds.entries()) {
+      const question = bank.get(id)!;
+      await expect(page.locator('legend')).toHaveText(question.stem);
+      await expect(page.getByRole('region', { name: 'Explanation' })).toHaveCount(0);
+      await choose(page, question, question.correct);
+      if (index < questionIds.length - 1) await page.getByRole('button', { name: 'Next' }).click();
+    }
+
+    await page.getByRole('button', { name: 'Submit test' }).click();
+    await expect(page.getByRole('dialog')).toContainText('You have answered every question.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Submit test' }).click();
+    await expect(page.getByRole('heading', { name: '100% correct' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Explanation' }).locator('blockquote').first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
+
+test('a refresh keeps the answers, the flag, the position and the clock', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00Z') });
+  await page.goto('/ccdv-p/test/');
+  await page.getByRole('button', { name: 'Start full test 1' }).click();
+  await page.locator('fieldset label').first().click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Flag for review' }).click();
+  await page.clock.runFor(10 * 60_000);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Question 2 of 70' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove flag' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Question 2, .*flagged$/ })).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveText(/^1:(50:00|49:5\d)$/);
+});
+
+test('the test submits itself when time runs out on the open page', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00Z') });
+  await page.goto('/ccao-f/test/');
+  await page.getByRole('button', { name: 'Start full test 1' }).click();
+  await page.clock.fastForward(120 * 60_000 + 1000);
+  await expect(page.getByRole('heading', { name: '0% correct' })).toBeVisible();
+  await expect(page.getByText('You left 70 blank.')).toBeVisible();
+});
+
+test('the test is submitted at the deadline when the page was closed at that moment', async ({ page }) => {
+  await page.goto('/ccar-p/test/');
+  await page.getByRole('button', { name: 'Start full test 2' }).click();
+  await page.evaluate(() => {
+    const key = 'cited-prep:test:ccar-p';
+    const session = JSON.parse(localStorage.getItem(key)!);
+    const shift = 5 * 60 * 60_000;
+    localStorage.setItem(
+      key,
+      JSON.stringify({ ...session, startedAt: session.startedAt - shift, deadline: session.deadline - shift }),
+    );
+  });
+  await page.reload();
+  await expect(page.getByText('questions correctly in 120 minutes')).toBeVisible();
+});
+
+test('practice explains a wrong answer, links to the quote and remembers the result', async ({ page }) => {
+  const errors = watchErrors(page);
+  const bank = new Map(readBank('ccar-f').map((q) => [q.stem, q]));
+  await page.goto('/ccar-f/practice/');
+  const question = bank.get((await page.locator('legend').textContent())!)!;
+  const wrong = question.options.filter((o) => !question.correct.includes(o.id)).map((o) => o.id);
+  await expect(page.getByRole('button', { name: 'Check answer' })).toBeDisabled();
+  await choose(page, question, wrong.slice(0, question.correct.length));
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(page.getByText('Your answer is not correct')).toBeVisible();
+  await expect(page.getByText('Correct answer', { exact: true })).toHaveCount(question.correct.length);
+  await expect(page.locator('figcaption a').first()).toHaveAttribute('href', /^https:\/\/.*#:~:text=/);
+  await page.reload();
+  await expect(page.getByText(/^1 of \d+ answered, 0 correct$/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('the keyboard alone can answer and check a question', async ({ page }) => {
+  await page.goto('/ccdv-f/practice/');
+  await page.locator('fieldset input').first().focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('fieldset input').nth(1)).toBeChecked();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Check answer' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Explanation' })).toBeVisible();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`every page fits a phone screen in the ${colorScheme} theme`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.emulateMedia({ colorScheme });
+    for (const path of ['/', ...exams.flatMap(({ slug }) => [`/${slug}/`, `/${slug}/practice/`, `/${slug}/test/`])]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, path).toBe(0);
+    }
+  });
+}
