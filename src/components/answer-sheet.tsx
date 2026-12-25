@@ -27,11 +27,11 @@ export function AnswerSheet({ cells, current, onSelect }: Props) {
           .join(', ');
         const tone = marked
           ? cell.correct
-            ? 'border-ink bg-ink text-paper'
-            : 'border-wrong text-wrong'
+            ? 'border-correct bg-correct text-paper'
+            : 'border-wrong bg-wrong-wash text-wrong'
           : cell.filled
-            ? 'border-graphite bg-graphite text-paper'
-            : 'border-line text-ink';
+            ? 'bubble-filled'
+            : 'hover:bg-oat';
         return (
           <li key={cell.id}>
             <button
@@ -39,15 +39,15 @@ export function AnswerSheet({ cells, current, onSelect }: Props) {
               onClick={() => onSelect(index)}
               aria-label={`Question ${index + 1}, ${state}`}
               aria-current={index === current ? 'step' : undefined}
-              className={`relative grid size-11 cursor-pointer place-items-center rounded-full border-2 text-base font-bold ${tone} ${
-                index === current ? 'ring-3 ring-ink ring-offset-2 ring-offset-sheet' : ''
+              className={`bubble relative size-11 cursor-pointer text-base font-semibold tabular-nums ${tone} ${
+                index === current ? 'ring-2 ring-focus ring-offset-2 ring-offset-paper' : ''
               }`}
             >
               {index + 1}
               {cell.flagged && (
                 <span
                   aria-hidden="true"
-                  className="absolute -right-0.5 -top-0.5 size-4 rounded-full border-2 border-sheet bg-marker"
+                  className="absolute -right-0.5 -top-0.5 size-4 rounded-full border-2 border-paper bg-focus"
                 />
               )}
             </button>

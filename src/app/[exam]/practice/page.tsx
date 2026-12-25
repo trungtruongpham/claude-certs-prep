@@ -18,10 +18,10 @@ export default async function PracticePage({ params }: Props) {
 
   return (
     <>
-      <Link href={`/${exam.slug}/`} className="text-ink underline underline-offset-4">
+      <Link href={`/${exam.slug}/`} className="link inline-flex min-h-11 items-center text-base text-muted">
         {exam.name}
       </Link>
-      <h1 className="mb-6 mt-2 text-3xl font-bold">Practice</h1>
+      <h1 className="mb-8 text-3xl font-extrabold tracking-tight sm:text-4xl">Practice</h1>
       <PracticeView exam={exam} questions={questions} />
     </>
   );

@@ -1,52 +1,76 @@
 @import 'tailwindcss';
 
+/*
+ * The site is drawn as a printed answer form: clay is the printing ink,
+ * near-black is the pencil and ivory is the paper.
+ */
 :root {
   color-scheme: light;
-  --paper: #fafcfb;
-  --sheet: #e6f3ec;
-  --ink: #17694a;
-  --line: #a9d3bf;
-  --graphite: #26282d;
-  --muted: #565b64;
-  --marker: #ffe55e;
-  --on-marker: #26282d;
-  --wrong: #ad2318;
+  --paper: #faf9f5;
+  --sheet: #f3f1e9;
+  --oat: #e8e6dc;
+  --line: #e6cfc3;
+  /* Edges of controls need 3:1 contrast, which form rules do not have. */
+  --edge: #87867f;
+  --ink: #141413;
+  --muted: #5e5d59;
+  /* Clay for large fills, and a darker print of it for lines and letters. */
+  --clay: #d97757;
+  --on-clay: #141413;
+  --print: #a84b2b;
+  --marker: #ebdbbc;
+  --on-marker: #141413;
+  --correct: #4d5f36;
+  --correct-wash: #e9eddc;
+  --wrong: #a11d38;
+  --wrong-wash: #f8e4e4;
+  --focus: #154c92;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #1d2125;
-    --sheet: #26332f;
-    --ink: #86d3ae;
-    --line: #47685a;
-    --graphite: #eceff0;
-    --muted: #b0b8bd;
-    --marker: #f2d43f;
-    --on-marker: #1d2125;
-    --wrong: #ff9d90;
+    --paper: #1a1918;
+    --sheet: #262624;
+    --oat: #3d3d3a;
+    --line: #543a30;
+    --edge: #87867f;
+    --ink: #faf9f5;
+    --muted: #b0aea5;
+    --print: #e08a6c;
+    --marker: #d4a27f;
+    --correct: #b9cb97;
+    --correct-wash: #2b3122;
+    --wrong: #f7a1ae;
+    --wrong-wash: #3d2028;
+    --focus: #90c3f6;
   }
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-sheet: var(--sheet);
-  --color-ink: var(--ink);
+  --color-oat: var(--oat);
   --color-line: var(--line);
-  --color-graphite: var(--graphite);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-marker: var(--marker);
-  --color-on-marker: var(--on-marker);
+  --color-print: var(--print);
+  --color-correct: var(--correct);
+  --color-correct-wash: var(--correct-wash);
   --color-wrong: var(--wrong);
+  --color-wrong-wash: var(--wrong-wash);
+  --color-focus: var(--focus);
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --radius-form: 0.25rem;
 }
 
 @layer base {
   body {
     background: var(--paper);
-    color: var(--graphite);
+    color: var(--ink);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   h1,
@@ -57,23 +81,82 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--marker);
+    color: var(--on-marker);
   }
 }
 
 @layer components {
+  .title {
+    font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  /* A clay band across the whole window, from inside the centred column. */
+  .band {
+    background: var(--clay);
+    color: var(--on-clay);
+    box-shadow: 0 0 0 100vmax var(--clay);
+    clip-path: inset(0 -100vmax);
+  }
+
+  /* A box ruled in the form's printing ink. */
+  .form {
+    border: 1.5px solid var(--print);
+    border-radius: var(--radius-form);
+  }
+
+  /* The black mark that a form scanner uses to find a row. */
+  .tick {
+    width: 1.125rem;
+    height: 0.375rem;
+    flex-shrink: 0;
+    background: var(--ink);
+  }
+
+  /* An answer bubble. It is printed in clay and filled in pencil. */
+  .bubble {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1.5px solid var(--print);
+    border-radius: 9999px;
+    color: var(--print);
+    transition: background-color 150ms ease-out;
+  }
+
+  .bubble-filled {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
   .button {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem 1.25rem;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
+    padding: 0.5rem 1.125rem;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius-form);
     color: var(--ink);
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  .button:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--sheet);
   }
 
   .button:disabled {
@@ -82,8 +165,26 @@
   }
 
   .button-primary {
-    background: var(--ink);
-    color: var(--paper);
+    border-color: var(--clay);
+    background: var(--clay);
+    color: var(--on-clay);
+  }
+
+  .button-primary:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--clay);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--print);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-thickness 150ms ease-out;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 3px;
   }
 
   /* The cited passage, drawn as a highlighter stroke that wraps with the text. */
@@ -93,5 +194,11 @@
     color: var(--on-marker);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

@@ -138,14 +138,14 @@ export function TestView({ exam, questions }: { exam: Exam; questions: Question[
   );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div>
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-line bg-paper py-3">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-[1.5px] border-print bg-paper py-3">
           <p>
             <span className="sr-only">Time left: </span>
             <span
               role="timer"
-              className={`text-2xl font-bold tabular-nums ${left < 5 * 60_000 ? 'text-wrong' : ''}`}
+              className={`text-3xl font-semibold tabular-nums ${left < 5 * 60_000 ? 'text-wrong' : ''}`}
             >
               {formatTime(left)}
             </span>
@@ -164,11 +164,11 @@ export function TestView({ exam, questions }: { exam: Exam; questions: Question[
         )}
 
         <div ref={top} tabIndex={-1} className="mt-6 scroll-mt-24 outline-none">
-          <h2 className="text-base font-bold text-ink">
+          <h2 className="text-base font-medium text-muted">
             Question {index + 1} of {testQuestions.length}
           </h2>
           {scenario && (
-            <p className="mt-3 max-w-[75ch] rounded-lg bg-sheet p-4 text-base">
+            <p className="mt-3 border-l-[6px] border-print bg-sheet p-4 text-base">
               <strong>{scenario.name}.</strong> {scenario.summary}
             </p>
           )}
@@ -214,7 +214,7 @@ export function TestView({ exam, questions }: { exam: Exam; questions: Question[
         </div>
       </div>
 
-      <nav aria-label="Answer sheet" className="self-start rounded-xl bg-sheet p-4 lg:sticky lg:top-4">
+      <nav aria-label="Answer sheet" className="form self-start p-5 lg:sticky lg:top-4">
         <h2 className="mb-3 font-bold">Answer sheet</h2>
         {sheet}
         <p className="mt-4 text-base text-muted">
@@ -225,7 +225,7 @@ export function TestView({ exam, questions }: { exam: Exam; questions: Question[
       <dialog
         ref={dialog}
         aria-labelledby="submit-title"
-        className="m-auto max-w-md rounded-xl bg-paper p-6 text-graphite backdrop:bg-black/50"
+        className="m-auto w-[calc(100%-2rem)] max-w-md form bg-paper p-6 text-ink backdrop:bg-black/50"
       >
         <h2 id="submit-title" className="text-xl font-bold">
           Submit this test?

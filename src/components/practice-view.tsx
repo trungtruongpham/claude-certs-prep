@@ -46,9 +46,12 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
   const scenario = exam.scenarios?.find((s) => s.id === question.scenario);
 
   return (
-    <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <label className="flex flex-col gap-1 font-bold">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <aside
+        aria-label="Practice settings"
+        className="flex flex-wrap items-end justify-between gap-4 form self-start p-5 lg:sticky lg:top-4 lg:col-start-2 lg:row-start-1"
+      >
+        <label className="flex min-w-0 max-w-full flex-col gap-2 font-medium lg:w-full">
           Domain
           <select
             value={domain}
@@ -57,7 +60,7 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
               setIndex(0);
               setDraft([]);
             }}
-            className="min-h-11 max-w-full rounded-lg border-2 border-line bg-paper px-3 font-normal"
+            className="min-h-11 max-w-full rounded-form border-[1.5px] border-edge bg-paper px-3 font-normal"
           >
             <option value={0}>All domains</option>
             {exam.domains.map((d) => (
@@ -70,54 +73,56 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
         <p className="text-base text-muted">
           {done.length} of {visible.length} answered, {right} correct
         </p>
-      </div>
+      </aside>
 
-      <div ref={top} tabIndex={-1} className="mt-8 scroll-mt-4 outline-none">
-        <h2 className="text-base font-bold text-ink">
-          Question {index + 1} of {visible.length}: {domainName}
-        </h2>
-        {scenario && (
-          <p className="mt-3 max-w-[75ch] rounded-lg bg-sheet p-4 text-base">
-            <strong>{scenario.name}.</strong> {scenario.summary}
-          </p>
-        )}
-        <div className="mt-4">
-          <QuestionCard
-            question={question}
-            selected={checked[question.id] ?? draft}
-            revealed={revealed}
-            onSelect={setDraft}
-          />
+      <div className="lg:col-start-1 lg:row-start-1">
+        <div ref={top} tabIndex={-1} className="scroll-mt-4 outline-none">
+          <h2 className="text-base font-medium text-muted">
+            Question {index + 1} of {visible.length}: {domainName}
+          </h2>
+          {scenario && (
+            <p className="mt-3 border-l-[6px] border-print bg-sheet p-4 text-base">
+              <strong>{scenario.name}.</strong> {scenario.summary}
+            </p>
+          )}
+          <div className="mt-4">
+            <QuestionCard
+              question={question}
+              selected={checked[question.id] ?? draft}
+              revealed={revealed}
+              onSelect={setDraft}
+            />
+          </div>
         </div>
-      </div>
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        {!revealed && (
+        <div className="mt-8 flex flex-wrap gap-3">
+          {!revealed && (
+            <button
+              type="button"
+              className="button button-primary"
+              disabled={draft.length !== question.correct.length}
+              onClick={() => update({ ...checked, [question.id]: draft })}
+            >
+              Check answer
+            </button>
+          )}
+          <button type="button" className="button" disabled={index === 0} onClick={() => goTo(index - 1)}>
+            Previous
+          </button>
           <button
             type="button"
-            className="button button-primary"
-            disabled={draft.length !== question.correct.length}
-            onClick={() => update({ ...checked, [question.id]: draft })}
+            className={`button ${revealed ? 'button-primary' : ''}`}
+            disabled={index === visible.length - 1}
+            onClick={() => goTo(index + 1)}
           >
-            Check answer
+            Next
           </button>
-        )}
-        <button type="button" className="button" disabled={index === 0} onClick={() => goTo(index - 1)}>
-          Previous
-        </button>
-        <button
-          type="button"
-          className={`button ${revealed ? 'button-primary' : ''}`}
-          disabled={index === visible.length - 1}
-          onClick={() => goTo(index + 1)}
-        >
-          Next
-        </button>
-        {done.length > 0 && (
-          <button type="button" className="button sm:ml-auto" onClick={clearVisible}>
-            Clear these answers
-          </button>
-        )}
+          {done.length > 0 && (
+            <button type="button" className="button sm:ml-auto" onClick={clearVisible}>
+              Clear these answers
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -22,29 +22,29 @@ export function QuestionCard({ question, selected, revealed, onSelect }: Props) 
   return (
     <div>
       <fieldset>
-        <legend className="max-w-[70ch] text-xl leading-relaxed">{question.stem}</legend>
+        <legend className="max-w-[60ch] text-[1.375rem] font-semibold leading-snug">{question.stem}</legend>
         <p className="mt-4 text-base text-muted" aria-live="polite">
           Select {COUNT_WORDS[needed] ?? `${needed} answers`}.
           {!revealed && full && ' Clear one to change your answer.'}
         </p>
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="mt-4 divide-y divide-line border-y-[1.5px] border-print">
           {question.options.map((option, index) => {
             const checked = selected.includes(option.id);
             const right = question.correct.includes(option.id);
             const verdict = !revealed ? null : right ? 'Correct answer' : checked ? 'Your answer' : null;
-            const edge = !revealed
+            const tone = !revealed
               ? checked
-                ? 'border-graphite bg-sheet'
-                : 'border-line hover:bg-sheet'
+                ? 'bg-oat'
+                : 'hover:bg-sheet'
               : right
-                ? 'border-ink bg-sheet'
+                ? 'bg-correct-wash'
                 : checked
-                  ? 'border-wrong'
-                  : 'border-line';
+                  ? 'bg-wrong-wash'
+                  : '';
             return (
-              <div key={option.id} className={`rounded-lg border-2 ${edge}`}>
+              <div key={option.id} className={`transition-colors ${tone}`}>
                 <label
-                  className={`flex gap-3 p-3 sm:p-4 ${revealed ? '' : 'cursor-pointer'} has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink`}
+                  className={`flex gap-3 p-3 sm:p-4 ${revealed ? '' : 'cursor-pointer'} has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-focus`}
                 >
                   <input
                     type={multiple ? 'checkbox' : 'radio'}
@@ -56,8 +56,8 @@ export function QuestionCard({ question, selected, revealed, onSelect }: Props) 
                   />
                   <span
                     aria-hidden="true"
-                    className={`grid size-8 shrink-0 place-items-center rounded-full border-2 text-base font-bold ${
-                      checked ? 'border-graphite bg-graphite text-paper' : 'border-ink text-ink'
+                    className={`bubble size-8 text-base font-semibold ${
+                      checked ? 'bubble-filled' : !revealed ? '' : right ? 'border-correct text-correct' : 'border-edge text-muted'
                     }`}
                   >
                     {letter(index)}
@@ -65,7 +65,7 @@ export function QuestionCard({ question, selected, revealed, onSelect }: Props) 
                   <span className="max-w-[70ch] pt-0.5">
                     {option.text}
                     {verdict && (
-                      <strong className={`ml-2 ${right ? 'text-ink' : 'text-wrong'}`}>
+                      <strong className={`ml-2 whitespace-nowrap ${right ? 'text-correct' : 'text-wrong'}`}>
                         {verdict}
                       </strong>
                     )}
@@ -81,8 +81,8 @@ export function QuestionCard({ question, selected, revealed, onSelect }: Props) 
       </fieldset>
 
       {revealed && (
-        <section aria-label="Explanation" className="mt-8">
-          <h3 className="text-lg font-bold" role="status">
+        <section aria-label="Explanation" className="mt-10">
+          <h3 className="text-xl font-extrabold tracking-tight" role="status">
             {isCorrect(question, selected)
               ? 'Your answer is correct'
               : selected.length
@@ -100,11 +100,12 @@ export function QuestionCard({ question, selected, revealed, onSelect }: Props) 
                   href={quoteLink(citation.url, citation.quote)}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-bold text-ink underline underline-offset-4"
+                  className="link font-medium text-ink"
                 >
                   {citation.title}
                 </a>
-                , section “{citation.section}”. Checked on {citation.checkedAt}.
+                , section “{citation.section}”. Checked on{' '}
+                <span className="whitespace-nowrap">{citation.checkedAt}</span>.
               </figcaption>
             </figure>
           ))}
