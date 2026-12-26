@@ -1,0 +1,1047 @@
+[
+  {
+    "id": "ccdv-f-d1c-01",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-3",
+    "stem": "A company wants to use an agent for one-off tasks such as translating a document. Each task should start in a clean environment, and nothing should remain afterwards. Which session pattern of the Agent SDK fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A new container for each task that is destroyed when the task ends",
+        "why": "Nothing is carried over from one task to the next."
+      },
+      {
+        "id": "B",
+        "text": "A container that stops when idle and loads the old session again",
+        "why": "There is no old session that anyone needs."
+      },
+      {
+        "id": "C",
+        "text": "One container for several agents that work together on shared files",
+        "why": "The tasks have nothing to do with each other."
+      },
+      {
+        "id": "D",
+        "text": "One container that runs all the time and serves all tasks of all users",
+        "why": "Files and state of earlier tasks could remain."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ephemeral sessions suit single tasks. Long-running containers suit agents that work all the time.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Ephemeral sessions",
+        "quote": "Create a container for each user task and destroy it when the task completes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-02",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "practice",
+    "stem": "A team wants to use Claude agents but does not want to operate the agent loop, the containers or the session storage. Which option fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Messages API with a tool loop written by the team",
+        "why": "The team would have to build and run the loop."
+      },
+      {
+        "id": "B",
+        "text": "The Claude Agent SDK in the team's own Kubernetes cluster",
+        "why": "The team would have to operate the containers itself."
+      },
+      {
+        "id": "C",
+        "text": "Claude Code in a terminal on a developer's laptop",
+        "why": "This is not a hosted runtime for an application."
+      },
+      {
+        "id": "D",
+        "text": "Claude Managed Agents, where Anthropic hosts the agent loop",
+        "why": "The application sends events and receives results."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose by who should operate the runtime. The Agent SDK gives more control and needs more operation.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Hosting the Agent SDK",
+        "quote": "Anthropic hosts the agent loop, and your application sends events and receives streamed results through the client SDKs or the REST API.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-03",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-3",
+    "stem": "A security team must run agents that execute code from unknown sources. It asks for isolation at the level of the kernel. Which technology does the secure deployment guide name for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second user account on the same computer",
+        "why": "It uses the same kernel as every other account."
+      },
+      {
+        "id": "B",
+        "text": "A separate virtual machine or gVisor",
+        "why": "Both separate the agent from the kernel of the host."
+      },
+      {
+        "id": "C",
+        "text": "A standard container with no extra options",
+        "why": "Containers share the kernel of the host."
+      },
+      {
+        "id": "D",
+        "text": "The sandbox runtime with its default settings",
+        "why": "Its processes share the kernel of the host."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Choose the isolation by the threat model. Stronger isolation costs more performance and work.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Sandbox runtime",
+        "quote": "For some threat models this is acceptable, but if you need kernel-level isolation, use gVisor or a separate VM.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-04",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "practice",
+    "stem": "A process must follow the same six steps for every order, and an auditor must be able to repeat each decision. Mistakes are expensive. Which design is the better start?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An autonomous agent that decides about its next step after each result it receives",
+        "why": "The path can differ in every run."
+      },
+      {
+        "id": "B",
+        "text": "Several agents that discuss each order and vote on the steps that should come next",
+        "why": "This adds cost and makes the path harder to follow."
+      },
+      {
+        "id": "C",
+        "text": "A workflow with fixed steps in code and Claude calls where text must be understood",
+        "why": "The path is predictable and easy to audit."
+      },
+      {
+        "id": "D",
+        "text": "One long prompt that describes all six steps and returns the final decision at once",
+        "why": "The single decisions would not be visible."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Workflows give predictability for well-defined tasks. Agents are useful when the path cannot be planned.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "When more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-05",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-3",
+    "stem": "A container hosts several Agent SDK agents that should not affect each other. After a while, one agent overwrites the files of another. What should the team change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give each agent a longer system prompt",
+        "why": "A prompt does not separate the files."
+      },
+      {
+        "id": "B",
+        "text": "Give each agent more memory in the container",
+        "why": "Memory has nothing to do with shared files."
+      },
+      {
+        "id": "C",
+        "text": "Give each agent a different model",
+        "why": "Different models would still share the folder."
+      },
+      {
+        "id": "D",
+        "text": "Give each agent its own working directory",
+        "why": "The agents then work on separate files."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Settings should be separated too, so that a CLAUDE.md file of one agent does not affect the others.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Multi-agent container",
+        "quote": "Give each agent its own working directory so they do not overwrite each other's files, and isolate settings loading so per-agent CLAUDE.md files do not leak across agents.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-06",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "practice",
+    "stem": "A long-running service uses the Agent SDK in Python and must hold a conversation open over many turns. Which part of the SDK is made for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The canUseTool callback",
+        "why": "It decides about tool calls that need an approval."
+      },
+      {
+        "id": "B",
+        "text": "ClaudeSDKClient",
+        "why": "It keeps a session open across turns."
+      },
+      {
+        "id": "C",
+        "text": "A SessionStart hook",
+        "why": "It runs at the start and does not hold the session open."
+      },
+      {
+        "id": "D",
+        "text": "query() without the resume option",
+        "why": "Each call would start a new session."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "In TypeScript, streaming input is used to add turns to an active session.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Long-running sessions",
+        "quote": "Python: use ClaudeSDKClient to hold a session open across turns.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-07",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-3",
+    "stem": "A team updates the Agent SDK package in production. Afterwards, the agent behaves differently, although nobody updated the Claude Code CLI. What is the explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The old sessions were deleted by the update",
+        "why": "This would not change how the agent behaves."
+      },
+      {
+        "id": "B",
+        "text": "The CLI updates itself during each request to the API",
+        "why": "The bundled version is fixed by the package."
+      },
+      {
+        "id": "C",
+        "text": "The SDK package contains its own version of the CLI",
+        "why": "An update of the SDK also updates the CLI."
+      },
+      {
+        "id": "D",
+        "text": "The model was replaced by the package manager",
+        "why": "A package manager does not choose the model."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Read the changelog before an update, because patch releases can also contain breaking changes.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Runtime dependencies",
+        "quote": "The bundled binary is pinned to the SDK package version, so updating the SDK is how you update the CLI.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-08",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "practice",
+    "stem": "Users of a web application have to wait several seconds before their agent starts. The team runs TypeScript containers that are always on. What can it do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start subprocesses before the requests arrive",
+        "why": "The user does not have to wait for the start."
+      },
+      {
+        "id": "B",
+        "text": "Raise maxTurns, so that the agent has more time",
+        "why": "This limits the length of a run, not the start."
+      },
+      {
+        "id": "C",
+        "text": "Load the last session with resume for each new user",
+        "why": "This restores old context and still needs a new process."
+      },
+      {
+        "id": "D",
+        "text": "Turn on partial messages for all of the responses",
+        "why": "Text appears earlier, but only after the process has started."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The TypeScript SDK can pre-warm subprocesses with startup().",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Long-running sessions",
+        "quote": "Call startup() to pre-warm subprocesses ahead of incoming traffic.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-09",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-3",
+    "stem": "An agent should delete files only after a person agrees. The application shows its own dialog for this. Which part of the Agent SDK connects the dialog to the agent?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The session ID",
+        "why": "It only identifies the session."
+      },
+      {
+        "id": "B",
+        "text": "The canUseTool callback",
+        "why": "It is called when a tool needs approval."
+      },
+      {
+        "id": "C",
+        "text": "The maxTurns option",
+        "why": "It limits the number of turns."
+      },
+      {
+        "id": "D",
+        "text": "The system prompt",
+        "why": "It cannot wait for the answer of a person."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The callback returns allow or deny. Rules that are decided earlier do not reach it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+        "title": "Handle approvals and user input",
+        "section": "Detect when Claude needs input",
+        "quote": "To receive Claude's approval requests and questions, pass a canUseTool callback in your query options.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-10",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "practice",
+    "stem": "A developer writes a custom agent loop. The loop runs each tool call but sends only the text of the result as a new user message. The API rejects the request. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A different tool name for each call",
+        "why": "The name must be the one from the definition."
+      },
+      {
+        "id": "B",
+        "text": "A second copy of the system prompt in the message",
+        "why": "The system prompt is a separate field."
+      },
+      {
+        "id": "C",
+        "text": "A tool_result block with the ID of the call",
+        "why": "Each tool call needs its matching result block."
+      },
+      {
+        "id": "D",
+        "text": "A higher max_tokens value for the next request",
+        "why": "The format of the message is wrong, not its length."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The next user message answers every tool_use block with a tool_result block.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "The id of the tool_use block that this result answers.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-11",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-3",
+    "stem": "A SessionStart hook loads facts from a database into the context. A developer now wants to add the current ticket status to each prompt that a user sends. Which event fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "UserPromptSubmit",
+        "why": "It runs with every prompt and can add context."
+      },
+      {
+        "id": "B",
+        "text": "SubagentStop",
+        "why": "It runs when a subagent has finished."
+      },
+      {
+        "id": "C",
+        "text": "PreCompact",
+        "why": "It runs before a compaction."
+      },
+      {
+        "id": "D",
+        "text": "SessionEnd",
+        "why": "It runs when the session is over."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose the event by the moment at which the information is needed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Available hooks",
+        "quote": "Inject additional context into prompts",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-12",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "practice",
+    "stem": "A PreToolUse hook should redirect every write operation to the folder /sandbox. The agent should not notice this and should not be stopped. What does the hook return?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A deny decision with the reason that the path is wrong",
+        "why": "The tool would not run at all."
+      },
+      {
+        "id": "B",
+        "text": "A system message that asks the agent to repeat the call",
+        "why": "The agent would notice this and might not follow it."
+      },
+      {
+        "id": "C",
+        "text": "An empty object, after the hook has changed a global variable",
+        "why": "An empty object changes nothing."
+      },
+      {
+        "id": "D",
+        "text": "The changed tool input together with the decision to allow it",
+        "why": "The tool runs with the new path."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "In the Agent SDK, the field is called updatedInput and works with the decision \"allow\".",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Outputs",
+        "quote": "For PreToolUse hooks, this is where you set permissionDecision (\"allow\", \"deny\", \"ask\", or \"defer\"), permissionDecisionReason, and updatedInput.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-13",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-3",
+    "stem": "A team writes a hook for a tool of an MCP server. The matcher \"github\" never fires for the tool mcp__github__create_issue. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The matcher must be the name of the event",
+        "why": "The event is chosen separately from the matcher."
+      },
+      {
+        "id": "B",
+        "text": "The server is still waiting for an approval",
+        "why": "The tool runs, and only the hook does not fire."
+      },
+      {
+        "id": "C",
+        "text": "The matcher does not fit the full name of the tool",
+        "why": "A plain word is compared with the whole name."
+      },
+      {
+        "id": "D",
+        "text": "Hooks do not run for the tools of an MCP server",
+        "why": "Hooks also run for these tools."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A pattern such as mcp__github__.* covers all tools of the server.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "title": "Hooks reference",
+        "section": "Match MCP tools",
+        "quote": "To match every tool from a server, append .* to the server prefix.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-14",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "practice",
+    "stem": "A subagent definition has the fields description, prompt and tools. The main agent never uses the subagent, although it fits many tasks. Which field should the developer improve first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "description",
+        "why": "Claude uses it to decide when to use the subagent."
+      },
+      {
+        "id": "B",
+        "text": "prompt",
+        "why": "It guides the subagent after it has started."
+      },
+      {
+        "id": "C",
+        "text": "tools",
+        "why": "It defines what the subagent may use."
+      },
+      {
+        "id": "D",
+        "text": "model",
+        "why": "It chooses the model of the subagent."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A good description says when the subagent should be used, not only what it is.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "AgentDefinition configuration",
+        "quote": "Natural language description of when to use this agent",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-15",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-3",
+    "stem": "A PreToolUse hook returns \"allow\" for a Bash command. A deny rule in the loaded settings matches the same command. What happens?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The call runs, because hooks are checked before all rules",
+        "why": "They are checked first, but \"allow\" does not end the check."
+      },
+      {
+        "id": "B",
+        "text": "The call runs once, and the hook is then turned off",
+        "why": "Hooks are not turned off by a conflict."
+      },
+      {
+        "id": "C",
+        "text": "The call goes to canUseTool, because the two results differ",
+        "why": "A matching deny rule ends the check before this callback."
+      },
+      {
+        "id": "D",
+        "text": "The call is denied, because deny rules are still checked",
+        "why": "A hook cannot skip this step."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A hook can make the rules stricter but cannot remove a deny rule.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions",
+        "section": "How permissions are evaluated",
+        "quote": "A hook that returns allow doesn't skip the deny-rule and ask-rule steps, which are evaluated regardless of the hook result.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-16",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "practice",
+    "stem": "A result message in the Agent SDK has the subtype \"success\", but the application shows that the API call failed. Which additional field should the code check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "num_turns",
+        "why": "It counts the turns of the run."
+      },
+      {
+        "id": "B",
+        "text": "is_error",
+        "why": "It shows that the run ended with an error."
+      },
+      {
+        "id": "C",
+        "text": "uuid",
+        "why": "It identifies the message."
+      },
+      {
+        "id": "D",
+        "text": "duration_ms",
+        "why": "It shows how long the run took."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check both fields, the subtype and is_error, before the result is used.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Message types",
+        "quote": "Check the subtype and is_error fields to determine whether the task succeeded, failed, or hit a limit.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-17",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-3",
+    "stem": "An agent with a long task gives good results at the beginning. After four hours, it repeats work that is already finished. The trace shows that its context was summarized twice. Which pattern is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A record of the progress outside the context",
+        "why": "The agent can read it again after each summary."
+      },
+      {
+        "id": "B",
+        "text": "A cache breakpoint before each summary",
+        "why": "A cache lowers the price but does not keep the facts."
+      },
+      {
+        "id": "C",
+        "text": "A second agent that checks the final result",
+        "why": "The repeated work happens long before the end."
+      },
+      {
+        "id": "D",
+        "text": "A higher effort level for the later turns",
+        "why": "More thinking does not bring back lost information."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Notes in a file or in the memory tool survive a compaction.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Structured note-taking",
+        "quote": "Structured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-18",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "practice",
+    "stem": "A trace shows that an agent calls the same failing tool 30 times with the same input. The error text is always \"Error\". Which two changes address the problem? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer waiting time between two calls of the same tool",
+        "why": "The same wrong call would only come later."
+      },
+      {
+        "id": "B",
+        "text": "A second copy of the tool with a different name",
+        "why": "The copy would fail in the same way."
+      },
+      {
+        "id": "C",
+        "text": "An error message that says what is wrong and what to try next",
+        "why": "The agent can change its next call."
+      },
+      {
+        "id": "D",
+        "text": "A limit on the number of turns for each run",
+        "why": "An endless loop is stopped."
+      },
+      {
+        "id": "E",
+        "text": "A rule that hides all errors from the agent",
+        "why": "The agent would believe that the call worked."
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": "The message lets the agent recover, and the limit protects against the cases where it does not.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is_error",
+        "quote": "Instead of generic errors such as \"failed\", include what went wrong and what Claude should try next (for example, \"Rate limit exceeded. Retry after 60 seconds.\").",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Turns and messages",
+        "quote": "You can cap the loop with max_turns / maxTurns.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-19",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-3",
+    "stem": "An agent answers after its first tool call, although the task needs three lookups. The code shows that the loop makes exactly one request after the first tool result. What is the defect?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The loop does not force the tool with tool_choice",
+        "why": "Claude had already asked for a tool by itself."
+      },
+      {
+        "id": "B",
+        "text": "The loop does not check for further tool calls",
+        "why": "A response with the stop reason tool_use needs another round."
+      },
+      {
+        "id": "C",
+        "text": "The loop sends all earlier messages in each request",
+        "why": "This is correct, because the API keeps no history."
+      },
+      {
+        "id": "D",
+        "text": "The loop returns the tool result in a user message",
+        "why": "This is the correct place for the result."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A loop runs until Claude stops for another reason, for example end_turn.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "The agentic loop (client tools)",
+        "quote": "Repeat from step 2 while stop_reason is \"tool_use\".",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-20",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "practice",
+    "stem": "A research subagent reads 40 pages and returns all of the text to the main agent. The main agent then loses sight of the original question. Which pattern is applied incorrectly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Parallelization, because the pages should be read at the same time",
+        "why": "This saves time, but the same text would come back."
+      },
+      {
+        "id": "B",
+        "text": "Prompt caching, because the pages should be cached before they are read",
+        "why": "A cache changes the price, not the focus."
+      },
+      {
+        "id": "C",
+        "text": "Subagent isolation, because only a summary should come back",
+        "why": "The main context should stay small."
+      },
+      {
+        "id": "D",
+        "text": "Routing, because each page should go to a specialized model",
+        "why": "The choice of model does not reduce the text."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The benefit of a subagent is that the details stay in its own context.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Sub-agent architectures",
+        "quote": "Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-21",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-3",
+    "stem": "A coding agent says that all tests pass, but it never ran them. The trace contains no call to the test command. Which correction is the most reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer list of tools that the agent can choose from",
+        "why": "The agent already has the tool that it needs."
+      },
+      {
+        "id": "B",
+        "text": "A sentence in the prompt that asks the agent to be honest",
+        "why": "It can still be ignored."
+      },
+      {
+        "id": "C",
+        "text": "A second question that asks whether the tests really passed",
+        "why": "The agent could give the same wrong answer."
+      },
+      {
+        "id": "D",
+        "text": "A Stop hook that runs the tests and sends failures back",
+        "why": "The check no longer depends on the agent's statement."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Verify the result with something that runs outside the model.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "As a Stop hook: a Stop hook runs your script whenever Claude tries to end its turn, and sends Claude back to work if the script exits with code 2.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-22",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "practice",
+    "stem": "An agent for travel bookings works well with 6 tools. After the team adds 60 more tools, it often picks the wrong one. Which explanation fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The API allows only 10 tools for each request",
+        "why": "Many more tools are possible."
+      },
+      {
+        "id": "B",
+        "text": "Too many tools make the choice harder and fill context",
+        "why": "Fewer loaded tools or tool search can help."
+      },
+      {
+        "id": "C",
+        "text": "The new tools have replaced the old ones",
+        "why": "Adding tools does not remove others."
+      },
+      {
+        "id": "D",
+        "text": "The model has learned the wrong tools during training",
+        "why": "The definitions come from the request."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Accuracy falls when the list becomes long. Load only what is needed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+        "title": "Tool search tool",
+        "section": "Tool search tool",
+        "quote": "Tool selection accuracy: Claude’s ability to pick the right tool degrades once you exceed 30–50 available tools.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-23",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-3",
+    "stem": "Five subagents write parts of one report and do not know what the others do. The parts contradict each other and repeat facts. What should the lead agent do differently?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the subagents start at random times",
+        "why": "The time does not define their tasks."
+      },
+      {
+        "id": "B",
+        "text": "Ask each subagent to write the complete report",
+        "why": "This leads to even more repetition."
+      },
+      {
+        "id": "C",
+        "text": "Give each subagent a clear part of the task",
+        "why": "Clear limits prevent gaps and repetition."
+      },
+      {
+        "id": "D",
+        "text": "Give all of them the same short instruction again",
+        "why": "The unclear instruction is the cause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Without detailed task descriptions, agents duplicate work or leave gaps.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1c-24",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "practice",
+    "stem": "An agent has to decide between two designs for a database. It chooses the first idea at once, and the result is often poor. The team wants several independent views before the decision. Which pattern fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Several parallel calls whose answers are compared",
+        "why": "Different attempts give more confidence."
+      },
+      {
+        "id": "B",
+        "text": "One call with a smaller output limit",
+        "why": "A shorter answer has no additional view."
+      },
+      {
+        "id": "C",
+        "text": "A chain in which each call translates the last one",
+        "why": "Translation adds no new view."
+      },
+      {
+        "id": "D",
+        "text": "A router that sends the question to one model",
+        "why": "Only one view would be produced."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Running the same task several times for different views is called voting.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Parallelization",
+        "quote": "Voting: Running the same task multiple times to get diverse outputs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

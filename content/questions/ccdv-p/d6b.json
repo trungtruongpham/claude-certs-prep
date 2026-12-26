@@ -1,0 +1,475 @@
+[
+  {
+    "id": "ccdv-p-d6b-01",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-3",
+    "stem": "A fixed prefix of 50,000 tokens is used about every 20 minutes. With the five-minute cache, each request writes it again. What is the cheapest correct choice?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The cache with a lifetime of one hour",
+        "why": "One write is then followed by many cheap reads."
+      },
+      {
+        "id": "B",
+        "text": "A request every second to keep the cache",
+        "why": "The additional requests cost more than they save."
+      },
+      {
+        "id": "C",
+        "text": "The cache with five minutes, as before",
+        "why": "Each request pays 1.25 times the price for the prefix."
+      },
+      {
+        "id": "D",
+        "text": "No cache for the prefix at all",
+        "why": "Each request pays the full price for the prefix."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A write for one hour costs twice the input price. Each further use renews the lifetime.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "When to use the 1-hour cache",
+        "quote": "When you have prompts that are likely used less frequently than every 5 minutes, but more frequently than every hour.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-02",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "practice",
+    "stem": "A prefix is used only once. A developer adds a cache breakpoint to it \"to save money\". What happens to the cost?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It falls by 90 percent for this request",
+        "why": "This is the discount for a read."
+      },
+      {
+        "id": "B",
+        "text": "It stays the same, because the write is free",
+        "why": "A write costs more than normal input."
+      },
+      {
+        "id": "C",
+        "text": "It falls by 50 percent for this request",
+        "why": "This is the discount for batches."
+      },
+      {
+        "id": "D",
+        "text": "It rises, because a cache write costs more",
+        "why": "The write pays off only with later reads."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use caching where the same prefix comes back within the lifetime.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "Pricing",
+        "quote": "Cache write tokens with a 5-minute TTL are 1.25 times the base input tokens price.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-03",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-3",
+    "stem": "An agent on a small model fails at the plan of difficult tasks, but it carries the steps out well. The budget does not allow a large model for all tokens. Which design fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The large model for every one of the steps",
+        "why": "The budget does not allow this."
+      },
+      {
+        "id": "B",
+        "text": "The small model with a larger advisor",
+        "why": "Only the short plan comes from the expensive model."
+      },
+      {
+        "id": "C",
+        "text": "The small model with three attempts for each task",
+        "why": "A weak plan would be repeated."
+      },
+      {
+        "id": "D",
+        "text": "The small model with a longer output limit",
+        "why": "The plan would become longer and not better."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Measure whether the better plans pay for the tokens of the advisor.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool",
+        "title": "Advisor tool",
+        "section": "Advisor tool",
+        "quote": "The advisor tool lets a faster, lower-cost executor model consult a higher-intelligence advisor model mid-generation for strategic guidance.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-04",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "practice",
+    "stem": "A batch of 20,000 requests shares a prefix of 30,000 tokens. The cache hit rate is low with the five-minute lifetime. Which change does the documentation suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shorter prefix without the shared rules",
+        "why": "The quality could fall, and it does not solve the cause."
+      },
+      {
+        "id": "B",
+        "text": "An end to caching within batches",
+        "why": "Both discounts can be combined."
+      },
+      {
+        "id": "C",
+        "text": "The cache with a lifetime of one hour",
+        "why": "A batch can take longer than five minutes."
+      },
+      {
+        "id": "D",
+        "text": "One separate batch for each request",
+        "why": "The requests would not share the prefix better."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Cache hits in a batch are never guaranteed, because the requests run in parallel.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "What can be batched",
+        "quote": "Because batches can take longer than 5 minutes to process, consider using the 1-hour cache duration with prompt caching for better cache hit rates when processing batches with shared context.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-05",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-3",
+    "stem": "An agent must check 20 employees against a budget rule. It makes 20 model turns, and each returns thousands of lines. Which feature lowers both time and tokens?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Strict tool use",
+        "why": "It makes parameters valid but saves no turns."
+      },
+      {
+        "id": "B",
+        "text": "Tool search",
+        "why": "It lowers the tokens for tool definitions and not for results."
+      },
+      {
+        "id": "C",
+        "text": "Extended cache lifetime",
+        "why": "The 20 turns would remain."
+      },
+      {
+        "id": "D",
+        "text": "Programmatic tool calling",
+        "why": "One script makes all calls and returns only the result."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check whether the chosen model supports the feature.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+        "title": "Programmatic tool calling",
+        "section": "Programmatic tool calling",
+        "quote": "Consider checking budget compliance across 20 employees: the traditional approach requires 20 separate model round-trips, pulling thousands of expense line items into the context along the way.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-06",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "practice",
+    "stem": "In fast mode, some requests fail with 429, although the standard rate limit is far from reached. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fast mode is permitted only at night",
+        "why": "There is no such time rule."
+      },
+      {
+        "id": "B",
+        "text": "Fast mode has its own rate limit",
+        "why": "It is counted apart from the standard limit."
+      },
+      {
+        "id": "C",
+        "text": "Fast mode needs a larger context window",
+        "why": "The window is not the reason for a 429."
+      },
+      {
+        "id": "D",
+        "text": "Fast mode uses twice the standard limit",
+        "why": "It does not use the standard limit."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Wait for the time in retry-after, or change to standard speed on purpose.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+        "title": "Fast mode",
+        "section": "Rate limits",
+        "quote": "Fast mode has a dedicated rate limit that is separate from standard rate limits.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-07",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-3",
+    "stem": "A classifier must answer in 300 milliseconds. It returns one label but first writes a long explanation that nobody reads. What do you change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the requests to a batch",
+        "why": "A batch is not made for fast answers."
+      },
+      {
+        "id": "B",
+        "text": "Turn on streaming for the answer",
+        "why": "The label would still come at the end."
+      },
+      {
+        "id": "C",
+        "text": "Ask only for the label",
+        "why": "Fewer output tokens end the answer sooner."
+      },
+      {
+        "id": "D",
+        "text": "Add a second model that shortens the answer",
+        "why": "It adds one more call."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test the accuracy again, because the explanation may have helped the model.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "2. Optimize prompt and output length",
+        "quote": "Ask for shorter responses: Ask Claude directly to be concise.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-08",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "practice",
+    "stem": "The average latency of a service is 1.1 seconds, but 1 percent of the requests need more than 20 seconds. An agent makes 30 such calls for each task. Why does the 1 percent matter so much?",
+    "options": [
+      {
+        "id": "A",
+        "text": "About one in four tasks has a slow call",
+        "why": "With 30 calls, a rare delay becomes frequent."
+      },
+      {
+        "id": "B",
+        "text": "Every one of the tasks has a slow call",
+        "why": "About 74 percent have none."
+      },
+      {
+        "id": "C",
+        "text": "Exactly one percent of the tasks has a slow call",
+        "why": "This is true only for tasks with one call."
+      },
+      {
+        "id": "D",
+        "text": "The average becomes wrong with slow calls",
+        "why": "The average is right, but it hides the slow calls."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "1 minus 0.99 to the power of 30 is about 26 percent.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "If your agent has a 75% per-trial success rate and you run 3 trials, the probability of passing all three is (0.75)³ ≈ 42%.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-09",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-3",
+    "stem": "You compare two models only by the price of a million tokens. Which value should decide in its place?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The cost for each request that is sent",
+        "why": "It ignores whether the task is solved."
+      },
+      {
+        "id": "B",
+        "text": "The cost for each task that is solved",
+        "why": "Failed attempts also cost money."
+      },
+      {
+        "id": "C",
+        "text": "The cost for each hour of operation",
+        "why": "It depends mainly on the traffic."
+      },
+      {
+        "id": "D",
+        "text": "The cost for each user account",
+        "why": "It does not show how many tasks are solved."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Include repeated attempts and the time of people who correct mistakes.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Compare models on cost per task",
+        "quote": "Compare models on cost per completed task, not per token, because you pay for failed attempts too.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-10",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "practice",
+    "stem": "Before you lower the latency of an assistant, a colleague wants to shorten all prompts at once. The quality has not yet been measured. What is the better order?",
+    "options": [
+      {
+        "id": "A",
+        "text": "First raise the rate limits, then shorten the prompts",
+        "why": "Higher limits do not make a request faster."
+      },
+      {
+        "id": "B",
+        "text": "First shorten the prompts, then define the quality",
+        "why": "A loss of quality could not be noticed."
+      },
+      {
+        "id": "C",
+        "text": "First reach good quality, then lower the latency",
+        "why": "Otherwise you do not see what the change costs."
+      },
+      {
+        "id": "D",
+        "text": "First change to the smallest model, then test nothing",
+        "why": "A failure would appear only in production."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Measure quality and time together after each change.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "Reducing latency",
+        "quote": "It’s always better to first engineer a prompt that works well without model or prompt constraints, and then try latency reduction strategies afterward.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6b-11",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-3",
+    "stem": "A company sets a monthly limit for a workspace of a test team. What does this protect against?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A mistake in this team uses up the whole budget",
+        "why": "The limit stops only this workspace."
+      },
+      {
+        "id": "B",
+        "text": "A key that is stolen from the test team",
+        "why": "The theft remains possible; only the damage is limited."
+      },
+      {
+        "id": "C",
+        "text": "A single request with too many tokens",
+        "why": "The limit works on the total and not on a request."
+      },
+      {
+        "id": "D",
+        "text": "A mistake in another team uses up the budget",
+        "why": "Each workspace needs its own limit."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Add an alert before the limit, so that the work does not stop without a warning.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+        "title": "Workspaces",
+        "section": "Setting workspace limits",
+        "quote": "Cap monthly spending for a workspace.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

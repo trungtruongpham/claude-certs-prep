@@ -26,11 +26,10 @@ export function allocateByWeight(total: number, weights: readonly number[]): num
 }
 
 export function listTests(exam: Exam): { id: string; name: string }[] {
-  if (exam.scenarios) return [{ id: 'test', name: 'Full test' }];
-  return [
-    { id: 'test-1', name: 'Full test 1' },
-    { id: 'test-2', name: 'Full test 2' },
-  ];
+  return Array.from({ length: exam.testCount }, (_, i) => ({
+    id: `test-${i + 1}`,
+    name: exam.testCount === 1 ? 'Full test' : `Full test ${i + 1}`,
+  }));
 }
 
 export function pickTestQuestions(

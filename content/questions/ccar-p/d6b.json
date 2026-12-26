@@ -1,0 +1,446 @@
+[
+  {
+    "id": "ccar-p-d6b-01",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-3",
+    "stem": "A team decides to use a small model for sorting tickets, \"for now\". Which addition makes the decision record useful in a year?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The test result and the condition for a review",
+        "why": "The next team knows when the choice is no longer valid."
+      },
+      {
+        "id": "B",
+        "text": "A copy of the complete price list of all models",
+        "why": "It will be out of date, and it hides the reason."
+      },
+      {
+        "id": "C",
+        "text": "A promise that the model will never be changed",
+        "why": "Models are retired, so nobody can promise this."
+      },
+      {
+        "id": "D",
+        "text": "The names of all people in the meeting room",
+        "why": "They do not explain the decision."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For example: \"Accuracy 94 percent on 400 cases. Check again if it falls below 92.\"",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Option 1: Start efficiency-first",
+        "quote": "Upgrade only if necessary for specific capability gaps.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-02",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "practice",
+    "stem": "A decision record says: \"We use an agent in place of a workflow.\" Which additional sentence justifies this decision best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"The agent was easy to set up in the first week.\"",
+        "why": "The effort at the start does not show a better result."
+      },
+      {
+        "id": "B",
+        "text": "\"The agent uses the newest pattern on the market.\"",
+        "why": "A new pattern is not a benefit by itself."
+      },
+      {
+        "id": "C",
+        "text": "\"The agent can do more than the project needs today.\"",
+        "why": "Unused abilities add complexity without a benefit."
+      },
+      {
+        "id": "D",
+        "text": "\"In our test, the agent solved 14 percent more cases.\"",
+        "why": "It shows that the added complexity improves the result."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Also record the rejected option and its result, so that nobody has to repeat the discussion.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Combining and customizing these patterns",
+        "quote": "To repeat: you should consider adding complexity only when it demonstrably improves outcomes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-03",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-3",
+    "stem": "Which decision most needs its own architecture decision record?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The log level of a test system is raised for a week",
+        "why": "It is limited in time and scope."
+      },
+      {
+        "id": "B",
+        "text": "Session data is stored at a hosted service",
+        "why": "It is hard to change and affects compliance."
+      },
+      {
+        "id": "C",
+        "text": "The number of retries of one tool goes from 2 to 3",
+        "why": "It is a small setting that is easy to change back."
+      },
+      {
+        "id": "D",
+        "text": "The code checker is updated to its next version",
+        "why": "It is easy to undo and has no effect on the architecture."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write records for decisions that are expensive to change or that affect several teams.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Claude Managed Agents overview",
+        "quote": "Sessions are stateful resources; transcripts persist until you delete them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-04",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "practice",
+    "stem": "An operations team takes over an agent with five vault credentials. Three weeks later, one integration fails because a token has expired. The old team knew the dates. What was missing in the handoff?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The source code of the external service",
+        "why": "The team cannot change the external service."
+      },
+      {
+        "id": "B",
+        "text": "A longer description of the business goals",
+        "why": "It does not help with an expired token."
+      },
+      {
+        "id": "C",
+        "text": "A list of credentials with expiry dates",
+        "why": "The team could have acted before the failure."
+      },
+      {
+        "id": "D",
+        "text": "A second copy of the architecture diagram",
+        "why": "It does not show when a token expires."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Add an alarm for credentials that cannot be renewed automatically.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring",
+        "title": "Review and monitor agent sessions",
+        "section": "Monitor sessions and review retention",
+        "quote": "MCP OAuth credentials that cannot refresh",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-05",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-3",
+    "stem": "Operations has received all handoff documents. Which test shows best that they are complete?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The old team says that all is described",
+        "why": "The authors often do not see their own gaps."
+      },
+      {
+        "id": "B",
+        "text": "The new team confirms that it has received the documents",
+        "why": "Receiving them does not mean that they are sufficient."
+      },
+      {
+        "id": "C",
+        "text": "The documents have more than one hundred pages",
+        "why": "The length does not show the quality."
+      },
+      {
+        "id": "D",
+        "text": "The new team solves a practice failure with them",
+        "why": "Gaps appear before a real failure."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use a realistic failure, such as a sudden rise of refusals or an unreachable tool.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Show your prompt to a colleague with minimal context on the task and ask them to follow it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-06",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "practice",
+    "stem": "Operations may see session transcripts of an agent in the Console. After the handoff, a member of the team cannot open the session viewer. What should the handoff document have named?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The ID of the agent in the workspace",
+        "why": "An ID does not give any access rights."
+      },
+      {
+        "id": "B",
+        "text": "The Console role that the viewer requires",
+        "why": "Access depends on the role of the person."
+      },
+      {
+        "id": "C",
+        "text": "The model that the viewer needs",
+        "why": "The viewer does not need a model of its own."
+      },
+      {
+        "id": "D",
+        "text": "The API key that the agent uses",
+        "why": "The key of the agent does not open the Console viewer."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "List roles, access rights and the person who grants them.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/session-observability",
+        "title": "Inspect sessions and track usage",
+        "section": "Inspect a session in the Console",
+        "quote": "The session viewer is only accessible to Developers and Admins.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-07",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-3",
+    "stem": "A tender demands: \"The system must process 3 million input tokens per minute.\" The organization's limit is 2 million. Which answer is honest and useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Refuse the tender, because limits can never be raised",
+        "why": "Higher limits can be requested."
+      },
+      {
+        "id": "B",
+        "text": "Promise 3 million, because limits are rarely reached",
+        "why": "The contract would be broken under full load."
+      },
+      {
+        "id": "C",
+        "text": "Offer the tested load with caching, and request more",
+        "why": "It names a value that can be proven."
+      },
+      {
+        "id": "D",
+        "text": "Promise 3 million, because the token bucket fills all the time",
+        "why": "The bucket is filled only up to the limit."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The stated limits are a maximum and no guaranteed minimum.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Cache-aware ITPM",
+        "quote": "The API’s default ITPM rate limits count only uncached input tokens.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "About rate limits",
+        "quote": "If you need higher limits, see Requesting higher limits.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-08",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "practice",
+    "stem": "A requirement for a nightly report with the Batches API says: \"Results within 30 minutes, guaranteed.\" What should the architect write?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Results by the next morning, with a plan for delays",
+        "why": "It fits the documented processing time of up to 24 hours."
+      },
+      {
+        "id": "B",
+        "text": "Results within 24 hours, without any exception",
+        "why": "Requests can expire when they are not processed in time."
+      },
+      {
+        "id": "C",
+        "text": "Results within 30 minutes, because most batches are fast",
+        "why": "\"Most\" is not a guarantee."
+      },
+      {
+        "id": "D",
+        "text": "Results within 30 minutes, if the batch is small",
+        "why": "The size gives no guarantee of the time."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If 30 minutes are really necessary, use the Messages API.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "In that case, you might see more requests expiring after 24 hours.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-09",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-3",
+    "stem": "A customer wants the sentence: \"The agent cannot be manipulated by content from outside.\" Which sentence can the architect support instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Attacks are the responsibility of the customer\"",
+        "why": "The provider keeps its own duties."
+      },
+      {
+        "id": "B",
+        "text": "\"We limit its rights, test attacks and report incidents\"",
+        "why": "It describes measures that can be checked."
+      },
+      {
+        "id": "C",
+        "text": "\"The model recognizes every attack\"",
+        "why": "No model can guarantee this."
+      },
+      {
+        "id": "D",
+        "text": "\"Attacks are impossible, because we use a system prompt\"",
+        "why": "A prompt lowers the risk but does not exclude it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Promise measures, targets and reactions, and not the absence of every risk.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Apply the principle of least privilege so that a successful injection can do minimal damage: don’t give Claude access to secrets it doesn’t need, run tools in sandboxed environments, and scope permissions as narrowly as possible.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Before deploying, test your workflow with documents, emails, and tool outputs that deliberately contain injection attempts, and confirm that Claude ignores them and that your screening and confirmation steps catch the rest.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6b-10",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "practice",
+    "stem": "A contract demands that a feature of Claude in beta \"stays unchanged for three years\". What is the main problem with this commitment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Beta features work only in the test environment",
+        "why": "They can also be used in production."
+      },
+      {
+        "id": "B",
+        "text": "Beta features are always more expensive",
+        "why": "The price is not the main problem."
+      },
+      {
+        "id": "C",
+        "text": "A beta feature can still change between releases",
+        "why": "The provider of the feature decides about it."
+      },
+      {
+        "id": "D",
+        "text": "Beta features cannot be used in any contract",
+        "why": "They can be used if the risk is described."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Name the beta status in the contract, and plan effort for changes.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Beta access",
+        "quote": "Anthropic might refine behaviors between releases to improve outputs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

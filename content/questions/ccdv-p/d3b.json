@@ -1,0 +1,733 @@
+[
+  {
+    "id": "ccdv-p-d3b-01",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-3",
+    "stem": "Your service level objective says: \"99 percent of requests return HTTP 200.\" Users still get useless answers. Which indicator should be added?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The share of tasks that are solved",
+        "why": "It measures what users want from the service."
+      },
+      {
+        "id": "B",
+        "text": "The share of requests that are streamed",
+        "why": "Streaming changes the display and not the usefulness."
+      },
+      {
+        "id": "C",
+        "text": "The share of requests with a cache hit",
+        "why": "It shows the cost and not the usefulness."
+      },
+      {
+        "id": "D",
+        "text": "The share of requests that needed no retry",
+        "why": "It is one more technical value."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose one indicator for availability, one for speed and one for quality.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Common success criteria",
+        "quote": "Most use cases need multidimensional evaluation along several success criteria.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-02",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "practice",
+    "stem": "A tool of a Managed Agents service fails more and more often. The final answers still look good, because the agent finds other ways. Which alert shows the problem early?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of finished sessions",
+        "why": "It stays the same while the agent finds other ways."
+      },
+      {
+        "id": "B",
+        "text": "The average length of the answers",
+        "why": "It has no fixed relation to a failing tool."
+      },
+      {
+        "id": "C",
+        "text": "The share of answers with a source",
+        "why": "Other tools can still deliver sources."
+      },
+      {
+        "id": "D",
+        "text": "The error rate for each tool",
+        "why": "It rises before the answers get worse."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Other ways often cost more. Compare the tokens for each task as well.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/session-observability",
+        "title": "Inspect sessions and track usage",
+        "section": "Inspect a session in the Console",
+        "quote": "The tools the session’s agents are configured with, along with call counts, failures, and median duration.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-03",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-3",
+    "stem": "After an update of a library, the number of model calls for each task rises by 30 percent. All answers are right. Should an alert fire?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No, because all of the answers are still right",
+        "why": "The higher cost would not be noticed."
+      },
+      {
+        "id": "B",
+        "text": "Yes, because cost and time for each task have changed",
+        "why": "A change in behavior can come before failures."
+      },
+      {
+        "id": "C",
+        "text": "Yes, but only after the first complaint by a user",
+        "why": "Users do not see the cost."
+      },
+      {
+        "id": "D",
+        "text": "No, because only a new model can change the behavior",
+        "why": "A library can change requests and retries."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Compare calls, tokens and time for each task with the week before the update.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Running the evaluation",
+        "quote": "As well as top-level accuracy, we recommend collecting other metrics like the total runtime of individual tool calls and tasks, the total number of tool calls, the total token consumption, and tool errors.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-04",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "practice",
+    "stem": "A webhook tells you that a Managed Agents session has reached its budget. The task is half finished. What should your service do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Delete the session at once to avoid more cost",
+        "why": "The history and the files would be lost."
+      },
+      {
+        "id": "B",
+        "text": "Report the task as completed with a short note",
+        "why": "It is only half finished."
+      },
+      {
+        "id": "C",
+        "text": "Inform a person and offer to continue or to stop",
+        "why": "Someone must decide about more cost."
+      },
+      {
+        "id": "D",
+        "text": "Start the same task again with the same budget",
+        "why": "The cost would occur a second time, probably with the same end."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Look for the reason as well: a loop needs another answer than a large task.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/budgets",
+        "title": "Session budgets",
+        "section": "Resume a session at its budget",
+        "quote": "An accepted update automatically resumes the work that the budget paused; no further client action is needed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-05",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-3",
+    "stem": "Your organization has zero data retention. A developer thinks that the OpenTelemetry export can then never contain prompts. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Full content is always on; it cannot be changed",
+        "why": "The content mode can be chosen."
+      },
+      {
+        "id": "B",
+        "text": "Full content is impossible; the API rejects the export",
+        "why": "The export can be used with this arrangement."
+      },
+      {
+        "id": "C",
+        "text": "Full content is exported; the text is always encrypted",
+        "why": "People with access to the platform can read it."
+      },
+      {
+        "id": "D",
+        "text": "Full content is possible; your platform then stores it",
+        "why": "The own retention rules must fit."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose \"Metadata only\" if the platform may not store customer data.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry",
+        "title": "OpenTelemetry tracing for the Claude API",
+        "section": "Content modes",
+        "quote": "With zero data retention, you can still use Full content.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-06",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "practice",
+    "stem": "In your tracing platform, long conversations miss the system prompt and the first messages. The attribute anthropic.content.truncated is true. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The cache has removed the first messages",
+        "why": "The cache does not change the content."
+      },
+      {
+        "id": "B",
+        "text": "The span is over the size limit for content",
+        "why": "The oldest parts are left out first."
+      },
+      {
+        "id": "C",
+        "text": "The API has not received the system prompt",
+        "why": "The model has received the complete request."
+      },
+      {
+        "id": "D",
+        "text": "The conversation was compacted before the request",
+        "why": "The attribute describes the export and not the conversation."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Raise the limit if your platform accepts larger requests.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry",
+        "title": "OpenTelemetry tracing for the Claude API",
+        "section": "Content limits",
+        "quote": "When content is over the limit, the SDK or the API shortens it and sets anthropic.content.truncated to true.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-07",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-3",
+    "stem": "An agent job runs in a container that is killed after eight seconds, before the agent can shut down. Its metrics never reach the collector, although the address is right. What is the likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The metrics need full content mode",
+        "why": "Metrics contain only numbers."
+      },
+      {
+        "id": "B",
+        "text": "The metrics need a second collector",
+        "why": "All signals can go to one collector."
+      },
+      {
+        "id": "C",
+        "text": "The export interval is longer than the job",
+        "why": "The container stops before the first export."
+      },
+      {
+        "id": "D",
+        "text": "The metrics are sent only for long prompts",
+        "why": "The length of the prompt is not the reason."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Shorten the interval for short jobs, and let the agent end cleanly if possible.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Flush telemetry from short-lived calls",
+        "quote": "By default, metrics export every 60 seconds and traces and logs export every 5 seconds.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-08",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "practice",
+    "stem": "In the TypeScript Agent SDK, a developer sets the environment option with only two telemetry variables. After that, the agent cannot find its credentials. What happened?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The new values replace the inherited environment",
+        "why": "The credentials were in the old environment."
+      },
+      {
+        "id": "B",
+        "text": "The collector has blocked the credentials",
+        "why": "The collector does not check any credentials."
+      },
+      {
+        "id": "C",
+        "text": "The agent reads variables only at its second start",
+        "why": "It uses the environment that it gets at the start."
+      },
+      {
+        "id": "D",
+        "text": "Telemetry turns off the use of credentials",
+        "why": "Both work together."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Pass the existing environment on, and add the new variables to it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "How telemetry flows from the SDK",
+        "quote": "In TypeScript, env replaces the inherited environment entirely, so include ...process.env in the object you pass.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-09",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "practice",
+    "stem": "Which entry in a structured log makes it possible to explain a wrong answer of a RAG service weeks later?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of passages in the whole index",
+        "why": "It does not show which of them were used."
+      },
+      {
+        "id": "B",
+        "text": "The IDs and versions of the retrieved passages",
+        "why": "You can see what the model has read."
+      },
+      {
+        "id": "C",
+        "text": "The time zone and the language of the user",
+        "why": "They rarely explain a wrong fact."
+      },
+      {
+        "id": "D",
+        "text": "The processor load of the search server",
+        "why": "It does not explain the content."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Add the version of the prompt and the request ID as well.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "Adding full production tracing let us diagnose why agents failed and fix issues systematically.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-10",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-3",
+    "stem": "You group failed runs by tool, tenant, prompt version and length. 80 percent of the failed runs have the same prompt version. What is the next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove this prompt version at once",
+        "why": "It may be just as frequent in successful runs."
+      },
+      {
+        "id": "B",
+        "text": "Report this prompt version as the proven cause",
+        "why": "A frequent property is not yet a cause."
+      },
+      {
+        "id": "C",
+        "text": "Compare it with the share in the successful runs",
+        "why": "Only the difference shows a relation."
+      },
+      {
+        "id": "D",
+        "text": "Read all successful runs of the last year",
+        "why": "This takes too long and has no focus."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "If the version is just as frequent everywhere, look at the next property.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Compare performance against a baseline model or earlier version.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-11",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "practice",
+    "stem": "Claude should read 5,000 transcripts and find groups of failures. Which setup gives results that you can check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A list of failure types with examples for each group",
+        "why": "You can read the examples and correct the list."
+      },
+      {
+        "id": "B",
+        "text": "One question for all of them: \"What is wrong in general?\"",
+        "why": "The answer cannot be connected to single runs."
+      },
+      {
+        "id": "C",
+        "text": "One short summary of all of the transcripts together",
+        "why": "It hides the groups."
+      },
+      {
+        "id": "D",
+        "text": "A score from 1 to 100 for each of the transcripts",
+        "why": "It does not say what has failed."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check a sample from each group by hand before you act on the numbers.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Make Claude’s response auditable by having it cite quotes and sources for each of its claims.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-12",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-3",
+    "stem": "You store all traces of failed runs and 1 percent of the successful runs. A colleague calculates a failure rate of 40 percent from this data. What is wrong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The sample is too small for any percentage",
+        "why": "Its size is not the problem here."
+      },
+      {
+        "id": "B",
+        "text": "The rate must be calculated by a judge model",
+        "why": "The mistake lies in the sample."
+      },
+      {
+        "id": "C",
+        "text": "The successful runs should not be stored at all",
+        "why": "You need them for comparisons."
+      },
+      {
+        "id": "D",
+        "text": "The sample has a different mix than the traffic",
+        "why": "The rate must be corrected by the sampling share."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Take rates from metrics that count all runs, and use the traces to find causes.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Design evals that mirror your real-world task distribution.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-13",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "practice",
+    "stem": "A trace shows a needless second tool call that costs one cent. Over 3 million runs a month, it appears in 20 percent. Why is the view across all traces important here?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Single traces contain only estimated prices",
+        "why": "The price in the single trace is right."
+      },
+      {
+        "id": "B",
+        "text": "Single traces are deleted after one month",
+        "why": "This is not the reason."
+      },
+      {
+        "id": "C",
+        "text": "Small losses become large only in the sum",
+        "why": "A single trace looks harmless."
+      },
+      {
+        "id": "D",
+        "text": "Second calls are hidden in single traces",
+        "why": "The case shows one."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "600,000 calls at one cent each cost 6,000 dollars a month.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Analyzing results",
+        "quote": "Lots of redundant tool calls might suggest some rightsizing of pagination or token limit parameters is warranted; lots of tool errors for invalid parameters might suggest tools could use clearer descriptions or better examples.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-14",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "practice",
+    "stem": "A dashboard shows a constant score for quality. The score comes from the same 50 questions every night. Real users now ask about a new product. What does the dashboard hide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The quality of answers to the new questions",
+        "why": "The fixed set does not contain them."
+      },
+      {
+        "id": "B",
+        "text": "A silent change of the model's behavior on old topics",
+        "why": "The nightly run would show it."
+      },
+      {
+        "id": "C",
+        "text": "The quality of answers to the old questions",
+        "why": "They are measured every night."
+      },
+      {
+        "id": "D",
+        "text": "A slow loss of quality in the 50 questions",
+        "why": "It would appear in the score."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Add samples of live questions to the measurement each week.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-15",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-3",
+    "stem": "Two services call the Claude API: one with an Anthropic SDK and one with its own HTTP client. Which way of tracing covers both without changes in the code?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tracing by the SDK, set up in the application",
+        "why": "It covers only the first service."
+      },
+      {
+        "id": "B",
+        "text": "Tracing by a hook in Claude Code",
+        "why": "The services do not use Claude Code."
+      },
+      {
+        "id": "C",
+        "text": "Tracing by the browser of each user",
+        "why": "The calls start on the server."
+      },
+      {
+        "id": "D",
+        "text": "Tracing by the API, set up in the Console",
+        "why": "It works for any client."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use both kinds together if you also need the tools on your own side.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry",
+        "title": "OpenTelemetry tracing for the Claude API",
+        "section": "Get started",
+        "quote": "Any client, including the OpenAI SDK",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-16",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "practice",
+    "stem": "Runs of the same task differ widely in cost. The average is 0.30 dollars. Which view finds the systematic problem fastest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The total cost, divided by the number of users",
+        "why": "It does not show single runs."
+      },
+      {
+        "id": "B",
+        "text": "The most expensive 5 percent, compared with the middle",
+        "why": "It shows what is different in the costly runs."
+      },
+      {
+        "id": "C",
+        "text": "The cheapest 5 percent, compared with the average",
+        "why": "They do not show the problem."
+      },
+      {
+        "id": "D",
+        "text": "The average for each day of the last three months",
+        "why": "It hides the differences between runs."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Look for steps that appear only in the expensive group.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/session-observability",
+        "title": "Inspect sessions and track usage",
+        "section": "Inspect a session in the Console",
+        "quote": "The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3b-17",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-3",
+    "stem": "Your alert for refusals fires at more than 2 percent. A new customer in life sciences joins, and the rate rises to 5 percent. What is the best adjustment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Separate values for each product and category",
+        "why": "A normal level differs between areas."
+      },
+      {
+        "id": "B",
+        "text": "No alert for refusals, but one for errors",
+        "why": "A refusal is a successful response and would not be noticed."
+      },
+      {
+        "id": "C",
+        "text": "A filter that stops this customer's requests",
+        "why": "The requests may be harmless."
+      },
+      {
+        "id": "D",
+        "text": "One higher limit of 10 percent for all products",
+        "why": "Problems in other products would be hidden."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Give this customer a tested fallback model.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "When refusals and fallback affect you",
+        "quote": "Send work in security, life sciences, machine learning, or math, where benign requests can be declined",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

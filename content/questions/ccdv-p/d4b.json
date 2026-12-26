@@ -1,0 +1,604 @@
+[
+  {
+    "id": "ccdv-p-d4b-01",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-3",
+    "stem": "A support agent gives wrong answers only in conversations with more than 30 turns. Single questions work well. How do you find the cause most directly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Replay a failed conversation and shorten it step by step",
+        "why": "You see at which point the answer becomes wrong."
+      },
+      {
+        "id": "B",
+        "text": "Raise the output limit for all of the long conversations",
+        "why": "The answers are wrong and not cut off."
+      },
+      {
+        "id": "C",
+        "text": "Test 30 single questions with the same system prompt",
+        "why": "They do not have the long history."
+      },
+      {
+        "id": "D",
+        "text": "Compare the model with a larger one on single questions",
+        "why": "Single questions already work well."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look for contradictions, removed results and compaction near this point.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Why context engineering is important to building capable agents",
+        "quote": "Studies on needle-in-a-haystack style benchmarking have uncovered the concept of context rot: as the number of tokens in the context window increases, the model’s ability to accurately recall information from that context decreases.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-02",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "A tool call fails only when Claude calls two tools at the same time. Each call alone works. Both write to the same file. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model writes invalid parameters",
+        "why": "Each call works with its parameters."
+      },
+      {
+        "id": "B",
+        "text": "The API permits only one call in a response",
+        "why": "Several calls in one response are possible."
+      },
+      {
+        "id": "C",
+        "text": "The tools have too similar descriptions",
+        "why": "This could lead to a wrong choice but not to this failure."
+      },
+      {
+        "id": "D",
+        "text": "The two calls disturb each other",
+        "why": "They change the same state in parallel."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Run calls that change the same state one after the other.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use",
+        "section": "Execution semantics",
+        "quote": "Tools with side effects, shared state, or ordering requirements might be better run sequentially.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-03",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-3",
+    "stem": "An agent gives an old price. The database is right, the tool returns the right price, and the trace shows no call of the tool in this run. Where is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the timeout of the tool call",
+        "why": "No call was made in this run."
+      },
+      {
+        "id": "B",
+        "text": "In the decision to use the tool",
+        "why": "The model answered from memory or from the context."
+      },
+      {
+        "id": "C",
+        "text": "In the output of the tool",
+        "why": "It works when it is called."
+      },
+      {
+        "id": "D",
+        "text": "In the update of the database",
+        "why": "It contains the right price."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Say in the prompt that prices always come from the tool, and add a test for it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "The tool-use contract",
+        "quote": "You specify what operations are available and what shape their inputs and outputs take; Claude determines when and how to call them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-04",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "An agent fails in one of 40 runs. A developer changes the prompt, runs the task five times without a failure and closes the ticket. What is wrong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The five runs should have used a higher effort",
+        "why": "This would change one more thing at the same time."
+      },
+      {
+        "id": "B",
+        "text": "One failure in 40 runs is too rare to be a real problem",
+        "why": "It can matter much at a large scale."
+      },
+      {
+        "id": "C",
+        "text": "Five runs are too few to show an improvement",
+        "why": "At this rate, five good runs are likely anyway."
+      },
+      {
+        "id": "D",
+        "text": "The change should have been made in the tools",
+        "why": "The cause is not known from this information."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With a failure rate of 2.5 percent, five runs without a failure happen in about 88 percent of cases.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "Because model outputs vary between runs, we run multiple trials to produce more consistent results.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-05",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-3",
+    "stem": "After an update of your agent framework, the model calls a tool with a field that does not exist. The prompt and model are unchanged. Which comparison do you make first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The final answers before and after the update",
+        "why": "They show the effect and not the cause."
+      },
+      {
+        "id": "B",
+        "text": "The token cost before and after the update",
+        "why": "It hints at a change but does not show which one."
+      },
+      {
+        "id": "C",
+        "text": "The latency before and after the update",
+        "why": "It does not explain a wrong field."
+      },
+      {
+        "id": "D",
+        "text": "The complete requests before and after the update",
+        "why": "The framework may send another tool schema."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Log the request that is really sent, and not only your own code.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When and how to use frameworks",
+        "quote": "However, they often create extra layers of abstraction that can obscure the underlying prompts ​​and responses, making them harder to debug.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-06",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "In a system with a planner and an executor, the executor deletes the wrong folder. The planner had written: \"Clean up the folder.\" What is the origin of the failure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The use of two agents in place of one",
+        "why": "Two agents can work with clear orders."
+      },
+      {
+        "id": "B",
+        "text": "The unclear handover between the two agents",
+        "why": "The executor had to guess which folder was meant."
+      },
+      {
+        "id": "C",
+        "text": "The missing memory of the planner",
+        "why": "The planner's words were too vague, and not forgotten."
+      },
+      {
+        "id": "D",
+        "text": "The weaker model of the executor alone",
+        "why": "A stronger model would have to guess as well."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Hand over exact paths, and require a check before a deletion.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-07",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-3",
+    "stem": "During an incident, two engineers change the prompt and the search index at the same time. The errors stop. Why is this a problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nobody can roll back a search index",
+        "why": "An earlier index can be restored if it was kept."
+      },
+      {
+        "id": "B",
+        "text": "Both changes together always cost more",
+        "why": "The cost is not the main point."
+      },
+      {
+        "id": "C",
+        "text": "Nobody knows which change helped",
+        "why": "It is unclear what may be taken back."
+      },
+      {
+        "id": "D",
+        "text": "Prompts must never change in an incident",
+        "why": "A rollback of a prompt can be the right step."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Name one person who decides about changes, and write each change down with its time.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+        "title": "A postmortem of three recent issues",
+        "section": "Timeline of events",
+        "quote": "The overlapping nature of these bugs made diagnosis particularly challenging.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-08",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "practice",
+    "stem": "After a deployment, three customers report strange characters in the answers. The scores of your evaluations have not changed. How do you treat the reports?",
+    "options": [
+      {
+        "id": "A",
+        "text": "As a possible incident that your tests miss",
+        "why": "Tests find only the errors that they look for."
+      },
+      {
+        "id": "B",
+        "text": "As normal variation, until a hundred reports have arrived",
+        "why": "More users would be affected in the meantime."
+      },
+      {
+        "id": "C",
+        "text": "As a reason to run the same evaluation again next week",
+        "why": "The same tests would miss the error again."
+      },
+      {
+        "id": "D",
+        "text": "As a mistake by the customers, because the scores are good",
+        "why": "Good scores do not disprove the reports."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Compare the time of the first report with your last changes, and add a test for the new error.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+        "title": "A postmortem of three recent issues",
+        "section": "Why detection was difficult",
+        "quote": "The evaluations we ran simply didn't capture the degradation users were reporting, in part because Claude often recovers well from isolated mistakes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-09",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-3",
+    "stem": "After an incident with wrong refunds, you write a test case. Why do you run it with the old version before you run it with the corrected one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "To see whether the old version has improved",
+        "why": "An unchanged version does not improve by itself."
+      },
+      {
+        "id": "B",
+        "text": "To see that the test can find the failure",
+        "why": "A test that always passes protects nothing."
+      },
+      {
+        "id": "C",
+        "text": "To give the judge model an example to learn from",
+        "why": "Running a test does not train a judge."
+      },
+      {
+        "id": "D",
+        "text": "To compare the cost of the two versions",
+        "why": "The test checks the behavior."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Then add the case to the tests that run before each release.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Write a specific prompt",
+        "quote": "\"users report login fails after the session times out. look at token refresh in src/auth/, write a failing test that reproduces it, then fix it\"",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-10",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "practice",
+    "stem": "In a review after an incident, the team finds that a rollback of the prompt took 50 minutes, because only one person had the rights. What is the best action?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer time on call for the person with the rights",
+        "why": "The service would still depend on one person."
+      },
+      {
+        "id": "B",
+        "text": "A stricter review of all new prompt versions",
+        "why": "It is useful, but a rollback can still be needed."
+      },
+      {
+        "id": "C",
+        "text": "A tested rollback that each person on call can start",
+        "why": "The next incident ends faster."
+      },
+      {
+        "id": "D",
+        "text": "A second approval before each rollback of a prompt",
+        "why": "The rollback would take even longer."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Practice the rollback, and measure the time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Versioning strategy",
+        "quote": "If a new version fails evaluations in production, revert to the last known-good version immediately.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-11",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-3",
+    "stem": "A quality alert fires at 2 a.m.: the score fell from 90 to 71. All technical values are normal. What does the person on call check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "What was changed in the last hours",
+        "why": "Most sudden drops follow a change."
+      },
+      {
+        "id": "B",
+        "text": "Which limit would make the alert silent",
+        "why": "A clear drop needs an investigation."
+      },
+      {
+        "id": "C",
+        "text": "Which users complained in the last month",
+        "why": "The drop is sudden and new."
+      },
+      {
+        "id": "D",
+        "text": "Which model could replace the current one",
+        "why": "A replacement comes after the cause is known."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check releases, prompts, index updates and the judge itself.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+        "title": "A postmortem of three recent issues",
+        "section": "Why detection was difficult",
+        "quote": "Although we were aware of an increase in reports online, we lacked a clear way to connect these to each of our recent changes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-12",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "practice",
+    "stem": "A workflow with a judge accepts bad texts on some days. On these days, the judge's requests end with the stop reason \"refusal\". The code counts everything that is not \"fail\" as \"pass\". What do you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send only the first half of each text",
+        "why": "Bad parts could stand in the second half."
+      },
+      {
+        "id": "B",
+        "text": "Raise the output limit of the judge",
+        "why": "The request was refused and not cut off."
+      },
+      {
+        "id": "C",
+        "text": "Treat a missing verdict as a weak \"pass\"",
+        "why": "Bad texts would still get through."
+      },
+      {
+        "id": "D",
+        "text": "Treat a missing verdict as \"not checked\"",
+        "why": "Only a clear \"pass\" may let a text through."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Count these cases, and give the judge a fallback model.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "Refusals and fallback",
+        "quote": "When one declines a request, the response is a refusal: a normal response with no answer or only part of one.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-13",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "practice",
+    "stem": "A partner's MCP server is down for the third time this month. Each time, your team waits until it is available again. Which lesson belongs in the postmortem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer waiting time in the runbook",
+        "why": "The effect on users would stay the same."
+      },
+      {
+        "id": "B",
+        "text": "A complaint to the partner after each outage",
+        "why": "It does not protect your users the next time."
+      },
+      {
+        "id": "C",
+        "text": "A defined way to work without this server",
+        "why": "The next outage then has a smaller effect."
+      },
+      {
+        "id": "D",
+        "text": "A larger number of retries for this server",
+        "why": "They do not help in a long outage."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test the way without the server regularly, for example by turning it off for an hour.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "We also use the model’s intelligence to handle issues gracefully: for instance, letting the agent know when a tool is failing and letting it adapt works surprisingly well.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4b-14",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-3",
+    "stem": "An agent on Managed Agents reports in its answer that a file was saved. The file does not exist. Where do you look first to find the truth?",
+    "options": [
+      {
+        "id": "A",
+        "text": "At the events of the tool calls in the session",
+        "why": "They show what was really executed."
+      },
+      {
+        "id": "B",
+        "text": "At the thinking of the agent before the answer",
+        "why": "It shows an intention and not the execution."
+      },
+      {
+        "id": "C",
+        "text": "At the system prompt of the agent",
+        "why": "It shows the task and not the execution."
+      },
+      {
+        "id": "D",
+        "text": "At the token use of the session",
+        "why": "It does not show a single write operation."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Then check whether the tool reported an error that the agent has passed over.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/session-observability",
+        "title": "Inspect sessions and track usage",
+        "section": "Inspect a session in the Console",
+        "quote": "Every raw event on the current thread, in the order the server sent it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

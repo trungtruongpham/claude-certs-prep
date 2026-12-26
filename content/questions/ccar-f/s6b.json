@@ -1,0 +1,1329 @@
+[
+  {
+    "id": "ccar-f-s6b-01",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "A supplier sends PDF files that contain several invoices each. The extraction mixes up the values of different invoices. How should the team divide the task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "First find where each invoice begins and ends, and then extract each one",
+        "why": "Every call works on one invoice only."
+      },
+      {
+        "id": "B",
+        "text": "Extract only the first invoice of each file and ignore the remaining ones",
+        "why": "Most of the data would be missing."
+      },
+      {
+        "id": "C",
+        "text": "Extract the file twice and keep only the values that appear in both results",
+        "why": "Both results can contain the same mix-up."
+      },
+      {
+        "id": "D",
+        "text": "First extract all values from the whole file, and then guess which belong together",
+        "why": "The connection is already lost at this point."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Smaller subtasks with one clear goal are easier to check and more consistent.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Chain prompts for complex tasks",
+        "quote": "Break down complex tasks into smaller, consistent subtasks.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-02",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The team receives invoices, delivery notes and contracts. Each type needs its own prompt and schema. Which pattern is the best start?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Voting: use all three prompts for each document and count the results",
+        "why": "Two of the three prompts never fit."
+      },
+      {
+        "id": "B",
+        "text": "An open agent loop that tries different schemas until one of them is accepted",
+        "why": "This is slow and hard to predict."
+      },
+      {
+        "id": "C",
+        "text": "One long prompt with all the rules for all three types of documents",
+        "why": "The rules can influence each other."
+      },
+      {
+        "id": "D",
+        "text": "Routing: determine the type first, then use the suitable prompt",
+        "why": "Each prompt can be made for one type."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Routing separates different kinds of input. A change for one type does not affect the others.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Routing",
+        "quote": "Routing classifies an input and directs it to a specialized followup task.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-03",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "An extraction program calls Claude in a loop with a tool for currency rates. The response has the stop reason \"tool_use\". What must the program do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Save the response as the final result of the extraction",
+        "why": "The extraction is not finished yet."
+      },
+      {
+        "id": "B",
+        "text": "Run the tool and send the result back in a new request",
+        "why": "Claude waits for the result."
+      },
+      {
+        "id": "C",
+        "text": "Treat the response as an error and stop",
+        "why": "A tool call is a normal step."
+      },
+      {
+        "id": "D",
+        "text": "Repeat the same request without the tool",
+        "why": "Claude would then have no rate."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The loop continues as long as Claude asks for tools. It ends with a final answer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "The agentic loop (client tools)",
+        "quote": "In practice, this reads as: while stop_reason == \"tool_use\", run the tools and continue the conversation.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-04",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Implement multi-step workflows with enforcement and handoff patterns",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "Payments above 50,000 euros may be saved only after a person has checked the extracted amount. How should the system make sure of this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The prompt asks Claude to be especially careful with large amounts",
+        "why": "Claude could still make an error unnoticed."
+      },
+      {
+        "id": "B",
+        "text": "The team checks a list of all payments at the end of the year",
+        "why": "The money would have been paid long before."
+      },
+      {
+        "id": "C",
+        "text": "The program holds each such record until it is approved",
+        "why": "The rule does not depend on the model."
+      },
+      {
+        "id": "D",
+        "text": "Claude decides for each record whether a person should look at it",
+        "why": "The rule would depend on a judgment."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Fixed business rules belong in the program. The model provides the values.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Enforce the rules that can't have exceptions",
+        "quote": "For a rule you don't want left to Claude's judgment, use a hook, a deny rule, or a managed setting.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-05",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "Claude should extract the metadata first and only then use the enrichment tools. The model supports forced tool use. Which setting is right for the first request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "tool_choice with the type \"any\" and a request to choose the right one",
+        "why": "Claude could choose an enrichment tool."
+      },
+      {
+        "id": "B",
+        "text": "tool_choice with the type \"none\", together with a list of all the tools",
+        "why": "Claude could not call any tool."
+      },
+      {
+        "id": "C",
+        "text": "tool_choice with the type \"auto\" and all the tools in alphabetical order",
+        "why": "Claude decides for itself, and the order has no effect."
+      },
+      {
+        "id": "D",
+        "text": "tool_choice with the type \"tool\" and the name of the extraction tool",
+        "why": "Claude must call exactly this tool first."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "After the first step, the program can go back to \"auto\" for the enrichment.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Forcing tool use",
+        "quote": "To force a call, set the tool_choice (java, php: toolChoice; csharp, go: ToolChoice) type to tool (a tool that you name) or any (a tool that Claude picks).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-06",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The tool save_invoice has a field \"date\". Claude enters the delivery date in some cases and the invoice date in others. What is the best first change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a second field with the name \"date2\" next to the first one",
+        "why": "Two vague names are worse than one."
+      },
+      {
+        "id": "B",
+        "text": "Rename the field to invoice_date and describe it exactly",
+        "why": "The name and the description show what is meant."
+      },
+      {
+        "id": "C",
+        "text": "Make the field optional, so that Claude can leave it empty",
+        "why": "The value would be missing more often."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to compare the result with the previous invoice",
+        "why": "Another invoice has a different date."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Clear parameter names prevent mistakes. Describe the tool as you would to a new colleague.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Prompt-engineering your tool descriptions",
+        "quote": "In particular, input parameters should be unambiguously named: instead of a parameter named user, try a parameter named user_id.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-07",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "The tool that saves records rejects one because the total is negative. It is a credit note, so the value is correct. Which error message is most useful for Claude?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Invalid input. Please check all of the fields again\"",
+        "why": "Claude would have to guess which field is meant."
+      },
+      {
+        "id": "B",
+        "text": "\"Saved successfully\", with a note in the server log",
+        "why": "The record would be lost without notice."
+      },
+      {
+        "id": "C",
+        "text": "\"Negative total: use document_type credit_note\"",
+        "why": "It says what is wrong and how to go on."
+      },
+      {
+        "id": "D",
+        "text": "\"Error 422: the server could not process the request\"",
+        "why": "The code does not explain the cause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An error message should lead to the next correct step.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is_error",
+        "quote": "Instead of generic errors such as \"failed\", include what went wrong and what Claude should try next (for example, \"Rate limit exceeded. Retry after 60 seconds.\").",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-08",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "A form contains handwritten notes next to the printed text. A general instruction to ignore them does not always work. What should the team add to the prompt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Examples of such forms with the correct result",
+        "why": "They show how to handle the difficult case."
+      },
+      {
+        "id": "B",
+        "text": "The same instruction at three different places",
+        "why": "Repetition does not explain the case."
+      },
+      {
+        "id": "C",
+        "text": "A longer list of all the fields on the form",
+        "why": "The fields are not the problem."
+      },
+      {
+        "id": "D",
+        "text": "Examples of forms without any notes",
+        "why": "They do not show the difficult case."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Examples should be similar to the real documents, including the difficult ones.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Mirror your actual use case closely.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-09",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "All examples in the prompt contain complete invoices. When a value is missing, Claude invents one. Which example helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An invoice in which all of the values are missing",
+        "why": "This case is rare and teaches little."
+      },
+      {
+        "id": "B",
+        "text": "An invoice without this value, with null as the result",
+        "why": "Claude sees that a missing value is allowed."
+      },
+      {
+        "id": "C",
+        "text": "An invoice with an invented value in the result",
+        "why": "It would teach exactly the wrong behavior."
+      },
+      {
+        "id": "D",
+        "text": "Another complete invoice from the same supplier",
+        "why": "It repeats what the others already show."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Show edge cases as well as normal cases. Claude also learns from what the examples leave empty.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Cover edge cases and vary enough that Claude doesn’t pick up unintended patterns.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-10",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "The schema needs a field for the total amount with a minimum of 0. The API returns a 400 error for \"minimum\". What is the correct solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a higher value than 0 for the minimum",
+        "why": "The keyword is the problem, not its value."
+      },
+      {
+        "id": "B",
+        "text": "Write \"minimum\" in capital letters in the schema",
+        "why": "The keyword stays unsupported."
+      },
+      {
+        "id": "C",
+        "text": "Remove the keyword and check it in the program",
+        "why": "The API does not support this rule in a schema."
+      },
+      {
+        "id": "D",
+        "text": "Send the schema as text in the prompt twice",
+        "why": "This gives no guarantee for the format."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Structured outputs support a part of JSON Schema. SDK helpers can adapt many schemas.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Unsupported features",
+        "quote": "These features return a 400 error with details:",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Unsupported features",
+        "quote": "Numerical constraints (such as minimum, maximum, multipleOf)",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-11",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "Each document has different extra fields, and the names are not known in advance. An object without defined properties always comes back empty. What should the schema use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A list of items, each with a key and a value",
+        "why": "Claude can then return any names."
+      },
+      {
+        "id": "B",
+        "text": "An empty object with additionalProperties: true",
+        "why": "This setting is not supported."
+      },
+      {
+        "id": "C",
+        "text": "A new schema for each document, written by hand",
+        "why": "The names are not known before the extraction."
+      },
+      {
+        "id": "D",
+        "text": "An object with the property \"everything\" as a number",
+        "why": "Text values do not fit into a number."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Claude can return only the keys that the schema lists. A list of pairs solves this.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Objects with arbitrary keys",
+        "quote": "If you don’t know the keys in advance, use an array instead.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-12",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "The extraction uses structured outputs. In one response, the stop reason is \"refusal\", and the program fails when it reads the JSON. What should the program do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the request until JSON is returned",
+        "why": "The same request can be refused again."
+      },
+      {
+        "id": "B",
+        "text": "Remove the schema for all documents",
+        "why": "The other documents need it."
+      },
+      {
+        "id": "C",
+        "text": "Accept every text as valid JSON",
+        "why": "The next step would get wrong data."
+      },
+      {
+        "id": "D",
+        "text": "Check the stop reason before reading JSON",
+        "why": "A refusal may not match the schema."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A schema guarantees the form only when the response ends normally.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "Claude refuses the request",
+        "quote": "The output might not match your schema, because the refusal message takes precedence over schema constraints.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-13",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A team wants to extract the patient's name with structured outputs. A developer puts real patient names into the enum of the schema. What is wrong with this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An enum may contain only numbers and no names",
+        "why": "Text is allowed in an enum."
+      },
+      {
+        "id": "B",
+        "text": "Structured outputs cannot return any names",
+        "why": "Names are normal text values."
+      },
+      {
+        "id": "C",
+        "text": "Schemas are cached and must not hold health data",
+        "why": "Such data belongs only in the message."
+      },
+      {
+        "id": "D",
+        "text": "The names would have to be sorted by age first",
+        "why": "The order has no influence."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The schema is cached separately from the content. It should describe the structure and not contain personal data.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Data handling",
+        "quote": "Do not include PHI in schema property names, enum values, const values, or pattern regular expressions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-14",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "The team wants the field \"explanation\" before the field \"category\", so that a short reason comes first. Both are required. Which order will the JSON output have?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The order in the schema",
+        "why": "Required fields keep the order of the schema."
+      },
+      {
+        "id": "B",
+        "text": "The alphabetical order",
+        "why": "The API does not sort the fields."
+      },
+      {
+        "id": "C",
+        "text": "The order in which the prompt names them",
+        "why": "The schema decides, not the text of the prompt."
+      },
+      {
+        "id": "D",
+        "text": "An order that can change each time",
+        "why": "This can happen with optional fields, not with required ones."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "With optional fields, the position can be different. Make a field required if the order matters.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Property ordering",
+        "quote": "In JSON outputs, they keep the order of your schema’s properties.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-15",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A new field \"payment_terms\" is missing in many documents. Should the team make it optional or required with null allowed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Optional, without any rule for the prompt",
+        "why": "A value can then be lost without notice."
+      },
+      {
+        "id": "B",
+        "text": "Required, without null",
+        "why": "Claude might invent a value to fill the field."
+      },
+      {
+        "id": "C",
+        "text": "Neither, because rare fields should be left out",
+        "why": "The team would lose the data that exists."
+      },
+      {
+        "id": "D",
+        "text": "Required, with null allowed",
+        "why": "Each result shows clearly that the value was not found."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "With null, the program can tell \"not found\" from \"forgotten\".",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Property ordering",
+        "quote": "To avoid losing values on any model, it’s good practice to make each property required and to allow null for a value that your input might lack.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-16",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "The team submits 90,000 documents as one batch and gets an error because of its size. The batch has 400 MB. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the batch again during the night",
+        "why": "The limit is the same at any time."
+      },
+      {
+        "id": "B",
+        "text": "Divide them into several smaller batches",
+        "why": "Each batch stays below the size limit."
+      },
+      {
+        "id": "C",
+        "text": "Combine all documents into one request",
+        "why": "A single request has an even smaller limit."
+      },
+      {
+        "id": "D",
+        "text": "Remove the custom_id of all the requests",
+        "why": "This saves little, and the results could not be assigned."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A batch is limited in two ways: by the number of requests and by its total size.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "A Message Batch is limited to either 100,000 Message requests or 256 MB in size, whichever is reached first.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-17",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A batch has finished. The team wants to look at the results again after two months, but they can no longer be downloaded. What should it do next time?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Save the results in its own system soon after the end",
+        "why": "The API keeps them only for a limited time."
+      },
+      {
+        "id": "B",
+        "text": "Submit every batch twice, with a month in between",
+        "why": "This doubles the costs."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude to remember the results for two months",
+        "why": "Claude has no memory of a batch."
+      },
+      {
+        "id": "D",
+        "text": "Start the batch later, so that the results are newer",
+        "why": "The time limit begins with each batch."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Plan how the results are saved before the batch begins.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "Batch results are available for 29 days after creation.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-18",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "Before a batch with 50,000 requests, a developer wants to avoid that all of them fail because of a wrong parameter. What is the simplest precaution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Submit the full batch and look at the first results",
+        "why": "Validation errors appear only at the end."
+      },
+      {
+        "id": "B",
+        "text": "Submit the batch without the parameters",
+        "why": "The requests would be incomplete."
+      },
+      {
+        "id": "C",
+        "text": "Wait for 24 hours before submitting the batch",
+        "why": "Time does not show the mistake."
+      },
+      {
+        "id": "D",
+        "text": "Send one such request to the Messages API first",
+        "why": "A mistake in the format appears at once."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "In a batch, the parameters are checked asynchronously. A single test saves a lot of time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Best practices for effective batching",
+        "quote": "Dry run a single request shape with the Messages API to avoid validation errors.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-19",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "A check finds an error in the extracted address, and the program asks again. The second answer has a correct address, but the tax number has changed. What is the best protection?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Accept each second answer without a check",
+        "why": "The new error would be saved."
+      },
+      {
+        "id": "B",
+        "text": "Check the complete result again each time",
+        "why": "A new attempt can change other values."
+      },
+      {
+        "id": "C",
+        "text": "Forbid a second attempt for all documents",
+        "why": "Many errors can be corrected in this way."
+      },
+      {
+        "id": "D",
+        "text": "Check only the field that was wrong before",
+        "why": "The changed tax number would go unnoticed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Every answer goes through the same checks, no matter which attempt it is.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "You can add programmatic checks (see \"gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-20",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The rules say that a delivery date may not be before the order date. Where should this rule be checked?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the schema, with the type \"date\"",
+        "why": "The type does not compare two fields."
+      },
+      {
+        "id": "B",
+        "text": "In the name of the field",
+        "why": "A name does not check anything."
+      },
+      {
+        "id": "C",
+        "text": "In the program, after the extraction",
+        "why": "The comparison of two dates is a clear rule."
+      },
+      {
+        "id": "D",
+        "text": "Nowhere, because Claude knows calendars",
+        "why": "Knowledge does not guarantee a correct value."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A schema checks the form of each value. Relations between fields need your own code.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Grade your evaluations",
+        "quote": "Code-based grading: Fastest and most reliable, extremely scalable, but also lacks nuance for more complex judgments that require less rule-based rigidity.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-21",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The team wants to know which rule leads to most of the second attempts. What should it save for each attempt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The full text of the rules for each document",
+        "why": "The text is the same each time."
+      },
+      {
+        "id": "B",
+        "text": "Only the number of documents per day",
+        "why": "It does not show which rule failed."
+      },
+      {
+        "id": "C",
+        "text": "Only the final result of each document",
+        "why": "The failed attempts would be invisible."
+      },
+      {
+        "id": "D",
+        "text": "The rule that failed, the field and value",
+        "why": "Patterns become visible over many documents."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "With this data, the team can improve the prompt where it helps most.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Running the evaluation",
+        "quote": "As well as top-level accuracy, we recommend collecting other metrics like the total runtime of individual tool calls and tasks, the total number of tool calls, the total token consumption, and tool errors.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-22",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The prompt says \"Extract the important conditions of the contract\". Two test runs return different lists. How should the instruction change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for as many conditions as possible in each contract",
+        "why": "The lists would be longer but not more consistent."
+      },
+      {
+        "id": "B",
+        "text": "List the conditions to look for, each with a definition",
+        "why": "Claude no longer has to decide what is important."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the instruction at the end of the prompt again",
+        "why": "Repetition does not define anything."
+      },
+      {
+        "id": "D",
+        "text": "Ask for \"the most important conditions of the contract\"",
+        "why": "The instruction is as vague as before."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Describe exactly what you expect. Vague words lead to different results.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Be specific about the output format and constraints you want.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-23",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "Claude marks delivery notes as \"damaged\" when there is any remark on them, even \"left with the neighbor\". What should the prompt define?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Which remarks were found on earlier delivery notes",
+        "why": "A list of old remarks does not say what they mean."
+      },
+      {
+        "id": "B",
+        "text": "How confident Claude must be before it writes \"damaged\"",
+        "why": "Claude is confident here but uses the wrong meaning."
+      },
+      {
+        "id": "C",
+        "text": "When \"damaged\" applies and when not",
+        "why": "The boundary between the cases becomes clear."
+      },
+      {
+        "id": "D",
+        "text": "How long the explanation for each mark must be",
+        "why": "The length does not change the decision."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A good definition also names the cases that do not belong to it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
+        "title": "Content moderation",
+        "section": "Define topics and provide examples",
+        "quote": "In addition to listing the unsafe categories in the prompt, further improvements can be made by providing definitions and phrases related to each category.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-24",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A document has 80 pages and 60 fields. One request returns good values for the first fields and weak values for the last ones. What should the team try?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Several requests, each for a group of related fields",
+        "why": "Each request has a smaller task."
+      },
+      {
+        "id": "B",
+        "text": "One request with 120 fields, so that Claude practices",
+        "why": "An even larger task makes it worse."
+      },
+      {
+        "id": "C",
+        "text": "The same request, but with the fields in random order",
+        "why": "Other fields would then be weak."
+      },
+      {
+        "id": "D",
+        "text": "One request without a schema, and sorting by hand",
+        "why": "This loses the fixed format."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Divide large tasks into focused passes and combine the results in the program.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Chain prompts for complex tasks",
+        "quote": "Each prompt then covers a single subtask, reducing inconsistency errors across scaled workflows.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-25",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "For contracts with a high value, two separate extractions run with the same document. In 4 percent of the cases, the values differ. What is the best use of this information?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the average of both values",
+        "why": "An average of two contract dates or sums makes no sense."
+      },
+      {
+        "id": "B",
+        "text": "Send the cases with a difference to a person",
+        "why": "A difference shows where the result is uncertain."
+      },
+      {
+        "id": "C",
+        "text": "Delete all contracts with a difference",
+        "why": "The data would be missing."
+      },
+      {
+        "id": "D",
+        "text": "Always keep the value of the first extraction",
+        "why": "The first one is not more reliable than the second."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Comparing several independent results reveals uncertain cases. It does not prove that equal values are correct.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Best-of-N verification: Run Claude through the same prompt multiple times and compare the outputs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-26",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "A person checks uncertain fields but sees only the extracted value. Each check takes five minutes. What would make it faster and more reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show the values of ten other documents as well",
+        "why": "They do not help with this document."
+      },
+      {
+        "id": "B",
+        "text": "Show only the name of the field without the value",
+        "why": "This gives even less information."
+      },
+      {
+        "id": "C",
+        "text": "Show the value with its passage in the document",
+        "why": "The person can compare both at once."
+      },
+      {
+        "id": "D",
+        "text": "Show the value in a larger font on the screen",
+        "why": "The person would still have to search."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Save the source of each value, so that people can check it quickly.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "Citations",
+        "quote": "Claude can provide detailed citations when answering questions about documents, helping you track and verify the sources behind each response.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-27",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "Two employees check the same 100 documents. They disagree on 15 of them. What should the team do before it uses their results to measure the system?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Make the rules for these cases clearer and check them again",
+        "why": "The measure must be clear before it can judge a system."
+      },
+      {
+        "id": "B",
+        "text": "Count each disagreement as an error made by the system",
+        "why": "The system is not the cause of unclear rules."
+      },
+      {
+        "id": "C",
+        "text": "Use the results of the faster employee for all the documents",
+        "why": "Speed says nothing about correctness."
+      },
+      {
+        "id": "D",
+        "text": "Leave out all documents that are difficult to read or judge",
+        "why": "The measurement would look better than reality."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If experts disagree, the task is probably not defined well enough.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "A good task is one where two domain experts would independently reach the same pass/fail verdict.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-28",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 6,
+    "pool": "test-2",
+    "stem": "The program sends a long contract and then the question. It wants to use the document for ten more questions. The question is currently at the beginning. What is the better structure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only the question, because Claude knows the contract",
+        "why": "Claude sees only what is in the request."
+      },
+      {
+        "id": "B",
+        "text": "The question first and the contract in small print",
+        "why": "Print size does not exist in a prompt."
+      },
+      {
+        "id": "C",
+        "text": "The question in the middle of the contract",
+        "why": "It would be hard to find there."
+      },
+      {
+        "id": "D",
+        "text": "The contract first and the question at the end",
+        "why": "Long documents at the top improve the results."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This order also makes it easy to cache the document for the next questions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Long context prompting",
+        "quote": "Put long-form data at the top: Place your long documents and inputs near the top of your prompt, above your query, instructions, and examples.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-29",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "The extraction uses the citations feature for PDF files. What does a citation of a PDF show?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The probability that the text is true",
+        "why": "A citation does not measure truth."
+      },
+      {
+        "id": "B",
+        "text": "The name of the person who wrote the text",
+        "why": "The feature does not know the author."
+      },
+      {
+        "id": "C",
+        "text": "The page and the quoted text",
+        "why": "A person can find the passage in the document."
+      },
+      {
+        "id": "D",
+        "text": "The line number and the font of the text",
+        "why": "Fonts are not part of a citation."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The feature cites text. It cannot cite images inside a PDF.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "How citations work",
+        "quote": "Citations include the page number range (1-indexed).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6b-30",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design effective escalation and ambiguity resolution patterns",
+    "scenario": 6,
+    "pool": "practice",
+    "stem": "A contract contains two different termination periods. The program needs one value. What should the system do with this document?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pass it to a person with both passages marked",
+        "why": "Only a person can decide which one applies."
+      },
+      {
+        "id": "B",
+        "text": "Use the first period, because it comes first",
+        "why": "The position does not decide which one is valid."
+      },
+      {
+        "id": "C",
+        "text": "Leave the document out without a message",
+        "why": "The problem would stay hidden."
+      },
+      {
+        "id": "D",
+        "text": "Use the longer period, because it sounds safer",
+        "why": "This would be a guess."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "When a document contradicts itself, more attempts do not help. A person needs the evidence.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Agents",
+        "quote": "Agents can then pause for human feedback at checkpoints or when encountering blockers.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

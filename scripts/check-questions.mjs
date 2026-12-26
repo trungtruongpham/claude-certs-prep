@@ -1,10 +1,14 @@
 // Checks the structure and size of every question bank.
-// Usage: node scripts/check-questions.mjs [exam-slug] [--partial]
-// --partial skips the size checks, for use while a bank is being written.
+// Usage: node scripts/check-questions.mjs [exam-slug] [--partial] [--similar]
+// --partial skips the checks on the whole bank, for use while it is being written.
+// --similar also lists pairs that are worth reading by hand.
 import { loadExams, loadQuestions, isOfficialUrl } from './question-files.mjs';
+import { REPEAT_SCORE, similarPairs } from './similar-questions.mjs';
 
 const args = process.argv.slice(2);
 const partial = args.includes('--partial');
+const listSimilar = args.includes('--similar');
+const READ_SCORE = 0.25;
 const only = args.find((a) => !a.startsWith('--'));
 const problems = [];
 
@@ -21,14 +25,26 @@ function allocate(total, weights) {
   return counts;
 }
 
+const testPools = (exam) => Array.from({ length: exam.testCount }, (_, i) => `test-${i + 1}`);
+
+/** A correct option that is always the longest gives the answer away. */
+function shareOfLongestCorrect(questions) {
+  const single = questions.filter((q) => q.correct?.length === 1);
+  const longest = single.filter((q) => {
+    const length = (o) => o.text.length;
+    const correct = q.options.find((o) => o.id === q.correct[0]);
+    return correct && q.options.every((o) => o === correct || length(o) < length(correct));
+  });
+  return single.length ? longest.length / single.length : 0;
+}
+
 function checkQuestion(q, exam, report) {
   for (const field of ['id', 'objective', 'pool', 'stem', 'explanation']) {
     if (typeof q[field] !== 'string' || !q[field].trim()) report(`missing ${field}`);
   }
   if (q.exam !== exam.code) report(`exam is ${q.exam}, expected ${exam.code}`);
   if (!exam.domains.some((d) => d.id === q.domain)) report(`unknown domain ${q.domain}`);
-  const pools = exam.scenarios ? ['practice', 'test'] : ['practice', 'test-1', 'test-2'];
-  if (!pools.includes(q.pool)) report(`unknown pool ${q.pool}`);
+  if (!['practice', ...testPools(exam)].includes(q.pool)) report(`unknown pool ${q.pool}`);
   if (exam.scenarios && !exam.scenarios.some((s) => s.id === q.scenario)) report('unknown scenario');
 
   const options = q.options ?? [];
@@ -67,23 +83,38 @@ for (const exam of await loadExams()) {
     checkQuestion(q, exam, report);
   }
 
+  for (const { score, a, b } of similarPairs(questions, listSimilar ? READ_SCORE : REPEAT_SCORE)) {
+    const pair = `${exam.slug} ${a} and ${b} share ${Math.round(score * 100)}% of their words`;
+    if (score >= REPEAT_SCORE) problems.push(pair);
+    else console.log(pair);
+  }
+
   if (!partial) {
-    if (exam.scenarios) {
-      const needed = exam.questionCount / exam.scenariosPerTest;
-      for (const s of exam.scenarios) {
-        for (const pool of ['test', 'practice']) {
-          const n = questions.filter((q) => q.scenario === s.id && q.pool === pool).length;
-          if (n < needed) problems.push(`${exam.slug} scenario ${s.id}: ${n} ${pool} questions, needs ${needed}`);
-        }
+    const longest = shareOfLongestCorrect(questions);
+    if (longest > 1 / 3) {
+      problems.push(`${exam.slug}: the correct option is the longest in ${Math.round(longest * 100)}% of questions`);
+    }
+    // A test needs an exact number. Practice may have more than its target.
+    const report = (pool, group, n, needed) => {
+      if (pool === 'practice' ? n < needed : n !== needed) {
+        problems.push(`${exam.slug} ${pool} ${group}: ${n} questions, needs ${needed}`);
       }
-    } else {
-      const needed = allocate(exam.questionCount, exam.domains.map((d) => d.weight));
-      for (const pool of ['practice', 'test-1', 'test-2']) {
+    };
+    for (const pool of ['practice', ...testPools(exam)]) {
+      const inPool = questions.filter((q) => q.pool === pool);
+      if (exam.scenarios) {
+        const needed =
+          pool === 'practice'
+            ? exam.practiceCount / exam.scenarios.length
+            : exam.questionCount / exam.scenariosPerTest;
+        for (const s of exam.scenarios) {
+          report(pool, `scenario ${s.id}`, inPool.filter((q) => q.scenario === s.id).length, needed);
+        }
+      } else {
+        const total = pool === 'practice' ? exam.practiceCount : exam.questionCount;
+        const needed = allocate(total, exam.domains.map((d) => d.weight));
         exam.domains.forEach((d, i) => {
-          const n = questions.filter((q) => q.domain === d.id && q.pool === pool).length;
-          if (pool === 'practice' ? n < needed[i] : n !== needed[i]) {
-            problems.push(`${exam.slug} ${pool} domain ${d.id}: ${n} questions, needs ${needed[i]}`);
-          }
+          report(pool, `domain ${d.id}`, inPool.filter((q) => q.domain === d.id).length, needed[i]);
         });
       }
     }

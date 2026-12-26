@@ -671,7 +671,7 @@
     "domain": 1,
     "objective": "Design and implement agentic loops for autonomous task execution",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "In a custom loop, Claude returns three tool_use blocks in one response. The lookup of one order fails. What does the next user message need?",
     "options": [
       {
@@ -715,7 +715,7 @@
     "domain": 1,
     "objective": "Design and implement agentic loops for autonomous task execution",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A few support sessions run for a long time and become expensive, because the agent keeps trying new searches. The team uses the Agent SDK. Which control limits this directly?",
     "options": [
       {
@@ -759,7 +759,7 @@
     "domain": 1,
     "objective": "Implement multi-step workflows with enforcement and handoff patterns",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent escalates a case. The employee who takes over cannot see the conversation. What should escalate_to_human send?",
     "options": [
       {
@@ -803,7 +803,7 @@
     "domain": 1,
     "objective": "Implement multi-step workflows with enforcement and handoff patterns",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent needs approval from a manager for certain refunds. The answer can take several hours, and the process cannot run that long. Which Agent SDK feature fits?",
     "options": [
       {
@@ -847,7 +847,7 @@
     "domain": 1,
     "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A security hook on process_refund calls an internal policy service. When the service is down, the hook throws an error, and the refund is processed anyway. How can the team make sure that the refund is blocked in this case?",
     "options": [
       {
@@ -891,7 +891,7 @@
     "domain": 1,
     "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Two PreToolUse hooks run for the same process_refund call. The first returns \"allow\", the second returns \"deny\". What happens?",
     "options": [
       {
@@ -935,7 +935,7 @@
     "domain": 1,
     "objective": "Manage session state, resumption, and forking",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The support application serves many customers from one working directory. A customer returns the next day and wants to continue the same case. How should the application restore the context?",
     "options": [
       {
@@ -979,7 +979,7 @@
     "domain": 2,
     "objective": "Design effective tool interfaces with clear descriptions and boundaries",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent has one tool called manage_case with a free-text \"request\" field. It is used for lookups, refunds and escalations, and the calls are often wrong. What is the best redesign?",
     "options": [
       {
@@ -1023,7 +1023,7 @@
     "domain": 2,
     "objective": "Implement structured error responses for MCP tools",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "lookup_order finds no orders for a verified customer. The tool returns isError: true with the text \"No results\". The agent repeats the call five times. What is wrong?",
     "options": [
       {
@@ -1067,7 +1067,7 @@
     "domain": 2,
     "objective": "Distribute tools appropriately across agents and configure tool choice",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team adds 25 more tools from other departments to the support agent \"in case they are useful\". Afterwards the agent chooses the wrong tool more often. What is the best reaction?",
     "options": [
       {
@@ -1111,7 +1111,7 @@
     "domain": 2,
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The support tools run in an MCP server with the key \"backend\" in the Agent SDK. The team wants to approve only lookup_order in advance, so that refunds still need a decision. What should it add to allowedTools?",
     "options": [
       {
@@ -1155,7 +1155,7 @@
     "domain": 5,
     "objective": "Manage conversation context to preserve critical information across long interactions",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "After an automatic compaction, the agent forgets the rule \"never promise a delivery date\", which was in the first user message. Where should such a rule be placed in an Agent SDK application?",
     "options": [
       {
@@ -1199,7 +1199,7 @@
     "domain": 5,
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A customer wants the shop to match a competitor’s price. The policy covers price changes only on the shop’s own website and does not mention competitors. What should the agent do?",
     "options": [
       {
@@ -1243,7 +1243,7 @@
     "domain": 5,
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent escalates easy cases and tries to solve cases that need a person. The prompt says \"Escalate when necessary\". Which change should the team make first?",
     "options": [
       {
@@ -1287,7 +1287,7 @@
     "domain": 1,
     "objective": "Design task decomposition strategies for complex workflows",
     "scenario": 1,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team wants to route incoming messages: simple questions to a small, fast model, and complex billing disputes to a stronger model with more tools. Which pattern is this?",
     "options": [
       {

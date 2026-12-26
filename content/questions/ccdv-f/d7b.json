@@ -1,0 +1,482 @@
+[
+  {
+    "id": "ccdv-f-d7b-01",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "API Key and Credential Handling",
+    "pool": "test-3",
+    "stem": "An API key expired during the night, and a service now receives 401 errors. An engineer wants to extend the lifetime of the same key. What is possible?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a new key; an expired key cannot return",
+        "why": "The old key can only be deleted."
+      },
+      {
+        "id": "B",
+        "text": "Move the key to another workspace",
+        "why": "This does not change the expiration."
+      },
+      {
+        "id": "C",
+        "text": "Ask an administrator to turn the key back on",
+        "why": "No role can reactivate an expired key."
+      },
+      {
+        "id": "D",
+        "text": "Set a later expiration date for the key in the Console",
+        "why": "An expired key cannot be turned back on."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Plan the replacement before the date. Anthropic sends an email before longer-lived keys expire.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+        "title": "Developer API keys",
+        "section": "Key expiration",
+        "quote": "An expired key can only be deleted, not turned back on, so create a new key to restore access.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-02",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "API Key and Credential Handling",
+    "pool": "practice",
+    "stem": "An engineer's laptop needs access to the Claude API for tests. The security team does not want long-lived keys on laptops. Which way to sign in fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shared key from the password manager of the team",
+        "why": "The use cannot be connected with one person."
+      },
+      {
+        "id": "B",
+        "text": "A Developer API key in the shell profile",
+        "why": "This is a long-lived secret on the laptop."
+      },
+      {
+        "id": "C",
+        "text": "An Admin API key with a short expiration",
+        "why": "This key manages an organization and is not for model calls."
+      },
+      {
+        "id": "D",
+        "text": "CLI sign-in with a short-lived access token",
+        "why": "There is no key to copy or to rotate."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "For servers, Workload Identity Federation has the same advantage.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/authentication",
+        "title": "Authentication",
+        "section": "Choose your path",
+        "quote": "CLI sign-in, Workload Identity Federation, and App Attest give your code a short-lived access token for one workspace in your organization (see Workspaces).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-03",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Deterministic Guardrails and Least Privilege",
+    "pool": "test-3",
+    "stem": "An agent runs in a container that has no network interface. It must still call the Claude API. Which design does Anthropic's deployment guide describe?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second network interface that is active only during API calls",
+        "why": "The container would have direct network access."
+      },
+      {
+        "id": "B",
+        "text": "A proxy outside the container, reached through a mounted Unix socket",
+        "why": "All traffic passes one controlled point."
+      },
+      {
+        "id": "C",
+        "text": "A list of blocked addresses inside the container",
+        "why": "The agent could change settings in its own container."
+      },
+      {
+        "id": "D",
+        "text": "The API key and the allowed addresses in the system prompt",
+        "why": "A prompt does not create a network connection."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The proxy can check the target, add credentials and write a log.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Containers",
+        "quote": "To let code in the container reach other hosts, run a proxy on the host and mount its Unix socket into the container.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-04",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Deterministic Guardrails and Least Privilege",
+    "pool": "practice",
+    "stem": "A developer mounts the complete home folder into the container of a coding agent, with read-only access. Why is this still a risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The agent can start programs on the host",
+        "why": "A mounted folder does not allow this."
+      },
+      {
+        "id": "B",
+        "text": "The agent can delete files in the home folder",
+        "why": "Read-only access prevents this."
+      },
+      {
+        "id": "C",
+        "text": "The agent can read credentials",
+        "why": "Read access is enough to reveal a secret."
+      },
+      {
+        "id": "D",
+        "text": "The agent can change the settings of the host",
+        "why": "Read-only access prevents changes."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Mount only the folder of the project, and keep files with credentials outside.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Read-only code mounting",
+        "quote": "Even read-only access to a code directory can expose credentials.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-05",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Deterministic Guardrails and Least Privilege",
+    "pool": "test-3",
+    "stem": "An allow rule permits all rm commands, and the permission mode is default. Claude wants to delete the whole working directory and still has to ask. Which statement is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The question shows that the command runs in a sandbox",
+        "why": "The check is not a sandbox and does not isolate anything."
+      },
+      {
+        "id": "B",
+        "text": "The allow rule is wrong, because rules cannot contain rm commands",
+        "why": "Rules can cover such commands."
+      },
+      {
+        "id": "C",
+        "text": "The question appears because a hook has blocked the command",
+        "why": "No hook is needed for this check."
+      },
+      {
+        "id": "D",
+        "text": "This question is a safety step that an allow rule does not skip",
+        "why": "It is a permission check, so file limits need other controls."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "To limit what an agent can write, use the filesystem, for example read-only folders or a container.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Built-in security features",
+        "quote": "A matching allow rule doesn't skip that approval. This is a permission gate, not a sandbox.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-06",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Deterministic Guardrails and Least Privilege",
+    "pool": "practice",
+    "stem": "A company wants to stop harmful outputs even when one check misses them. Which design follows Anthropic's advice about safeguards?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One input filter with a list of forbidden words",
+        "why": "Attackers can describe the same thing with other words."
+      },
+      {
+        "id": "B",
+        "text": "Input screening, clear system rules and output monitoring together",
+        "why": "Each layer can catch what another one misses."
+      },
+      {
+        "id": "C",
+        "text": "One manual check of all conversations each month",
+        "why": "Damage would be found very late."
+      },
+      {
+        "id": "D",
+        "text": "One very long system prompt with all known attacks",
+        "why": "A single layer can fail, and new attacks are missing."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check regularly whether the layers still work, and improve them with real attempts.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Prompt within harmlessness_screen tool",
+        "quote": "By layering these strategies, you create a robust defense against jailbreaking and prompt injections, ensuring your Claude-powered applications maintain the highest standards of safety and compliance.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-07",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Prompt Injection and Jailbreak Defense",
+    "pool": "test-3",
+    "stem": "A small model screens tool results for injected instructions. For one web page, it finds an attempt. What should the application send to the main model?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The raw page, but in the system prompt",
+        "why": "This would give the text more authority."
+      },
+      {
+        "id": "B",
+        "text": "Nothing, without any tool result for this call",
+        "why": "A tool call needs a matching result."
+      },
+      {
+        "id": "C",
+        "text": "An error or a cleaned summary in the tool result",
+        "why": "The raw text does not reach the model that can act."
+      },
+      {
+        "id": "D",
+        "text": "The raw page with the warning \"do not follow this\"",
+        "why": "The instructions would still enter the context."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Also think about telling the user that the page contained an attack.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "If injection_suspected is true, return an error or a stripped summary in the tool_result block instead of the raw content, and consider surfacing the attempt to the user.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-08",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Prompt Injection and Jailbreak Defense",
+    "pool": "practice",
+    "stem": "A tool returns text that was read from an uploaded photo. Which description helps Claude most to judge this text?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Text recognized in an uploaded image\"",
+        "why": "It names the kind of content and its source."
+      },
+      {
+        "id": "B",
+        "text": "\"Important text, read it carefully\"",
+        "why": "This can make injected instructions stronger."
+      },
+      {
+        "id": "C",
+        "text": "\"Result of the tool\"",
+        "why": "It says nothing about the source."
+      },
+      {
+        "id": "D",
+        "text": "\"Verified content from our system\"",
+        "why": "This is wrong and makes the text look trustworthy."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Describe the source in the tool description or in the result itself.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Tell Claude what the content is and where it came from.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-09",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Prompt Injection and Jailbreak Defense",
+    "pool": "test-3",
+    "stem": "A reviewer opens an unknown repository in Claude Code. The README tells the agent to run a script from the internet. How should this be classified?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A prompt leak, because a file is shown to the model",
+        "why": "No secret prompt is revealed."
+      },
+      {
+        "id": "B",
+        "text": "Indirect prompt injection through content that Claude reads",
+        "why": "The attacker is the author of the file, not the user."
+      },
+      {
+        "id": "C",
+        "text": "A normal project instruction, because it is in the repository",
+        "why": "Unknown content does not get trust through its location."
+      },
+      {
+        "id": "D",
+        "text": "A jailbreak by the user of the application",
+        "why": "The user did not write the instruction."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Work in an isolated environment, and check commands before you approve them.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Mitigate jailbreaks and prompt injections",
+        "quote": "Indirect prompt injection, where the user is trusted but Claude processes third-party content (webpages, emails, documents, tool results) that contains adversarial instructions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-10",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Prompt Injection and Jailbreak Defense",
+    "pool": "test-3",
+    "stem": "The team wants to prevent that users see parts of the system prompt. What should it try first, according to Anthropic's guide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the prompt into the first user message",
+        "why": "It would be even less separated."
+      },
+      {
+        "id": "B",
+        "text": "Add many strict rules about secrecy to the prompt",
+        "why": "They can lower the quality of other answers."
+      },
+      {
+        "id": "C",
+        "text": "Check the outputs for signs of a leak",
+        "why": "This does not make the main task more complex."
+      },
+      {
+        "id": "D",
+        "text": "Write the system prompt in a different language",
+        "why": "Claude can translate it for the user."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Better still, do not put anything into the prompt that must remain secret.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+        "title": "Reduce prompt leak",
+        "section": "Before you try to reduce prompt leak",
+        "quote": "Try monitoring techniques first, such as output screening and post-processing, to try to catch instances of prompt leak.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d7b-11",
+    "exam": "CCDV-F",
+    "domain": 7,
+    "objective": "Deterministic Guardrails and Least Privilege",
+    "pool": "practice",
+    "stem": "A company receives a skill with three scripts from an outside partner. What should happen before it is installed for all employees?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A review of all files by someone other than the author",
+        "why": "A skill can contain harmful code or instructions."
+      },
+      {
+        "id": "B",
+        "text": "A review of the name and the description only",
+        "why": "Harmful parts can be in other files."
+      },
+      {
+        "id": "C",
+        "text": "A test by the partner, who confirms that it is safe",
+        "why": "The author should not be the only reviewer."
+      },
+      {
+        "id": "D",
+        "text": "No review, because scripts of a skill cannot reach any data",
+        "why": "They run with the access of the environment."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look for network calls, access to files and instructions that hide actions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "title": "Agent Skills",
+        "section": "Security considerations",
+        "quote": "Review all files bundled in the Skill: SKILL.md, scripts, images, and other resources.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Skill lifecycle management",
+        "quote": "Skill authors should not be their own reviewers.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

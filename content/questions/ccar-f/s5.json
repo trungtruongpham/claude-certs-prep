@@ -665,7 +665,7 @@
     "domain": 3,
     "objective": "Integrate Claude Code into CI/CD pipelines",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A nightly job uses claude -p without a person who could approve actions. It should be allowed to read and run npm test, and everything else should be refused. Which configuration fits?",
     "options": [
       {
@@ -709,7 +709,7 @@
     "domain": 3,
     "objective": "Integrate Claude Code into CI/CD pipelines",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The pipeline generates tests for a module. It often suggests cases that already exist. Which input is missing?",
     "options": [
       {
@@ -753,7 +753,7 @@
     "domain": 3,
     "objective": "Integrate Claude Code into CI/CD pipelines",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A script processes the output of claude -p. Sometimes the run fails, but the script continues with empty data. What should the script do?",
     "options": [
       {
@@ -797,7 +797,7 @@
     "domain": 3,
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team uses Claude Code’s Code Review on GitHub. Some rules apply only to reviews and should not affect normal coding sessions. Where do they belong?",
     "options": [
       {
@@ -841,7 +841,7 @@
     "domain": 4,
     "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A review keeps reporting problems in generated files and lockfiles. What is the most direct solution?",
     "options": [
       {
@@ -885,7 +885,7 @@
     "domain": 4,
     "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Reviews contain claims such as \"This function is probably slow\", based only on its name. Which requirement reduces such findings?",
     "options": [
       {
@@ -929,7 +929,7 @@
     "domain": 4,
     "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team changes the review prompt and wants to know whether it is really better. What is the most reliable way to find out?",
     "options": [
       {
@@ -973,7 +973,7 @@
     "domain": 4,
     "objective": "Apply few-shot prompting to improve output consistency and quality",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The review should recognize missing tests for certain branches. A general instruction gives uneven results. What should the few examples contain?",
     "options": [
       {
@@ -1017,7 +1017,7 @@
     "domain": 4,
     "objective": "Enforce structured output using tool use and JSON schemas",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The findings are returned according to a JSON schema. The field \"category\" may contain \"bug\", \"security\" or \"performance\". Some findings do not fit any of these. What is the best change to the schema?",
     "options": [
       {
@@ -1061,7 +1061,7 @@
     "domain": 4,
     "objective": "Implement validation, retry, and feedback loops for extraction quality",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team wants to know which patterns in the code lead to findings that developers reject. Which additional field in the result helps?",
     "options": [
       {
@@ -1105,7 +1105,7 @@
     "domain": 4,
     "objective": "Design efficient batch processing strategies",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A nightly batch analyzes 5,000 files. The results arrive in a different order from the requests. How does the program assign them correctly?",
     "options": [
       {
@@ -1149,7 +1149,7 @@
     "domain": 4,
     "objective": "Design multi-instance and multi-pass review architectures",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A review looks for security problems, performance problems and missing tests, all in one long prompt. The results are uneven. Which restructuring is most useful?",
     "options": [
       {
@@ -1193,7 +1193,7 @@
     "domain": 1,
     "objective": "Design task decomposition strategies for complex workflows",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A step in the pipeline should write release notes. Its input always has the same structure, and the process is always the same. Does this step need an autonomous agent?",
     "options": [
       {
@@ -1237,7 +1237,7 @@
     "domain": 1,
     "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Three subagents check a pull request at the same time. All three report the same error in different words. What must the coordinating step do before posting?",
     "options": [
       {
@@ -1281,7 +1281,7 @@
     "domain": 1,
     "objective": "Design and implement agentic loops for autonomous task execution",
     "scenario": 5,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An automatic repair job runs in the pipeline. In rare cases, it tries again and again without success. Which measures belong in its design? Select two.",
     "options": [
       {

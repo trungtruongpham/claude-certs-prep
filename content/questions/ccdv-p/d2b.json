@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "ccdv-p-d2b-01",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-3",
+    "stem": "You move an application to a new model. The offline score is equal, but one parameter leads to 400 errors in a rarely used path. Which step would have found this before the release?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A test run of all request paths with the new model",
+        "why": "Rare paths can use other parameters."
+      },
+      {
+        "id": "B",
+        "text": "A comparison of the prices of both models",
+        "why": "The price does not show a rejected parameter."
+      },
+      {
+        "id": "C",
+        "text": "A survey among the users of the application",
+        "why": "They would see the error only after the release."
+      },
+      {
+        "id": "D",
+        "text": "A longer test of the main path",
+        "why": "It does not use this parameter."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "List all places that build a request, and check them against the migration guide.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "Migration checklist",
+        "quote": "Test in a development environment before you switch production traffic.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "Claude Opus 5.6 migration guide",
+        "quote": "If you change only the model ID, requests that work on your current model can return a 400 error on Claude Opus 5.6.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-02",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "practice",
+    "stem": "A gateway changes requests by model ID: for known models, it removes certain settings. After you add a new model, the gateway passes on settings that this model rejects. What do you check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the API key was made for the new model",
+        "why": "Keys are not tied to one model."
+      },
+      {
+        "id": "B",
+        "text": "Whether the gateway has enough memory",
+        "why": "The error is about the content of the request."
+      },
+      {
+        "id": "C",
+        "text": "Whether the system prompt names the new model",
+        "why": "The prompt does not control the settings."
+      },
+      {
+        "id": "D",
+        "text": "Whether the gateway release knows the new model",
+        "why": "An old release cannot adapt the request."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Include the gateway in the migration test, and not only the application.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "Update the model ID",
+        "quote": "If yours adapts requests by model ID, check that your release recognizes this one.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-03",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-3",
+    "stem": "A prompt is stored in the database, and support staff change it directly. Quality falls on some days, and nobody knows which text was active. Which practice solves this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A copy of the prompt in each employee's mailbox",
+        "why": "Copies do not show what was active."
+      },
+      {
+        "id": "B",
+        "text": "Versions for prompts, with tests and a release step",
+        "why": "Each result can be connected to a version."
+      },
+      {
+        "id": "C",
+        "text": "A shorter prompt that needs fewer changes",
+        "why": "It would still be changed without a record."
+      },
+      {
+        "id": "D",
+        "text": "A rule that only two people may change the text",
+        "why": "Their changes would still have no test and no version."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write the prompt version into each trace.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+        "title": "Define your agent",
+        "section": "List versions",
+        "quote": "Fetch the full version history to track how an agent has changed over time.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-04",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "practice",
+    "stem": "A new prompt version should reach production with a small risk. Which order is right?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Offline test, full traffic, small share of traffic",
+        "why": "The small share would no longer protect anybody."
+      },
+      {
+        "id": "B",
+        "text": "Small share of traffic, full traffic, offline test",
+        "why": "The test would come after the release."
+      },
+      {
+        "id": "C",
+        "text": "Offline test, small share of traffic, full traffic",
+        "why": "Each step limits the damage of an error."
+      },
+      {
+        "id": "D",
+        "text": "Full traffic, offline test, small share of traffic",
+        "why": "Users would see an untested version."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Define before the start which values lead back to the old version.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "Automated evals are especially useful pre-launch and in CI/CD, running on each agent change and model upgrade as the first line of defense against quality problems.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "A/B testing validates significant changes once you have sufficient traffic.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-05",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-3",
+    "stem": "A remote MCP server uses OAuth. You connect it through the MCP connector of the Messages API. Who must obtain and renew the access token?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The user in each message",
+        "why": "A token does not belong in a message."
+      },
+      {
+        "id": "B",
+        "text": "The MCP connector",
+        "why": "It uses the token that you send."
+      },
+      {
+        "id": "C",
+        "text": "The model during the run",
+        "why": "The model does not manage credentials."
+      },
+      {
+        "id": "D",
+        "text": "Your application",
+        "why": "It passes a valid token with the request."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "In Managed Agents, a vault can renew the token for you.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Authentication",
+        "quote": "Refresh the token as needed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-06",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-3",
+    "stem": "Your client treats every 429 in the same way: it waits and repeats. Which kind of 429 will never succeed within minutes?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The limit for requests per minute has been reached",
+        "why": "It is available again after a short time."
+      },
+      {
+        "id": "B",
+        "text": "The monthly spend cap has been reached",
+        "why": "Access returns next month or with a higher limit."
+      },
+      {
+        "id": "C",
+        "text": "The usage has grown too fast",
+        "why": "A slower increase solves this soon."
+      },
+      {
+        "id": "D",
+        "text": "The limit for output tokens per minute has been reached",
+        "why": "The capacity fills up again continuously."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Read the error message, and send an alert for this case.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Reaching your spend cap",
+        "quote": "Once you reach your tier’s spend cap, API usage pauses until 00:00 UTC on the first day of the next month, unless you request a higher limit sooner.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-07",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "practice",
+    "stem": "Your fallback plan uses Amazon Bedrock when the Claude API fails. In a test, requests with a certain feature fail there. What was missing in the plan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer timeout for Bedrock",
+        "why": "The request is rejected and not slow."
+      },
+      {
+        "id": "B",
+        "text": "A second API key for the Claude API",
+        "why": "It does not help on another platform."
+      },
+      {
+        "id": "C",
+        "text": "A check of the features for each platform",
+        "why": "Not every platform supports the same functions."
+      },
+      {
+        "id": "D",
+        "text": "A larger number of retries on Bedrock",
+        "why": "A missing feature does not appear after a retry."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write down for each feature what the reduced mode does without it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "Update the model ID",
+        "quote": "Before you change endpoints, check support for the features you use, such as token counting.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-08",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-3",
+    "stem": "Claude refuses a request with the category \"reasoning_extraction\". Your code sends the same prompt to a fallback model. Why is this not the right reaction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "This category needs another prompt",
+        "why": "The request asks for something that no model should give."
+      },
+      {
+        "id": "B",
+        "text": "This category means that the key has expired",
+        "why": "An expired key gives a 401 error."
+      },
+      {
+        "id": "C",
+        "text": "This category needs a longer waiting time",
+        "why": "The refusal does not depend on the load."
+      },
+      {
+        "id": "D",
+        "text": "This category means that the answer was too long",
+        "why": "A long answer gives the stop reason max_tokens."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Handle refusals by category, and not all in one way.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "What to do",
+        "quote": "A refusal with the category reasoning_extraction needs a different prompt, not a different model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-09",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "practice",
+    "stem": "You turn on a fallback in a shared configuration object. Some weeks later, a new job sends requests without a fallback, and nobody notices. Which design prevents this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set the fallback after the first refusal",
+        "why": "The first user would already get no answer."
+      },
+      {
+        "id": "B",
+        "text": "Set the fallback on each request and test it",
+        "why": "A missing setting causes no error by itself."
+      },
+      {
+        "id": "C",
+        "text": "Set the fallback in the user's browser",
+        "why": "The browser does not control the background job."
+      },
+      {
+        "id": "D",
+        "text": "Set the fallback in the system prompt",
+        "why": "The prompt cannot change to another model."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Count requests without a fallback in the telemetry.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "Best practices",
+        "quote": "A shared flag or cached setting can drift and leave a request uncovered, with no error.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-10",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-3",
+    "stem": "A user reads a streamed answer when a refusal arrives in the middle. The application uses no server-side fallback. Its own code can send the original request to another model, which starts a new answer. At the moment, half of a sentence stays on the screen as the final answer. What is the right handling?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the half sentence back as a user message",
+        "why": "It does not solve the refusal."
+      },
+      {
+        "id": "B",
+        "text": "Turn off streaming for all of the requests",
+        "why": "This hides the case and makes all answers slower."
+      },
+      {
+        "id": "C",
+        "text": "Remove the partial text and send the retry",
+        "why": "The visible part is not a complete answer."
+      },
+      {
+        "id": "D",
+        "text": "Keep the text, because it was already paid for",
+        "why": "The user would think that the answer is complete."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With a server-side fallback in the same stream, the text can stay, because the second model continues it. Test this case with a refusal that comes late.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+        "title": "Streaming refusals",
+        "section": "Streaming refusals",
+        "quote": "Your stream handler needs to detect the refusal and discard that text.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+        "title": "Streaming refusals",
+        "section": "What to do",
+        "quote": "To get an answer instead, continue on another model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-11",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "practice",
+    "stem": "Your agent calls an internal service that answers slowly under load. All workers wait for it, and the whole platform stops. Which two measures keep the rest running? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A timeout for each call",
+        "why": "A slow service cannot block a worker forever."
+      },
+      {
+        "id": "B",
+        "text": "A limit for parallel calls to this service",
+        "why": "Only a part of the workers can be affected."
+      },
+      {
+        "id": "C",
+        "text": "One shared queue for all of the services",
+        "why": "The slow service would block the others."
+      },
+      {
+        "id": "D",
+        "text": "A longer system prompt with a request for patience",
+        "why": "The prompt has no influence on the service."
+      },
+      {
+        "id": "E",
+        "text": "A higher number of retries for each call",
+        "why": "More calls increase the load."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "Tell the agent in the tool result that the service is not available now.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+        "title": "Programmatic tool calling",
+        "section": "Container expiration during tool call",
+        "quote": "Implement timeouts for your tool execution.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Known limitations",
+        "quote": "Break work into smaller batches rather than issuing one wide dispatch.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-12",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-3",
+    "stem": "A RAG answer contains a wrong number. The right passage was on position 34 of the search, and only 20 passages go to the model. In which stage is the failure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the splitting",
+        "why": "The passage exists as a complete chunk."
+      },
+      {
+        "id": "B",
+        "text": "In the generation",
+        "why": "The model never saw the passage."
+      },
+      {
+        "id": "C",
+        "text": "In the import",
+        "why": "The document is in the index."
+      },
+      {
+        "id": "D",
+        "text": "In the ranking",
+        "why": "The passage was found but stood too low."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Look at each stage in order: import, splitting, search, ranking, generation.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Further boosting performance with Reranking",
+        "quote": "Reranking is a commonly used filtering technique to ensure that only the most relevant chunks are passed to the model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-13",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "practice",
+    "stem": "You want to measure the retrieval part of a RAG system alone. Which measure fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The share of users who give a thumbs-up",
+        "why": "It depends on the whole system."
+      },
+      {
+        "id": "B",
+        "text": "The average length of the final answers",
+        "why": "It says nothing about the search."
+      },
+      {
+        "id": "C",
+        "text": "The share of questions with the right passage in the top 20",
+        "why": "It is independent of the answer text."
+      },
+      {
+        "id": "D",
+        "text": "The number of documents in the index",
+        "why": "A large index can still give poor results."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Measure the generation separately with the right passages given by hand.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Methodology",
+        "quote": "We use 1 minus recall@20 as our evaluation metric, which measures the percentage of relevant documents that fail to be retrieved within the top 20 chunks.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-14",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-3",
+    "stem": "In contextual retrieval, you add a short context to each chunk. For which of the two indexes do you use the new text?",
+    "options": [
+      {
+        "id": "A",
+        "text": "For the embeddings and for BM25",
+        "why": "Both methods profit from the context."
+      },
+      {
+        "id": "B",
+        "text": "For neither, only for the answer",
+        "why": "The purpose is a better search."
+      },
+      {
+        "id": "C",
+        "text": "Only for the embeddings",
+        "why": "The keyword search would miss the added terms."
+      },
+      {
+        "id": "D",
+        "text": "Only for BM25",
+        "why": "The meaning search would miss the added context."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The added text usually has 50 to 100 tokens.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Implementing Contextual Retrieval",
+        "quote": "The resulting contextual text, usually 50-100 tokens, is prepended to the chunk before embedding it and before creating the BM25 index.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-15",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "practice",
+    "stem": "A request contains a PDF with citations enabled and a text document without them. The API returns an error. What is the rule?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Text documents must come before PDF files",
+        "why": "The order is not the reason."
+      },
+      {
+        "id": "B",
+        "text": "PDF files cannot be used with citations",
+        "why": "PDF is a supported format."
+      },
+      {
+        "id": "C",
+        "text": "Only one document is permitted for each request",
+        "why": "Several documents are possible."
+      },
+      {
+        "id": "D",
+        "text": "All documents of a request need the same setting",
+        "why": "Mixed settings are not possible."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Turn citations on for all documents, or send the second one in another way.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "How citations work",
+        "quote": "A request can’t mix documents that have citations enabled with documents that don’t.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-16",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-3",
+    "stem": "A scanned contract is sent as a PDF with citations enabled. A table exists only as an image. Claude uses it, but no citation points to it. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Citations are limited to one for each answer",
+        "why": "An answer can have many citations."
+      },
+      {
+        "id": "B",
+        "text": "Claude cannot cite images in PDF files",
+        "why": "Citations need extracted text."
+      },
+      {
+        "id": "C",
+        "text": "Citations work only for the first page",
+        "why": "They work for the text of all pages."
+      },
+      {
+        "id": "D",
+        "text": "Citations need the Files API",
+        "why": "Documents can also be sent in other ways."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Turn such pages into text before the request if you need the evidence.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "How citations work",
+        "quote": "Claude can’t cite images in PDFs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-17",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "practice",
+    "stem": "You change the embedding model of a large index. The new model has a different embedding space. To save money, a colleague wants to embed only new documents with the new model. What is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Old and new vectors cannot be compared",
+        "why": "Old and new documents could not be ranked together."
+      },
+      {
+        "id": "B",
+        "text": "The answer model must be changed as well",
+        "why": "It receives text and no vectors."
+      },
+      {
+        "id": "C",
+        "text": "Old documents would be deleted automatically",
+        "why": "Nothing deletes them."
+      },
+      {
+        "id": "D",
+        "text": "New models cannot embed any new documents",
+        "why": "They embed any text."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The search ranks documents by distance in one embedding space. A distance between two different spaces has no meaning. Build the new index beside the old one, compare both, and then switch.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+        "title": "Embeddings",
+        "section": "Quickstart example",
+        "quote": "Next, convert it into an embedding and conduct a nearest neighbor search to find the most relevant document based on the distance in the embedding space.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-18",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "test-3",
+    "stem": "A queue in front of the API grows during the day and is empty only at night. All limits are at 95 percent. Interactive users wait for minutes. What do you do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat failed requests without a pause",
+        "why": "This uses the limits up faster."
+      },
+      {
+        "id": "B",
+        "text": "Let the queue grow without a maximum",
+        "why": "Users would wait even longer."
+      },
+      {
+        "id": "C",
+        "text": "Add more workers that take from the queue",
+        "why": "The limits are already almost reached."
+      },
+      {
+        "id": "D",
+        "text": "Move work that can wait to batches",
+        "why": "It leaves the queue and has its own limits."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Then use caching and ask for higher limits if the rest is still too much.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "How the Message Batches API works",
+        "quote": "This is especially useful for bulk operations that don’t require immediate results, such as:",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-19",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "practice",
+    "stem": "A tenant sends 50 times more requests than usual, and all other tenants of your service get 429 errors. Which control was missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A larger model for the other tenants",
+        "why": "The limit would still be used up."
+      },
+      {
+        "id": "B",
+        "text": "A limit for each tenant in your own service",
+        "why": "One tenant cannot use up the shared limit."
+      },
+      {
+        "id": "C",
+        "text": "A retry without a limit for the other tenants",
+        "why": "It increases the load."
+      },
+      {
+        "id": "D",
+        "text": "A common waiting time for all tenants",
+        "why": "The other tenants would be punished as well."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The API limits apply to the organization and do not know your tenants.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Setting lower limits for workspaces",
+        "quote": "To protect workspaces in your organization from overuse, you can set spend and rate limits for each workspace.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-20",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "test-3",
+    "stem": "You plan capacity for a service with 1,000 requests per minute. Each has 30,000 input tokens, of which 27,000 are read from the cache, and 500 output tokens. Which input-token use counts toward the limit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "27 million per minute",
+        "why": "These are the tokens that do not count."
+      },
+      {
+        "id": "B",
+        "text": "0.5 million per minute",
+        "why": "This is the use of output tokens."
+      },
+      {
+        "id": "C",
+        "text": "3 million per minute",
+        "why": "Only the 3,000 uncached tokens of each request count."
+      },
+      {
+        "id": "D",
+        "text": "30 million per minute",
+        "why": "This includes the tokens from the cache."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check the output-token limit separately. It would need 500,000 per minute.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Cache-aware ITPM",
+        "quote": "With a 2,000,000 ITPM limit and an 80 percent cache hit rate, you could effectively process 10,000,000 total input tokens per minute (2M uncached + 8M cached), because cached tokens don’t count toward your rate limit.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-21",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "practice",
+    "stem": "A batch with 80,000 requests is running. The workspace has a spend limit. At the end, the cost is a little higher than the limit. How is this possible?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Batches are billed twice at the end of the day",
+        "why": "There is no double billing."
+      },
+      {
+        "id": "B",
+        "text": "Batches use the limit of the next month",
+        "why": "The cost belongs to the current use."
+      },
+      {
+        "id": "C",
+        "text": "Batches are not part of any limit",
+        "why": "Spend limits also apply to them."
+      },
+      {
+        "id": "D",
+        "text": "Batches can go slightly over the limit",
+        "why": "Many requests are processed at the same time."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Plan a reserve if the limit must never be exceeded, or use smaller batches.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "Because of high throughput and concurrent processing, batches might go slightly over the spend limit configured in the Claude Console for your Workspace.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-22",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "test-3",
+    "stem": "Your scheduler sends a new batch every hour. On busy days, more requests than usual expire. Which statement describes the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expired requests contained a wrong parameter",
+        "why": "They would have the result type \"errored\"."
+      },
+      {
+        "id": "B",
+        "text": "Processing can slow down under high demand",
+        "why": "Requests that wait for 24 hours expire."
+      },
+      {
+        "id": "C",
+        "text": "Batches expire when another one is created",
+        "why": "Several batches can exist at the same time."
+      },
+      {
+        "id": "D",
+        "text": "Batches run only at night",
+        "why": "They are processed at all times."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Send work early enough, and submit expired requests again.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "Additionally, processing might be slowed down based on current demand and your request volume.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-23",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "practice",
+    "stem": "You use an MCP server of another company in production. How do you notice that a tool description has changed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Look at the version of your own application",
+        "why": "It does not change with the other server."
+      },
+      {
+        "id": "B",
+        "text": "Wait for a message from the other company",
+        "why": "The change may already be active."
+      },
+      {
+        "id": "C",
+        "text": "Save a copy and compare it at each start",
+        "why": "A difference stops the release until it is checked."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude in each session whether it has changed",
+        "why": "Claude does not know the earlier text."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A changed description can also contain harmful instructions.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Dynamic tool updates",
+        "quote": "An MCP server can change the tools, prompts, or resources it offers while connected and send a list_changed notification.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-24",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-3",
+    "stem": "An MCP toolset has the default \"enabled: false\", and one tool is switched on in \"configs\". A colleague expects that the default wins. What happens?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The setting of the single tool wins",
+        "why": "It overrides the default."
+      },
+      {
+        "id": "B",
+        "text": "The request is rejected as contradictory",
+        "why": "The combination is intended."
+      },
+      {
+        "id": "C",
+        "text": "The server decides which setting is used",
+        "why": "The setting belongs to your request."
+      },
+      {
+        "id": "D",
+        "text": "The default wins for all of the tools",
+        "why": "Then the single setting would have no use."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "This combination is an allowlist: only the named tools are available.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Field descriptions",
+        "quote": "Individual tool configs in configs override these defaults.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-25",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "practice",
+    "stem": "A server-side fallback and your own retry are both active. A refused request is now sent several times to two models. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn off all error handling",
+        "why": "Users would get no answer."
+      },
+      {
+        "id": "B",
+        "text": "Choose one layer that is responsible",
+        "why": "Each request then follows one clear plan."
+      },
+      {
+        "id": "C",
+        "text": "Raise the rate limits of both models",
+        "why": "The repeated calls would remain."
+      },
+      {
+        "id": "D",
+        "text": "Add a third layer that watches the other two",
+        "why": "The number of calls could grow further."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Count attempts for each user request, and not only for each API call.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "What to do",
+        "quote": "Then, pick how to retry on another model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-26",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "practice",
+    "stem": "Which instruction makes an uncertain answer useful for readers of a knowledge assistant?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Refuse if you are not fully sure\"",
+        "why": "Useful partial answers would be lost."
+      },
+      {
+        "id": "B",
+        "text": "\"Give a probability in percent for each word\"",
+        "why": "Such numbers are not reliable or readable."
+      },
+      {
+        "id": "C",
+        "text": "\"Say which part the sources do not cover\"",
+        "why": "The reader sees exactly where care is needed."
+      },
+      {
+        "id": "D",
+        "text": "\"Always give a confident answer\"",
+        "why": "It hides missing evidence."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test with questions that the documents answer only in part.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Explicitly give Claude permission to admit uncertainty.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-27",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "practice",
+    "stem": "New customers join every week. You want to know early when the rate limits will be too small. Which forecast is the most useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Peak use per minute and its growth each week",
+        "why": "Limits are reached at the peak and not on average."
+      },
+      {
+        "id": "B",
+        "text": "Average use per day over the last year",
+        "why": "It hides short peaks."
+      },
+      {
+        "id": "C",
+        "text": "Number of developers in the team",
+        "why": "It has no fixed relation to the use."
+      },
+      {
+        "id": "D",
+        "text": "Number of customers without their use",
+        "why": "Customers can differ by a factor of one hundred."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ask for higher limits before a launch and not after the first errors.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Monitoring your rate limits in the Console",
+        "quote": "Use these charts to see what headroom you have to grow, identify when you might be hitting peak use, understand what rate limits to request, and learn how to improve your caching rates.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2b-28",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-3",
+    "stem": "During an overload, your service changes to a reduced mode: short answers without tools. Which signal ends this mode safely?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The next morning has come",
+        "why": "The time does not show the state of the service."
+      },
+      {
+        "id": "B",
+        "text": "A user complains about short answers",
+        "why": "Users do not know the state of the API."
+      },
+      {
+        "id": "C",
+        "text": "One single request succeeds",
+        "why": "The overload may still last."
+      },
+      {
+        "id": "D",
+        "text": "Test requests succeed for some minutes",
+        "why": "The service recovers step by step."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Let only a small part of the traffic back at first. A sudden return can cause new errors.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Ramp limits",
+        "quote": "Hold your traffic at a level where requests succeed, then increase it by at most one step per minute.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

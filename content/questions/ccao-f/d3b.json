@@ -1,0 +1,918 @@
+[
+  {
+    "id": "ccao-f-d3b-01",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-3",
+    "stem": "Clara wants to know whether a law that was announced yesterday affects her shop. She needs a short answer with a source. Which capability fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Web search",
+        "why": "It finds current pages and names the sources."
+      },
+      {
+        "id": "B",
+        "text": "Memory from earlier chats",
+        "why": "It holds what was said before and not the news."
+      },
+      {
+        "id": "C",
+        "text": "Thinking with a high effort level",
+        "why": "It cannot find news that is not in the training."
+      },
+      {
+        "id": "D",
+        "text": "A project with last year's shop files",
+        "why": "These files do not contain yesterday's law."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use web search for a simple current fact. Use Research for a wide question with many sources.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+        "title": "When should I use web search, extended thinking, and Research?",
+        "section": "Web search",
+        "quote": "Web search is best for straightforward, factual queries that can be answered with one or two tool calls, such as checking the weather, getting info about a specific company, retrieving recent news headlines, or getting up-to-date details like \"who won the Lakers game last night?\"",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-02",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "practice",
+    "stem": "A user wants Claude to compare ten scientific articles, the company's own documents and market news in one report with sources. Which capability fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An artifact",
+        "why": "This is a form for the result and does not collect sources."
+      },
+      {
+        "id": "B",
+        "text": "An incognito chat",
+        "why": "It changes what is saved and not how Claude searches."
+      },
+      {
+        "id": "C",
+        "text": "One web search",
+        "why": "A single search rarely covers such a wide question."
+      },
+      {
+        "id": "D",
+        "text": "Research",
+        "why": "It collects from many sources and combines the results."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Research takes more time and uses more of the usage limit, so use it for wide questions.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+        "title": "When should I use web search, extended thinking, and Research?",
+        "section": "Research",
+        "quote": "Research is optimal for comprehensive information gathering requiring five or more tool calls over 1-3 minutes, creating in-depth reports by synthesizing information from multiple sources across the web and your integrations.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-03",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-3",
+    "stem": "Femi starts Research, but Claude reports that it is not available. His plan includes it. Which setting should he check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The writing style",
+        "why": "The style does not turn Research on."
+      },
+      {
+        "id": "B",
+        "text": "Web search",
+        "why": "Research works only when web search is on."
+      },
+      {
+        "id": "C",
+        "text": "Memory",
+        "why": "Research does not need saved memories."
+      },
+      {
+        "id": "D",
+        "text": "The language of the app",
+        "why": "Research does not depend on it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "On a company account, an owner may also have turned the function off.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+        "title": "Use Research on Claude",
+        "section": "Enable or disable research",
+        "quote": "You must have web search turned on for research to function.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-04",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "practice",
+    "stem": "A team already has a connector to its task system. Claude can create tasks, but it does not follow the team's naming rules. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer chat history about the tasks",
+        "why": "New chats would not have the rules reliably."
+      },
+      {
+        "id": "B",
+        "text": "A larger model for the same connector",
+        "why": "It would not know the team's rules either."
+      },
+      {
+        "id": "C",
+        "text": "A skill that describes the rules",
+        "why": "The connector gives access, and the skill gives the method."
+      },
+      {
+        "id": "D",
+        "text": "A second connector to the same system",
+        "why": "It would give the same access again."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Connectors open the door to a tool. Skills explain how your team works with it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are Skills?",
+        "section": "Custom skills",
+        "quote": "Create tasks in company tools (JIRA, Asana, Linear) following team conventions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-05",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-3",
+    "stem": "Which two results are good reasons to ask for an artifact? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A correction of one spelling mistake",
+        "why": "The change is too small for a separate document."
+      },
+      {
+        "id": "B",
+        "text": "A yes or no answer to a simple question",
+        "why": "A normal chat answer is enough."
+      },
+      {
+        "id": "C",
+        "text": "A short explanation of one word",
+        "why": "It is only useful in the conversation."
+      },
+      {
+        "id": "D",
+        "text": "A calculator that colleagues will use again",
+        "why": "It is a small tool that stands on its own."
+      },
+      {
+        "id": "E",
+        "text": "A diagram that will be changed several times",
+        "why": "It can be edited without searching in the chat."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Artifacts are for larger content that stands on its own and will be used again.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "title": "What are artifacts and how do I use them?",
+        "section": "What is an artifact?",
+        "quote": "It's something you're likely to want to edit, iterate on, or reuse outside the conversation.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-06",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "practice",
+    "stem": "Every Friday, Claude should read the week's messages through a connector and write an overview, also when the user's computer is off. Which feature fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer message in a normal chat",
+        "why": "The chat does not begin again each Friday."
+      },
+      {
+        "id": "B",
+        "text": "A scheduled task in Cowork",
+        "why": "It starts by itself at the chosen time."
+      },
+      {
+        "id": "C",
+        "text": "A saved prompt in a text file",
+        "why": "A person would have to start it each week."
+      },
+      {
+        "id": "D",
+        "text": "A project with the messages as files",
+        "why": "A project does not start work by itself in this way."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A task that needs a folder on the computer is different: the computer must be on. Test each task by hand first.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Scheduled tasks run on their own even when your computer is off.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-07",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "test-3",
+    "stem": "A user works on projects for two customers, each in its own Claude project. Can memory from the first project appear in the second one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Yes, if both projects have the same instructions",
+        "why": "The instructions do not connect the memories."
+      },
+      {
+        "id": "B",
+        "text": "No, because projects have no memory at all",
+        "why": "Each project does have a memory."
+      },
+      {
+        "id": "C",
+        "text": "No, each project has its own memory",
+        "why": "Each project has its own memory."
+      },
+      {
+        "id": "D",
+        "text": "Yes, all projects share one memory by default",
+        "why": "The memories of projects are separate from each other."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Separate projects help to keep customers apart. Information from a project can still be used in chats outside projects.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "section": "Project memory",
+        "quote": "While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-08",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "practice",
+    "stem": "In a normal chat, Rosa asks \"What did we decide about the budget last month?\" She remembers that the discussion was in a chat inside a project. Claude does not find it. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A search outside projects does not cover project chats",
+        "why": "She should ask inside the project."
+      },
+      {
+        "id": "B",
+        "text": "A search covers only the chats of the last seven days",
+        "why": "There is no such limit in the description."
+      },
+      {
+        "id": "C",
+        "text": "Claude deletes the chats of a project after a month",
+        "why": "Chats are not deleted for this reason."
+      },
+      {
+        "id": "D",
+        "text": "Claude can only search for chats with a file",
+        "why": "A file is not needed."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Chat search works either in one project or in the chats outside projects.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "section": "What Claude can search",
+        "quote": "Individual project conversations (searches are limited to within each specific project).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-09",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "test-3",
+    "stem": "A user wants to keep an answer from an incognito chat. What must they do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Search for the chat on the next day",
+        "why": "Incognito chats are not in the search."
+      },
+      {
+        "id": "B",
+        "text": "Copy it before they close the chat",
+        "why": "The chat cannot be opened again later."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude in a new chat to remember it",
+        "why": "New chats do not know the incognito chat."
+      },
+      {
+        "id": "D",
+        "text": "Turn the chat into a normal chat later",
+        "why": "This change is not possible."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Use a normal chat without memory if you want to keep the conversation.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats",
+        "section": "What happens if I accidentally close an incognito chat?",
+        "quote": "Once closed, incognito chats cannot be reopened.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-10",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "practice",
+    "stem": "A user says in a chat: \"Remember that I now work in the sales team.\" What does Claude do when memory is on?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It sends the information to all members of the team",
+        "why": "Memory belongs to the user's account."
+      },
+      {
+        "id": "B",
+        "text": "It saves the information only until the chat is closed",
+        "why": "Memory is made for later chats."
+      },
+      {
+        "id": "C",
+        "text": "It saves this information for later chats",
+        "why": "The user can tell Claude directly what to remember."
+      },
+      {
+        "id": "D",
+        "text": "It asks an administrator to approve the information",
+        "why": "No approval is needed for this."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check the saved entries from time to time, and correct those that are old.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "section": "How Claude stores memory",
+        "quote": "Claude saves on its own, and you can also tell Claude to \"remember this\" to save something directly.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-11",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "test-3",
+    "stem": "In a chat about a new product, the first messages contain an old price. The correct price came much later. Claude's text now uses the old price. What is the best way to continue?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start a new chat with only the correct facts",
+        "why": "The old price is then no longer in the context."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude to forget the first ten messages",
+        "why": "They stay part of the conversation."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the old and the new price in each message",
+        "why": "Both values stay in the context."
+      },
+      {
+        "id": "D",
+        "text": "Add a longer explanation of the price history",
+        "why": "The text gives the old price even more weight."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A clean start is often better than many corrections. Take over the facts, not the errors.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Steer the session",
+        "quote": "If you've corrected the same thing twice and it's still wrong, a third correction mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading. /clear plus one new prompt that folds in what you learned works better almost every time.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+        "title": "Ai capabilities and limitations",
+        "section": "What you’ll learn",
+        "quote": "Explain the context window as a hard-edged limit and apply context-placement strategies like front-loading, chunking, and re-supplying critical information",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-12",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "practice",
+    "stem": "Claude shows the message that it is \"organizing its thoughts\" in a very long chat. What does this mean?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The user's weekly limit has been reached",
+        "why": "This would show a message about the limit."
+      },
+      {
+        "id": "B",
+        "text": "The chat is being deleted from the history",
+        "why": "The full history is kept."
+      },
+      {
+        "id": "C",
+        "text": "The model is being changed to a smaller one",
+        "why": "The message is not about the model."
+      },
+      {
+        "id": "D",
+        "text": "Earlier messages are being summarized",
+        "why": "The chat can then go on without reaching the limit."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "After such a summary, repeat details that are important for the next step.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "title": "How do usage and length limits work?",
+        "section": "Automatic context management",
+        "quote": "When your conversation approaches the context window limit, Claude summarizes earlier messages to continue the conversation seamlessly.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-13",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "practice",
+    "stem": "What is the difference between a usage limit and a length limit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One is for text, the other for uploaded files",
+        "why": "Text and files count for both."
+      },
+      {
+        "id": "B",
+        "text": "One is set by the user, the other by the administrator",
+        "why": "The two limits do not differ in this way."
+      },
+      {
+        "id": "C",
+        "text": "One counts use over time, the other the size of one chat",
+        "why": "A new chat helps only with the second one."
+      },
+      {
+        "id": "D",
+        "text": "One is for free accounts, the other for paid accounts",
+        "why": "Both kinds can apply to different plans."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "When the usage limit is reached, wait for the reset. When a chat is too long, start a new one.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "title": "How do usage and length limits work?",
+        "section": "Key differences",
+        "quote": "Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-14",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "test-3",
+    "stem": "Lars needs a very careful analysis of a contract. The answer may take several minutes. Which setting fits this one task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A capable model with a high effort level",
+        "why": "Quality is more important here than speed."
+      },
+      {
+        "id": "B",
+        "text": "The usual model, with a shorter prompt",
+        "why": "A shorter prompt can leave out important facts."
+      },
+      {
+        "id": "C",
+        "text": "A fast model with a low effort level",
+        "why": "This fits simple routine tasks."
+      },
+      {
+        "id": "D",
+        "text": "Any model, because all of them give the same quality",
+        "why": "Models differ in what they can do."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Raise the effort for difficult tasks and return to the default afterwards.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings",
+        "section": "Choose the right settings for your task",
+        "quote": "For complex tasks, raise the effort level, turn on thinking, or both.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-15",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "practice",
+    "stem": "A user changes the effort level from high to low for simple emails. Which effect can they expect?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A newer date for Claude's knowledge",
+        "why": "The effort level does not change the training."
+      },
+      {
+        "id": "B",
+        "text": "More detailed emails with more sources",
+        "why": "Less effort does not add detail."
+      },
+      {
+        "id": "C",
+        "text": "More space for uploaded files",
+        "why": "The size of the context stays the same."
+      },
+      {
+        "id": "D",
+        "text": "Shorter waiting time and less usage",
+        "why": "Claude spends less work on each answer."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "For simple tasks, the default or a lower level is usually enough.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings",
+        "section": "Choose an effort level",
+        "quote": "Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-16",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "test-3",
+    "stem": "A colleague says: \"The new model is better, so we must use it for everything.\" What is the best answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Yes, because two models may not be used in one company",
+        "why": "Different tasks can use different models."
+      },
+      {
+        "id": "B",
+        "text": "Compare both on our tasks before we choose",
+        "why": "The best model depends on the task."
+      },
+      {
+        "id": "C",
+        "text": "No, because the older model knows our company better",
+        "why": "Models do not learn the company from its chats."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because a newer model is always the cheapest one",
+        "why": "A new model can cost more."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Defend a choice with results from your own tasks.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Decide whether to upgrade or change models",
+        "quote": "Having a good evaluation set is the most important step in the process.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-17",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "practice",
+    "stem": "An assistant writes 100 similar product labels a day. A small, fast model makes no mistakes in the test. A colleague suggests the largest model \"for safety\". What speaks against this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It costs more time and usage without a better result",
+        "why": "The test shows that the small model is enough."
+      },
+      {
+        "id": "B",
+        "text": "It needs a different language for its prompts",
+        "why": "The same prompt can be used."
+      },
+      {
+        "id": "C",
+        "text": "It cannot be used more than once a day",
+        "why": "There is no such rule."
+      },
+      {
+        "id": "D",
+        "text": "It is not able to write short texts",
+        "why": "Large models can also write short texts."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Start with the smallest model that passes your test. Change it only when the quality is too low.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Option 1: Start efficiency-first",
+        "quote": "Upgrade only if necessary for specific capability gaps.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-18",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "test-3",
+    "stem": "A user cannot find the highest effort level in the model menu of the company's Enterprise account. For the same model, a friend with a private account can see it. What is the most likely reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The company account has no access to the internet",
+        "why": "Then Claude could not be used at all."
+      },
+      {
+        "id": "B",
+        "text": "The level is shown only in incognito chats",
+        "why": "Such chats do not add levels."
+      },
+      {
+        "id": "C",
+        "text": "The user has not sent enough messages yet",
+        "why": "The menu does not depend on this."
+      },
+      {
+        "id": "D",
+        "text": "An administrator has turned it off for this role",
+        "why": "Company accounts can limit models and levels."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask the administrator when a function is missing on a company account.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings",
+        "section": "Change the model",
+        "quote": "If you're on an Enterprise plan and a model or effort level you expect is missing, your administrator may have turned it off for your role.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-19",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "practice",
+    "stem": "Which task is the best fit for the default model settings?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Planning a change in a large program",
+        "why": "Complex work gains from more effort."
+      },
+      {
+        "id": "B",
+        "text": "Answering a simple question about grammar",
+        "why": "Everyday tasks need no special settings."
+      },
+      {
+        "id": "C",
+        "text": "Finding errors in the logic of a complex plan",
+        "why": "A higher effort level can help here."
+      },
+      {
+        "id": "D",
+        "text": "Checking a long proof step by step",
+        "why": "This is a difficult task that needs care."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Begin with the default. Change it when the task or the result gives you a reason.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings",
+        "section": "Choose the right settings for your task",
+        "quote": "For everyday tasks, the defaults work well.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-20",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "practice",
+    "stem": "A user asks Claude for the exact average of 900 delivery times in a spreadsheet. Which capability makes the answer most reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Web search",
+        "why": "The data is in the file and not on the web."
+      },
+      {
+        "id": "B",
+        "text": "A different writing style",
+        "why": "The style changes only the text."
+      },
+      {
+        "id": "C",
+        "text": "Code execution",
+        "why": "The program calculates the value from all rows."
+      },
+      {
+        "id": "D",
+        "text": "A longer prompt",
+        "why": "More words do not calculate the value."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Ask Claude to show the calculation, and test the result with a few rows.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude",
+        "section": "How does file creation work?",
+        "quote": "This allows Claude to write and run code (for example Python or Javascript).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3b-21",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-3",
+    "stem": "Ines wants to talk through a problem with Claude once. She has no files, no fixed steps and no plan to repeat the work. Which form is the simplest that fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A project with instructions and files",
+        "why": "This is useful for work that comes back."
+      },
+      {
+        "id": "B",
+        "text": "A scheduled task",
+        "why": "It runs at fixed times without a conversation."
+      },
+      {
+        "id": "C",
+        "text": "A skill with several steps",
+        "why": "A skill is for a method that is used again."
+      },
+      {
+        "id": "D",
+        "text": "A normal chat",
+        "why": "It needs no preparation."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose the simplest form that does the job.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

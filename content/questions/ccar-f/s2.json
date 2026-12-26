@@ -665,7 +665,7 @@
     "domain": 3,
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer has the rule \"use tabs\" in ~/.claude/CLAUDE.md. The project’s CLAUDE.md says \"use two spaces\". What does Claude Code do with these files?",
     "options": [
       {
@@ -709,7 +709,7 @@
     "domain": 3,
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The project’s CLAUDE.md contains the line \"Never change files in src/generated/\". Claude follows it almost always, but not every time. The rule has no exceptions. What should the team do?",
     "options": [
       {
@@ -753,7 +753,7 @@
     "domain": 3,
     "objective": "Apply path-specific rules for conditional convention loading",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A rule file has the frontmatter paths: [\"src/api/**/*.ts\"]. A developer asks Claude to change a stylesheet in src/ui/. What happens to the rule?",
     "options": [
       {
@@ -797,7 +797,7 @@
     "domain": 3,
     "objective": "Create and configure custom slash commands and skills",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team has a 300-line release procedure. It is needed about once a month. Should it be in CLAUDE.md or in a skill?",
     "options": [
       {
@@ -841,7 +841,7 @@
     "domain": 3,
     "objective": "Create and configure custom slash commands and skills",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A project has a skill called /review. A developer wants to test their own version without changing it for the team. What is the safest way?",
     "options": [
       {
@@ -885,7 +885,7 @@
     "domain": 3,
     "objective": "Create and configure custom slash commands and skills",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Developers often start /migrate without the required table name. Which frontmatter field shows them what to type?",
     "options": [
       {
@@ -929,7 +929,7 @@
     "domain": 3,
     "objective": "Determine when to use plan mode vs direct execution",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer is in plan mode and Claude presents its plan. One step is wrong. What is the best next action?",
     "options": [
       {
@@ -973,7 +973,7 @@
     "domain": 3,
     "objective": "Apply iterative refinement techniques for progressive improvement",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Claude has to write a parser. The developer knows the rules and the special cases well. Which way of working gives the clearest feedback in each round?",
     "options": [
       {
@@ -1017,7 +1017,7 @@
     "domain": 3,
     "objective": "Apply iterative refinement techniques for progressive improvement",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer has corrected the same mistake twice, and Claude makes it again. What do the best practices recommend?",
     "options": [
       {
@@ -1061,7 +1061,7 @@
     "domain": 1,
     "objective": "Design task decomposition strategies for complex workflows",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team wants to convert 200 files to a new API. The change is the same in each file. What is a good way to divide the work?",
     "options": [
       {
@@ -1105,7 +1105,7 @@
     "domain": 1,
     "objective": "Manage session state, resumption, and forking",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer wants to compare two designs, both based on an analysis that Claude has already done. What is the best use of sessions?",
     "options": [
       {
@@ -1149,7 +1149,7 @@
     "domain": 2,
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The same MCP server is defined in the project’s .mcp.json and in a developer’s local scope, with different URLs. Which definition does Claude Code use for this developer?",
     "options": [
       {
@@ -1193,7 +1193,7 @@
     "domain": 2,
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team needs Claude Code to work with a widely used code hosting service. A well-maintained MCP server for it already exists. The team also has an internal approval process that no public server covers. What is the best plan? Select two.",
     "options": [
       {
@@ -1243,7 +1243,7 @@
     "domain": 5,
     "objective": "Manage context effectively in large codebase exploration",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer asks: \"Where is the refund logic used?\" The answer needs a search through hundreds of files. The developer then wants to continue with the main task. What is the best approach?",
     "options": [
       {
@@ -1287,7 +1287,7 @@
     "domain": 5,
     "objective": "Manage conversation context to preserve critical information across long interactions",
     "scenario": 2,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer uses one session for four unrelated tasks. The fourth task is slow and expensive. What is the cause and the simplest remedy?",
     "options": [
       {

@@ -1,0 +1,1206 @@
+[
+  {
+    "id": "ccdv-f-d2d-01",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-3",
+    "stem": "A response has the stop reason \"model_context_window_exceeded\". What does this mean for the application?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The answer is cut off, because the context window is full",
+        "why": "The answer should be treated as incomplete."
+      },
+      {
+        "id": "B",
+        "text": "The answer is complete, and the next question can be sent",
+        "why": "The answer ended too early."
+      },
+      {
+        "id": "C",
+        "text": "The request was rejected before Claude started to write",
+        "why": "A stop reason belongs to a successful response."
+      },
+      {
+        "id": "D",
+        "text": "The answer was refused because of the usage policy",
+        "why": "This has its own stop reason."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "With this stop reason, you can request the largest possible output without knowing the exact input size.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "model_context_window_exceeded",
+        "quote": "Claude stopped because it reached the model’s context window limit.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-02",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "A developer sets stop_sequences to [\"END\"]. The response has the stop reason \"stop_sequence\". How does the code find out which text stopped the output?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It counts the output tokens of the response",
+        "why": "The number does not show the text."
+      },
+      {
+        "id": "B",
+        "text": "It sends the request again without the list",
+        "why": "This gives a different response."
+      },
+      {
+        "id": "C",
+        "text": "It searches the request ID for the word",
+        "why": "The ID does not contain this information."
+      },
+      {
+        "id": "D",
+        "text": "It reads stop_sequence in the response",
+        "why": "The field contains the text that was found."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This is useful when several stop sequences are defined.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "Quick reference",
+        "quote": "Read stop_sequence to see which one fired.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-03",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-3",
+    "stem": "Claude calls a web search tool of Anthropic and a tool of the application in the same response. The stop reason is \"tool_use\", and the search has no result yet. What should the application do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run the web search itself and send back both results",
+        "why": "The search is run by Anthropic's servers."
+      },
+      {
+        "id": "B",
+        "text": "Run its own tool and send back only this result",
+        "why": "The API then runs the waiting search."
+      },
+      {
+        "id": "C",
+        "text": "Remove the search tool from the next request",
+        "why": "The waiting call would then cause an error."
+      },
+      {
+        "id": "D",
+        "text": "Wait until the search result arrives in a second response",
+        "why": "Nothing happens without a new request."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Keep the same tools in the next request, so that the waiting server tool is still defined.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "When a server tool is still waiting",
+        "quote": "Add a user message that holds only tool_result blocks, one for each client tool_use block.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-04",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "A streaming client stops with an error when it receives an event of the type \"ping\". What is the correct behavior?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show the event to the user as text",
+        "why": "It contains no text for the user."
+      },
+      {
+        "id": "B",
+        "text": "Reduce the value of max_tokens",
+        "why": "The event has nothing to do with the length."
+      },
+      {
+        "id": "C",
+        "text": "Ignore the event and continue",
+        "why": "Ping events can occur at any time in a stream."
+      },
+      {
+        "id": "D",
+        "text": "End the stream and start again",
+        "why": "The stream is still in order."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "New event types can be added. Code should handle unknown events without an error.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Ping events",
+        "quote": "Event streams might also include any number of ping events.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-05",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-3",
+    "stem": "A request needs up to 100,000 output tokens. The developer wants the complete message at the end and no partial text. What is the recommended way?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send a normal request with a very long timeout",
+        "why": "Long requests can be cut off by the network."
+      },
+      {
+        "id": "B",
+        "text": "Set max_tokens to 1,000 and hope for a short answer",
+        "why": "The answer would be cut off."
+      },
+      {
+        "id": "C",
+        "text": "Divide the answer into 100 requests with 1,000 tokens each",
+        "why": "The parts would not fit together well."
+      },
+      {
+        "id": "D",
+        "text": "Use streaming in the SDK and collect the final message",
+        "why": "The connection stays open during the long response."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The SDK helper returns the same message object as a request without streaming.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Get the final message without handling events",
+        "quote": "With the SDK, the .stream() (java: .createStreaming(); csharp: .CreateStreaming(); go: .NewStreaming(); php: ->createStream(); rust: .create_stream()) call keeps the HTTP connection alive with server-sent events.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-06",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "In a stream, the thinking blocks arrive with empty text and a signature. A tester reports this as a defect. What is the explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model did not think about the request at all",
+        "why": "A block with a signature shows that it did."
+      },
+      {
+        "id": "B",
+        "text": "The text is left out by default on newer models",
+        "why": "A summary must be requested."
+      },
+      {
+        "id": "C",
+        "text": "The signature has replaced the answer of the model",
+        "why": "The answer comes in a separate text block."
+      },
+      {
+        "id": "D",
+        "text": "The network has removed the text because of its length",
+        "why": "The connection does not remove any content."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The display setting controls whether a summary is shown.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Thinking delta",
+        "quote": "\"omitted\": No text. This is the default on Claude 4.7 and later models and Claude Mythos Preview.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-07",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-3",
+    "stem": "A developer wants Claude to call at most one tool in each response, because the tools depend on each other. Where is this set?",
+    "options": [
+      {
+        "id": "A",
+        "text": "tool_choice with the type \"any\" and nothing else",
+        "why": "Claude must then call a tool but may call several."
+      },
+      {
+        "id": "B",
+        "text": "strict: true in the definition of each of the tools",
+        "why": "This enforces the schema of the input, not the number of calls."
+      },
+      {
+        "id": "C",
+        "text": "disable_parallel_tool_use inside tool_choice",
+        "why": "With \"auto\", Claude then calls no more than one tool."
+      },
+      {
+        "id": "D",
+        "text": "disable_parallel_tool_use at the top level of the request",
+        "why": "It is not a parameter at this level."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Without this setting, Claude can call several tools at once.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use",
+        "section": "Disable parallel tool use",
+        "quote": "To turn it off, set disable_parallel_tool_use: true inside the tool_choice object.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-08",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "Claude calls three independent tools in one response. In what order may the application run them?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In any order, or all at the same time",
+        "why": "The API does not prescribe an order."
+      },
+      {
+        "id": "B",
+        "text": "Only in alphabetical order of their names",
+        "why": "There is no such rule."
+      },
+      {
+        "id": "C",
+        "text": "Only in the order of the tool definitions",
+        "why": "The order of the definitions has no effect here."
+      },
+      {
+        "id": "D",
+        "text": "Only one for each new request to the API",
+        "why": "All results must come back in one message."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "All results go back together in the next user message.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use",
+        "section": "Execution semantics",
+        "quote": "The API doesn’t prescribe an execution order: you can run the calls concurrently (Promise.all, asyncio.gather), sequentially in the order they appear, or in any combination that suits your tools.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-09",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-3",
+    "stem": "A conversation uses automatic prompt caching. How does the breakpoint behave when the conversation grows?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It stays at the first message for the whole time",
+        "why": "New messages would then never be cached."
+      },
+      {
+        "id": "B",
+        "text": "It moves to the last block that can be cached",
+        "why": "Earlier content is read from the cache."
+      },
+      {
+        "id": "C",
+        "text": "It must be moved by the developer after each turn",
+        "why": "This is needed only for explicit breakpoints."
+      },
+      {
+        "id": "D",
+        "text": "It is removed after the second request",
+        "why": "It is set for each request."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Automatic caching needs only one field at the top level of the request.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "How automatic caching works in multi-turn conversations",
+        "quote": "The cache breakpoint automatically moves to the last cacheable block in each request, so you don’t need to update any cache_control markers as the conversation grows.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-10",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "test-3",
+    "stem": "An application saves the full history of a support chat in the browser and sends it with every request. A user changes earlier messages of the assistant in the browser. What is the risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The API notices the change and closes the user's account",
+        "why": "The API cannot know the real history."
+      },
+      {
+        "id": "B",
+        "text": "The browser becomes slower with each changed message",
+        "why": "Speed is not the security problem."
+      },
+      {
+        "id": "C",
+        "text": "Claude treats the false messages as its own words",
+        "why": "The history must be stored on the server."
+      },
+      {
+        "id": "D",
+        "text": "The model learns the false messages for all later users",
+        "why": "Requests do not change the model."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The Messages API has no memory. It trusts the history that the application sends.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "Multiple conversational turns",
+        "quote": "Earlier assistant messages don’t have to come from Claude.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-11",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "practice",
+    "stem": "A mobile app and a web app share the same assistant. A user starts a conversation on the phone and wants to continue it on the web. What must the developer provide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A store on the server for the conversation",
+        "why": "Both apps can then load the same history."
+      },
+      {
+        "id": "B",
+        "text": "The same API key in both of the apps",
+        "why": "A key does not connect requests with a conversation."
+      },
+      {
+        "id": "C",
+        "text": "A cache breakpoint at the end of the conversation",
+        "why": "A cache is short-lived and does not replace the messages."
+      },
+      {
+        "id": "D",
+        "text": "The request_id of the last response as a session ID",
+        "why": "It identifies one request and does not hold any history."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The application decides what it stores and what it sends again.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "Multiple conversational turns",
+        "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-12",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "test-3",
+    "stem": "A clinic uses structured outputs with a HIPAA-enabled organization. A developer puts the names of patients into the enum values of the JSON schema. Why is this wrong?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Structured outputs may not be used for health data at all",
+        "why": "They are eligible, but the schema must not contain such data."
+      },
+      {
+        "id": "B",
+        "text": "Names in a schema are shown to all other API customers",
+        "why": "The documentation does not say this."
+      },
+      {
+        "id": "C",
+        "text": "An enum may contain only numbers",
+        "why": "An enum can also contain text values."
+      },
+      {
+        "id": "D",
+        "text": "Schemas are cached separately and are not protected like messages",
+        "why": "Patient data may only be in the message content."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Know which part of a request holds sensitive data, and keep the schema general.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Data handling",
+        "quote": "PHI must not be included in JSON schema definitions; see PHI handling guidelines.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-13",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "practice",
+    "stem": "The same assistant answers in a chat window and by SMS. In SMS messages, users see symbols such as ** and #. What is the best solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "For both channels, ask for the same short Markdown",
+        "why": "The symbols would still appear in SMS messages."
+      },
+      {
+        "id": "B",
+        "text": "For SMS, lower max_tokens until the symbols are gone",
+        "why": "The text would be cut off."
+      },
+      {
+        "id": "C",
+        "text": "For SMS, ask for plain sentences in flowing paragraphs",
+        "why": "Each channel gets its own rule for the format."
+      },
+      {
+        "id": "D",
+        "text": "For SMS, use \"**\" as a stop sequence for the response",
+        "why": "The message would end in the middle."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Say what the output should look like for this channel, not only what is forbidden.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Control the format of responses",
+        "quote": "Tell Claude what to do instead of what not to do",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-14",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-3",
+    "stem": "A team changes a shared skill directly on the server. After a bad change, nobody knows the old text. Which practice prevents this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the skill in Git and review each change",
+        "why": "Old versions can be found and restored."
+      },
+      {
+        "id": "B",
+        "text": "Add the date of the change to the description",
+        "why": "A date does not bring back the old text."
+      },
+      {
+        "id": "C",
+        "text": "Pin the model ID for all requests with the skill",
+        "why": "The model is not the part that was changed."
+      },
+      {
+        "id": "D",
+        "text": "Ask a second model to approve each new version",
+        "why": "An approval does not keep the old text."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Treat skills and prompts like code: with a history, a review and tests.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Source control",
+        "quote": "Store Skill directories in Git for history tracking, code review through pull requests, and rollback capability.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-15",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "practice",
+    "stem": "Twelve developers approve the same harmless commands in Claude Code every day. The team wants one checked list that new members also get. What is the best way?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write the list of commands in the README file",
+        "why": "A README gives no permissions."
+      },
+      {
+        "id": "B",
+        "text": "Start all sessions with bypassPermissions",
+        "why": "This removes the check for all commands, not only the harmless ones."
+      },
+      {
+        "id": "C",
+        "text": "Let each developer choose \"always allow\" on their own computer",
+        "why": "The lists would differ, and new members would start again."
+      },
+      {
+        "id": "D",
+        "text": "Commit the rules in the project's .claude/settings.json",
+        "why": "Everybody with the repository gets the same reviewed list."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Personal exceptions belong in local settings that are not committed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/security",
+        "title": "Security",
+        "section": "Team security",
+        "quote": "Share approved permission configurations through version control",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-16",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-3",
+    "stem": "A service should use a new model version only after a successful test. How should the developers name the model in the production configuration?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With no model at all, so that the API chooses one",
+        "why": "The API needs a model in each request."
+      },
+      {
+        "id": "B",
+        "text": "With an exact model ID, changed after the tests",
+        "why": "The change happens when the team decides."
+      },
+      {
+        "id": "C",
+        "text": "With a random choice between two IDs in each request",
+        "why": "The behavior would differ between requests."
+      },
+      {
+        "id": "D",
+        "text": "With the word \"latest\" in the place of an ID",
+        "why": "The team would not control the change."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Keep the ID in one place, so that a change and a return to the old one are easy.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+        "title": "Model IDs and versioning",
+        "section": "Model IDs and versioning",
+        "quote": "Each Claude model ID identifies a pinned version of the model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-17",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "practice",
+    "stem": "A plugin that a team uses in CI changes its behavior after an update by its author. Which approach keeps the CI stable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fix its version and update it on purpose",
+        "why": "The team can test a new version first."
+      },
+      {
+        "id": "B",
+        "text": "Remove all the tests that depend on the plugin",
+        "why": "This hides the problem."
+      },
+      {
+        "id": "C",
+        "text": "Load the newest version of the plugin before each run",
+        "why": "The behavior can change at any time."
+      },
+      {
+        "id": "D",
+        "text": "Copy the name of the plugin into the CLAUDE.md file",
+        "why": "A name does not fix a version."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Dependencies of an agent need the same care as dependencies of code.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+        "title": "Host and maintain a marketplace",
+        "section": "Hold users on one version",
+        "quote": "To hold users on a version, choose which ref, commit, or tag they get:",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-18",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-3",
+    "stem": "In a CI job, claude -p should answer with the project's review rules in addition to the normal behavior of Claude Code. Which option is suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "--resume with the ID of an older session of a developer",
+        "why": "This loads a conversation, not the rules."
+      },
+      {
+        "id": "B",
+        "text": "--model with the name of the file that has the rules",
+        "why": "This option chooses the model."
+      },
+      {
+        "id": "C",
+        "text": "--output-format json with the name of the rules",
+        "why": "This only changes the format of the output."
+      },
+      {
+        "id": "D",
+        "text": "--append-system-prompt-file with the file of the rules",
+        "why": "The rules are added to the standard prompt."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Text from a file is easy to keep in version control.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Customize the system prompt",
+        "quote": "Use --append-system-prompt to add instructions while keeping Claude Code's default behavior.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-19",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "practice",
+    "stem": "A repository has CLAUDE.md rules for code style, but the CI job uses --bare. The answers in CI ignore the rules. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With -p, CLAUDE.md is never read",
+        "why": "Without --bare, a run with -p reads the file."
+      },
+      {
+        "id": "B",
+        "text": "Bare mode does not load CLAUDE.md files",
+        "why": "The rules must be passed in another way."
+      },
+      {
+        "id": "C",
+        "text": "Bare mode loads only the CLAUDE.md of the user",
+        "why": "It skips the file of the user as well."
+      },
+      {
+        "id": "D",
+        "text": "CLAUDE.md needs an approval in each CI run",
+        "why": "There is no such approval for the file."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Bare mode gives the same result on each machine, because it loads only what is passed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "Add --bare to reduce startup time by skipping auto-discovery of your hooks, skills, custom commands, subagents, MCP servers, auto memory, and CLAUDE.md.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-20",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-3",
+    "stem": "A request returns the status 529 with the type \"overloaded_error\". Which reaction is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check the stop reason and show the partial answer",
+        "why": "An error response has no answer and no stop reason."
+      },
+      {
+        "id": "B",
+        "text": "Ask for a higher rate limit for the organization",
+        "why": "A rate limit is reported with the status 429."
+      },
+      {
+        "id": "C",
+        "text": "Try again later, with longer pauses each time",
+        "why": "The API is temporarily overloaded."
+      },
+      {
+        "id": "D",
+        "text": "Shorten the prompt until the request is accepted",
+        "why": "The size of the request is not the cause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The SDKs already repeat such requests a few times by themselves.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Retries",
+        "quote": "Otherwise, it uses exponential backoff from 0.5 to 8 seconds.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-21",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "practice",
+    "stem": "The SDK gets a 429 response with the header retry-after: 20. What does the SDK do by default?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It deletes the oldest message and sends a shorter request",
+        "why": "The SDK does not change the messages."
+      },
+      {
+        "id": "B",
+        "text": "It changes to a cheaper model and sends the request again",
+        "why": "The SDK does not change the model by itself."
+      },
+      {
+        "id": "C",
+        "text": "It tries again at once and ignores the header completely",
+        "why": "This would cause more 429 errors."
+      },
+      {
+        "id": "D",
+        "text": "It waits for the time in the header before it tries again",
+        "why": "The server says when a retry makes sense."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Without this header, the SDK uses exponential backoff.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Retries",
+        "quote": "If the response has a retry-after header, the SDK waits as long as the header says.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-22",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-3",
+    "stem": "A request with many large images fails with the status 413. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The context window has too many text tokens",
+        "why": "The status 413 is about bytes."
+      },
+      {
+        "id": "B",
+        "text": "The request is larger than the limit in bytes",
+        "why": "Smaller images or file IDs reduce its size."
+      },
+      {
+        "id": "C",
+        "text": "The account has reached its limit for the month",
+        "why": "This is not reported with a 413 error."
+      },
+      {
+        "id": "D",
+        "text": "The API key has no access to the model",
+        "why": "This would be a 403 error."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "With the Files API, a request contains only the ID of an image and not its data.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "HTTP errors",
+        "quote": "Request exceeds the maximum allowed number of bytes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-23",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "practice",
+    "stem": "A user reports a failed request. The team wants to contact the support of Anthropic. Which value from the response should it record in its logs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model ID",
+        "why": "It is the same for all requests of the service."
+      },
+      {
+        "id": "B",
+        "text": "The error message",
+        "why": "Many requests have the same message."
+      },
+      {
+        "id": "C",
+        "text": "The request_id",
+        "why": "It lets the support find the request."
+      },
+      {
+        "id": "D",
+        "text": "The retry-after value",
+        "why": "It says how long to wait but does not identify a request."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Log this value for each error. It also helps to connect errors with your own logs.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Error shapes",
+        "quote": "The response also includes a request_id field for easier tracking and debugging.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-24",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-3",
+    "stem": "A program compares the text of an error message to decide whether it should try again. After a small change in the wording, it no longer works. What should the program use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The status code, the error type and the error code",
+        "why": "These values are made for programs."
+      },
+      {
+        "id": "B",
+        "text": "The request ID in the header of the response",
+        "why": "It helps with support but does not name the kind of error."
+      },
+      {
+        "id": "C",
+        "text": "The retry-after header alone, because errors have it",
+        "why": "Many errors do not have this header."
+      },
+      {
+        "id": "D",
+        "text": "A regular expression that covers more wordings",
+        "why": "The wording can change again."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For an unknown code, fall back to the type or the HTTP status.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Error codes",
+        "quote": "If an error has no code or has a code that you don’t recognize, handle it by its type or HTTP status.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-25",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "practice",
+    "stem": "A stream breaks off in the middle because of a network problem. The application uses a current model. How can it continue the answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send an assistant message with the partial text at the very end",
+        "why": "Newer models do not accept such a prefill."
+      },
+      {
+        "id": "B",
+        "text": "Send a user message with the partial text and a request to continue",
+        "why": "This is the way for Claude 4.6 and later."
+      },
+      {
+        "id": "C",
+        "text": "Send only the last word of the partial text as a new question",
+        "why": "Claude would not know the earlier text."
+      },
+      {
+        "id": "D",
+        "text": "Open the same stream again with the same event number",
+        "why": "The stream cannot be opened again in this way."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Text can be continued. Tool calls and thinking blocks cannot be partly recovered.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Claude 4.6 and later",
+        "quote": "For Claude 4.6 and later models, the same capture-and-resume strategy applies, but step 2 changes: instead of placing the partial response in an assistant message, add a user message that instructs the model to continue from where it left off.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-26",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-3",
+    "stem": "In Python code, the first except block catches APIError and the second one catches RateLimitError. The second block never runs. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A program can have only one except block",
+        "why": "Several blocks are possible."
+      },
+      {
+        "id": "B",
+        "text": "RateLimitError exists only in TypeScript",
+        "why": "The Python SDK has this class as well."
+      },
+      {
+        "id": "C",
+        "text": "APIError also catches its subclasses",
+        "why": "The more specific class must come first."
+      },
+      {
+        "id": "D",
+        "text": "Rate limits are reported only in the headers",
+        "why": "They also cause an error with status 429."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Order the blocks from the most specific class to the most general one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "SDK error types",
+        "quote": "A class also catches its subclasses, so put the narrower class first.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-27",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "practice",
+    "stem": "A document upload to the Files API works, but later requests fail with \"not found\" for the file. The upload and the later requests use keys from different workspaces. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Files belong to the workspace of the upload",
+        "why": "A key of another workspace cannot use them."
+      },
+      {
+        "id": "B",
+        "text": "Files can only be used by the person who uploaded them",
+        "why": "Access depends on the workspace, not on a person."
+      },
+      {
+        "id": "C",
+        "text": "Files are deleted after the first request that uses them",
+        "why": "They stay until they are deleted or expire."
+      },
+      {
+        "id": "D",
+        "text": "Files must be uploaded again for each new conversation",
+        "why": "One upload can be used many times."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use keys from the same workspace for the upload and for the requests.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "How the Files API works",
+        "quote": "Any API key with access to a workspace can access any files uploaded to that workspace.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2d-28",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "practice",
+    "stem": "A user asks two short questions, and each answer costs far more output tokens than its visible text. The model thinks by default. How are the thinking tokens billed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only if the application shows a summary of them",
+        "why": "The display does not change the price."
+      },
+      {
+        "id": "B",
+        "text": "They are free, because users cannot see them",
+        "why": "They cost the same as other output."
+      },
+      {
+        "id": "C",
+        "text": "As input tokens of the next question of the user",
+        "why": "They are created as output."
+      },
+      {
+        "id": "D",
+        "text": "As output tokens, even if their text is not shown",
+        "why": "The price does not depend on the display."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Lower the effort level if simple questions need less thinking.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "Considerations",
+        "quote": "You pay for all thinking as output tokens, whether or not you see it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

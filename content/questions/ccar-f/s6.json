@@ -665,7 +665,7 @@
     "domain": 4,
     "objective": "Enforce structured output using tool use and JSON schemas",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An extraction must return JSON according to a schema, and every value needs a reliable citation. A developer activates both functions in one request and gets a 400 error. What is a suitable solution?",
     "options": [
       {
@@ -709,7 +709,7 @@
     "domain": 4,
     "objective": "Enforce structured output using tool use and JSON schemas",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Documents contain a type field that should be \"invoice\", \"credit note\" or \"reminder\". Sometimes the type cannot be determined. Which definition is best?",
     "options": [
       {
@@ -753,7 +753,7 @@
     "domain": 4,
     "objective": "Enforce structured output using tool use and JSON schemas",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team uses a tool with strict: true for the extraction. The response ends with the stop reason \"max_tokens\". What should the program do?",
     "options": [
       {
@@ -797,7 +797,7 @@
     "domain": 4,
     "objective": "Enforce structured output using tool use and JSON schemas",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Dates in the source documents have many different formats. The schema has a field of the type \"date\". Which additional measure makes sense?",
     "options": [
       {
@@ -841,7 +841,7 @@
     "domain": 4,
     "objective": "Implement validation, retry, and feedback loops for extraction quality",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Two places in the same document give different delivery dates. What should the extraction return?",
     "options": [
       {
@@ -885,7 +885,7 @@
     "domain": 4,
     "objective": "Implement validation, retry, and feedback loops for extraction quality",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Which check belongs in the program and not in the prompt?",
     "options": [
       {
@@ -929,7 +929,7 @@
     "domain": 4,
     "objective": "Implement validation, retry, and feedback loops for extraction quality",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "After three attempts with error messages, a document still fails the check. What is the right next step?",
     "options": [
       {
@@ -973,7 +973,7 @@
     "domain": 4,
     "objective": "Apply few-shot prompting to improve output consistency and quality",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Quantities appear as \"a dozen\", \"approx. 20\" or \"2 boxes of 10\". Claude sometimes returns wrong numbers. What should the examples show?",
     "options": [
       {
@@ -1017,7 +1017,7 @@
     "domain": 4,
     "objective": "Design efficient batch processing strategies",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team wants to process 80,000 old documents as a batch. The prompt is new. What should it do before submitting them?",
     "options": [
       {
@@ -1061,7 +1061,7 @@
     "domain": 4,
     "objective": "Design efficient batch processing strategies",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "During an extraction, Claude should query a supplier database through the team’s own tool, receive the result and continue. A developer wants to do this within one batch request. What is the problem?",
     "options": [
       {
@@ -1105,7 +1105,7 @@
     "domain": 4,
     "objective": "Design multi-instance and multi-pass review architectures",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "For critical fields, the team wants a second check that finds errors of the first extraction. Which design is most effective?",
     "options": [
       {
@@ -1149,7 +1149,7 @@
     "domain": 5,
     "objective": "Design human review workflows and confidence calibration",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Claude returns a confidence value for each field. The team sends all fields below 0.8 to a person. How should it determine this threshold?",
     "options": [
       {
@@ -1193,7 +1193,7 @@
     "domain": 5,
     "objective": "Design human review workflows and confidence calibration",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "After three months without a problem, a supplier changes the layout of its invoices, and errors go unnoticed. Which measure would have revealed this? Select two.",
     "options": [
       {
@@ -1243,7 +1243,7 @@
     "domain": 5,
     "objective": "Manage conversation context to preserve critical information across long interactions",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team processes contracts with 150 pages. Details in the middle are often missed. Which prompt structure helps? Select two.",
     "options": [
       {
@@ -1293,7 +1293,7 @@
     "domain": 2,
     "objective": "Implement structured error responses for MCP tools",
     "scenario": 6,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A downstream tool saves the extracted data. It rejects a record because the supplier number does not exist. Which response helps Claude to solve the problem?",
     "options": [
       {

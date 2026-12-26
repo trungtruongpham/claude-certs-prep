@@ -1,0 +1,1105 @@
+[
+  {
+    "id": "ccao-f-d4b-01",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "test-3",
+    "stem": "A manager asks: \"Can we remove the legal check when Claude writes our contracts?\" Which answer describes the ability correctly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"No. Claude can draft them, but a lawyer should still review\"",
+        "why": "It names the benefit and the limit."
+      },
+      {
+        "id": "B",
+        "text": "\"Yes. Claude has read many contracts and knows the law\"",
+        "why": "Knowledge from training can be wrong or old."
+      },
+      {
+        "id": "C",
+        "text": "\"No. Claude cannot help with contracts in any useful way\"",
+        "why": "This leaves out a real benefit."
+      },
+      {
+        "id": "D",
+        "text": "\"Yes, if we use the largest model for all of our contracts\"",
+        "why": "A larger model does not replace a qualified person."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Say what Claude does well, what it does not do reliably and who checks the result.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-02",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "practice",
+    "stem": "In a presentation, a colleague shows only the three best answers from Claude. What is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The audience should see only one answer",
+        "why": "The number of examples is not the problem."
+      },
+      {
+        "id": "B",
+        "text": "The colleague should have shown the prompts in bold",
+        "why": "The design does not change the message."
+      },
+      {
+        "id": "C",
+        "text": "The answers should have been written by a larger model",
+        "why": "The choice of examples would still be one-sided."
+      },
+      {
+        "id": "D",
+        "text": "The audience gets a false picture of the usual quality",
+        "why": "Weak answers and their number are missing."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Show typical results and also a case that failed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Design evals that mirror your real-world task distribution.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-03",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "test-3",
+    "stem": "Customers use a chat on a company's website. It is based on Claude and gives itself a human first name. What must the company tell the customers?",
+    "options": [
+      {
+        "id": "A",
+        "text": "How many employees worked on the system",
+        "why": "This does not help the customers."
+      },
+      {
+        "id": "B",
+        "text": "That they are talking with an AI system",
+        "why": "This is required for such chats."
+      },
+      {
+        "id": "C",
+        "text": "Which model and which effort level are used",
+        "why": "This technical detail is not the required information."
+      },
+      {
+        "id": "D",
+        "text": "That all of the answers are guaranteed to be correct",
+        "why": "This would be a false promise."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A friendly name is possible, but it must not hide that an AI is answering.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Additional Use Case Guidelines",
+        "quote": "All consumer-facing chatbots or AI agents that communicate directly with external users must disclose to users that they are interacting with AI rather than a human.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-04",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "practice",
+    "stem": "A director asks how much time a new workflow with Claude will save. There was a test with 40 cases. Which answer is the most honest one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"It will save half of all working time in the company\"",
+        "why": "The test does not show this."
+      },
+      {
+        "id": "B",
+        "text": "\"Nobody can say anything about it\"",
+        "why": "The test gives a first figure."
+      },
+      {
+        "id": "C",
+        "text": "\"In 40 test cases, we saved about ten minutes each\"",
+        "why": "It gives the basis and its limits."
+      },
+      {
+        "id": "D",
+        "text": "\"It saves as much time as in the advertisement of other companies\"",
+        "why": "Other companies have other work."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Give a number together with how it was measured.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Measurable: Use quantitative metrics or well-defined qualitative scales.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-05",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "test-3",
+    "stem": "A travel agency divides the steps of a booking: Claude collects offers, a person chooses, Claude writes the confirmation. Which step should also stay with a person?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The translation of the hotel's opening hours",
+        "why": "It is easy to check."
+      },
+      {
+        "id": "B",
+        "text": "The first list of possible hotels",
+        "why": "It can be changed without damage."
+      },
+      {
+        "id": "C",
+        "text": "The draft of the packing list",
+        "why": "A mistake has little effect."
+      },
+      {
+        "id": "D",
+        "text": "The approval of the payment",
+        "why": "It is hard to undo and has direct consequences."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Keep steps with money, contracts or permanent effects under human control.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Mistakes would be hard to undo, like sending messages or making purchases.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-06",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "practice",
+    "stem": "A school secretary wants Claude to answer a message from parents whose child is seriously ill. What is the best division of the work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude answers alone, and the secretary reads it next week",
+        "why": "A bad answer could already have hurt the parents."
+      },
+      {
+        "id": "B",
+        "text": "The secretary writes, and Claude may help with a draft",
+        "why": "The situation needs human care."
+      },
+      {
+        "id": "C",
+        "text": "Claude answers alone, because it is always polite",
+        "why": "Politeness does not replace a person here."
+      },
+      {
+        "id": "D",
+        "text": "Nobody answers until the child is well again",
+        "why": "The parents need an answer."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "In sensitive situations, the relationship with a person is part of the task.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Understanding the risks",
+        "quote": "This is why Cowork treats write tools differently and human oversight is recommended in high stakes scenarios since Claude can sometimes make mistakes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-07",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "test-3",
+    "stem": "An accountant lets Claude book all invoices without looking at them. After six months, nobody in the team can explain how the bookings are made. What is the main risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The bookings take more time than they did before",
+        "why": "Nothing in the case suggests this."
+      },
+      {
+        "id": "B",
+        "text": "The accountant has to learn a new program",
+        "why": "This is a normal effort and not a risk for the result."
+      },
+      {
+        "id": "C",
+        "text": "The team can no longer find or correct mistakes",
+        "why": "It has lost the knowledge that a check needs."
+      },
+      {
+        "id": "D",
+        "text": "The team reaches its usage limit earlier each month",
+        "why": "This is an inconvenience and not the main risk."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Keep enough practice in the team to judge the result.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "AI Fluency: Framework and foundations",
+        "quote": "Practice Creation, Transparency, and Deployment Diligence to take responsibility for AI-assisted work",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-08",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "practice",
+    "stem": "Which step of a hiring process can be done with Claude and only a light check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Writing the invitation text for an interview",
+        "why": "It does not decide about a person."
+      },
+      {
+        "id": "B",
+        "text": "Rejecting applicants with a gap in their career",
+        "why": "This is a decision about people."
+      },
+      {
+        "id": "C",
+        "text": "Deciding on the salary of a new employee",
+        "why": "This has a large effect on a person."
+      },
+      {
+        "id": "D",
+        "text": "Ranking the applicants by their chances",
+        "why": "This influences a decision about people."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Decisions about a person's job need a qualified person and clear information.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "High-risk AI Recommendations",
+        "quote": "Employment — screening, ranking, advancing, or rejecting candidates; hiring; promoting or demoting; setting or changing shifts, hours, or pay; evaluating a worker’s performance or behavior, including through disciplining, suspending, or terminating a worker.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-09",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "test-3",
+    "stem": "A team wants to use Claude in a process with five steps. Which information about each step helps most to decide who should do it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "How many colleagues know how to do the step",
+        "why": "It does not show what a mistake would cause."
+      },
+      {
+        "id": "B",
+        "text": "How bad and how visible a mistake would be",
+        "why": "Both decide how much human control is needed."
+      },
+      {
+        "id": "C",
+        "text": "How much time the step takes at the moment",
+        "why": "It shows a possible benefit but not the risk."
+      },
+      {
+        "id": "D",
+        "text": "How often the step is done in one month",
+        "why": "A frequent step can be harmless or dangerous."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Look at stakes, reversibility, judgment and responsibility.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Mistakes would be hard to undo, like sending messages or making purchases.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Understanding the risks",
+        "quote": "This is why Cowork treats write tools differently and human oversight is recommended in high stakes scenarios since Claude can sometimes make mistakes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-10",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "practice",
+    "stem": "A manager plans to give Claude the monthly talk with an employee about their performance. Which use is sensible?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude decides on the bonus, because it is neutral",
+        "why": "AI can have bias, and this decision needs a person."
+      },
+      {
+        "id": "B",
+        "text": "Claude talks to the employee, and the manager reads the result later",
+        "why": "A personal talk needs a person."
+      },
+      {
+        "id": "C",
+        "text": "Claude helps to prepare, and the manager leads the talk",
+        "why": "Judgment and trust stay with people."
+      },
+      {
+        "id": "D",
+        "text": "Claude writes the rating, and the manager only signs it",
+        "why": "The manager would give up the judgment."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use Claude for the preparation, not for the human part.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "High-risk AI Recommendations",
+        "quote": "Employment — screening, ranking, advancing, or rejecting candidates; hiring; promoting or demoting; setting or changing shifts, hours, or pay; evaluating a worker’s performance or behavior, including through disciplining, suspending, or terminating a worker.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "Qualified human-in-the-loop for advice and decisions — A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice to an individual who might rely on it or before it is used to implement a decision.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-11",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-3",
+    "stem": "Yusuf needs a decision paper about a new software. In which order should he work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clarify the question, research, compare, recommend, check",
+        "why": "Each step builds on the one before."
+      },
+      {
+        "id": "B",
+        "text": "Recommend, research, compare, clarify the question",
+        "why": "The recommendation would come before the facts."
+      },
+      {
+        "id": "C",
+        "text": "Compare, check, clarify the question, recommend",
+        "why": "The comparison would have no clear question."
+      },
+      {
+        "id": "D",
+        "text": "Research, recommend, clarify the question, compare",
+        "why": "The research could go in the wrong direction."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Begin with the question that the reader must answer.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Prompt chaining",
+        "quote": "This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-12",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "practice",
+    "stem": "A user has a finished analysis with ten findings. The management wants an action plan. What should the next prompt ask for?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ten more findings from the same data",
+        "why": "The management needs actions and not more findings."
+      },
+      {
+        "id": "B",
+        "text": "A shorter summary of the ten findings",
+        "why": "It says what was found and not what should be done."
+      },
+      {
+        "id": "C",
+        "text": "A presentation with one slide for each finding",
+        "why": "A new form does not make a plan."
+      },
+      {
+        "id": "D",
+        "text": "Actions with an owner, a date and a reason",
+        "why": "The plan then follows from the analysis."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "An action plan answers who does what by when, and why.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Be specific about the output format and constraints you want.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-13",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-3",
+    "stem": "A user pastes sales figures into seven short messages, each with a different layout. Claude's totals are wrong. Which change to the input should the user try first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the seven messages again in a new order",
+        "why": "The different layouts would remain."
+      },
+      {
+        "id": "B",
+        "text": "Add an eighth message that asks for more care",
+        "why": "The request does not make the data clearer."
+      },
+      {
+        "id": "C",
+        "text": "Put all figures into one well-structured table",
+        "why": "Claude can then relate the values to each other correctly."
+      },
+      {
+        "id": "D",
+        "text": "Ask only for the largest figure in each message",
+        "why": "This avoids the total that the user needs."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Compare the new total with one that you have calculated yourself.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices",
+        "title": "Usage limit best practices",
+        "section": "For research and analysis",
+        "quote": "Provide all relevant data in a single, well-structured message.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-14",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "practice",
+    "stem": "Claude's research report has 25 sources. The user has one hour before it is used. Which sources should be checked first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Those behind the main conclusions",
+        "why": "A mistake there would change the result."
+      },
+      {
+        "id": "B",
+        "text": "Those that the user already knows well",
+        "why": "New or surprising sources need more attention."
+      },
+      {
+        "id": "C",
+        "text": "The first five in the list",
+        "why": "The order does not show how important they are."
+      },
+      {
+        "id": "D",
+        "text": "Those with the shortest addresses",
+        "why": "The address says nothing about the content."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check the sources that carry the decision.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "When working with web search results, users should review Claude's cited sources.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-15",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-3",
+    "stem": "A user lets Claude create slides from a report. One number on a slide is different from the report. What is the best way to avoid this next time?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create the slides first and the report later",
+        "why": "The report would then have the unchecked numbers."
+      },
+      {
+        "id": "B",
+        "text": "Let Claude create the slides without any numbers",
+        "why": "The audience may need the numbers."
+      },
+      {
+        "id": "C",
+        "text": "Use a design with fewer colors",
+        "why": "The design has no influence on numbers."
+      },
+      {
+        "id": "D",
+        "text": "Compare all numbers with the report before use",
+        "why": "A fixed last check finds such differences."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Each change of the format is a chance for mistakes. Compare with the source.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-16",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "practice",
+    "stem": "A user wants to analyze customer interviews. Claude found five topics. What makes the result more trustworthy for the team?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A higher number of adjectives in the text",
+        "why": "Style is not evidence."
+      },
+      {
+        "id": "B",
+        "text": "Quotes with the interview number for each topic",
+        "why": "The team can check the topics."
+      },
+      {
+        "id": "C",
+        "text": "A note that Claude is a modern system",
+        "why": "The note does not support the topics."
+      },
+      {
+        "id": "D",
+        "text": "A sixth topic, so that the list looks complete",
+        "why": "An extra topic without support makes it worse."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Connect each statement with its evidence.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Make Claude’s response auditable by having it cite quotes and sources for each of its claims.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-17",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "test-3",
+    "stem": "A colleague has a very good prompt for weekly reports in a private text file. The team should use the same method. What is the best step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn it into a skill for the team",
+        "why": "Everybody then uses the same version."
+      },
+      {
+        "id": "B",
+        "text": "Ask everyone to write a similar prompt",
+        "why": "The results would differ."
+      },
+      {
+        "id": "C",
+        "text": "Send the text to all by email each week",
+        "why": "Different versions would soon be in use."
+      },
+      {
+        "id": "D",
+        "text": "Let the colleague write all of the reports",
+        "why": "The method would depend on one person."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A shared skill has one place for changes.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are Skills?",
+        "section": "Key benefits",
+        "quote": "Package your company's workflows, best practices, and institutional knowledge for Claude to use consistently across your team.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-18",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "practice",
+    "stem": "A skill for offers works for its author, but colleagues get different results. What should be checked first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the colleagues use the same effort level",
+        "why": "It can change the depth, but it does not supply missing facts."
+      },
+      {
+        "id": "B",
+        "text": "Whether the colleagues have a different writing style setting",
+        "why": "It changes the tone and is not the most likely cause."
+      },
+      {
+        "id": "C",
+        "text": "Whether the skill has enough steps for a long offer",
+        "why": "It works for the author with the same steps."
+      },
+      {
+        "id": "D",
+        "text": "Whether it needs facts that only the author adds",
+        "why": "This input must be described in the skill."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Let someone who does not know the skill try it, and watch where they stop.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Show your prompt to a colleague with minimal context on the task and ask them to follow it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-19",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "test-3",
+    "stem": "A company wants all employees to have the same skill for customer letters without uploading it themselves. The company has a Team plan. Who can do this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each employee, but only one after the other",
+        "why": "This is the work that should be avoided."
+      },
+      {
+        "id": "B",
+        "text": "An owner in the organization settings",
+        "why": "The skill then appears for all members."
+      },
+      {
+        "id": "C",
+        "text": "A customer who has received a letter",
+        "why": "Customers have no access to the settings."
+      },
+      {
+        "id": "D",
+        "text": "Claude, when enough employees ask for it",
+        "why": "Claude does not give out skills by itself."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Skills for the whole organization are managed in one place.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization",
+        "title": "Provision and manage Skills for your organization",
+        "section": "Provision skills for everyone",
+        "quote": "When you upload a skill through organization settings, it becomes available in everyone's skills list in your organization.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-20",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "practice",
+    "stem": "A scheduled task sends a weekly summary to a manager. After three months, nobody reads it. What is the right step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add five more topics to the summary",
+        "why": "Nobody has asked for more topics."
+      },
+      {
+        "id": "B",
+        "text": "Leave it, because it runs by itself",
+        "why": "It still uses resources and has access to data."
+      },
+      {
+        "id": "C",
+        "text": "Pause or delete the task",
+        "why": "A task that nobody needs should not run on."
+      },
+      {
+        "id": "D",
+        "text": "Run the task twice a week",
+        "why": "More summaries do not make them useful."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check from time to time whether an automatic task is still needed.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "If you no longer need a scheduled task, pause or delete it rather than leaving it running in the background.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-21",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "test-3",
+    "stem": "Which first task is best for a new scheduled workflow without supervision?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The deletion of old contracts",
+        "why": "Deleted files may be needed later."
+      },
+      {
+        "id": "B",
+        "text": "Payments to suppliers",
+        "why": "A wrong payment is hard to undo."
+      },
+      {
+        "id": "C",
+        "text": "Answers to complaints of customers",
+        "why": "A bad answer reaches the customer at once."
+      },
+      {
+        "id": "D",
+        "text": "A summary of public news for the team",
+        "why": "A mistake has little effect and is easy to see."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Start with a simple task with low risk. Add more only when the results are good.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Begin with low-risk tasks like generating summaries or compiling information before automating anything more complex.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-22",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "practice",
+    "stem": "A user records their screen to create a skill. They speak while they work and explain why they skip one step. Why is this useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude can record only when it hears a voice",
+        "why": "A recording is also possible without speaking."
+      },
+      {
+        "id": "B",
+        "text": "Claude learns reasons that the screen does not show",
+        "why": "The skill can then handle similar cases."
+      },
+      {
+        "id": "C",
+        "text": "The recording can then leave out the clicks on the screen",
+        "why": "The clicks still show how the work is done."
+      },
+      {
+        "id": "D",
+        "text": "The spoken text replaces the instructions of the skill",
+        "why": "Claude uses it to write them, but the instructions remain."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Explain decisions and exceptions, not only the clicks.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+        "title": "How to create custom Skills",
+        "section": "Record your workflow",
+        "quote": "Narration gives Claude context it can't get from your screen alone, like why you skip a step or how you choose between two options.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-23",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "test-3",
+    "stem": "A department expects that Claude will learn from each correction in a chat and never repeat the mistake for anybody. What should you explain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude learns only from corrections by a manager",
+        "why": "The role of the user is not the reason."
+      },
+      {
+        "id": "B",
+        "text": "The expectation is right after about ten corrections",
+        "why": "The number does not change this."
+      },
+      {
+        "id": "C",
+        "text": "A lasting rule must go into instructions or a skill",
+        "why": "A correction in one chat does not reach all users."
+      },
+      {
+        "id": "D",
+        "text": "Claude learns only from corrections written in English",
+        "why": "The language is not the reason."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Put what should always be true in a place that all chats use.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are Skills?",
+        "section": "Key benefits",
+        "quote": "Package your company's workflows, best practices, and institutional knowledge for Claude to use consistently across your team.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-24",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-3",
+    "stem": "Three people should comment on a plan that Claude has written. Their comments contradict each other in two points. What should happen before Claude writes the next version?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A person decides the two open points",
+        "why": "Claude needs a clear decision to follow."
+      },
+      {
+        "id": "B",
+        "text": "Claude ignores all of the comments",
+        "why": "Useful comments would be lost."
+      },
+      {
+        "id": "C",
+        "text": "Claude includes all comments, also the contradictory ones",
+        "why": "The plan would contradict itself."
+      },
+      {
+        "id": "D",
+        "text": "Claude chooses the comments with the most words",
+        "why": "The length does not show which one is right."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Decisions belong to the people who are responsible for the result.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "Best practices",
+        "quote": "If your organization instructions contradict each other, Claude may not follow either one reliably.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4b-25",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "practice",
+    "stem": "A warehouse wants Claude to order new goods without approval. Which first version limits the risk best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude orders everything and reports once a year",
+        "why": "Mistakes would stay unnoticed for a long time."
+      },
+      {
+        "id": "B",
+        "text": "Claude prepares the order, and a person releases it",
+        "why": "Mistakes can be stopped before they cost money."
+      },
+      {
+        "id": "C",
+        "text": "Claude orders at night, when prices are lower",
+        "why": "The time does not reduce the risk."
+      },
+      {
+        "id": "D",
+        "text": "Claude orders only the most expensive goods",
+        "why": "A mistake would cost the most here."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Give more freedom step by step, after the results have been good.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Start with lower-stakes tasks and build trust gradually, like you would with a new colleague.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

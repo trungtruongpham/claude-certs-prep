@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type Bank = { id: string; stem: string; pool: string; correct: string[]; options: { id: string }[] }[];
 
-const exams: { slug: string; questionCount: number; scenarios?: unknown[] }[] = JSON.parse(
+const exams: { slug: string; questionCount: number; testCount: number }[] = JSON.parse(
   readFileSync('content/exams.json', 'utf8'),
 );
 
@@ -32,12 +32,16 @@ function watchErrors(page: Page) {
   return errors;
 }
 
-for (const exam of exams) {
-  test(`${exam.slug}: a perfect full test scores 100% and has no repeated question`, async ({ page }) => {
+const fullTests = exams.flatMap((exam) =>
+  Array.from({ length: exam.testCount }, (_, i) => ({ exam, index: i, pool: `test-${i + 1}` })),
+);
+
+for (const { exam, index: testIndex, pool } of fullTests) {
+  test(`${exam.slug} ${pool}: a perfect full test scores 100% and has no repeated question`, async ({ page }) => {
     const errors = watchErrors(page);
     const bank = new Map(readBank(exam.slug).map((q) => [q.id, q]));
     await page.goto(`/${exam.slug}/test/`);
-    await page.getByRole('button', { name: /^Start full test/i }).first().click();
+    await page.getByRole('button', { name: /^Start full test/i }).nth(testIndex).click();
     await expect(page.getByRole('timer')).toHaveText(/^(2:00:00|1:59:5\d)$/);
 
     const { questionIds } = await savedTest(page, exam.slug);
@@ -45,6 +49,7 @@ for (const exam of exams) {
 
     for (const [index, id] of questionIds.entries()) {
       const question = bank.get(id)!;
+      expect(question.pool).toBe(pool);
       await expect(page.locator('legend')).toHaveText(question.stem);
       await expect(page.getByRole('region', { name: 'Explanation' })).toHaveCount(0);
       await choose(page, question, question.correct);
@@ -188,7 +193,7 @@ for (const mode of ['practice', 'test'] as const) {
   test(`${mode}: Previous and Next stay on a phone screen without scrolling`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(`/ccar-f/${mode}/`);
-    if (mode === 'test') await page.getByRole('button', { name: /^Start full test/i }).click();
+    if (mode === 'test') await page.getByRole('button', { name: /^Start full test/i }).first().click();
     const next = page.getByRole('button', { name: 'Next' });
     const previous = page.getByRole('button', { name: 'Previous' });
     const action = page.getByRole('button', { name: mode === 'test' ? 'Flag for review' : 'Check answer' });

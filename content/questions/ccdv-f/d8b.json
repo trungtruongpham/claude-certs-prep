@@ -1,0 +1,617 @@
+[
+  {
+    "id": "ccdv-f-d8b-01",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-3",
+    "stem": "A team needs Claude to follow a 12-step method for monthly reports and to run a script that checks the numbers. No external system is involved. Which mechanism fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill with instructions and the script",
+        "why": "It loads when needed, and the script can run without being read."
+      },
+      {
+        "id": "B",
+        "text": "An MCP server with one tool for each step",
+        "why": "A server adds work, although no system has to be connected."
+      },
+      {
+        "id": "C",
+        "text": "A system prompt with the method and the code of the script",
+        "why": "Both would use context in every request."
+      },
+      {
+        "id": "D",
+        "text": "A larger model without additional instructions",
+        "why": "It would not know the team's method."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Skills hold procedures. MCP servers connect data and actions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "title": "Agent Skills",
+        "section": "Agent Skills",
+        "quote": "Each Skill packages instructions, metadata, and optional resources (scripts, templates) that Claude uses automatically when relevant.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-02",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "practice",
+    "stem": "An assistant must answer \"How many orders did we have today?\" The number is in the company's database. What does Claude need?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill that explains what an order is",
+        "why": "An explanation does not contain today's number."
+      },
+      {
+        "id": "B",
+        "text": "More thinking before the answer",
+        "why": "Thinking does not supply new facts."
+      },
+      {
+        "id": "C",
+        "text": "An example with yesterday's number",
+        "why": "Claude could copy a wrong number."
+      },
+      {
+        "id": "D",
+        "text": "A tool that queries the database",
+        "why": "Current private data must come from outside the model."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use a tool for data that is fresh, private or outside the training.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "When to use tools (and when not to)",
+        "quote": "Anything outside the training data or specific to your system needs a tool to fetch it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-03",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-3",
+    "stem": "Which two tasks are a good reason to give Claude a tool? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sending an email after the user's approval",
+        "why": "This is an action with an effect outside the model."
+      },
+      {
+        "id": "B",
+        "text": "Making a paragraph shorter that is in the prompt",
+        "why": "Claude can do this directly."
+      },
+      {
+        "id": "C",
+        "text": "Reading the current stock of a product",
+        "why": "The data changes and is not in the training."
+      },
+      {
+        "id": "D",
+        "text": "Translating a sentence into French",
+        "why": "Claude can do this without a tool."
+      },
+      {
+        "id": "E",
+        "text": "Explaining a common programming term",
+        "why": "General knowledge is enough."
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": "Tools add a round trip, so use them only for actions or data that Claude does not have.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "When to use tools (and when not to)",
+        "quote": "The model can describe these actions, but only a tool can perform them.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "When to use tools (and when not to)",
+        "quote": "Anything outside the training data or specific to your system needs a tool to fetch it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-04",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "practice",
+    "stem": "An MCP server for Claude Code runs on the internet and is used by the whole team. Which transport should a new configuration use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "FTP",
+        "why": "It is not an MCP transport."
+      },
+      {
+        "id": "B",
+        "text": "SSE",
+        "why": "It still works in places but is deprecated."
+      },
+      {
+        "id": "C",
+        "text": "HTTP",
+        "why": "It is the recommended transport for remote servers."
+      },
+      {
+        "id": "D",
+        "text": "stdio",
+        "why": "It starts a local process on each computer."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use stdio for programs on the same computer that need direct access to local resources.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Option 1: Add a remote HTTP server",
+        "quote": "HTTP servers are the recommended option for connecting to remote MCP servers.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-05",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-3",
+    "stem": "A configuration for a remote MCP server has a \"url\" but no \"type\". Claude Code skips the server. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Without a type, the server must first be approved",
+        "why": "An approval does not repair the entry."
+      },
+      {
+        "id": "B",
+        "text": "Without a type, the address is read as a file path",
+        "why": "Claude Code reports a configuration error instead."
+      },
+      {
+        "id": "C",
+        "text": "Without a type, the server is loaded only in plan mode",
+        "why": "The mode has no influence here."
+      },
+      {
+        "id": "D",
+        "text": "Without a type, the entry is read as a stdio server",
+        "why": "The entry needs \"type\": \"http\" or another remote type."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Read the message of Claude Code. It names the missing field.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Option 1: Add a remote HTTP server",
+        "quote": "A JSON entry that has a url but no type is a configuration error, because Claude Code reads an entry with no type as a stdio server.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-06",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "practice",
+    "stem": "A read-only assistant uses the MCP connector. The server has 25 useful read tools and two tools that change data. Which configuration is the shortest that meets the need today?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Two toolsets for the same server, one for each kind of tool",
+        "why": "A server must have exactly one toolset."
+      },
+      {
+        "id": "B",
+        "text": "All tools on, and the two write tools set to enabled: false",
+        "why": "Only two exceptions must be written."
+      },
+      {
+        "id": "C",
+        "text": "All tools on, with a sentence in the prompt about reading only",
+        "why": "The tools for changes would still be available."
+      },
+      {
+        "id": "D",
+        "text": "All tools off, and the 25 read tools set to defer_loading: true",
+        "why": "Deferred loading does not turn a tool on."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If the server may get new write tools, an allowlist is safer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Denylist: disable specific tools",
+        "quote": "Denylisting write or destructive tools is recommended when building read-only assistants, or when you want a human confirmation step before state changes:",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-07",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-3",
+    "stem": "An SDK application connects an MCP server. Claude sees its tools, but in the mode dontAsk every call is denied. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An entry in settingSources for the MCP server",
+        "why": "This option selects settings files."
+      },
+      {
+        "id": "B",
+        "text": "An entry in the system prompt that names the server",
+        "why": "A prompt gives no permission."
+      },
+      {
+        "id": "C",
+        "text": "An entry in allowedTools for these tools",
+        "why": "Connected tools still need permission."
+      },
+      {
+        "id": "D",
+        "text": "An entry in agents for each of the tools",
+        "why": "This option defines subagents."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A wildcard with the server's name can cover all of its tools.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+        "title": "Connect to external tools with MCP",
+        "section": "Allow MCP tools",
+        "quote": "MCP tools require explicit permission before Claude can use them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-08",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-3",
+    "stem": "A tool returns up to 60,000 lines of a log. Which change to the tool helps the agent most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Filters, pages and a sensible limit with a hint when text is cut",
+        "why": "The agent can ask for exactly what it needs."
+      },
+      {
+        "id": "B",
+        "text": "A higher max_tokens value for the response",
+        "why": "It limits the output and not the tool result."
+      },
+      {
+        "id": "C",
+        "text": "A description that asks Claude to ignore most lines",
+        "why": "All lines would still fill the context."
+      },
+      {
+        "id": "D",
+        "text": "A second tool that returns the same log as an image",
+        "why": "The amount of information would not be smaller."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A useful hint tells the agent how to search with more precision.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-09",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "Claude calls a booking tool with the date \"next Friday\" and gets the error \"400\". The next attempt has the same mistake. Which error text would help?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"The booking failed, please try again\"",
+        "why": "The same input would fail again."
+      },
+      {
+        "id": "B",
+        "text": "\"Date must be YYYY-MM-DD, for example 2027-01-15\"",
+        "why": "Claude can correct the input at once."
+      },
+      {
+        "id": "C",
+        "text": "\"ValueError in parse_date(), line 88\"",
+        "why": "It names the code and not the right format."
+      },
+      {
+        "id": "D",
+        "text": "\"Error 400: Bad Request, see the server log\"",
+        "why": "Claude cannot read the server log."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Say what is wrong and how a correct input looks.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "Similarly, if a tool call raises an error (for example, during input validation), you can prompt-engineer your error responses to clearly communicate specific and actionable improvements, rather than opaque error codes or tracebacks.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-10",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-3",
+    "stem": "A tool has a nested input with optional fields. The description is clear, but Claude often leaves out the right fields. What should the developer add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "More tools with one field each",
+        "why": "More tools make the choice harder."
+      },
+      {
+        "id": "B",
+        "text": "A higher temperature for the request",
+        "why": "This makes results more varied, not more correct."
+      },
+      {
+        "id": "C",
+        "text": "Valid examples in input_examples",
+        "why": "They show when optional fields are used."
+      },
+      {
+        "id": "D",
+        "text": "The word \"important\" in the description",
+        "why": "It does not show the right structure."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Each example costs some input tokens and must follow the schema.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "Clear descriptions are most important, but for tools with complex inputs, nested objects, or format-sensitive parameters, you can use the input_examples field to provide schema-validated examples.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-11",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "A parameter is called \"user\". Claude sometimes sends a name, sometimes an email address and sometimes an ID. What is the simplest correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Name it user_id and describe the expected value",
+        "why": "The name itself then says what is needed."
+      },
+      {
+        "id": "B",
+        "text": "Accept all three and use the first match",
+        "why": "A wrong person could be selected."
+      },
+      {
+        "id": "C",
+        "text": "Add a second parameter with the same name",
+        "why": "Names in a schema must be different."
+      },
+      {
+        "id": "D",
+        "text": "Remove the parameter and guess the user",
+        "why": "The tool would not know the person."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Clear names prevent mistakes before any check is needed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Prompt-engineering your tool descriptions",
+        "quote": "In particular, input parameters should be unambiguously named: instead of a parameter named user, try a parameter named user_id.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-12",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-3",
+    "stem": "A custom tool in the Agent SDK is marked readOnlyHint: true, but its code deletes old files. What is the effect of the mark?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It prevents the deletion, because the SDK blocks writes",
+        "why": "The SDK does not enforce the hint."
+      },
+      {
+        "id": "B",
+        "text": "It asks the user before each deletion",
+        "why": "The hint does not ask for an approval."
+      },
+      {
+        "id": "C",
+        "text": "It moves the deletion to a safe copy of the files",
+        "why": "There is no such copy."
+      },
+      {
+        "id": "D",
+        "text": "It is only information and does not stop the deletion",
+        "why": "The mark must describe the code correctly."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A wrong mark is dangerous, because such tools can also run in parallel.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Add tool annotations",
+        "quote": "Annotations are metadata, not enforcement.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-13",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "A developer adds a sixth tool and wants to know whether Claude now chooses worse between the tools. Which evidence is the best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of calls of the new tool in production",
+        "why": "Many calls can also be wrong calls."
+      },
+      {
+        "id": "B",
+        "text": "A unit test for each tool with fixed inputs",
+        "why": "It tests the code and not Claude's choice."
+      },
+      {
+        "id": "C",
+        "text": "The same realistic tasks, run before and after the change",
+        "why": "It shows the effect on results and tool calls."
+      },
+      {
+        "id": "D",
+        "text": "The realistic tasks, run only after the change",
+        "why": "Without a comparison, the effect of the new tool is unknown."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use separate tasks for the final check, so that the tools are not fitted to the known tasks.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "How to write tools",
+        "quote": "Next, run a comprehensive evaluation to measure subsequent changes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8b-14",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "practice",
+    "stem": "A tool has a parameter that asks Claude to \"write down all of your thinking steps\". Some requests now end in a refusal. How should the developer change the parameter?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for a short explanation or for evidence for the call",
+        "why": "This gives a reason without the full thinking."
+      },
+      {
+        "id": "B",
+        "text": "Move the same sentence into the tool description",
+        "why": "The request would be the same in another place."
+      },
+      {
+        "id": "C",
+        "text": "Mark the parameter as optional and keep its text",
+        "why": "Claude could still try to fill it."
+      },
+      {
+        "id": "D",
+        "text": "Make the parameter longer, so that all the steps fit",
+        "why": "The request for the thinking would stay."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For logs and approvals, a short reason is usually enough.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "A parameter that asks for the model’s thinking or step-by-step reasoning might lead to a reasoning_extraction refusal.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

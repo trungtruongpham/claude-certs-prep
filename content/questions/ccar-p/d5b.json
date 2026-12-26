@@ -1,0 +1,948 @@
+[
+  {
+    "id": "ccar-p-d5b-01",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "test-3",
+    "stem": "A contract demands that model inference for one product runs only in the USA. Developers could forget the parameter in a request. Which control enforces the rule for the product's workspace?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Allow only \"us\" in the workspace settings",
+        "why": "A request for another geo is then rejected."
+      },
+      {
+        "id": "B",
+        "text": "Write the rule into the system prompt of the product",
+        "why": "The prompt does not decide where the model runs."
+      },
+      {
+        "id": "C",
+        "text": "Set inference_geo to \"us\" in the code of one application",
+        "why": "Other code in the workspace could still leave it out."
+      },
+      {
+        "id": "D",
+        "text": "Check the field inference_geo in the logs once a month",
+        "why": "A violation would be found only afterwards."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Also set the default of the workspace to \"us\", so that requests without the parameter are covered.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+        "title": "Data residency",
+        "section": "Workspace-level restrictions",
+        "quote": "Restricts which geos a workspace can use.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-02",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "practice",
+    "stem": "A company with zero data retention wants to use Code Review on GitHub. The architect finds that the feature is not available with this arrangement. What is the right consequence for the design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn off zero data retention for the whole company",
+        "why": "This gives up an obligation for one feature."
+      },
+      {
+        "id": "B",
+        "text": "Use the feature with a private repository only",
+        "why": "The arrangement and not the repository is the reason."
+      },
+      {
+        "id": "C",
+        "text": "Use the feature through a personal account of a developer",
+        "why": "This would go around the company's own rule."
+      },
+      {
+        "id": "D",
+        "text": "Plan the review in another way, such as a local /code-review",
+        "why": "The compliance rule stays, and the need is covered differently."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check each feature against the obligations before it enters the architecture.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review",
+        "title": "Code Review",
+        "section": "Availability",
+        "quote": "Code Review isn't available to organizations with Zero Data Retention enabled or with the HIPAA configuration applied, and isn't covered under Anthropic's Business Associate Agreement (BAA).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-03",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "test-3",
+    "stem": "Security wants evidence about the sessions of Claude Code on the computers of employees in a Claude Enterprise organization. A colleague plans to copy the files from each computer. Which existing element should be examined first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The billing page of the Claude Console",
+        "why": "It shows costs and not the content of sessions."
+      },
+      {
+        "id": "B",
+        "text": "The session endpoints of the Compliance API",
+        "why": "They provide transcripts of such sessions centrally."
+      },
+      {
+        "id": "C",
+        "text": "The usage field in the responses of the API",
+        "why": "It contains only token counts."
+      },
+      {
+        "id": "D",
+        "text": "The CLAUDE.md files of the repositories",
+        "why": "They contain instructions and no records."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check the retention period as well, and tell the employees what is recorded.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api",
+        "title": "Compliance API",
+        "section": "How the Compliance API works",
+        "quote": "Transcripts of sessions on users’ machines (local sessions), captured while users are signed in with their Claude Enterprise account: sessions in Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, and Claude in Chrome.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-04",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "practice",
+    "stem": "A client asks whether a self-hosted sandbox for Managed Agents makes the service fit for its zero-retention rule. The sessions themselves are still managed by Anthropic. What should the architect answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Yes, if the sandbox has no access to the internet",
+        "why": "The network does not change how long history is kept."
+      },
+      {
+        "id": "B",
+        "text": "No, because self-hosted sandboxes do not exist",
+        "why": "They are an available option."
+      },
+      {
+        "id": "C",
+        "text": "No, the sandbox does not change the retention",
+        "why": "The history of the sessions is still stored."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because all of the tools run at the client",
+        "why": "Only the execution of the tools moves to the client."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Look at the service that stores the data, and not only at the place where tools run.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Choose where the agent runs",
+        "quote": "Neither option changes the compliance coverage of Managed Agents or how long it keeps session history.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-05",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Bias Source Identification and Mitigation",
+    "pool": "test-3",
+    "stem": "A judge model gives answers in German lower marks than answers in English with the same content. The product itself treats both languages equally. Where is the source of the bias?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the user interface of the product",
+        "why": "It does not give any marks."
+      },
+      {
+        "id": "B",
+        "text": "In the training of the German users",
+        "why": "Users do not influence the judge."
+      },
+      {
+        "id": "C",
+        "text": "In the retrieval of the documents",
+        "why": "It takes place before the answer is judged."
+      },
+      {
+        "id": "D",
+        "text": "In the evaluation",
+        "why": "The measurement is unfair and not the product."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Compare the judge with human ratings for each language, and add rated examples in German.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "LLM-as-judge graders should be closely calibrated with human experts to gain confidence that there is little divergence between the human grading and model grading.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-06",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Bias Source Identification and Mitigation",
+    "pool": "practice",
+    "stem": "A ticket router reaches 95 percent accuracy in English and 82 percent in Portuguese. The average of 94 percent is in the report. What should the architect require?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A translation of the report into Portuguese",
+        "why": "This does not change the accuracy."
+      },
+      {
+        "id": "B",
+        "text": "A target for each language, and a report of the difference",
+        "why": "The weakness is then visible and can be corrected."
+      },
+      {
+        "id": "C",
+        "text": "Only the average, because most of the tickets are English",
+        "why": "The disadvantage for one group would stay hidden."
+      },
+      {
+        "id": "D",
+        "text": "The removal of all Portuguese tickets from the test",
+        "why": "The problem would no longer be measured."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Anthropic's guide for ticket routing names a drop of at most 5 to 10 points as a goal for other languages.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+        "title": "Ticket routing",
+        "section": "Establish success criteria",
+        "quote": "Measure the routing accuracy across different languages, aiming for no more than a 5–10 percent drop in accuracy for non-primary languages.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-07",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Bias Source Identification and Mitigation",
+    "pool": "test-3",
+    "stem": "An assistant recommends training courses. It learns from the feedback of users, and mainly men have given feedback so far. Women get less suitable suggestions. Which measure addresses the source?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show each user more suggestions",
+        "why": "More suggestions from the same data do not remove the bias."
+      },
+      {
+        "id": "B",
+        "text": "Ask the model to be fair in one sentence",
+        "why": "It does not repair missing data."
+      },
+      {
+        "id": "C",
+        "text": "Collect feedback from all groups",
+        "why": "The data then represents all of the users."
+      },
+      {
+        "id": "D",
+        "text": "Hide the gender in the user interface",
+        "why": "The unbalanced feedback would stay the same."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check the results for each group again after the change.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+        "title": "Ticket routing",
+        "section": "Establish success criteria",
+        "quote": "Regularly audit routing decisions for potential biases, aiming for consistent routing accuracy (within 2–3 percent) across all customer groups.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-08",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "test-3",
+    "stem": "A search agent can open any website. The security team fears that it sends internal data to foreign addresses. At which point does a guardrail work even if the model has been manipulated?",
+    "options": [
+      {
+        "id": "A",
+        "text": "At the network: only permitted domains",
+        "why": "The rule does not depend on what the model decides."
+      },
+      {
+        "id": "B",
+        "text": "In the final answer: a filter for bad words",
+        "why": "The data would leave through a tool call."
+      },
+      {
+        "id": "C",
+        "text": "In the user interface: a warning for the user",
+        "why": "The user does not see each request."
+      },
+      {
+        "id": "D",
+        "text": "In the system prompt: \"Send no data\"",
+        "why": "A manipulated model may ignore the sentence."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Combine this limit with separate rights for reading data and for web access.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Restrict web search and web fetch",
+        "quote": "Any URL the agent fetches can carry data to the site it points to, so this list is a security control.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-09",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "practice",
+    "stem": "A Managed Agents design limits the network of a self-hosted sandbox with the company's firewall. The agent also uses web search. Why is the firewall not sufficient?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The web search needs an API key of the company",
+        "why": "A key would not change where the tool runs."
+      },
+      {
+        "id": "B",
+        "text": "The web tools run on Anthropic's servers",
+        "why": "They need their own lists of domains."
+      },
+      {
+        "id": "C",
+        "text": "The sandbox changes its IP address too often",
+        "why": "The search does not leave from the sandbox at all."
+      },
+      {
+        "id": "D",
+        "text": "The firewall blocks only incoming traffic",
+        "why": "It can also limit the traffic that leaves the sandbox."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "For each tool, ask where it runs. The guardrail must stand at this place.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Choose where the agent runs",
+        "quote": "The web tools run on Anthropic’s servers, so your firewall does not limit them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-10",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "test-3",
+    "stem": "An assistant for a bank must not reveal internal rules from its system prompt. Tests show rare leaks. Which additional guardrail finds a leak before the user sees it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A weekly review of a sample of the stored answers",
+        "why": "The user has already seen these answers."
+      },
+      {
+        "id": "B",
+        "text": "A check of the user's question for harmful words",
+        "why": "A harmless question can also lead to a leak."
+      },
+      {
+        "id": "C",
+        "text": "A check of the output for internal text",
+        "why": "It works on the finished answer."
+      },
+      {
+        "id": "D",
+        "text": "A longer system prompt with more prohibitions",
+        "why": "It can make the answers worse and does not check them."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The best protection is to leave out details that the model does not need.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+        "title": "Reduce prompt leak",
+        "section": "Reduce prompt leak",
+        "quote": "Reduce the risk of prompt leaks by separating context from user queries, filtering Claude's outputs, and auditing prompts, without degrading task performance.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-11",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "practice",
+    "stem": "An agent prepares changes to the salaries of employees. The architect wants a checkpoint that people take seriously. Which information must the approver see?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The old and new value, the reason and the effect",
+        "why": "The approver can judge the change itself."
+      },
+      {
+        "id": "B",
+        "text": "Only the sentence \"Changes are ready\"",
+        "why": "The approver cannot check anything."
+      },
+      {
+        "id": "C",
+        "text": "The number of tokens that the agent has used",
+        "why": "This does not help to judge the change."
+      },
+      {
+        "id": "D",
+        "text": "The complete log of the agent with all of its steps",
+        "why": "Important facts disappear in the amount of text."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A good checkpoint shows little, but it shows exactly what the decision needs.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+        "title": "Handle approvals and user input",
+        "section": "Handle tool approval requests",
+        "quote": "You can display this information to the user so they can decide whether to allow or reject the action, then return the appropriate response.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-12",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "test-3",
+    "stem": "A Managed Agents session has asked for a confirmation of a tool call at 6 p.m. Nobody answers until the next morning, and the monitoring reports \"session finished\". What is missing in the design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rule that confirms every call after one hour",
+        "why": "This would remove the control."
+      },
+      {
+        "id": "B",
+        "text": "A larger model that needs no confirmation",
+        "why": "The confirmation is a wanted control."
+      },
+      {
+        "id": "C",
+        "text": "A second session that does the same work",
+        "why": "It would wait at the same point."
+      },
+      {
+        "id": "D",
+        "text": "A signal that the session waits for a person",
+        "why": "\"Idle\" can mean that a confirmation is open."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check why a session is idle, and name a person who takes care of open confirmations.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/session-operations",
+        "title": "Session operations",
+        "section": "Session statuses",
+        "quote": "Agent is waiting for input, including user messages or tool confirmations.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-13",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "practice",
+    "stem": "An organization starts with an approval for every email that an agent sends. After 2,000 emails, reviewers have changed three. Which next step is reasonable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the agent decide which emails need an approval",
+        "why": "The agent would control itself."
+      },
+      {
+        "id": "B",
+        "text": "End all controls, because three is a small number",
+        "why": "New kinds of mistakes would not be noticed."
+      },
+      {
+        "id": "C",
+        "text": "Approve only risky emails, and sample the rest",
+        "why": "The control follows the risk and the evidence."
+      },
+      {
+        "id": "D",
+        "text": "Keep every approval forever, because three were wrong",
+        "why": "The effort is high, and attention goes down."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write down which results would lead back to stricter control.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Understanding the risks",
+        "quote": "This is why Cowork treats write tools differently and human oversight is recommended in high stakes scenarios since Claude can sometimes make mistakes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-14",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "test-3",
+    "stem": "An agent reads supplier documents and answers in a chat. An architect wants Claude to be able to tell the text of the documents from instructions. Which design follows the documentation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return it in a tool result, and declare it as data",
+        "why": "The source and the role of the text are clear."
+      },
+      {
+        "id": "B",
+        "text": "Translate the text, so that hidden instructions are lost",
+        "why": "A translation keeps the meaning of an instruction."
+      },
+      {
+        "id": "C",
+        "text": "Put the text into the system prompt, so that Claude sees it first",
+        "why": "The text would get the weight of an instruction."
+      },
+      {
+        "id": "D",
+        "text": "Mix the text with the question of the user in one paragraph",
+        "why": "Nobody could tell the parts from each other."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "This lowers the risk but does not remove it. Limit in addition what the agent can do.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Deliver third-party content to Claude inside tool_result blocks, never in system prompts or plain user text blocks.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-15",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "practice",
+    "stem": "A team distinguishes two threats: a user who wants to go around the rules, and a website with hidden instructions. Which statement is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The second case occurs only with images",
+        "why": "Text on a website is enough."
+      },
+      {
+        "id": "B",
+        "text": "Only the first case is dangerous for an agent with tools",
+        "why": "Hidden instructions can lead to harmful tool calls."
+      },
+      {
+        "id": "C",
+        "text": "Both are the same, so one filter for user input is enough",
+        "why": "It would not see the text of the website."
+      },
+      {
+        "id": "D",
+        "text": "In the second case, the user is not the attacker",
+        "why": "The attack comes from content that the agent reads."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Check user input and tool results, each at its own place.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Mitigate jailbreaks and prompt injections",
+        "quote": "Indirect prompt injection, where the user is trusted but Claude processes third-party content (webpages, emails, documents, tool results) that contains adversarial instructions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-16",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "test-3",
+    "stem": "An agent reads public web pages, has access to customer data and can send emails. A review calls this combination critical. Which change reduces the danger most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a friendly warning at the end of each email",
+        "why": "The data would already have been sent."
+      },
+      {
+        "id": "B",
+        "text": "Take away one of the three abilities",
+        "why": "An attack then lacks one necessary part."
+      },
+      {
+        "id": "C",
+        "text": "Use a larger context window for the web pages",
+        "why": "More text can contain more hidden instructions."
+      },
+      {
+        "id": "D",
+        "text": "Store the customer data in a different format",
+        "why": "The agent could still read and send it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Divide the work between two agents with different rights.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Where your task runs",
+        "quote": "If one of these two conditions is not true, prompt injection attacks become more difficult.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-17",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "practice",
+    "stem": "A team wants to screen tool results with a small model. At which point must this check take place?",
+    "options": [
+      {
+        "id": "A",
+        "text": "After the tool has run, before the main agent gets the result",
+        "why": "Harmful text does not reach the main agent."
+      },
+      {
+        "id": "B",
+        "text": "After the main agent has chosen the tool, before the tool runs",
+        "why": "The content does not exist yet."
+      },
+      {
+        "id": "C",
+        "text": "After the session has ended, before it is stored in the archive",
+        "why": "This finds an attack only afterwards."
+      },
+      {
+        "id": "D",
+        "text": "After the main agent has answered, before the user reads it",
+        "why": "The agent could already have acted."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Decide what happens when the check fails: withhold the content and inform the agent.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Run each tool, pass its raw output to a small classifier call with Claude Haiku 5.5, and only return the content as a tool_result block if the screen reports no injection attempt.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-18",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "test-3",
+    "stem": "A company wants to approve a Skill that reads files and also sends requests to an external address. In the risk table, each of the two properties has its own level. What must the assessment consider in addition?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Only the higher level of the two properties",
+        "why": "The interaction would be overlooked."
+      },
+      {
+        "id": "B",
+        "text": "Only the number of files in the Skill",
+        "why": "The number does not show the risk."
+      },
+      {
+        "id": "C",
+        "text": "The average of the two levels",
+        "why": "An average hides a dangerous combination."
+      },
+      {
+        "id": "D",
+        "text": "The combination of both properties",
+        "why": "Together they open a way for data to leave."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask what a manipulated Skill could do with all of its rights together.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Review checklist",
+        "quote": "Consider the combined risk when a Skill uses both file-read and network tools together.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-19",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "practice",
+    "stem": "An architect ranks the risks of an agent for hotel bookings. Which risk belongs at the top if there is no control yet?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A summary that leaves out the color of the hotel",
+        "why": "The effect is very small."
+      },
+      {
+        "id": "B",
+        "text": "Payments with stored cards without confirmation",
+        "why": "The harm is direct and hard to undo."
+      },
+      {
+        "id": "C",
+        "text": "A search that takes four seconds longer than planned",
+        "why": "This is inconvenient but not dangerous."
+      },
+      {
+        "id": "D",
+        "text": "An answer that uses a slightly wrong tone",
+        "why": "The harm is small, and it can be corrected."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Rank by impact, likelihood and whether an action can be undone.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Mistakes would be hard to undo, like sending messages or making purchases.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-20",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "test-3",
+    "stem": "A project has listed its risks once, at the start. Six months later, the agent has four new tools and a new user group. What should happen?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The removal of old risks to make room",
+        "why": "They may still exist."
+      },
+      {
+        "id": "B",
+        "text": "Nothing, because the list was already approved",
+        "why": "The approval was for a different system."
+      },
+      {
+        "id": "C",
+        "text": "A new assessment of the changed system",
+        "why": "New tools and users create new risks."
+      },
+      {
+        "id": "D",
+        "text": "A copy of the old list with a new date",
+        "why": "The new risks would be missing."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Define events that lead to a new assessment, such as a new tool, new data or a new group.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Versioning strategy",
+        "quote": "Treat every update as a new deployment requiring full security review.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-21",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Bias Source Identification and Mitigation",
+    "pool": "practice",
+    "stem": "A model suggests which customers get a personal call. The history shows calls almost only for customers in large cities. Which first check shows whether the model repeats this pattern?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read the ten best suggestions and judge their style",
+        "why": "Ten examples do not show a pattern for regions."
+      },
+      {
+        "id": "B",
+        "text": "Ask the model whether it treats all regions equally",
+        "why": "A statement of the model is no evidence."
+      },
+      {
+        "id": "C",
+        "text": "Count the calls for each employee in the last month",
+        "why": "This measures the employees and not the model."
+      },
+      {
+        "id": "D",
+        "text": "Compare regions that have equal needs",
+        "why": "It shows a difference that the need does not explain."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Then look for the source: data, examples in the prompt or the rules.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+        "title": "Ticket routing",
+        "section": "Establish success criteria",
+        "quote": "Regularly audit routing decisions for potential biases, aiming for consistent routing accuracy (within 2–3 percent) across all customer groups.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5b-22",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "practice",
+    "stem": "An agent changes entries in a warehouse system. A wrong quantity is possible, but the system accepts any number. Which guardrail is the most reliable against impossible quantities?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A sentence in the prompt: \"Pay attention to quantities\"",
+        "why": "It lowers the number of mistakes but excludes none."
+      },
+      {
+        "id": "B",
+        "text": "A check in the tool: only values within the limits",
+        "why": "The code rejects a wrong value each time."
+      },
+      {
+        "id": "C",
+        "text": "A monthly comparison with the real stock",
+        "why": "The wrong value would already be in use."
+      },
+      {
+        "id": "D",
+        "text": "A second question to the model: \"Are you sure?\"",
+        "why": "The model can confirm its own mistake."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Return an error text that names the limits, so that the agent can correct the value.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Prompt-engineering your tool descriptions",
+        "quote": "Avoid ambiguity by clearly describing (and enforcing with strict data models) expected inputs and outputs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

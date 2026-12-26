@@ -5,6 +5,7 @@ import {
   chooseOption,
   createSession,
   isCorrect,
+  listTests,
   pickTestQuestions,
   remainingMs,
   scoreAnswers,
@@ -42,6 +43,15 @@ describe('allocateByWeight', () => {
   });
 });
 
+describe('listTests', () => {
+  it('numbers the tests only when there is more than one', () => {
+    const names = (testCount: number) =>
+      listTests({ ...exam('ccdv-f'), testCount }).map((t) => [t.id, t.name]);
+    expect(names(1)).toEqual([['test-1', 'Full test']]);
+    expect(names(2)).toEqual([['test-1', 'Full test 1'], ['test-2', 'Full test 2']]);
+  });
+});
+
 describe('pickTestQuestions', () => {
   it('uses only the chosen test pool', () => {
     const pools: Pool[] = ['practice', 'test-1', 'test-2'];
@@ -57,10 +67,10 @@ describe('pickTestQuestions', () => {
   it('draws four whole scenarios and keeps each one together', () => {
     const bank = [1, 2, 3, 4, 5, 6].flatMap((scenario) =>
       Array.from({ length: 15 }, (_, i) =>
-        question({ id: `s${scenario}-${i}`, pool: 'test', scenario }),
+        question({ id: `s${scenario}-${i}`, pool: 'test-1', scenario }),
       ),
     );
-    const picked = pickTestQuestions(exam('ccar-f'), bank, 'test');
+    const picked = pickTestQuestions(exam('ccar-f'), bank, 'test-1');
     expect(picked).toHaveLength(60);
     const changes = picked.filter((q, i) => i > 0 && q.scenario !== picked[i - 1].scenario);
     expect(changes).toHaveLength(3);

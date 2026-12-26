@@ -1,0 +1,604 @@
+[
+  {
+    "id": "ccdv-p-d8b-01",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Organization-Wide Coding Agent Configuration",
+    "pool": "test-3",
+    "stem": "In a monorepo with 60 packages, the root CLAUDE.md has 1,900 lines. Claude follows the rules for the current package poorly. What do you change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put package rules into files in the package folders",
+        "why": "They are loaded when Claude works there."
+      },
+      {
+        "id": "B",
+        "text": "Put the most important rules in capital letters",
+        "why": "The file would still be too long."
+      },
+      {
+        "id": "C",
+        "text": "Put all of the rules into each user's first prompt",
+        "why": "Users would forget them or change them."
+      },
+      {
+        "id": "D",
+        "text": "Put all of the rules into a second file at the root",
+        "why": "Both files would be loaded."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Keep only rules for all packages in the file at the root.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/large-codebases",
+        "title": "Set up Claude Code in a monorepo or large codebase",
+        "section": "Settings on this page",
+        "quote": "Load only the conventions for the code you touch, instead of one root file covering every subsystem",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-02",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Organization-Wide Coding Agent Configuration",
+    "pool": "practice",
+    "stem": "Your company has no device management. The security team wants the same Claude Code policy for all employees. Which way fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Endpoint-managed settings",
+        "why": "They need a way to distribute files to the devices."
+      },
+      {
+        "id": "B",
+        "text": "A message to all employees",
+        "why": "It does not enforce anything."
+      },
+      {
+        "id": "C",
+        "text": "A settings file in each repository",
+        "why": "Developers can change it, and other folders are not covered."
+      },
+      {
+        "id": "D",
+        "text": "Server-managed settings",
+        "why": "Claude Code gets them from Anthropic after the login."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The settings are read at the start and renewed each hour.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/server-managed-settings",
+        "title": "Configure server-managed settings",
+        "section": "Choose between server-managed and endpoint-managed settings",
+        "quote": "Organizations without MDM, or users on unmanaged devices",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-03",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Organization-Wide Coding Agent Configuration",
+    "pool": "test-3",
+    "stem": "You have rolled out a managed policy. On one laptop, a forbidden command still runs. How do you check there which policy source is active?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With /model in Claude Code",
+        "why": "It changes the model."
+      },
+      {
+        "id": "B",
+        "text": "With /status in Claude Code",
+        "why": "It shows the setting sources that are used."
+      },
+      {
+        "id": "C",
+        "text": "With /compact in Claude Code",
+        "why": "It shortens the conversation."
+      },
+      {
+        "id": "D",
+        "text": "With /clear in Claude Code",
+        "why": "It starts a new conversation."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Test the policy on one device before you distribute it to all of them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/managed-settings",
+        "title": "Deploy managed settings",
+        "section": "Deploy a managed settings file",
+        "quote": "The Setting sources line shows Enterprise managed settings (file).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-04",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Organization-Wide Coding Agent Configuration",
+    "pool": "practice",
+    "stem": "A useful set of skills, hooks and MCP servers should be used by 40 teams. Each team copies the files at the moment, and the versions differ. What is the better way?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shared document with all of the files",
+        "why": "Teams would still copy by hand."
+      },
+      {
+        "id": "B",
+        "text": "A larger CLAUDE.md with all of the parts",
+        "why": "Hooks and servers cannot be delivered in it."
+      },
+      {
+        "id": "C",
+        "text": "A plugin from an internal marketplace",
+        "why": "All parts are installed and updated together."
+      },
+      {
+        "id": "D",
+        "text": "A separate copy for each developer",
+        "why": "The number of versions would grow."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Give each plugin a version, and test changes before the release.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+        "title": "Host and maintain a marketplace",
+        "section": "Host and maintain a marketplace",
+        "quote": "Hosting a marketplace means putting your marketplace.json catalog where other people can add it with /plugin marketplace add, install its plugins, and keep receiving your changes after you push.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-05",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Parallel Agent Orchestration for Engineering Work",
+    "pool": "test-3",
+    "stem": "You start four Claude Code sessions with separate worktrees. In each of them, the application does not start, because the local configuration file that Git ignores is missing. What solves this for all worktrees?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shared folder for all of the sessions",
+        "why": "The sessions would overwrite each other's work."
+      },
+      {
+        "id": "B",
+        "text": "A longer prompt for each of the sessions",
+        "why": "The file would still be missing."
+      },
+      {
+        "id": "C",
+        "text": "A commit of the local configuration file",
+        "why": "Secret values could get into the repository."
+      },
+      {
+        "id": "D",
+        "text": "A .worktreeinclude file",
+        "why": "It names ignored files that are copied into new worktrees."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Do not list files with secrets for tasks that do not need them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Run sessions in parallel",
+        "quote": "For the first, list the gitignored files you need in a .worktreeinclude at the repo root (same syntax as .gitignore) and Claude Code copies them into every worktree it creates:",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-06",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Parallel Agent Orchestration for Engineering Work",
+    "pool": "practice",
+    "stem": "Five agents work in parallel on one large feature. Each one changes the same central type file, and merging takes longer than the work. What is the better plan?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the agents merge in a random order",
+        "why": "The conflicts stay the same."
+      },
+      {
+        "id": "B",
+        "text": "Fix the shared types first, then divide by files",
+        "why": "Each agent then owns separate files."
+      },
+      {
+        "id": "C",
+        "text": "Start ten agents, so that each has less work",
+        "why": "The number of conflicts would grow."
+      },
+      {
+        "id": "D",
+        "text": "Let all agents work in one folder",
+        "why": "They would overwrite the file."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Tasks for parallel work should have clear borders.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-teams",
+        "title": "Orchestrate teams of Claude Code sessions",
+        "section": "Avoid file conflicts",
+        "quote": "Break the work so each teammate owns a different set of files.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-07",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Parallel Agent Orchestration for Engineering Work",
+    "pool": "test-3",
+    "stem": "Subagents should search a large repository and report their results. The main session has little room left in its context. Which instruction do you add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Return nothing and only finish\"",
+        "why": "The result would be lost."
+      },
+      {
+        "id": "B",
+        "text": "\"Return each step of your search\"",
+        "why": "The steps are rarely needed."
+      },
+      {
+        "id": "C",
+        "text": "\"Return a short summary with file paths\"",
+        "why": "Details stay in the context of the subagent."
+      },
+      {
+        "id": "D",
+        "text": "\"Return the full content of each file\"",
+        "why": "The main context would be full at once."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The main session can open a named file if it needs details.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "title": "Create custom subagents",
+        "section": "Create custom subagents",
+        "quote": "Use one when a side task would flood your main conversation with search results, logs, or file contents you won't reference again: the subagent does that work in its own context and returns only the summary.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-08",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Parallel Agent Orchestration for Engineering Work",
+    "pool": "practice",
+    "stem": "In an agent team, one teammate marks its task as finished, although tests fail. Which mechanism can stop this automatically?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A hook that runs when a task is completed",
+        "why": "It can reject the completion and send a reason."
+      },
+      {
+        "id": "B",
+        "text": "A larger number of teammates",
+        "why": "They could make the same mistake."
+      },
+      {
+        "id": "C",
+        "text": "A longer name for each of the tasks",
+        "why": "The name does not check the work."
+      },
+      {
+        "id": "D",
+        "text": "A lower effort level for the lead",
+        "why": "It does not check any tests."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Let the hook run the tests of the changed part.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-teams",
+        "title": "Orchestrate teams of Claude Code sessions",
+        "section": "Enforce quality gates with hooks",
+        "quote": "Exit with code 2 to prevent completion and send feedback.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-09",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Unattended and Event-Driven Agent Operations",
+    "pool": "test-3",
+    "stem": "A monitoring system should start a scheduled cloud task when an error threshold is crossed. Which trigger fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A manual start by the person on call",
+        "why": "It is slower and needs a person."
+      },
+      {
+        "id": "B",
+        "text": "The API trigger",
+        "why": "The monitoring system calls the address of the task."
+      },
+      {
+        "id": "C",
+        "text": "The schedule trigger",
+        "why": "It starts at fixed times and not at an event."
+      },
+      {
+        "id": "D",
+        "text": "The GitHub trigger",
+        "why": "It reacts to events in a repository."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Pass the text of the alert on, so that Claude knows what to examine.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/routines",
+        "title": "Automate work with scheduled tasks",
+        "section": "Example use cases",
+        "quote": "Alert triage: your monitoring tool calls the scheduled task's API endpoint when an error threshold is crossed, passing the alert body as text.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-10",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Unattended and Event-Driven Agent Operations",
+    "pool": "practice",
+    "stem": "A CI job starts \"claude -p\". The run fails, but the pipeline still shows success. What should the script check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The start time of the command",
+        "why": "It is known before the result."
+      },
+      {
+        "id": "B",
+        "text": "The name of the branch",
+        "why": "It does not depend on the result."
+      },
+      {
+        "id": "C",
+        "text": "The exit code of the command",
+        "why": "It is not 0 when the run fails."
+      },
+      {
+        "id": "D",
+        "text": "The number of lines in the output",
+        "why": "A failed run can also write many lines."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Also check the results of the work, for example with your own tests.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Basic usage",
+        "quote": "Claude Code exits with code 0 on success and a non-zero code when the run fails.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-11",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Unattended and Event-Driven Agent Operations",
+    "pool": "test-3",
+    "stem": "A nightly agent stops at the same step each week, because a tool asks for permission and nobody answers. What is the right preparation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Permit exactly the needed actions before the run",
+        "why": "The run does not have to ask."
+      },
+      {
+        "id": "B",
+        "text": "Start the run three times each night",
+        "why": "It would stop at the same step."
+      },
+      {
+        "id": "C",
+        "text": "Skip all permission checks for each run",
+        "why": "The agent could do much more than needed."
+      },
+      {
+        "id": "D",
+        "text": "Let a colleague stay awake for the run",
+        "why": "The run would not be unattended."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Test the run once under the same conditions, and read the list of refused actions.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Run Claude from a script",
+        "quote": "--allowedTools pre-approves its tools, and --permission-mode dontAsk refuses most other calls that would have prompted.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-12",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Verification and AI Code Review Operations",
+    "pool": "test-3",
+    "stem": "Claude Code Review comments on generated files in each pull request, and developers ignore the comments more and more. What do you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn off the review for the whole repository",
+        "why": "Useful findings would be lost as well."
+      },
+      {
+        "id": "B",
+        "text": "Tell developers to read each comment",
+        "why": "The useless comments would remain."
+      },
+      {
+        "id": "C",
+        "text": "Move the generated files to another folder each week",
+        "why": "The review would find them there."
+      },
+      {
+        "id": "D",
+        "text": "Exclude these paths in REVIEW.md",
+        "why": "The review then looks at code that people write."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Merge the file into the default branch and protect this branch.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Customize Code Review",
+        "quote": "This is how you cut nit volume, stop comments on generated files, or add a rule your team cares about.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-13",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Verification and AI Code Review Operations",
+    "pool": "practice",
+    "stem": "A second agent reviews the work of the first one. It receives only the summary of the first agent, and it always agrees. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A shorter summary by the first agent",
+        "why": "It would contain even less evidence."
+      },
+      {
+        "id": "B",
+        "text": "A third agent that reads the same summary",
+        "why": "It would have the same weakness."
+      },
+      {
+        "id": "C",
+        "text": "The changed files and the requirements",
+        "why": "The reviewer needs evidence and not only claims."
+      },
+      {
+        "id": "D",
+        "text": "A friendlier tone in the review",
+        "why": "The tone does not find mistakes."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let the reviewer run the tests itself if possible.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Know what subagents cost",
+        "quote": "Ask Claude to have the reviewer compare the rate limiter against SPEC.md and the gaps come back into your session, where Claude can fix them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8b-14",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Verification and AI Code Review Operations",
+    "pool": "practice",
+    "stem": "A long unattended run should go on until all tests in one folder pass. In Claude Code, which feature lets a separate model check this condition after each turn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "/goal with the condition",
+        "why": "Claude goes on until the condition is met."
+      },
+      {
+        "id": "B",
+        "text": "/rewind with the condition",
+        "why": "It goes back to an earlier state."
+      },
+      {
+        "id": "C",
+        "text": "/review with the condition",
+        "why": "It reviews changes and does not continue the work."
+      },
+      {
+        "id": "D",
+        "text": "/compact with the condition",
+        "why": "It shortens the conversation and checks nothing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Write a condition that can be measured, and set a limit for the run.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "As a goal: /goal all tests in tests/auth pass and lint is clean sets a condition that a separate model checks against the conversation after every turn, and Claude keeps going until it's met.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

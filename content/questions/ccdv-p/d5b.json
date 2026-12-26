@@ -1,0 +1,733 @@
+[
+  {
+    "id": "ccdv-p-d5b-01",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-3",
+    "stem": "Your agent evaluation runs many trials at once on one server. On busy nights, many unrelated tasks fail together. What do you suspect first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The shared environment of the trials",
+        "why": "Limited memory or processor time makes them fail together."
+      },
+      {
+        "id": "B",
+        "text": "Too few trials for each of the tasks",
+        "why": "It makes results uncertain but does not explain this pattern."
+      },
+      {
+        "id": "C",
+        "text": "The grader for one of the tasks",
+        "why": "It would not affect unrelated tasks."
+      },
+      {
+        "id": "D",
+        "text": "A new weakness of the model",
+        "why": "It would not depend on the load of the server."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Give each trial its own clean environment and enough resources.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "Unnecessary shared state between runs (leftover files, cached data, resource exhaustion) can cause correlated failures due to infrastructure flakiness rather than agent performance.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-02",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "practice",
+    "stem": "A capability suite has reached a pass rate of 98 percent. The team wants to use it to compare two new models. What is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The suite is now too difficult for new models",
+        "why": "Almost all of the tasks are solved."
+      },
+      {
+        "id": "B",
+        "text": "The suite needs a pass rate of 100 percent first",
+        "why": "This would make the difference even harder to see."
+      },
+      {
+        "id": "C",
+        "text": "The suite can be used for only one model",
+        "why": "It can be run with every model."
+      },
+      {
+        "id": "D",
+        "text": "The suite leaves almost no room for improvement",
+        "why": "Large advances appear only as small changes."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Move the solved tasks to the regression suite, and add harder ones.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "Eval saturation occurs when an agent passes all of the solvable tasks, leaving no room for improvement.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-03",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-3",
+    "stem": "A user-facing agent must be right every time. In tests, a single run succeeds in 80 percent of the cases. How likely are three successes in a row, if the runs are independent?",
+    "options": [
+      {
+        "id": "A",
+        "text": "About 20 percent",
+        "why": "This is the chance that one run fails."
+      },
+      {
+        "id": "B",
+        "text": "About 51 percent",
+        "why": "0.8 times 0.8 times 0.8."
+      },
+      {
+        "id": "C",
+        "text": "About 80 percent",
+        "why": "This is the rate for one run."
+      },
+      {
+        "id": "D",
+        "text": "About 99 percent",
+        "why": "This is the chance of at least one success in three runs."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "For agents that must be reliable, measure the chance that all trials succeed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "pass^k measures the probability that all k trials succeed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-04",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "practice",
+    "stem": "All tasks in your suite for a search agent need a web search. After an optimization, the score rises, but the agent now searches for every question. What is missing in the suite?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second judge for the text of the answers",
+        "why": "The needless search would still not be noticed."
+      },
+      {
+        "id": "B",
+        "text": "More trials for each of the existing tasks",
+        "why": "They measure the same behavior more precisely."
+      },
+      {
+        "id": "C",
+        "text": "Tasks in which the agent should not search",
+        "why": "Without them, too many searches are never punished."
+      },
+      {
+        "id": "D",
+        "text": "Tasks in which the search takes a longer time",
+        "why": "They still reward every search."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test both sides: when a behavior should occur and when it should not.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "One-sided evals create one-sided optimization.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-05",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "practice",
+    "stem": "A team wants to wait with evaluations until it has collected 500 test cases. What does Anthropic's guidance suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start with 50 tasks generated without real examples",
+        "why": "They may not match the real use."
+      },
+      {
+        "id": "B",
+        "text": "Start only when 500 tasks are ready",
+        "why": "The start would be delayed for months."
+      },
+      {
+        "id": "C",
+        "text": "Start with 5 tasks that the agent always solves",
+        "why": "They would not show any improvement."
+      },
+      {
+        "id": "D",
+        "text": "Start with 20 to 50 tasks from real failures",
+        "why": "Early changes have large effects, so few cases are enough."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Add tasks as the agent gets better and the effects get smaller.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "In reality, 20-50 simple tasks drawn from real failures is a great start.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-06",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-3",
+    "stem": "Two experts read the same evaluation task and disagree about whether a given solution passes. What does this say about the task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The task needs a larger number of trials",
+        "why": "More trials do not make the rule clear."
+      },
+      {
+        "id": "B",
+        "text": "The task is not specified clearly enough",
+        "why": "Two experts should reach the same verdict."
+      },
+      {
+        "id": "C",
+        "text": "The task is difficult and therefore especially useful",
+        "why": "Unclear is not the same as difficult."
+      },
+      {
+        "id": "D",
+        "text": "The task needs a judge model to decide",
+        "why": "A judge would have the same unclear rules."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Correct the task before you use its score. Otherwise it adds only noise.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "A good task is one where two domain experts would independently reach the same pass/fail verdict.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-07",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "test-3",
+    "stem": "A judge must rate every answer, also when the given material does not contain enough information. It then invents reasons. Which change helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the number of points on the scale",
+        "why": "It still has to choose one."
+      },
+      {
+        "id": "B",
+        "text": "Remove the reasons from the output",
+        "why": "The guess would only be hidden."
+      },
+      {
+        "id": "C",
+        "text": "Permit the verdict \"unknown\"",
+        "why": "The judge need not guess."
+      },
+      {
+        "id": "D",
+        "text": "Ask the judge to be more confident",
+        "why": "This makes guesses more likely."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Count the \"unknown\" verdicts, and send them to a person.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "To avoid hallucinations, give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-08",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "practice",
+    "stem": "A judge gives a report of 3,000 words a better grade than a shorter one with the same content. How do you test whether length alone influences it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grade pairs that differ only in their length",
+        "why": "Every difference then comes from the length."
+      },
+      {
+        "id": "B",
+        "text": "Grade the reports by the number of their sources",
+        "why": "This measures another property."
+      },
+      {
+        "id": "C",
+        "text": "Grade the same reports with the same prompt again",
+        "why": "It shows the variation but not the cause."
+      },
+      {
+        "id": "D",
+        "text": "Grade only reports with 3,000 words",
+        "why": "The effect of the length could not be seen."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the judge prefers long texts, say in the rubric that length gives no points.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Generating evaluation tasks",
+        "quote": "Avoid overly strict verifiers that reject correct responses due to spurious differences like formatting, punctuation, or valid alternative phrasings.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-09",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "test-3",
+    "stem": "Your judge sees only the final answer of a booking agent. The answer says \"Your flight is booked.\" The judge gives full points, but there is no booking. What must be graded?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The confidence of the agent in its answer",
+        "why": "An agent can be confident and wrong."
+      },
+      {
+        "id": "B",
+        "text": "The state in the booking system",
+        "why": "The outcome counts and not the claim."
+      },
+      {
+        "id": "C",
+        "text": "The politeness of the final answer",
+        "why": "It says nothing about the booking."
+      },
+      {
+        "id": "D",
+        "text": "The number of steps before the answer",
+        "why": "Many steps do not prove a booking."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check such outcomes with code, and use the judge for the conversation.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "The outcome is the final state in the environment at the end of the trial.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-10",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "practice",
+    "stem": "Your judge compares an agent's report with a rubric. The rubric was written by the same agent after its work. What is the main weakness?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The rubric cannot be read by another model",
+        "why": "A judge can read any text."
+      },
+      {
+        "id": "B",
+        "text": "The rubric has too many points for a judge",
+        "why": "The number is not known."
+      },
+      {
+        "id": "C",
+        "text": "The rubric can fit the report and not the task",
+        "why": "Missing parts are then not noticed."
+      },
+      {
+        "id": "D",
+        "text": "The rubric makes each evaluation more expensive",
+        "why": "The cost is not the main weakness."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write the rubric from the requirements before the work starts.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Everything the grader checks should be clear from the task description; agents shouldn’t fail due to ambiguous specs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-11",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "practice",
+    "stem": "A judge approves an agent's code although it breaks a rule of your company. The judge has never seen this rule. What is the right correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write the rule into the rubric",
+        "why": "The judge can apply only rules that it knows."
+      },
+      {
+        "id": "B",
+        "text": "Raise the effort level of the judge",
+        "why": "More thinking does not provide the rule."
+      },
+      {
+        "id": "C",
+        "text": "Use the largest model as the judge",
+        "why": "It does not know the rule either."
+      },
+      {
+        "id": "D",
+        "text": "Let three judges vote on each change",
+        "why": "None of them would know the rule."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If code can check the rule, use a deterministic check in its place.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "It can also help to create clear, structured rubrics to grade each dimension of a task, and then grade each dimension with an isolated LLM-as-judge rather than using one to grade all dimensions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-12",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Online Quality Measurement",
+    "pool": "test-3",
+    "stem": "You want to notice early that the kind of user questions changes. Which measurement is the most suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of questions for each week",
+        "why": "It can stay the same while the topics change."
+      },
+      {
+        "id": "B",
+        "text": "The average response time for each week",
+        "why": "It has only a loose relation to the topics."
+      },
+      {
+        "id": "C",
+        "text": "The score of the fixed offline test set",
+        "why": "Its questions never change."
+      },
+      {
+        "id": "D",
+        "text": "The share of topics for each week",
+        "why": "A shift appears before the quality falls everywhere."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Add new topics to the test set as soon as they become frequent.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-13",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Online Quality Measurement",
+    "pool": "practice",
+    "stem": "An A/B test shows the same average result for both versions. For users with long documents, version B is much worse. What should you do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Release version B, because the averages are equal",
+        "why": "One group of users would get worse results."
+      },
+      {
+        "id": "B",
+        "text": "Test until the averages are different",
+        "why": "This does not solve the loss in the group."
+      },
+      {
+        "id": "C",
+        "text": "Look at groups that you have defined before",
+        "why": "An average can hide a loss in one group."
+      },
+      {
+        "id": "D",
+        "text": "Remove users with long documents from the test",
+        "why": "The problem would remain in production."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With many groups, some differences appear by chance. Confirm the finding with a new test.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Compare models on cost per task",
+        "quote": "Price the tail of your workload, not the median: compare models on the hardest tenth of your tasks, not the typical one.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-14",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Online Quality Measurement",
+    "pool": "test-3",
+    "stem": "You choose 200 live conversations a week for a review by people. 5 percent of the traffic comes from a risky product area. How do you choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A random sample, and extra cases from the risky area",
+        "why": "You see the normal quality and rare serious failures."
+      },
+      {
+        "id": "B",
+        "text": "Only a random sample from all of the traffic",
+        "why": "It would contain about ten cases from the risky area."
+      },
+      {
+        "id": "C",
+        "text": "Only the longest conversations of the week",
+        "why": "They do not represent the traffic."
+      },
+      {
+        "id": "D",
+        "text": "Only conversations with a bad rating by the user",
+        "why": "Most users give no rating."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Report both parts separately, so that the average is not distorted.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "User feedback and transcript review are ongoing practices to fill the gaps: triage feedback constantly, sample transcripts to read weekly, and dig deeper as needed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-15",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Online Quality Measurement",
+    "pool": "practice",
+    "stem": "A user rephrases the same question three times in one conversation. No rating is given. How can you use this signal?",
+    "options": [
+      {
+        "id": "A",
+        "text": "As a proof that the answer was wrong",
+        "why": "The user may have wanted more details."
+      },
+      {
+        "id": "B",
+        "text": "As a sign of great interest in the product",
+        "why": "It is more often a sign of a problem."
+      },
+      {
+        "id": "C",
+        "text": "As a reason to block the conversation",
+        "why": "The user has done nothing wrong."
+      },
+      {
+        "id": "D",
+        "text": "As a hint of an unsolved question, to be checked by reading",
+        "why": "It is indirect and needs a check."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Combine indirect signals with a sample that people read.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "User feedback and transcript review are ongoing practices to fill the gaps: triage feedback constantly, sample transcripts to read weekly, and dig deeper as needed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-16",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "practice",
+    "stem": "In a suite for a coding agent, one trial can see files that an earlier trial has left behind. Which effect must you expect?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Scores that are correct but arrive late",
+        "why": "The influence is on the result and not on the time."
+      },
+      {
+        "id": "B",
+        "text": "Scores that are too high or too low",
+        "why": "The trials influence each other."
+      },
+      {
+        "id": "C",
+        "text": "Scores that are always exactly zero",
+        "why": "Left files can also help the agent."
+      },
+      {
+        "id": "D",
+        "text": "Scores that depend only on the judge",
+        "why": "The environment changes the work itself."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Start each trial from a clean state.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "Shared state can also artificially inflate performance.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5b-17",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-3",
+    "stem": "An agent fails a task because its test expects \"48.20\", but it answers \"48.2031\". The task asked only for the price. What is the fault?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The grader is stricter than the task",
+        "why": "A correct answer is rejected."
+      },
+      {
+        "id": "B",
+        "text": "The model needs a higher effort level",
+        "why": "The answer would still be rejected."
+      },
+      {
+        "id": "C",
+        "text": "The task needs more tools for the agent",
+        "why": "The answer was already found."
+      },
+      {
+        "id": "D",
+        "text": "The agent cannot calculate with decimals",
+        "why": "Its value is even more precise."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "State the format in the task, or accept a small difference.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "Some evaluations have subtle failure modes that result in low scores even with good agent performance, as the agent fails to solve tasks due to grading bugs, agent harness constraints, or ambiguity.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

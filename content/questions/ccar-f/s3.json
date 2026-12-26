@@ -665,7 +665,7 @@
     "domain": 1,
     "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A developer suggests that the search subagent should send its results directly to the report subagent, without the coordinator. What is the main disadvantage of this in a hub-and-spoke design?",
     "options": [
       {
@@ -709,7 +709,7 @@
     "domain": 1,
     "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "After the synthesis, the coordinator notices that one important question has no reliable source. What is the best next step?",
     "options": [
       {
@@ -753,7 +753,7 @@
     "domain": 1,
     "objective": "Configure subagent invocation, context passing, and spawning",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team defines a coordinator in the Agent SDK with allowedTools set to [\"Read\", \"WebSearch\"]. In the logs, calls to start subagents wait for approval. Which tool must be added so that these calls are approved in advance?",
     "options": [
       {
@@ -797,7 +797,7 @@
     "domain": 1,
     "objective": "Configure subagent invocation, context passing, and spawning",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Claude rarely uses the document analysis subagent, even for suitable tasks. Which field of its AgentDefinition should the team check first?",
     "options": [
       {
@@ -841,7 +841,7 @@
     "domain": 1,
     "objective": "Configure subagent invocation, context passing, and spawning",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team worries that the system could start too many nested subagents and become very expensive. Which measures set fixed limits in the Agent SDK? Select two.",
     "options": [
       {
@@ -891,7 +891,7 @@
     "domain": 1,
     "objective": "Design task decomposition strategies for complex workflows",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Every report has to go through the same steps: outline, check of the outline, text, and translation. Which pattern is suitable for this part?",
     "options": [
       {
@@ -935,7 +935,7 @@
     "domain": 1,
     "objective": "Design and implement agentic loops for autonomous task execution",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The coordinator should check whether a report meets clear quality criteria and send it back for improvement if necessary. Which pattern is this?",
     "options": [
       {
@@ -979,7 +979,7 @@
     "domain": 1,
     "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team wants to record when each subagent finishes, without changing the prompts. Which Agent SDK feature is made for this?",
     "options": [
       {
@@ -1023,7 +1023,7 @@
     "domain": 2,
     "objective": "Implement structured error responses for MCP tools",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A search tool finds no articles for a very specific query. The server works normally. What should the tool return to the agent?",
     "options": [
       {
@@ -1067,7 +1067,7 @@
     "domain": 2,
     "objective": "Design effective tool interfaces with clear descriptions and boundaries",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Search subagents often write long, very specific queries and find almost nothing. What advice for the prompt comes from Anthropic’s experience?",
     "options": [
       {
@@ -1111,7 +1111,7 @@
     "domain": 2,
     "objective": "Distribute tools appropriately across agents and configure tool choice",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Subagents have a general search tool and a special tool for the company’s own archive. They nearly always use the general tool, even for internal questions. What should the team do?",
     "options": [
       {
@@ -1155,7 +1155,7 @@
     "domain": 5,
     "objective": "Implement error propagation strategies across multi-agent systems",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "One of five sources is not available, even after several attempts. The other four results are good. What should the final report do?",
     "options": [
       {
@@ -1199,7 +1199,7 @@
     "domain": 5,
     "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team analyzes PDF contracts through the Messages API. Every statement must refer to a page, and the reference must be valid. Which approach is most reliable?",
     "options": [
       {
@@ -1243,7 +1243,7 @@
     "domain": 5,
     "objective": "Preserve information provenance and handle uncertainty in multi-source synthesis",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A source from 2022 gives 40 percent, and a source from 2026 gives 65 percent. The synthesis subagent reports a contradiction. What information was probably missing?",
     "options": [
       {
@@ -1287,7 +1287,7 @@
     "domain": 5,
     "objective": "Manage conversation context to preserve critical information across long interactions",
     "scenario": 3,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The synthesis subagent receives 80 pages of results as one long text. It uses mainly the beginning and the end. Which preparation helps? Select two.",
     "options": [
       {

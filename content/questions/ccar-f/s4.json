@@ -665,7 +665,7 @@
     "domain": 2,
     "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent should change one line in a file of 3,000 lines. Which tool is the most suitable?",
     "options": [
       {
@@ -709,7 +709,7 @@
     "domain": 2,
     "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A function is exported by one module and then exported again under a different name by a second module. How does the agent find all callers reliably?",
     "options": [
       {
@@ -753,7 +753,7 @@
     "domain": 2,
     "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent has Read, Edit and Grep but no Bash. What can it NOT do?",
     "options": [
       {
@@ -797,7 +797,7 @@
     "domain": 2,
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A team uses the Agent SDK and sets settingSources explicitly to [\"user\"]. The project’s .mcp.json is now ignored. What is the reason?",
     "options": [
       {
@@ -841,7 +841,7 @@
     "domain": 2,
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An engineer connects eight MCP servers with a total of 150 tools. How does Claude Code prevent all the definitions from filling the context by default?",
     "options": [
       {
@@ -885,7 +885,7 @@
     "domain": 2,
     "objective": "Implement structured error responses for MCP tools",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A custom tool of the team queries the ticket system. The query contains an unknown project code. Which error message helps the agent most?",
     "options": [
       {
@@ -929,7 +929,7 @@
     "domain": 2,
     "objective": "Distribute tools appropriately across agents and configure tool choice",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The team’s own search tool only reads data. The agent still runs several calls one after another. Which setting allows it to run them in parallel?",
     "options": [
       {
@@ -973,7 +973,7 @@
     "domain": 1,
     "objective": "Manage session state, resumption, and forking",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An agent ends with the result error_max_turns. The work so far is good. How can the engineer continue without starting over?",
     "options": [
       {
@@ -1017,7 +1017,7 @@
     "domain": 1,
     "objective": "Manage session state, resumption, and forking",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Two forked sessions work in the same folder and change the same files. The engineer is surprised that the changes affect each other. What is the explanation?",
     "options": [
       {
@@ -1061,7 +1061,7 @@
     "domain": 1,
     "objective": "Design and implement agentic loops for autonomous task execution",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "The agent has allowedTools [\"Read\", \"Grep\"] and runs without a person, in the mode \"default\" and without a canUseTool callback. It tries to use Bash to delete a file. What happens?",
     "options": [
       {
@@ -1105,7 +1105,7 @@
     "domain": 1,
     "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An engineer wants a security check, a style check and a test coverage check for the same code. The checks do not depend on each other. What is the most suitable design?",
     "options": [
       {
@@ -1149,7 +1149,7 @@
     "domain": 3,
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An engineer starts Claude Code in shop/api/. When is the file shop/api/tests/CLAUDE.md loaded?",
     "options": [
       {
@@ -1193,7 +1193,7 @@
     "domain": 3,
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "Claude ignores a project convention, although it is in a CLAUDE.md file. What should the engineer check first?",
     "options": [
       {
@@ -1237,7 +1237,7 @@
     "domain": 3,
     "objective": "Create and configure custom slash commands and skills",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "A skill for reports should be able to run git log without asking each time. All other rules should remain as they are. Which frontmatter field is meant for this?",
     "options": [
       {
@@ -1281,7 +1281,7 @@
     "domain": 3,
     "objective": "Determine when to use plan mode vs direct execution",
     "scenario": 4,
-    "pool": "test",
+    "pool": "test-1",
     "stem": "An engineer wants to replace a library that is used in 80 files. There are several ways to migrate. They already know the goal but not the best path. Which sequence is suitable?",
     "options": [
       {

@@ -9,6 +9,9 @@ export type Exam = {
   guideVersion: string;
   guideUrl: string;
   questionCount: number;
+  /** Full tests that share no questions. */
+  testCount: number;
+  practiceCount: number;
   minutes: number;
   domains: Domain[];
   /** Set only for exams whose tests are drawn as whole scenarios. */
@@ -33,7 +36,7 @@ export type Citation = {
 };
 
 /** Practice questions never appear in a full test. */
-export type Pool = 'practice' | 'test-1' | 'test-2' | 'test';
+export type Pool = 'practice' | `test-${number}`;
 
 export type Question = {
   id: string;

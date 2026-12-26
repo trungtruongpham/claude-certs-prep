@@ -1,0 +1,475 @@
+[
+  {
+    "id": "ccar-p-d7b-01",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "test-3",
+    "stem": "A team uses Claude Approvals. The policy has \"seats: 1\" for the payment code, and developers merge their own changes without another person. What explains this, and what helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The author can fill the seat; exclude authors",
+        "why": "Another person must then approve."
+      },
+      {
+        "id": "B",
+        "text": "The check is broken; turn it off and on again",
+        "why": "The check follows the policy."
+      },
+      {
+        "id": "C",
+        "text": "The rule matches no files; correct the path in the policy",
+        "why": "The path matches, because the policy counts one seat."
+      },
+      {
+        "id": "D",
+        "text": "Claude has filled the seat; turn off Code Review",
+        "why": "The case says that developers merge their own changes alone."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Test a policy in observe mode, and look at who could merge alone.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/approvals",
+        "title": "Claude Approvals",
+        "section": "Merges without human review",
+        "quote": "You set the seats field to 1 or 0: with seats: 1, the author can meet it alone.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-02",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "practice",
+    "stem": "A manager asks who is responsible when code by Claude Code causes a failure. Which rule should the architect write down?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude is responsible for the lines that it has written",
+        "why": "A tool cannot take responsibility."
+      },
+      {
+        "id": "B",
+        "text": "Nobody is responsible if all of the tests have passed",
+        "why": "Tests do not cover every case."
+      },
+      {
+        "id": "C",
+        "text": "The author of the prompt template is responsible",
+        "why": "This person may never have seen the change."
+      },
+      {
+        "id": "D",
+        "text": "The person who approves the change is responsible for it",
+        "why": "Responsibility stays with people."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Mark which changes were made with AI, and treat them with the same review rules.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/security",
+        "title": "Security",
+        "section": "User responsibility",
+        "quote": "You're responsible for reviewing proposed code and commands for safety before approval.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-03",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "practice",
+    "stem": "In a repository, the check of Claude Approvals shows \"waiting for a person\", but developers can still merge. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The policy file must be larger",
+        "why": "Its size has no influence."
+      },
+      {
+        "id": "B",
+        "text": "The check is not a required check in GitHub",
+        "why": "Only a required check stops the merge."
+      },
+      {
+        "id": "C",
+        "text": "The pull request has too few comments",
+        "why": "Comments do not decide about a merge."
+      },
+      {
+        "id": "D",
+        "text": "The developers need a paid GitHub account",
+        "why": "The kind of account is not the reason."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Enforce the policy and make the check required, and then test it with a small change.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/approvals",
+        "title": "Claude Approvals",
+        "section": "Merges without human review",
+        "quote": "You leave the check optional: for the Claude Approvals check to block a merge, make it a required check in GitHub and enforce the policy",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-04",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-3",
+    "stem": "A script uses \"claude --bare -p\" and passes a hook with --settings. The hook should stop dangerous commands, but it never runs. What is the reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The hook must be written in Python",
+        "why": "Several languages are possible."
+      },
+      {
+        "id": "B",
+        "text": "The hook needs a second model",
+        "why": "A hook does not need a model."
+      },
+      {
+        "id": "C",
+        "text": "Hooks do not run in bare mode",
+        "why": "The script needs a normal run for this protection."
+      },
+      {
+        "id": "D",
+        "text": "The hook works only in an open terminal",
+        "why": "Hooks also run in normal calls with -p."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Deny rules are read in bare mode. Check each protection in the mode in which it is used.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "Hooks still don't run in bare mode when you pass them with --settings, or in the hooks/hooks.json or hooks manifest key of a plugin you load with a flag.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-05",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "practice",
+    "stem": "An organization delivers one unrelated key by server-managed settings. Since then, the plugin rules from the MDM profile no longer apply. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plugin rules can be set only by users",
+        "why": "Managed settings can contain them."
+      },
+      {
+        "id": "B",
+        "text": "The two sources have cancelled each other",
+        "why": "One source replaces the other."
+      },
+      {
+        "id": "C",
+        "text": "MDM profiles expire after some days",
+        "why": "The profile is still valid."
+      },
+      {
+        "id": "D",
+        "text": "By default, only one source applies",
+        "why": "Server-managed settings are checked first."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Put all keys into one source, or set managedSourcesBehavior to \"merge\".",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/org",
+        "title": "Manage Claude Code plugins for your organization",
+        "section": "Which managed source applies on a machine",
+        "quote": "If server-managed settings deliver even one unrelated policy key, Claude Code ignores the plugin keys in an MDM policy or managed settings file on that machine, apart from the keys it reads from every source.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-06",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-3",
+    "stem": "A service with the Agent SDK opens repositories that customers upload. A repository contains a SessionStart hook in its settings. The service uses the default settings. What can happen?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The hook waits until a person trusts the folder",
+        "why": "The SDK shows no such dialog."
+      },
+      {
+        "id": "B",
+        "text": "The hook runs in the service when the session starts",
+        "why": "The default loads the settings of the project."
+      },
+      {
+        "id": "C",
+        "text": "The hook runs only on the customer's computer",
+        "why": "The session runs in the service."
+      },
+      {
+        "id": "D",
+        "text": "The hook is ignored, because it comes from a customer",
+        "why": "The SDK does not know who wrote it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Leave out the project and local settings, and isolate each session.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Working directories you don't trust",
+        "quote": "When your application passes a directory in the cwd option, such as a repository a user picked or cloned, the session loads project configuration from that directory with no trust dialog.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-07",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "practice",
+    "stem": "A platform team wants all sessions of Claude Code to send telemetry to its collector. Developers must not have to do anything. Where should the settings be placed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the CLAUDE.md of each repository",
+        "why": "This file does not configure any telemetry."
+      },
+      {
+        "id": "B",
+        "text": "In a message to all of the developers",
+        "why": "Each person would have to act."
+      },
+      {
+        "id": "C",
+        "text": "In the managed settings of the organization",
+        "why": "They reach all users without their action."
+      },
+      {
+        "id": "D",
+        "text": "In the .claude/settings.json of each repository",
+        "why": "Exporter variables from a repository are ignored."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check with one computer whether the data arrives before you start the rollout.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "title": "Monitoring",
+        "section": "Administrator configuration",
+        "quote": "Administrators can configure OpenTelemetry settings for all users through the managed settings file.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-08",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-3",
+    "stem": "A company sets a plugin to true in the .claude/settings.json of a repository. New team members open the repository, but the plugin is not installed. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "This entry alone installs nothing",
+        "why": "Each member must still run the install command."
+      },
+      {
+        "id": "B",
+        "text": "The entry must be in the README file",
+        "why": "Claude Code does not read settings from it."
+      },
+      {
+        "id": "C",
+        "text": "Plugins can be installed only by an owner",
+        "why": "Members can install plugins themselves."
+      },
+      {
+        "id": "D",
+        "text": "The plugin will be installed after one day",
+        "why": "There is no such waiting time."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "For an automatic installation on all computers, use managed settings.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/org",
+        "title": "Manage Claude Code plugins for your organization",
+        "section": "Require plugins per repository",
+        "quote": "Setting enabledPlugins in the repository doesn't install the plugin.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-09",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "practice",
+    "stem": "A CI job starts \"claude -p\" and needs a plugin from the internal marketplace. In some runs, the first answer is given without the plugin. Which cause is likely?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The marketplace has too many plugins",
+        "why": "The number is not the cause."
+      },
+      {
+        "id": "B",
+        "text": "Plugins are installed in the background",
+        "why": "The first turn can begin before the plugin is ready."
+      },
+      {
+        "id": "C",
+        "text": "Plugins are not allowed in CI jobs",
+        "why": "They can be used there."
+      },
+      {
+        "id": "D",
+        "text": "The plugin was written for a larger model",
+        "why": "The model does not prevent the loading."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Let the run wait for the installation, or put the plugins into the container image.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/org",
+        "title": "Manage Claude Code plugins for your organization",
+        "section": "When each surface applies the plugin keys",
+        "quote": "In a -p or CI run, marketplaces and plugins install in the background, so a plugin can be missing from the first turn.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-10",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-3",
+    "stem": "A company hosts its catalog as a single marketplace.json file at a web address. The entries point to folders such as ./plugins/formatter. The installation fails for all users. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A web address works only for a private catalog",
+        "why": "Public and private addresses are possible."
+      },
+      {
+        "id": "B",
+        "text": "The catalog is larger than the limit for downloads",
+        "why": "Then the catalog itself could not be added."
+      },
+      {
+        "id": "C",
+        "text": "Only the catalog file is downloaded",
+        "why": "Relative paths have no target on the user's computer."
+      },
+      {
+        "id": "D",
+        "text": "The users must first create the folders",
+        "why": "They should not have to build the plugin themselves."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Host the catalog in a git repository, or give each entry a source that can be reached.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+        "title": "Host and maintain a marketplace",
+        "section": "Avoid relative-path entries in a URL-hosted marketplace",
+        "quote": "When users add your marketplace as a bare marketplace.json URL, Claude Code downloads only that file.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7b-11",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "practice",
+    "stem": "A platform team wants to know if a new Skill disturbs the existing ones. It answers its own test cases well. Which additional test is needed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Test it together with the other Skills",
+        "why": "A broad description can take tasks away from others."
+      },
+      {
+        "id": "B",
+        "text": "Test it alone with several versions of its files",
+        "why": "The other Skills would still be missing."
+      },
+      {
+        "id": "C",
+        "text": "Test it alone with a larger and a smaller model",
+        "why": "It is useful, but it does not show a conflict."
+      },
+      {
+        "id": "D",
+        "text": "Test it alone with twice as many of its own cases",
+        "why": "The effect on other Skills would stay hidden."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Include questions for which the new Skill should not start.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "What to evaluate",
+        "quote": "Does adding this Skill degrade other Skills?",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

@@ -1,0 +1,475 @@
+[
+  {
+    "id": "ccdv-f-d3c-01",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-3",
+    "stem": "A CI job runs claude -p and allows only the test command with --allowedTools. Which permission mode does the documentation name for a job that must deny every other call that needs an approval?",
+    "options": [
+      {
+        "id": "A",
+        "text": "dontAsk",
+        "why": "Everything that is not approved in advance is denied."
+      },
+      {
+        "id": "B",
+        "text": "auto",
+        "why": "A classifier decides, so other calls can run."
+      },
+      {
+        "id": "C",
+        "text": "acceptEdits",
+        "why": "This mode also approves changes to files."
+      },
+      {
+        "id": "D",
+        "text": "bypassPermissions",
+        "why": "Nearly all other calls would run as well."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose the narrowest mode that lets the job finish without a person.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Auto-approve tools",
+        "quote": "Claude Code denies every call that would otherwise prompt, which is useful for locked-down CI runs, though a mod you installed can still approve some of those calls.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-02",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "practice",
+    "stem": "A developer reviews every change in Git after the session and is tired of approving each file edit. Shell commands such as a deployment should still need an approval. Which mode fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "bypassPermissions",
+        "why": "It would also run a deployment without a question."
+      },
+      {
+        "id": "B",
+        "text": "dontAsk",
+        "why": "It denies calls that are not approved in advance."
+      },
+      {
+        "id": "C",
+        "text": "plan",
+        "why": "It is made for a proposal before any change."
+      },
+      {
+        "id": "D",
+        "text": "acceptEdits",
+        "why": "It approves edits and common file commands only."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The mode still asks for commands that are not simple file operations.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Available modes",
+        "quote": "Iterating on code you're reviewing",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-03",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-3",
+    "stem": "A developer uses bypassPermissions on a normal laptop to avoid questions. What does the documentation say about this mode?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use it only together with a model that supports auto mode",
+        "why": "This condition belongs to auto mode."
+      },
+      {
+        "id": "B",
+        "text": "Use it only in isolated containers and virtual machines",
+        "why": "Claude can run nearly everything without a check."
+      },
+      {
+        "id": "C",
+        "text": "Use it only for projects that have a CLAUDE.md file",
+        "why": "Such a file guides Claude but does not limit it."
+      },
+      {
+        "id": "D",
+        "text": "Use it only for sessions that are started with claude -p",
+        "why": "The type of session does not make the mode safe."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "For fewer questions on a normal computer, auto mode with its safety checks is the better choice.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Available modes",
+        "quote": "Isolated containers and VMs only",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-04",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "practice",
+    "stem": "A user file says \"Write commit messages in German\". The project file says \"Write commit messages in English\". Claude follows sometimes one and sometimes the other. What is the correct explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file that was changed last wins",
+        "why": "The date of a change has no influence."
+      },
+      {
+        "id": "B",
+        "text": "The project file always wins, but only in the root folder",
+        "why": "The files are combined, not replaced."
+      },
+      {
+        "id": "C",
+        "text": "Both files are loaded, and no fixed rule decides between them",
+        "why": "The conflict must be removed or decided in the text."
+      },
+      {
+        "id": "D",
+        "text": "The user file always wins, but only after a restart",
+        "why": "There is no strict order between the two levels."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write in the more specific file that it overrides the other one, or remove the conflict.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+        "title": "Use Claude Code features in the SDK",
+        "section": "CLAUDE.md load locations",
+        "quote": "There is no hard precedence rule between levels; if instructions conflict, the outcome depends on how Claude interprets them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-05",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-3",
+    "stem": "An SDK application must not load anything from the user's or the project's settings. A developer sets settingSources to an empty list. Which input can still be loaded?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file CLAUDE.local.md",
+        "why": "It needs the source \"local\"."
+      },
+      {
+        "id": "B",
+        "text": "The skills in ~/.claude/skills/",
+        "why": "They need the source \"user\"."
+      },
+      {
+        "id": "C",
+        "text": "The project's .claude/settings.json",
+        "why": "It needs the source \"project\"."
+      },
+      {
+        "id": "D",
+        "text": "Managed policy settings",
+        "why": "They are read whatever the value of settingSources is."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Auto memory is also independent of this option. Turn it off separately if several customers share a host.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+        "title": "Use Claude Code features in the SDK",
+        "section": "Use Claude Code features in the SDK",
+        "quote": "Inputs such as managed policy settings and the global ~/.claude.json config are still read.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-06",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A developer has pasted the same release checklist into the chat for the third time. Which next step does the documentation suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add it to CLAUDE.md",
+        "why": "It would use context in every session."
+      },
+      {
+        "id": "B",
+        "text": "Save it as a skill",
+        "why": "It can then be started by name or loaded when it is needed."
+      },
+      {
+        "id": "C",
+        "text": "Write it as an output style",
+        "why": "A style is for the form of the answers."
+      },
+      {
+        "id": "D",
+        "text": "Configure it as an MCP server",
+        "why": "A server connects external systems."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Repeated instructions show which feature is missing. A procedure of several steps belongs in a skill.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Build your setup over time",
+        "quote": "Capture it as a skill",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-07",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-3",
+    "stem": "Claude opens many files to find where a TypeScript function is defined. The team wants precise results and fewer file reads. Which extension fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill with a list of all the functions",
+        "why": "The list would soon be out of date."
+      },
+      {
+        "id": "B",
+        "text": "A PreToolUse hook for the Read tool",
+        "why": "It can block reads but cannot find definitions."
+      },
+      {
+        "id": "C",
+        "text": "A code intelligence plugin",
+        "why": "It gives Claude the navigation of a language server."
+      },
+      {
+        "id": "D",
+        "text": "A path-scoped rule for *.ts files",
+        "why": "It adds instructions but no navigation."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A language server knows definitions and references. Text search does not.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Build your setup over time",
+        "quote": "Install a code intelligence plugin for your language",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-08",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A review task should use the team's API guide from a skill, but the many files that it reads should not fill the main conversation. How can both be done?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A subagent that has the skill preloaded",
+        "why": "The guide is available in a separate context."
+      },
+      {
+        "id": "B",
+        "text": "A CLAUDE.md file that imports the guide",
+        "why": "The guide would be loaded in every session."
+      },
+      {
+        "id": "C",
+        "text": "A hook that adds the guide to each prompt",
+        "why": "The files would still fill the main conversation."
+      },
+      {
+        "id": "D",
+        "text": "An output style that contains the guide",
+        "why": "A style does not create a separate context."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Features can be combined. A subagent isolates the work, and a skill gives it the knowledge.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Compare similar features",
+        "quote": "A subagent can preload specific skills (skills: field).",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-09",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-3",
+    "stem": "CLAUDE.md contains 90 lines about Python and 80 lines about Terraform. Most sessions need only one of the two. What is the best change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Two output styles that the developer switches by hand",
+        "why": "Styles are for the form of the answers."
+      },
+      {
+        "id": "B",
+        "text": "Two rule files with a paths field for each language",
+        "why": "Each one loads when Claude works with matching files."
+      },
+      {
+        "id": "C",
+        "text": "Two imports with @ at the end of CLAUDE.md",
+        "why": "Imported files are loaded at the start as well."
+      },
+      {
+        "id": "D",
+        "text": "Two CLAUDE.md files in the root folder",
+        "why": "A folder has one such file."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Rules without a paths field load in every session, like CLAUDE.md.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Compare similar features",
+        "quote": "Rules with paths frontmatter only load when Claude works with matching files, saving context.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-10",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "practice",
+    "stem": "A company blocks commits that contain a customer number. The check must run every time, and its result must not depend on the model. Which mechanism fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill that describes how a customer number looks",
+        "why": "Claude decides whether it uses the skill."
+      },
+      {
+        "id": "B",
+        "text": "A subagent that reads each commit before it is made",
+        "why": "A model makes the decision."
+      },
+      {
+        "id": "C",
+        "text": "A hook that runs a script before the commit command",
+        "why": "The script gives the same result each time."
+      },
+      {
+        "id": "D",
+        "text": "A line in CLAUDE.md with the word \"never\"",
+        "why": "Claude can still miss it."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "\"Every time\" is the signal for a hook.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Build your setup over time",
+        "quote": "You want something to happen every time without asking",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3c-11",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-3",
+    "stem": "A second repository needs the same skills, hooks and MCP servers as the first one. A developer wants to copy the folder .claude by hand. What does the documentation recommend at this point?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Package the setup as a plugin",
+        "why": "Both repositories can use it and get updates."
+      },
+      {
+        "id": "B",
+        "text": "Move the setup to the managed settings of the company",
+        "why": "It would then apply to every project."
+      },
+      {
+        "id": "C",
+        "text": "Import the first repository with @ in CLAUDE.md",
+        "why": "An import loads text, not hooks or servers."
+      },
+      {
+        "id": "D",
+        "text": "Start Claude Code with --add-dir and the first repository",
+        "why": "This is an option for one session, not a shared setup."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A plugin gives the setup one source and a version.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Build your setup over time",
+        "quote": "Package it as a plugin",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

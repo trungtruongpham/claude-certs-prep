@@ -1,0 +1,739 @@
+[
+  {
+    "id": "ccdv-f-d5b-01",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-3",
+    "stem": "A conversation grows by 25 content blocks in one turn. The only cache breakpoint is on the last block, and the request reads nothing from the cache. The earlier text has not changed. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The last cache entry is outside the lookback window",
+        "why": "The system checks at most 20 positions back from a breakpoint."
+      },
+      {
+        "id": "B",
+        "text": "The breakpoint must be on the first block to be found",
+        "why": "It marks the end of the content that is cached."
+      },
+      {
+        "id": "C",
+        "text": "The cache entry was deleted by the longer request",
+        "why": "A new request does not delete old entries."
+      },
+      {
+        "id": "D",
+        "text": "The conversation has reached the limit of four breakpoints",
+        "why": "Only one breakpoint is used."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Add a second breakpoint near the last written position before a long turn.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "How automatic prefix checking works",
+        "quote": "The lookback window is 20 blocks.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-02",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "practice",
+    "stem": "A request has tools that change once a month, a price list that changes every day, and a chat. The price list is part of the system prompt after the fixed rules. Which cache design saves the most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No breakpoint, because one part changes every day",
+        "why": "The fixed parts would be paid in full each time."
+      },
+      {
+        "id": "B",
+        "text": "One breakpoint after the price list",
+        "why": "Each new price list would also write the rules and tools again."
+      },
+      {
+        "id": "C",
+        "text": "One breakpoint before the fixed rules",
+        "why": "Only the tools would be cached."
+      },
+      {
+        "id": "D",
+        "text": "Separate breakpoints after the fixed rules and after the price list",
+        "why": "A new price list does not remove the cached rules."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Up to four breakpoints are possible. Put the content that changes rarely at the beginning.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "Explicit cache breakpoints",
+        "quote": "This is useful when you need to cache different sections that change at different frequencies, or need fine-grained control over exactly what gets cached.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-03",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-3",
+    "stem": "A developer adds three more cache breakpoints to a request and expects higher costs because of them. The content is the same. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each breakpoint costs 25 percent of the input price",
+        "why": "This is the extra price for writing tokens to the cache."
+      },
+      {
+        "id": "B",
+        "text": "Breakpoints cost nothing; only writes, reads and normal input are paid",
+        "why": "Their number does not change the price."
+      },
+      {
+        "id": "C",
+        "text": "Only the first breakpoint is free, and all others are paid",
+        "why": "There is no price for a breakpoint."
+      },
+      {
+        "id": "D",
+        "text": "Each breakpoint writes the complete prompt again",
+        "why": "Content that is already cached is read."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Use breakpoints to control which parts are cached independently.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "Understanding cache breakpoint costs",
+        "quote": "Cache breakpoints themselves don’t add any cost.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-04",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "practice",
+    "stem": "A response streams for four minutes. The user answers three minutes after its end, and the next request reads nothing from the 5-minute cache. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The cache is deleted as soon as a response is complete",
+        "why": "It stays until its lifetime ends."
+      },
+      {
+        "id": "B",
+        "text": "The answer of the user changed the cached prefix",
+        "why": "New text at the end does not change the earlier part."
+      },
+      {
+        "id": "C",
+        "text": "The lifetime started when the request was sent, not at the end of its response",
+        "why": "More than five minutes had passed."
+      },
+      {
+        "id": "D",
+        "text": "The lifetime is cut in half for responses that are streamed",
+        "why": "Streaming does not shorten the lifetime."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With long responses, the time for the user becomes short. The 1-hour duration can help.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "How prompt caching works",
+        "quote": "The lifetime is measured from the start of the request that writes or reads the cache entry, not from the end of its response.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-05",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-3",
+    "stem": "A team has a test suite that can check each result. It runs all coding tasks at high effort. Which change does Anthropic's cost guide describe as cheaper at the same pass rate?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run all tasks at medium effort twice and keep the better result",
+        "why": "Every task would be paid twice."
+      },
+      {
+        "id": "B",
+        "text": "Run at the highest effort, so that no task has to be repeated",
+        "why": "This raises the cost of every task."
+      },
+      {
+        "id": "C",
+        "text": "Run at high effort, and repeat the successes at low effort",
+        "why": "This adds costs without a benefit."
+      },
+      {
+        "id": "D",
+        "text": "Run at low effort, and repeat only the failures at high effort",
+        "why": "Most tasks do not need the higher level."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This works only when a reliable check shows which results failed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Start here",
+        "quote": "Run at low effort and re-run failures at high: in Anthropic’s tests, about 40% lower cost than everything at high, at the same pass rate",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-06",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "practice",
+    "stem": "A nightly report uses 10 million input tokens and 1 million output tokens on Claude Sonnet 5.6. The prices are $2 and $10 per million tokens. Nobody waits for the report. What does it cost with the Batches API?",
+    "options": [
+      {
+        "id": "A",
+        "text": "$30",
+        "why": "This is the price without the discount."
+      },
+      {
+        "id": "B",
+        "text": "$15",
+        "why": "The normal price is $20 plus $10, and the batch price is half of it."
+      },
+      {
+        "id": "C",
+        "text": "$20",
+        "why": "This is only the normal price of the input tokens."
+      },
+      {
+        "id": "D",
+        "text": "$25",
+        "why": "This halves only the output price."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The discount applies to input and output tokens.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Pricing",
+        "quote": "All usage is charged at 50 percent of the standard API prices.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-07",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-3",
+    "stem": "Which pair of measures lowers costs without a loss of quality, according to Anthropic's cost guide? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Batch processing for work that can wait",
+        "why": "The model does the same work at half the price."
+      },
+      {
+        "id": "B",
+        "text": "Prompt caching",
+        "why": "The same content is billed at a lower price."
+      },
+      {
+        "id": "C",
+        "text": "A lower effort level for all tasks",
+        "why": "Results can become less thorough."
+      },
+      {
+        "id": "D",
+        "text": "A smaller model for all tasks",
+        "why": "Quality can fall, so this is a trade-off."
+      },
+      {
+        "id": "E",
+        "text": "A strict limit for the output of each request",
+        "why": "Answers can be cut off."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "Start with the measures that do not touch quality. Then test the trade-offs with your own evaluation.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Optimizing for cost and intelligence",
+        "quote": "Free wins cut spend without touching quality: prompt caching, token hygiene, a prompt audit against the model you are running, and batch processing at 50% off for work that can wait up to 24 hours.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-08",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "practice",
+    "stem": "A team wants the same response from the same model but needs the text to appear faster. Cost is less important. Which option is made for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fast mode",
+        "why": "It gives more output tokens per second at a higher price."
+      },
+      {
+        "id": "B",
+        "text": "The Message Batches API",
+        "why": "It is cheaper but slower."
+      },
+      {
+        "id": "C",
+        "text": "A lower effort level",
+        "why": "It is faster but changes how much the model thinks."
+      },
+      {
+        "id": "D",
+        "text": "A 1-hour cache",
+        "why": "It lowers the price of repeated input and does not speed up the output."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Lower effort and smaller models change the result. Fast mode changes the speed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "When to adjust thinking",
+        "quote": "Use fast mode when you want the same response written sooner.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-09",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "test-3",
+    "stem": "An application sets max_tokens to 4,000 for a model that thinks by default. Difficult questions end with the stop reason \"max_tokens\" and no visible answer. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The display of the thinking was set to \"omitted\"",
+        "why": "This hides text but uses no additional tokens."
+      },
+      {
+        "id": "B",
+        "text": "Thinking counts toward max_tokens and used up the limit",
+        "why": "Raise the limit or lower the effort."
+      },
+      {
+        "id": "C",
+        "text": "The input was longer than 4,000 tokens",
+        "why": "The input does not count toward this limit."
+      },
+      {
+        "id": "D",
+        "text": "The answer was refused, and the text was removed",
+        "why": "A refusal has its own stop reason."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Leave room for thinking when you set the limit. Stream the response when the limit is large.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "Considerations",
+        "quote": "Long thinking can use all of max_tokens before the answer starts.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-10",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "practice",
+    "stem": "A developer lowers the effort level of an agent. The agent now makes fewer tool calls and writes shorter texts between them. How should this be understood?",
+    "options": [
+      {
+        "id": "A",
+        "text": "As a defect, because effort affects only the thinking",
+        "why": "It also affects text and tool calls."
+      },
+      {
+        "id": "B",
+        "text": "As a sign that the context window is full",
+        "why": "This would lead to a different stop reason."
+      },
+      {
+        "id": "C",
+        "text": "As expected, because effort affects all output tokens",
+        "why": "Tool calls are also a part of the output."
+      },
+      {
+        "id": "D",
+        "text": "As a sign that the tools have become slower",
+        "why": "The speed of the tools has no influence."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test whether the agent still collects enough information at the lower level.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "title": "Effort",
+        "section": "How effort works",
+        "quote": "Lower effort also means fewer and terser tool calls.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-11",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "test-3",
+    "stem": "A developer uses the token counting endpoint for a request. The usage data of the real request shows 12 tokens more. What does this mean?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The count is an estimate, and small differences are normal",
+        "why": "It is good enough for planning."
+      },
+      {
+        "id": "B",
+        "text": "The request was changed on its way to the model",
+        "why": "The content is the same."
+      },
+      {
+        "id": "C",
+        "text": "The endpoint counted with the wrong API key",
+        "why": "The key does not change the count."
+      },
+      {
+        "id": "D",
+        "text": "The count includes the output, and the usage does not",
+        "why": "The endpoint counts only input tokens."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use the endpoint for decisions before a request, and the usage data for the exact costs.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+        "title": "Token counting",
+        "section": "How to count message tokens",
+        "quote": "The token count is an estimate.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-12",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "practice",
+    "stem": "A long agent task should end cleanly before it uses too many tokens. Claude should know how much is left and plan its work. Which feature is made for this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A rate limit for the workspace",
+        "why": "It rejects requests without any plan of the model."
+      },
+      {
+        "id": "B",
+        "text": "A stop sequence",
+        "why": "It ends the output at a certain text."
+      },
+      {
+        "id": "C",
+        "text": "max_tokens for each request",
+        "why": "It cuts off one response, and the model does not plan with it."
+      },
+      {
+        "id": "D",
+        "text": "A task budget",
+        "why": "The model sees a running countdown and can finish in time."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A task budget guides the model. A hard limit still needs a rule outside the model.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+        "title": "Task budgets",
+        "section": "Task budgets",
+        "quote": "The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-13",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "test-3",
+    "stem": "A team wants to change to a newer model. It has no evaluation of its own and plans to rely on public benchmarks. What is the most important first step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compare the context windows of both models",
+        "why": "A larger window does not mean better results."
+      },
+      {
+        "id": "B",
+        "text": "Ask both models which one is better for the task",
+        "why": "Their answers are not evidence."
+      },
+      {
+        "id": "C",
+        "text": "Create tests for its own use case",
+        "why": "They show how both models do on the real tasks."
+      },
+      {
+        "id": "D",
+        "text": "Compare the prices of both models",
+        "why": "The price does not show the quality of the results."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Then compare the accuracy, the cost and the speed of both models on these tests.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Decide whether to upgrade or change models",
+        "quote": "Having a good evaluation set is the most important step in the process.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-14",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "practice",
+    "stem": "A cheaper model works through a long coding task and gets stuck only at a few design decisions. The steps depend on each other. Which combination does Anthropic describe for this case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An advisor that the cheaper model asks when needed",
+        "why": "Most tokens are billed at the lower price."
+      },
+      {
+        "id": "B",
+        "text": "Two models that both solve the complete task",
+        "why": "The whole task would be paid twice."
+      },
+      {
+        "id": "C",
+        "text": "A router that sends the whole task to the stronger model",
+        "why": "All steps would have the higher price."
+      },
+      {
+        "id": "D",
+        "text": "An orchestrator that divides the task into parallel parts",
+        "why": "The steps depend on each other."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The advisor helps only if the cheaper model really asks. Measure how often it does.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Start here",
+        "quote": "A lower-cost model stalls only on hard decisions",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-15",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "test-3",
+    "stem": "A model is marked as \"deprecated\" today. What does this mean for an application that uses it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It still works, but each request now costs more",
+        "why": "The status does not change the price."
+      },
+      {
+        "id": "B",
+        "text": "It stops working today, and all requests fail",
+        "why": "This is true for retired models."
+      },
+      {
+        "id": "C",
+        "text": "It still works, but only for requests in a batch",
+        "why": "There is no such rule."
+      },
+      {
+        "id": "D",
+        "text": "It still works, but the team should plan the change",
+        "why": "There is a recommended successor and a retirement date."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test the recommended successor with your own evaluation before the retirement date.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Overview",
+        "quote": "The model is still functional but no longer recommended.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-16",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "practice",
+    "stem": "A team moves from an older model that used a fixed thinking budget to Claude Opus 5.6. It wants to set the depth of thinking. What does the migration guide recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the highest level for all requests at first",
+        "why": "This can cost much more without a gain."
+      },
+      {
+        "id": "B",
+        "text": "Start at medium effort and test several levels",
+        "why": "A budget cannot be translated directly into a level."
+      },
+      {
+        "id": "C",
+        "text": "Use the old budget and divide it by two",
+        "why": "The new model does not accept such a budget."
+      },
+      {
+        "id": "D",
+        "text": "Turn off thinking and ask for longer answers",
+        "why": "The length of the answer does not replace thinking."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Effort replaces the fixed budget. Measure quality and cost at each level.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "Thinking budgets return an error",
+        "quote": "Start at medium, and test several levels on your own tasks rather than translating a budget_tokens (java, php: budgetTokens; csharp, go: BudgetTokens) value.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5b-17",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "practice",
+    "stem": "A company wants to move its token budgets from an old model to a model with a new tokenizer. The texts stay the same. What should it do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Count the prompts again with the new model ID",
+        "why": "The same text can have a different number of tokens."
+      },
+      {
+        "id": "B",
+        "text": "Count the words and multiply them by two",
+        "why": "This is only a rough guess."
+      },
+      {
+        "id": "C",
+        "text": "Raise all limits to the maximum of the model",
+        "why": "This does not show the real costs."
+      },
+      {
+        "id": "D",
+        "text": "Use the old counts, because the text is the same",
+        "why": "The number depends on the tokenizer."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Check costs, limits and the context window with the new numbers.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+        "title": "Token counting",
+        "section": "Token counts on Claude Fable and Claude Mythos models",
+        "quote": "Count your prompts with the model ID you plan to use (for example, \"claude-fable-5-2\").",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

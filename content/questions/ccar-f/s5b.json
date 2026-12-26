@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "ccar-f-s5b-01",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A pipeline step writes release notes. A second call judges them by a fixed list of criteria, and the first call then improves the text. When is this pattern useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "When the criteria are clear and each round improves the text",
+        "why": "Feedback then leads to a better result."
+      },
+      {
+        "id": "B",
+        "text": "When the result must be ready in a single call without delay",
+        "why": "Several rounds take more time."
+      },
+      {
+        "id": "C",
+        "text": "When nobody can say what good release notes look like",
+        "why": "The second call would have nothing to judge by."
+      },
+      {
+        "id": "D",
+        "text": "When the first version is always good enough for the users",
+        "why": "More rounds would only cost more."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "This pattern is called evaluator-optimizer. Set a limit for the number of rounds.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Evaluator-optimizer",
+        "quote": "This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-02",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A security check of critical files must not miss anything. The team accepts some false alarms. Which use of parallel calls helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Several calls each check a different file, and the team reads only the first result",
+        "why": "Most of the results would be lost."
+      },
+      {
+        "id": "B",
+        "text": "One call checks the code, and a second one translates its findings into English",
+        "why": "A translation finds no new problems."
+      },
+      {
+        "id": "C",
+        "text": "One call checks the code, and it is stopped as soon as it finds the first problem",
+        "why": "Further problems would stay hidden."
+      },
+      {
+        "id": "D",
+        "text": "Several calls with different prompts check the same code, and each finding counts",
+        "why": "One check may see what another one misses."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "This variant of parallelization is called voting. The number of votes needed controls the balance of errors.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Parallelization",
+        "quote": "Reviewing a piece of code for vulnerabilities, where several different prompts review and flag the code if they find a problem.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-03",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A review system starts five specialized subagents for every pull request, even when only a comment has changed. Costs are rising. What should the coordinating step do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Skip the review for every second pull request",
+        "why": "Important changes might not be checked."
+      },
+      {
+        "id": "B",
+        "text": "Look at the change first, and start only what fits",
+        "why": "Small changes need little work."
+      },
+      {
+        "id": "C",
+        "text": "Start the five subagents one after another",
+        "why": "The same amount of work is done, but more slowly."
+      },
+      {
+        "id": "D",
+        "text": "Start ten subagents, so that each has less to do",
+        "why": "The costs would rise further."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The effort should match the task. A coordinator can choose the checks for each change.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Scale effort to query complexity.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-04",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A script uses the Agent SDK in the pipeline. The result message has the subtype \"error_max_budget_usd\". What happened?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The run finished, and the budget was exactly right",
+        "why": "An error subtype does not mean success."
+      },
+      {
+        "id": "B",
+        "text": "The prompt was longer than the context window",
+        "why": "This has nothing to do with the budget."
+      },
+      {
+        "id": "C",
+        "text": "The run stopped because it reached its cost limit",
+        "why": "The task may be incomplete."
+      },
+      {
+        "id": "D",
+        "text": "The API key was rejected at the start of the run",
+        "why": "This has a different cause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check the subtype before the script uses the result. A limit protects against endless runs.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Handle the result",
+        "quote": "Hit the maxBudgetUsd limit before finishing",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-05",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Implement multi-step workflows with enforcement and handoff patterns",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A pipeline job may never push directly to the main branch. The prompt says so. Which additional protection is reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same sentence in capital letters in the prompt",
+        "why": "It stays a request to the model."
+      },
+      {
+        "id": "B",
+        "text": "A weekly check of the branch by a developer",
+        "why": "The damage would already be done."
+      },
+      {
+        "id": "C",
+        "text": "A comment about the rule in the pipeline file",
+        "why": "Nothing enforces a comment."
+      },
+      {
+        "id": "D",
+        "text": "A deny rule for this command and a protected branch",
+        "why": "Both work, whatever the model decides."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use technical limits for rules that must never be broken. A prompt gives guidance.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Enforce the rules that can't have exceptions",
+        "quote": "For a rule you don't want left to Claude's judgment, use a hook, a deny rule, or a managed setting.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-06",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A review agent calls a subagent with \"Check the diff\". The subagent does not know which rules apply or what the output should look like. What should the coordinator send?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The names of the other subagents, so that it can ask them for the rules",
+        "why": "This is not how subagents get their task."
+      },
+      {
+        "id": "B",
+        "text": "The diff, the rules that apply and the expected format of the findings",
+        "why": "The subagent starts without this information."
+      },
+      {
+        "id": "C",
+        "text": "Nothing more, because subagents read the coordinator's whole history",
+        "why": "They start with their own empty context."
+      },
+      {
+        "id": "D",
+        "text": "The same sentence twice, so that the subagent takes it more seriously",
+        "why": "Repetition gives no new information."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A good task for a subagent has a goal, an output format, sources and clear limits.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-07",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "The review job in the pipeline should read tickets through an MCP server. The team uses --bare, and the server from .mcp.json is missing. What should the command contain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The address of the server in the prompt",
+        "why": "Claude cannot connect to it from the text."
+      },
+      {
+        "id": "B",
+        "text": "A second -p with the name of the server",
+        "why": "This does not connect a server."
+      },
+      {
+        "id": "C",
+        "text": "--mcp-config with the server's configuration",
+        "why": "In bare mode, only what is passed explicitly is loaded."
+      },
+      {
+        "id": "D",
+        "text": "--continue, so that the server is found again",
+        "why": "This opens an earlier conversation."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Bare mode skips automatic discovery. The same configuration then applies on every machine.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "MCP servers: only servers supplied on the command line connect, for example with --mcp-config.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-08",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A script takes the result of claude -p with --output-format json. The sign-in has expired, and the script posts the error text as a review. Which field should it check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "is_error",
+        "why": "It shows whether the result is an error."
+      },
+      {
+        "id": "B",
+        "text": "total_cost_usd",
+        "why": "It shows the cost of the run."
+      },
+      {
+        "id": "C",
+        "text": "subtype",
+        "why": "It can be \"success\" even after an API error."
+      },
+      {
+        "id": "D",
+        "text": "session_id",
+        "why": "It only identifies the session."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "An API error can appear in the result field. Never post a result before this check.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Get structured output",
+        "quote": "To avoid treating an error as Claude's answer, check the is_error field before you use the result field.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-09",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A pipeline step should review a log file of 40 MB. The team pipes it into claude -p, and the command fails at once. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add --output-format stream-json, so that the log is streamed",
+        "why": "This changes the output, not the input."
+      },
+      {
+        "id": "B",
+        "text": "Save the log as a file and name its path",
+        "why": "Piped input has a size limit, and Claude can search in a file."
+      },
+      {
+        "id": "C",
+        "text": "Add --bare, so that more space is left for the input",
+        "why": "Bare mode skips local configuration. The limit stays the same."
+      },
+      {
+        "id": "D",
+        "text": "Raise --max-turns, so that Claude can read the log in parts",
+        "why": "The input is rejected before the first turn."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Input through the pipe is limited to 10 MB. For larger data, refer to a file.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Pipe data through Claude",
+        "quote": "To work with larger inputs, write the content to a file and reference the file path in your prompt instead of piping it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-10",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A job checks the text of a diff for spelling errors. How can the team give Claude the diff without permission for Bash?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let Claude download the repository again",
+        "why": "This needs even more tools."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude to guess the changes from the title",
+        "why": "A title does not contain the text."
+      },
+      {
+        "id": "C",
+        "text": "Pipe the diff into claude -p",
+        "why": "Claude reads it as input and needs no tool for it."
+      },
+      {
+        "id": "D",
+        "text": "Allow all Bash commands for this job",
+        "why": "This gives far more rights than necessary."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Data that the pipeline already has can be passed as input. This keeps the permissions small.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Add Claude to a build script",
+        "quote": "Piping the diff means Claude doesn't need Bash permission to read it, and the escaped double quotes keep the script portable to Windows:",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-11",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A company wants to use Claude Code GitHub Actions in 60 repositories. Each one has its own copy of the API key as a secret. What is easier to maintain?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One secret at the level of the organization",
+        "why": "The key is changed in one place."
+      },
+      {
+        "id": "B",
+        "text": "A new key for each pull request",
+        "why": "This creates a lot of extra work."
+      },
+      {
+        "id": "C",
+        "text": "One employee who enters the key for each run",
+        "why": "This is slow and cannot be automated."
+      },
+      {
+        "id": "D",
+        "text": "The key in the text of each workflow file",
+        "why": "Everyone with read access would see it."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use a key that belongs to the organization, not one that is tied to a single employee.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/github-actions",
+        "title": "Claude Code GitHub Actions",
+        "section": "Set up for an organization",
+        "quote": "Store the authentication secret as an organization-level Actions secret so each repository doesn't need its own copy",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-12",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "The security team does not want any long-lived credential for Claude in GitHub. How can the workflow sign in?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With an OAuth token from claude setup-token",
+        "why": "This is a long-lived token of one person."
+      },
+      {
+        "id": "B",
+        "text": "With a service account key that is replaced each year",
+        "why": "It is a stored key for the whole year."
+      },
+      {
+        "id": "C",
+        "text": "With an API key as an organization-level secret",
+        "why": "It is stored in one place but still lives long."
+      },
+      {
+        "id": "D",
+        "text": "With workload identity federation",
+        "why": "The workflow exchanges a short-lived token from GitHub for access."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Federation avoids a secret that is stored for a long time and could be stolen.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/github-actions",
+        "title": "Claude Code GitHub Actions",
+        "section": "Set up for an organization",
+        "quote": "To avoid storing a long-lived secret entirely, authenticate through workload identity federation, where the Claude Code GitHub Action exchanges the workflow's GitHub OpenID Connect (OIDC) token for Claude API access through a Claude Console service account.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-13",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "Code Review reports no findings for a pull request. A manager wants to conclude that the code is safe. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The review was surely not started, because there is always a finding",
+        "why": "A review can end without findings."
+      },
+      {
+        "id": "B",
+        "text": "The code is certainly safe, because several agents have checked it",
+        "why": "Several agents can miss the same problem."
+      },
+      {
+        "id": "C",
+        "text": "The review can miss problems, so tests and people are still needed",
+        "why": "\"No findings\" is not proof."
+      },
+      {
+        "id": "D",
+        "text": "The code is safe if the review took longer than usual this time",
+        "why": "The duration says nothing about safety."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Automatic reviews support other checks and do not replace them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review",
+        "title": "Code Review",
+        "section": "Code Review",
+        "quote": "A review with no findings doesn't mean your code is error-free or secure.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-14",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "In reviews and in normal sessions, Claude should know that the project never uses a certain library. Where should this rule be?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In CLAUDE.md in the repository",
+        "why": "It applies to every task, including reviews."
+      },
+      {
+        "id": "B",
+        "text": "In the description of each pull request",
+        "why": "Somebody would have to write it every time."
+      },
+      {
+        "id": "C",
+        "text": "In REVIEW.md in the root folder",
+        "why": "It would apply only to reviews."
+      },
+      {
+        "id": "D",
+        "text": "In the settings of one developer",
+        "why": "Others and the pipeline would not have it."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use CLAUDE.md for rules of the whole project and REVIEW.md for reviews only.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Customize Code Review",
+        "quote": "CLAUDE.md: project instructions that Claude Code reads for every task, reviews included.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-15",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A critical part of the code in services/payments needs extra checks in Code Review. The other parts do not. What is the simplest solution on a protected branch?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A comment in each file of the folder",
+        "why": "Comments are easily forgotten."
+      },
+      {
+        "id": "B",
+        "text": "A second repository for the payments",
+        "why": "This is a large change for a small need."
+      },
+      {
+        "id": "C",
+        "text": "A longer REVIEW.md in the root folder only",
+        "why": "The checks would apply everywhere."
+      },
+      {
+        "id": "D",
+        "text": "A REVIEW.md in this subfolder",
+        "why": "It adds checks for changes under this folder."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The file in the subfolder is used in addition to the one in the root folder.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Use REVIEW\\.md for review-only rules",
+        "quote": "On a protected branch, you can also add a REVIEW.md in most subdirectories to add checks for changes under that subdirectory, on top of the root file.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-16",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "Each review contains up to 30 small remarks about style. Developers overlook the two real errors among them. Which rule in REVIEW.md helps directly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A request for longer explanations of each remark",
+        "why": "The review would become longer still."
+      },
+      {
+        "id": "B",
+        "text": "A maximum number of small remarks per review",
+        "why": "The important findings become visible."
+      },
+      {
+        "id": "C",
+        "text": "A rule that all remarks get the same level",
+        "why": "The errors would be even harder to find."
+      },
+      {
+        "id": "D",
+        "text": "A request to find at least 30 remarks each time",
+        "why": "This makes the problem permanent."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A limit such as \"at most five\" keeps reviews useful. Important findings should come first.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Choose what to write in REVIEW\\.md",
+        "quote": "Too many nits: cap how many 🟡 Nit comments a single review posts.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-17",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "The CI already runs a linter and a spelling check. The Claude review reports the same problems again. What should the review instructions say?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Skip everything that the CI already checks",
+        "why": "Claude can concentrate on errors in the logic."
+      },
+      {
+        "id": "B",
+        "text": "Switch off the linter, because Claude is enough",
+        "why": "A linter is cheaper and gives the same result each time."
+      },
+      {
+        "id": "C",
+        "text": "Check the results of the linter word by word",
+        "why": "This repeats the work of the linter."
+      },
+      {
+        "id": "D",
+        "text": "Report these problems with a higher level",
+        "why": "Developers would see them twice and more often."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Leave clear rules to fast tools. Use the model where judgment is needed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Choose what to write in REVIEW\\.md",
+        "quote": "Common candidates are generated code, lockfiles, and vendored dependencies, along with anything your CI already enforces like linting or spellcheck.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-18",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "In a repository with prototypes, the review marks many things as \"Important\" that nobody wants to fix there. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for the level \"Important\" only on Mondays",
+        "why": "The day has nothing to do with the problem."
+      },
+      {
+        "id": "B",
+        "text": "Remove all levels from the review",
+        "why": "Developers could no longer see what matters."
+      },
+      {
+        "id": "C",
+        "text": "Ignore the review in this repository",
+        "why": "Real errors would be missed as well."
+      },
+      {
+        "id": "D",
+        "text": "Define what \"Important\" means here",
+        "why": "The standard is made for production code."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The meaning of a level depends on the project. Write it down with examples.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Choose what to write in REVIEW\\.md",
+        "quote": "State which classes of finding are Important and which are Nit at most.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-19",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "The instruction for the review says \"Be conservative and report only important things\". Real errors are now missing. How can the team rewrite it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write \"Be very conservative\" instead of \"Be conservative\"",
+        "why": "The instruction stays vague, and more errors go missing."
+      },
+      {
+        "id": "B",
+        "text": "Name the categories to report and the categories to skip",
+        "why": "Clear criteria replace a vague word."
+      },
+      {
+        "id": "C",
+        "text": "Write \"Report everything you can think of\"",
+        "why": "This brings back many useless remarks."
+      },
+      {
+        "id": "D",
+        "text": "Remove the instruction and all other rules",
+        "why": "The review would have no guidance at all."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "\"Conservative\" can mean many things. State what counts as a finding.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Be specific about the output format and constraints you want.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-20",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "In the few examples for the review, all five show missing null checks. Claude now reports mainly null checks. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the code from the examples",
+        "why": "Claude would not see what they are about."
+      },
+      {
+        "id": "B",
+        "text": "Add five more examples of null checks",
+        "why": "This makes the effect stronger."
+      },
+      {
+        "id": "C",
+        "text": "Use examples of different kinds of problems",
+        "why": "Claude then does not learn an unwanted pattern."
+      },
+      {
+        "id": "D",
+        "text": "Put the examples at the end of the output",
+        "why": "Examples belong in the prompt."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Examples should be diverse and cover edge cases. Otherwise, Claude copies their similarity.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Cover edge cases and vary enough that Claude doesn’t pick up unintended patterns.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-21",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "The prompt for the review contains rules, three examples and the current diff. Claude sometimes reviews the code in the examples. What is the best correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put the diff between the first and second example",
+        "why": "This mixes the parts even more."
+      },
+      {
+        "id": "B",
+        "text": "Leave out all line breaks between the parts",
+        "why": "The structure would be lost."
+      },
+      {
+        "id": "C",
+        "text": "Write the examples in a different language",
+        "why": "The boundary would still not be clear."
+      },
+      {
+        "id": "D",
+        "text": "Put the examples into <example> tags",
+        "why": "Claude can tell them apart from the instructions and the diff."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Tags show where each part of the prompt begins and ends.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Wrap examples in <example> tags (multiple examples in <examples> tags) so Claude can distinguish them from instructions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-22",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "One pass for each file finds good local problems, but it does not notice that a renamed function is still called by its old name in another file. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second check of the same file by the same prompt",
+        "why": "It sees the same part of the code."
+      },
+      {
+        "id": "B",
+        "text": "A second pass for the connections between files",
+        "why": "Such errors are only visible across files."
+      },
+      {
+        "id": "C",
+        "text": "A smaller limit on the number of findings per file",
+        "why": "This hides findings but does not add any."
+      },
+      {
+        "id": "D",
+        "text": "A longer prompt for the check of each single file",
+        "why": "A single file does not show the problem."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Combine local checks with a check of the data flow and calls between files.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Chain prompts for complex tasks",
+        "quote": "Each prompt then covers a single subtask, reducing inconsistency errors across scaled workflows.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-23",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A review step gets the request \"Find problems in this diff\" and reports something for every change, even for perfect ones. Developers then add code that nobody needs. What should the request say?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Report problems in a friendlier tone than before",
+        "why": "The tone does not reduce their number."
+      },
+      {
+        "id": "B",
+        "text": "Report problems only in files with more than 500 lines",
+        "why": "The size says nothing about real errors."
+      },
+      {
+        "id": "C",
+        "text": "Report only gaps that affect correctness or the requirements",
+        "why": "An empty result is then possible."
+      },
+      {
+        "id": "D",
+        "text": "Report at least three problems for each of the changes",
+        "why": "This forces findings that do not exist."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A reviewer that is asked for problems will always find some. Say what counts and what to leave out.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Review against your spec",
+        "quote": "A reviewer that's asked to find problems will always find something.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-24",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "After Claude has written the code, a team asks a second instance to review it. What should the second instance get?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The diff and the requirements, but no conversation",
+        "why": "It judges the result without the earlier reasoning."
+      },
+      {
+        "id": "B",
+        "text": "Only the message that the work is finished",
+        "why": "There is nothing to check in this message."
+      },
+      {
+        "id": "C",
+        "text": "The request to confirm that the code is correct",
+        "why": "This leads to agreement instead of a check."
+      },
+      {
+        "id": "D",
+        "text": "The full first conversation with every argument",
+        "why": "It would be influenced by the same reasoning."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A fresh context makes a review more independent.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "By someone who didn't write the code: in the terminal, /code-review reviews the diff in a fresh subagent that hasn't seen your conversation.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-25",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "Every night, a job analyzes 3,000 files with the same long set of rules in a batch. The team already gets the batch discount. What can lower the costs further?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same batch sent twice, in case the first one fails",
+        "why": "This doubles the costs."
+      },
+      {
+        "id": "B",
+        "text": "Prompt caching for the shared rules, with the 1-hour duration",
+        "why": "Both discounts can be combined."
+      },
+      {
+        "id": "C",
+        "text": "A higher limit for the output tokens of each request",
+        "why": "This does not lower the costs."
+      },
+      {
+        "id": "D",
+        "text": "A separate copy of the rules in different words for each file",
+        "why": "Different texts cannot share a cache."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A batch often takes longer than five minutes. That is why the longer cache duration is useful.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "What can be batched",
+        "quote": "Because batches can take longer than 5 minutes to process, consider using the 1-hour cache duration with prompt caching for better cache hit rates when processing batches with shared context.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-26",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A developer wants to use the Batches API for the check that runs before each merge, because it costs half. Why is this a bad idea?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A batch cannot be used with source code",
+        "why": "Any text can be sent."
+      },
+      {
+        "id": "B",
+        "text": "A batch costs more than normal requests",
+        "why": "It costs less."
+      },
+      {
+        "id": "C",
+        "text": "A batch can take up to 24 hours to finish",
+        "why": "Developers would have to wait for the merge."
+      },
+      {
+        "id": "D",
+        "text": "A batch can contain only one request at a time",
+        "why": "It can contain many requests."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use batches for work that can wait. A check that blocks people needs a direct answer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch limitations",
+        "quote": "Batches expire if processing does not complete within 24 hours.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-27",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A nightly batch has ended. Some results have the type \"expired\". What does this mean for the script?",
+    "options": [
+      {
+        "id": "A",
+        "text": "They were not processed in time and must be sent again",
+        "why": "They were not billed."
+      },
+      {
+        "id": "B",
+        "text": "These requests were processed, but the results are too old",
+        "why": "No result was created."
+      },
+      {
+        "id": "C",
+        "text": "These requests were canceled by a developer",
+        "why": "This has its own type."
+      },
+      {
+        "id": "D",
+        "text": "These requests contain a mistake in the prompt",
+        "why": "A mistake would appear as \"errored\"."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Handle each type of result separately. Send only the requests again that have no result.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Retrieving batch results",
+        "quote": "Batch reached its 24-hour expiration before this request could be sent to the model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-28",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "The review step returns JSON with structured outputs. A developer wants each title to have at most 80 characters and sets maxLength in the schema. Some titles are longer. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The schema was sent in the wrong language",
+        "why": "A schema has no language of this kind."
+      },
+      {
+        "id": "B",
+        "text": "The model ignores every rule in a schema",
+        "why": "Types and required fields are followed."
+      },
+      {
+        "id": "C",
+        "text": "The API counts words instead of characters",
+        "why": "It does not enforce this limit at all."
+      },
+      {
+        "id": "D",
+        "text": "The API accepts maxLength but does not enforce it",
+        "why": "The program must check the length."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Know which rules a schema guarantees, and check the others in your own code.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Unsupported features",
+        "quote": "The API accepts minLength and maxLength but doesn’t enforce them, so check string lengths in your own code.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-29",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 5,
+    "pool": "practice",
+    "stem": "A script asks Claude to correct a finding whose line number does not exist in the file. The second request says only \"Wrong, try again\". What should it say?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nothing, because Claude finds its own errors in each case",
+        "why": "Claude does not know what the check has found."
+      },
+      {
+        "id": "B",
+        "text": "That the whole review was poor and must be repeated",
+        "why": "Correct findings would be lost."
+      },
+      {
+        "id": "C",
+        "text": "Which finding is wrong, why, and how long the file is",
+        "why": "Claude can correct the specific error."
+      },
+      {
+        "id": "D",
+        "text": "\"Try harder\", together with the same request as before",
+        "why": "This gives no information about the error."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A second attempt works when the error message is exact.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is_error",
+        "quote": "Instead of generic errors such as \"failed\", include what went wrong and what Claude should try next (for example, \"Rate limit exceeded. Retry after 60 seconds.\").",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5b-30",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 5,
+    "pool": "test-2",
+    "stem": "A script checks the findings before they are posted. Which check can it do reliably without a model?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the file and line exist in the diff",
+        "why": "This is a clear fact that code can test."
+      },
+      {
+        "id": "B",
+        "text": "Whether the explanation is easy to understand",
+        "why": "This needs judgment."
+      },
+      {
+        "id": "C",
+        "text": "Whether the developer will like the finding",
+        "why": "Code cannot know this."
+      },
+      {
+        "id": "D",
+        "text": "Whether the design of the change is elegant",
+        "why": "This is a matter of opinion."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use code for facts and a model or a person for judgment.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Grade your evaluations",
+        "quote": "Code-based grading: Fastest and most reliable, extremely scalable, but also lacks nuance for more complex judgments that require less rule-based rigidity.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

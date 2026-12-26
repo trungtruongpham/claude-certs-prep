@@ -1,0 +1,783 @@
+[
+  {
+    "id": "ccar-p-d2b-01",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "test-3",
+    "stem": "A team sees \"cache_read_input_tokens: 0\" in every second request of a conversation. The prompt looks the same. Which tool shows the first point where the two requests differ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache diagnostics for the two requests",
+        "why": "It compares the structure of both requests."
+      },
+      {
+        "id": "B",
+        "text": "The Activity Feed of the Compliance API",
+        "why": "It records activities and not cache differences."
+      },
+      {
+        "id": "C",
+        "text": "A higher effort level for the second request",
+        "why": "It does not explain the difference."
+      },
+      {
+        "id": "D",
+        "text": "The token counting endpoint for both requests",
+        "why": "It counts tokens and does not compare content."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Repair the first difference, and check again. Later differences can be hidden behind it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "title": "Cache diagnostics",
+        "section": "Cache miss reason types",
+        "quote": "The response reports the earliest divergence only, so fix it first; later ones might be hidden behind it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-02",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "practice",
+    "stem": "A router sends the turns of one conversation to two different models. The cache is hardly ever read. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The two models share one small cache",
+        "why": "Models do not share a cache."
+      },
+      {
+        "id": "B",
+        "text": "The router removes all breakpoints",
+        "why": "Nothing in the case shows this."
+      },
+      {
+        "id": "C",
+        "text": "The conversation has too many turns",
+        "why": "More turns do not prevent a cache read."
+      },
+      {
+        "id": "D",
+        "text": "The cache belongs to one model",
+        "why": "A change of the model starts a new cache."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose the model at the start of the conversation and keep it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "title": "Cache diagnostics",
+        "section": "Cache miss reason types",
+        "quote": "The model differs from the previous request (for example, a router, A/B test, or fallback selected a different model). The cache is per-model.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-03",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "test-3",
+    "stem": "A prompt for five products has fixed rules, product rules that change monthly, and the user's question. Which order makes the best use of prompt caching?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fixed rules, question, product rules",
+        "why": "The question would stand before content that could be cached."
+      },
+      {
+        "id": "B",
+        "text": "Fixed rules, product rules, question",
+        "why": "Stable content comes first, so each part can be cached."
+      },
+      {
+        "id": "C",
+        "text": "Product rules, fixed rules, question",
+        "why": "A monthly change would also invalidate the fixed rules."
+      },
+      {
+        "id": "D",
+        "text": "Question, product rules, fixed rules",
+        "why": "The changing question would invalidate everything after it."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Put a breakpoint after the fixed rules and one after the product rules.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "Structuring your prompt",
+        "quote": "Place static content (tool definitions, system instructions, context, examples) at the beginning of your prompt.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "title": "Prompt caching",
+        "section": "Explicit cache breakpoints",
+        "quote": "This is useful when you need to cache different sections that change at different frequencies, or need fine-grained control over exactly what gets cached.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-04",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "test-3",
+    "stem": "A system has an input limit of 2 million tokens per minute. Each request holds 100,000 tokens, of which 80 percent are read from the cache. How many of these requests per minute does this limit allow?",
+    "options": [
+      {
+        "id": "A",
+        "text": "About 25",
+        "why": "This counts only the cached tokens."
+      },
+      {
+        "id": "B",
+        "text": "About 20",
+        "why": "This counts the cached tokens as well."
+      },
+      {
+        "id": "C",
+        "text": "About 100",
+        "why": "Only the 20,000 uncached tokens of each request count."
+      },
+      {
+        "id": "D",
+        "text": "About 1,000",
+        "why": "This counts only 2,000 tokens for each request."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Better caching raises the possible throughput without a higher limit. Other limits still apply.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Cache-aware ITPM",
+        "quote": "With a 2,000,000 ITPM limit and an 80 percent cache hit rate, you could effectively process 10,000,000 total input tokens per minute (2M uncached + 8M cached), because cached tokens don’t count toward your rate limit.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-05",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "practice",
+    "stem": "An agent has 60 tools with long definitions. A typical task uses three of them. The definitions take up a third of the context. Which measure keeps all abilities but reduces the load?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Shorten each description to one word",
+        "why": "Claude could no longer choose the right tool."
+      },
+      {
+        "id": "B",
+        "text": "Send the definitions in every second request",
+        "why": "The tools would be missing in half of the turns."
+      },
+      {
+        "id": "C",
+        "text": "Put all definitions into one tool result",
+        "why": "They would still fill the context."
+      },
+      {
+        "id": "D",
+        "text": "Load tools when needed with tool search",
+        "why": "Claude finds the few tools that it needs."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The accuracy of the tool choice also improves when fewer tools are visible.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+        "title": "Tool search tool",
+        "section": "Tool search tool",
+        "quote": "Because tool search loads only a focused set of relevant tools on demand, selection accuracy stays high even across thousands of tools.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-06",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "test-3",
+    "stem": "A contract tool sends the full contract (90,000 tokens) with each of 40 questions. The answers need only one or two clauses. Quality is good, but the budget is exceeded. What should be tested first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A smaller model without a test",
+        "why": "Quality could fall below the target."
+      },
+      {
+        "id": "B",
+        "text": "Prompt caching for the contract",
+        "why": "The content stays the same and is billed at a lower price."
+      },
+      {
+        "id": "C",
+        "text": "A summary of the contract instead of the text",
+        "why": "Exact clauses could be lost."
+      },
+      {
+        "id": "D",
+        "text": "Fewer questions for each contract",
+        "why": "This reduces the value of the product."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Start with the measure that does not change the content. Then test retrieval or a smaller model.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Optimizing for cost and intelligence",
+        "quote": "In Anthropic’s measurements, prompt caching was usually the largest lever.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-07",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Model Tier Selection",
+    "pool": "practice",
+    "stem": "An architect has no data yet about the difficulty of a new high-volume task. Costs matter. Which way does Anthropic's model guide describe for this start?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Begin with three models, and let users vote",
+        "why": "Votes do not replace a test of the task."
+      },
+      {
+        "id": "B",
+        "text": "Begin with the model that has the longest context",
+        "why": "The size of the context is not the question here."
+      },
+      {
+        "id": "C",
+        "text": "Begin with a fast, low-cost model, then test",
+        "why": "The evidence decides about the more expensive model."
+      },
+      {
+        "id": "D",
+        "text": "Begin with the largest model, and never change it",
+        "why": "This ignores the costs."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "For very complex tasks, the opposite start can be better: first the most capable model, then optimize.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Option 1: Start efficiency-first",
+        "quote": "For many applications, starting with a faster, more cost-effective model such as Claude Haiku 5.5 can be the optimal approach:",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-08",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Model Tier Selection",
+    "pool": "test-3",
+    "stem": "A pipeline has two steps: sort 100,000 messages, then write a legal assessment for the 200 difficult ones. Which allocation of models is the best start for a test?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A small model for sorting, a capable model for the assessment",
+        "why": "Each step gets what it needs."
+      },
+      {
+        "id": "B",
+        "text": "A capable model for sorting, a small model for the assessment",
+        "why": "The ability would be used in the wrong place."
+      },
+      {
+        "id": "C",
+        "text": "A capable model for both steps",
+        "why": "The simple step would cost much more than needed."
+      },
+      {
+        "id": "D",
+        "text": "A small model for both steps",
+        "why": "The legal assessment needs more ability."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose the model for each step, and test each step alone.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Routing",
+        "quote": "Routing easy/common questions to smaller, cost-efficient models like Claude Haiku 4.5 and hard/unusual questions to more capable models like Claude Sonnet 4.5 to optimize for best performance.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-09",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Prompting Technique Selection",
+    "pool": "test-3",
+    "stem": "A task description is long, but the model still formats the result differently each time. Three good results from the past exist. Which technique should be tried first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chaining: divide the task into ten calls",
+        "why": "This adds cost without showing the form."
+      },
+      {
+        "id": "B",
+        "text": "Few-shot: show the three good results",
+        "why": "Examples show the form directly."
+      },
+      {
+        "id": "C",
+        "text": "Zero-shot: make the description even longer",
+        "why": "More text has not solved the problem so far."
+      },
+      {
+        "id": "D",
+        "text": "Thinking: ask for a longer reasoning",
+        "why": "The problem is the form and not the logic."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If the result must follow a strict schema, use structured outputs.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency",
+        "section": "Constrain with examples",
+        "quote": "Provide examples of the output you want. This is more effective than abstract instructions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-10",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Prompting Technique Selection",
+    "pool": "practice",
+    "stem": "A model solves a planning task well, but its answers are long because it explains each step. The program needs only the final plan. Which technique fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lower max_tokens value",
+        "why": "It cuts the text but does not select the plan."
+      },
+      {
+        "id": "B",
+        "text": "A stop sequence after the first sentence",
+        "why": "The plan would be cut off."
+      },
+      {
+        "id": "C",
+        "text": "Structured outputs with a plan field",
+        "why": "The program reads exactly the part that it needs."
+      },
+      {
+        "id": "D",
+        "text": "Few-shot examples with long explanations",
+        "why": "They would teach the unwanted form."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "With thinking, the model can reason without a long explanation in the answer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Structured outputs",
+        "quote": "Structured outputs make Claude’s responses follow a specific schema, so your code can parse them.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-11",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "practice",
+    "stem": "An agent for software migration runs for six hours. Old tool results are no longer useful, but its decisions are. The team wants the lowest loss of important information. Which combination fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clear old tool results; keep decisions in memory",
+        "why": "Useless content goes, and important facts stay."
+      },
+      {
+        "id": "B",
+        "text": "Summarize the decisions and keep the tool results",
+        "why": "This keeps the content that is no longer useful."
+      },
+      {
+        "id": "C",
+        "text": "Keep everything and choose a model with a larger window",
+        "why": "Accuracy can fall in a very full context."
+      },
+      {
+        "id": "D",
+        "text": "Start a new session every ten minutes without a state",
+        "why": "The decisions would be lost."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Combine the methods: clearing for old results, memory for facts and compaction for long conversations.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Using with the memory tool",
+        "quote": "Claude can write those details to memory files, then look them up after the results are cleared.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-12",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "test-3",
+    "stem": "A workload has two request types: short questions with a limit of 2 seconds, and planning tasks with a limit of 5 minutes. All run at high effort, and the short questions are too slow. What is the best change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lower effort level for all requests",
+        "why": "The planning tasks could lose quality without need."
+      },
+      {
+        "id": "B",
+        "text": "The same effort level and a larger max_tokens value",
+        "why": "The limit does not make the answers faster."
+      },
+      {
+        "id": "C",
+        "text": "A higher effort level for the planning tasks only",
+        "why": "The short questions would stay too slow."
+      },
+      {
+        "id": "D",
+        "text": "A lower effort level for the short questions only",
+        "why": "Each type gets the effort that its limit allows."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Set the effort for each request type, and test the quality at each level.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "title": "Effort",
+        "section": "Effort levels",
+        "quote": "Simpler tasks that need the best speed and lowest costs, such as subagents",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-13",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "practice",
+    "stem": "A team uses task budgets for a long-running agent. What do they add that max_tokens does not?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The context window becomes larger by the size of the budget",
+        "why": "The size of the window does not change."
+      },
+      {
+        "id": "B",
+        "text": "The agent gets a discount for tokens that it does not use",
+        "why": "There is no such discount."
+      },
+      {
+        "id": "C",
+        "text": "The model sees how much is left and can close its work cleanly",
+        "why": "It plans its work with a running countdown."
+      },
+      {
+        "id": "D",
+        "text": "The API stops the agent at exactly this number of tokens",
+        "why": "A task budget is guidance for the model."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use a hard limit outside the model as well if the costs must never exceed a value.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+        "title": "Task budgets",
+        "section": "Task budgets",
+        "quote": "The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-14",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "System Prompt Diagnosis and Revision",
+    "pool": "test-3",
+    "stem": "A system prompt says \"Escalate important cases\". The assistant escalates 4 percent on one day and 31 percent on another day with similar cases. Which revision addresses the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Name cases: injury, loss over 500 euros",
+        "why": "The model gets a clear boundary."
+      },
+      {
+        "id": "B",
+        "text": "Write \"Escalate only really important cases\"",
+        "why": "\"Really important\" is as unclear as before."
+      },
+      {
+        "id": "C",
+        "text": "Ask for a longer reason with each escalation",
+        "why": "A reason does not define the boundary."
+      },
+      {
+        "id": "D",
+        "text": "Set a fixed quota of 10 percent a day",
+        "why": "The quota would ignore the content of the cases."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Replace judgment words with conditions that two people would read in the same way.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "At the other extreme, engineers sometimes provide vague, high-level guidance that fails to give the LLM concrete signals for desired outputs or falsely assumes shared context.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-15",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "System Prompt Diagnosis and Revision",
+    "pool": "practice",
+    "stem": "After a prompt revision, an assistant refuses every question that is not in a list of 25 allowed topics. Users ask many reasonable neighboring questions. How should the prompt be revised?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Extend the list to 250 allowed topics",
+        "why": "The next reasonable question could still be missing."
+      },
+      {
+        "id": "B",
+        "text": "Tell users which 25 topics are allowed",
+        "why": "The assistant would still refuse useful questions."
+      },
+      {
+        "id": "C",
+        "text": "Remove all limits from the prompt",
+        "why": "Unwanted topics would be answered."
+      },
+      {
+        "id": "D",
+        "text": "Describe the purpose and real limits",
+        "why": "The assistant can judge neighboring questions."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Limits should prevent real harm and leave room for normal variation.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "The optimal altitude strikes a balance: specific enough to guide behavior effectively, yet flexible enough to provide the model with strong heuristics to guide behavior.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-16",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "System Prompt Diagnosis and Revision",
+    "pool": "practice",
+    "stem": "A system prompt from an older model says \"ALWAYS use the search tool. NEVER answer directly.\" The new model now searches even for greetings. What is the best first revision?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the search tool from the request",
+        "why": "Questions that need a search would suffer."
+      },
+      {
+        "id": "B",
+        "text": "Say when a search is useful and when not",
+        "why": "Newer models follow such instructions closely."
+      },
+      {
+        "id": "C",
+        "text": "Add \"ALWAYS\" to three other rules",
+        "why": "More strong rules can cause more unwanted effects."
+      },
+      {
+        "id": "D",
+        "text": "Write the two sentences in smaller letters",
+        "why": "The content of the rule stays too strong."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Review old prompts when you change the model. Strong words from the past may be too strong now.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Overthinking and excessive thoroughness",
+        "quote": "Replace blanket defaults with more targeted instructions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-17",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "practice",
+    "stem": "A design adds a dynamic list of \"today's hints\" at the start of the system prompt, in front of 40,000 tokens of rules. The list changes each hour. What does this mean for the token costs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each new list makes the rules be written to the cache again",
+        "why": "Content after a change is not read from the cache."
+      },
+      {
+        "id": "B",
+        "text": "The rules become free after the first hour",
+        "why": "Cached content is cheaper but not free."
+      },
+      {
+        "id": "C",
+        "text": "Nothing, because the list has only a few tokens",
+        "why": "Its position matters and not its length."
+      },
+      {
+        "id": "D",
+        "text": "Only the list itself is billed at the full price",
+        "why": "The rules after it are also affected."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Move the list to the end, after the last breakpoint.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "title": "Cache diagnostics",
+        "section": "Cache diagnostics",
+        "quote": "Prompt caching cuts latency and cost significantly, but only when the beginning of your prompt is byte-for-byte identical to a recent request.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2b-18",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "test-3",
+    "stem": "Three teams copy the same method for risk reports into their system prompts. The method has 9,000 tokens and is needed in 5 percent of the requests. Which packaging is best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Three cached copies of the method",
+        "why": "Caching lowers the price but not the maintenance."
+      },
+      {
+        "id": "B",
+        "text": "One long system prompt for all three teams",
+        "why": "The method would be loaded in every request."
+      },
+      {
+        "id": "C",
+        "text": "One tool that returns the method in each turn",
+        "why": "It would fill the context in turns that do not need it."
+      },
+      {
+        "id": "D",
+        "text": "One shared skill",
+        "why": "It has one version and is loaded only when it is needed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use caching for content that every request needs. Use a skill for content that few requests need.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "title": "Agent Skills",
+        "section": "Level 1: Metadata (always loaded)",
+        "quote": "This lightweight approach means you can install many Skills without context penalty: until a Skill is triggered, only its name and description occupy context.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

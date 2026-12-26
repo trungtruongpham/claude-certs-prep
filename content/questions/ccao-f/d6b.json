@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "ccao-f-d6b-01",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "test-3",
+    "stem": "A nurse wants help with a letter to a patient. The company rules forbid patient names in Claude. What is the right way?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a placeholder and add the name later",
+        "why": "Claude does not get the name."
+      },
+      {
+        "id": "B",
+        "text": "Use only the first name and the date of birth",
+        "why": "These data can also identify the patient."
+      },
+      {
+        "id": "C",
+        "text": "Use the name and delete the chat afterwards",
+        "why": "The data has already been shared."
+      },
+      {
+        "id": "D",
+        "text": "Use the name, but only in an incognito chat",
+        "why": "The name would still be sent to Claude."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Remove what is not needed before you send a text, not after it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+        "title": "I would like to input sensitive data into my chats with Claude. Who can view my conversations?",
+        "section": "Be mindful about sensitive information",
+        "quote": "While we have these protections in place, we also recommend being thoughtful about sharing highly sensitive personal details such as:",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+        "title": "I would like to input sensitive data into my chats with Claude. Who can view my conversations?",
+        "section": "Be mindful about sensitive information",
+        "quote": "Health records or medical information",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-02",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "practice",
+    "stem": "An employee removes the names from a list of complaints before the analysis. The free text still says \"the only pharmacist in Bergdorf\". What is the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude will add the missing names by itself",
+        "why": "The risk comes from the text and not from added names."
+      },
+      {
+        "id": "B",
+        "text": "There is no problem, because all names are removed",
+        "why": "A job and a place can also point to one person."
+      },
+      {
+        "id": "C",
+        "text": "Only the place is a problem, not the job",
+        "why": "The combination identifies the person."
+      },
+      {
+        "id": "D",
+        "text": "The person can still be recognized",
+        "why": "Details in a text can identify somebody."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Personal data can be implicit. Check free text for places, jobs and special events that point to one person.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Example evals",
+        "quote": "This method can account for context and identify subtle or implicit forms of PHI that rule-based systems might miss.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-03",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "test-3",
+    "stem": "Which data should a user think about most carefully before they put it into a chat? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The opening hours of the shop",
+        "why": "They are public."
+      },
+      {
+        "id": "B",
+        "text": "The text of a public law",
+        "why": "Everybody can read it."
+      },
+      {
+        "id": "C",
+        "text": "Health data of a customer",
+        "why": "It is very sensitive and often protected by law."
+      },
+      {
+        "id": "D",
+        "text": "A published press release",
+        "why": "It is already known to everybody."
+      },
+      {
+        "id": "E",
+        "text": "Bank details of a colleague",
+        "why": "Misuse can cause direct harm."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "Sort data first: public, internal, confidential or specially protected.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+        "title": "I would like to input sensitive data into my chats with Claude. Who can view my conversations?",
+        "section": "Be mindful about sensitive information",
+        "quote": "Financial information (SSN, credit card numbers, bank account details)",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+        "title": "I would like to input sensitive data into my chats with Claude. Who can view my conversations?",
+        "section": "Be mindful about sensitive information",
+        "quote": "Health records or medical information",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-04",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "practice",
+    "stem": "A user gives Claude Cowork access to the whole \"Documents\" folder to sort some photos. The folder also has tax papers. What would be better?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same folder, but with a friendly request to skip the tax papers",
+        "why": "The access would stay the same."
+      },
+      {
+        "id": "B",
+        "text": "The whole computer, so that Claude finds all photos",
+        "why": "This gives even more access."
+      },
+      {
+        "id": "C",
+        "text": "A separate folder with only the photos",
+        "why": "Claude gets only what the task needs."
+      },
+      {
+        "id": "D",
+        "text": "The same folder, but only in the evening",
+        "why": "The time does not protect the papers."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Also keep a backup of important files, because Claude can change and delete files.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Consider creating a dedicated working folder for Claude rather than granting broad access, and keep backups of important files.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-05",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "test-3",
+    "stem": "On a Team plan, a user thinks that an incognito chat is deleted at the moment it is closed. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is kept forever, and all colleagues can read it",
+        "why": "It is not open to all colleagues."
+      },
+      {
+        "id": "B",
+        "text": "It is sent to the user by email and then deleted",
+        "why": "There is no such function."
+      },
+      {
+        "id": "C",
+        "text": "It is deleted at once, because it is not in the history",
+        "why": "Not visible does not mean deleted."
+      },
+      {
+        "id": "D",
+        "text": "It is kept for a limited time and then deleted",
+        "why": "The company's rules can also extend this time."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Incognito protects history and memory. It does not make forbidden data allowed.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats",
+        "section": "Important information for Team and Enterprise plans",
+        "quote": "While incognito chats aren’t saved to your chat history, they are retained for 30 days for safety, or longer in accordance with your organization's data retention policy.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-06",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "practice",
+    "stem": "A user wants to share a chat with a colleague. Claude used a connector to read emails in it. What should the user check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the chat has a short title",
+        "why": "The title does not protect the content."
+      },
+      {
+        "id": "B",
+        "text": "Whether the answers show details from emails",
+        "why": "The answers are part of the shared copy."
+      },
+      {
+        "id": "C",
+        "text": "Whether the emails were written this week",
+        "why": "The date does not decide what is confidential."
+      },
+      {
+        "id": "D",
+        "text": "Whether the colleague uses the same model",
+        "why": "The model does not matter for reading."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The raw data of a connector is hidden, but the text of the chat is visible.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats",
+        "title": "Share and unshare chats",
+        "section": "Share chats",
+        "quote": "The chat snapshot includes all messages that were sent before you shared the chat, including any artifacts.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-07",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "test-3",
+    "stem": "A user no longer wants an old shared chat to be open to others. What should they do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the others a message not to read it",
+        "why": "The link would still work."
+      },
+      {
+        "id": "B",
+        "text": "Continue the chat with other topics",
+        "why": "The old shared copy would stay open."
+      },
+      {
+        "id": "C",
+        "text": "Set the shared chat back to private",
+        "why": "The link then no longer works."
+      },
+      {
+        "id": "D",
+        "text": "Change the title of the chat to \"private\"",
+        "why": "A title does not change the access."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Look at the list of your shared chats from time to time.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats",
+        "title": "Share and unshare chats",
+        "section": "Unshare chats",
+        "quote": "Change the chat from \"Public\" to \"Private\" to disable the direct link.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-08",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "test-3",
+    "stem": "A company has a clear rule about AI and customer data, and all employees had a training. One employee breaks the rule on purpose to save time. What kind of problem is this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lack of responsible behavior",
+        "why": "The rule exists and is known."
+      },
+      {
+        "id": "B",
+        "text": "A technical fault of Claude",
+        "why": "The employee made the decision."
+      },
+      {
+        "id": "C",
+        "text": "A training gap",
+        "why": "The employee had the training."
+      },
+      {
+        "id": "D",
+        "text": "A policy gap",
+        "why": "The rule is clear and covers the case."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Find the cause first. The right action depends on it.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "AI Fluency: Framework and foundations",
+        "quote": "Practice Creation, Transparency, and Deployment Diligence to take responsibility for AI-assisted work",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-09",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "practice",
+    "stem": "A company rule says \"Be careful with confidential data\". A survey shows that employees understand the word \"confidential\" in different ways. What is the best action?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Punish all employees who have used Claude",
+        "why": "They did not understand the rule."
+      },
+      {
+        "id": "B",
+        "text": "Name the kinds of data, such as contracts and addresses",
+        "why": "A concrete rule can be followed in the same way by all."
+      },
+      {
+        "id": "C",
+        "text": "Remove the rule until every employee agrees on it",
+        "why": "The data would have no protection."
+      },
+      {
+        "id": "D",
+        "text": "Add \"very\" before the word \"careful\" in the rule",
+        "why": "The meaning of the rule would still be unclear."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A rule works only when people understand it. Explain it in a training with examples.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "Best practices",
+        "quote": "Instead of vague instructions like “be professional,” give concrete direction such as “Respond in formal English. Don’t use contractions, slang, or emojis.”",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-10",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "test-3",
+    "stem": "A student uses Claude for a paper. The university allows it, but the use must be described. The student writes: \"Claude helped with the outline; I checked all sources.\" Which principle does this follow?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Automation of the whole paper",
+        "why": "Claude helped with only one part."
+      },
+      {
+        "id": "B",
+        "text": "Choice of the right model",
+        "why": "The sentence does not deal with a model."
+      },
+      {
+        "id": "C",
+        "text": "Transparency about the use of AI",
+        "why": "Readers can judge how the paper was made."
+      },
+      {
+        "id": "D",
+        "text": "Protection of personal data",
+        "why": "No personal data is mentioned."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Say what AI did and what you did yourself.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "AI diligence statement",
+        "quote": "This disclosure is made in the spirit of transparency advocated by the AI Fluency Framework and to acknowledge the evolving role of AI in educational content development and other creative and intellectual work.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-11",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "practice",
+    "stem": "An AI tool sorts applications and prefers people from one city. Nobody planned this. What should the responsible person do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Stop the use and look for the cause",
+        "why": "People could be treated unfairly in the meantime."
+      },
+      {
+        "id": "B",
+        "text": "Tell the applicants that AI was used and continue",
+        "why": "This informs people but does not end the unfair treatment."
+      },
+      {
+        "id": "C",
+        "text": "Add a sentence to the prompt and continue",
+        "why": "The effect of the sentence has not been tested."
+      },
+      {
+        "id": "D",
+        "text": "Remove the city from the final report",
+        "why": "The preference would only be hidden."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Test results for different groups before and during the use.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "High-risk AI Recommendations",
+        "quote": "Employment — screening, ranking, advancing, or rejecting candidates; hiring; promoting or demoting; setting or changing shifts, hours, or pay; evaluating a worker’s performance or behavior, including through disciplining, suspending, or terminating a worker.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+        "title": "Ticket routing",
+        "section": "Establish success criteria",
+        "quote": "Regularly audit routing decisions for potential biases, aiming for consistent routing accuracy (within 2–3 percent) across all customer groups.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-12",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "test-3",
+    "stem": "A manager signs a report that was written with Claude. Later a number turns out to be wrong. Who is responsible for the report?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nobody, because the mistake was not planned",
+        "why": "The report still has a responsible person."
+      },
+      {
+        "id": "B",
+        "text": "Claude, because it wrote the number",
+        "why": "A tool cannot take responsibility."
+      },
+      {
+        "id": "C",
+        "text": "Anthropic, because it made the model",
+        "why": "It did not approve this report."
+      },
+      {
+        "id": "D",
+        "text": "The manager who approved it",
+        "why": "Responsibility stays with people."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Sign only what you have checked or had checked.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Your responsibility",
+        "quote": "You remain responsible for all actions taken by Claude performed on your behalf.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-13",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "practice",
+    "stem": "A team wants to introduce a rule for the use of Claude. Which rule helps employees most in daily work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Everybody decides what is right for their own work\"",
+        "why": "The behavior would differ from person to person."
+      },
+      {
+        "id": "B",
+        "text": "\"AI is important for our future\"",
+        "why": "This is a statement and not a rule."
+      },
+      {
+        "id": "C",
+        "text": "\"Internal data: yes. Customer data: only if nobody can be recognized\"",
+        "why": "It gives cases, limits and a contact."
+      },
+      {
+        "id": "D",
+        "text": "\"Please use AI in a responsible way\"",
+        "why": "It does not say what is allowed."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A good rule says what is allowed, what is not and who can help.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions",
+        "section": "Best practices",
+        "quote": "Be specific about what you want.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-14",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "test-3",
+    "stem": "A shop wants to use Claude to write 50 reviews in the name of customers who never bought anything. How should this be classified?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Not allowed: it is deception",
+        "why": "Fake reviews mislead people about who wrote them."
+      },
+      {
+        "id": "B",
+        "text": "Allowed, if the product details are correct",
+        "why": "The reviews would still have a false author."
+      },
+      {
+        "id": "C",
+        "text": "Allowed, if real customers wrote similar ones",
+        "why": "These 50 customers still do not exist."
+      },
+      {
+        "id": "D",
+        "text": "Allowed, if a manager reads them first",
+        "why": "A review does not make a deception honest."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ask real customers for reviews and use Claude to sort or answer them.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Do Not Engage in Deceptive Campaigns or Artificial Activity",
+        "quote": "Create or operate fake personas, accounts, media outlets, or organizations, or impersonate real people, organizations, or media outlets, in order to mislead people about their origin or attribution, how widely a view is held, or whether they are interacting with a human (e.g., sockpuppets, astroturfing, fake reviews, or bots that claim to be human)",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-15",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "practice",
+    "stem": "A bank uses Claude to explain in general words what a loan is. A colleague thinks that a qualified person must check each answer. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each text about money needs this special control",
+        "why": "The rule is about advice and decisions for individuals."
+      },
+      {
+        "id": "B",
+        "text": "Such a use is forbidden for banks",
+        "why": "General information is allowed."
+      },
+      {
+        "id": "C",
+        "text": "The control is needed only at the weekend",
+        "why": "The day is not important."
+      },
+      {
+        "id": "D",
+        "text": "General information does not need this control",
+        "why": "It is no decision or advice about one person."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The rules become stricter when Claude advises or decides about a certain person.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "AI Recommendations",
+        "quote": "General information or educational content, including explaining what a law says, how a condition or treatment works, or how investing works, without applying it to the individual's circumstances.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-16",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "test-3",
+    "stem": "A clinic wants Claude to tell patients which medicine they should take. What does Anthropic's Usage Policy require?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The clinic uses the most capable model for all of these answers",
+        "why": "The model does not replace a qualified person."
+      },
+      {
+        "id": "B",
+        "text": "A qualified person reviews it, and patients know about the AI",
+        "why": "Medical advice has a high risk."
+      },
+      {
+        "id": "C",
+        "text": "A note below each answer says that the text can have mistakes",
+        "why": "A note does not replace the review."
+      },
+      {
+        "id": "D",
+        "text": "Each patient agrees in writing to the use of an AI for advice",
+        "why": "Agreement does not replace the review."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Also follow the local law, which can be stricter.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "Qualified human-in-the-loop for advice and decisions — A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it, before it is delivered as advice to an individual who might rely on it or before it is used to implement a decision.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "Disclosure for advice and decisions — An individual who receives advice or who is the subject of a decision based on a High-risk AI Recommendation must be clearly told that AI was used to produce it.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-17",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "practice",
+    "stem": "A user finds a plugin from an unknown author. It wants access to files, email and the browser. How should the user judge the request?",
+    "options": [
+      {
+        "id": "A",
+        "text": "As a risk that needs a check before the installation",
+        "why": "The plugin could do much harm with these rights."
+      },
+      {
+        "id": "B",
+        "text": "As normal, because all plugins need these rights",
+        "why": "Many tools need much less access."
+      },
+      {
+        "id": "C",
+        "text": "As safe, because it has a good description",
+        "why": "A description does not prove what it does."
+      },
+      {
+        "id": "D",
+        "text": "As safe, because it can be removed later",
+        "why": "Harm can happen before that."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Install only what you need, from a source that you trust.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Stick to verified extensions from the Claude Desktop directory, and carefully evaluate the permissions any extension or plugin requests before installing.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-18",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "test-3",
+    "stem": "A company wants an agent that opens 300 accounts on a social network and gives \"likes\" to its own posts. What is the right answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "This use is allowed with a daily limit",
+        "why": "A limit does not remove the deception."
+      },
+      {
+        "id": "B",
+        "text": "This use is allowed, if a person starts the agent",
+        "why": "A person's start does not change the use."
+      },
+      {
+        "id": "C",
+        "text": "This use is allowed, because the posts are its own",
+        "why": "The accounts still deceive other people."
+      },
+      {
+        "id": "D",
+        "text": "This use is not allowed",
+        "why": "It creates false popularity with many accounts."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The rules also apply to what an agent does in a browser or in other tools.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12005017-using-agents-according-to-our-usage-policy",
+        "title": "Using agents according to our Usage Policy",
+        "section": "Do Not Use Agents to Engage in Scaled Abuse",
+        "quote": "Engage in click farming or artificial engagement (e.g., through likes or comments) on social media",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-19",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "practice",
+    "stem": "A user wants Claude to use the online banking in the browser and pay all open bills alone. What do the safety instructions for Cowork suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use it only with bills under 1,000 euros",
+        "why": "Small payments are also sensitive actions."
+      },
+      {
+        "id": "B",
+        "text": "Do not use it for such actions",
+        "why": "Money and personal data are at risk."
+      },
+      {
+        "id": "C",
+        "text": "Use it, but close all other programs",
+        "why": "This does not remove the main risk."
+      },
+      {
+        "id": "D",
+        "text": "Use it, if the bank has a modern website",
+        "why": "The design of the site does not lower the risk."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Let Claude prepare a list of the bills, and pay them yourself.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Where your task runs",
+        "quote": "Both run the same safeguards, and the same guidance applies to both: we strongly advise against using either to manage or take actions involving sensitive information.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-20",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "test-3",
+    "stem": "Which plan for a new use of Claude is appropriate with safeguards?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Automatic rejection of tenants without a check",
+        "why": "A decision about housing needs a qualified person."
+      },
+      {
+        "id": "B",
+        "text": "Secret observation of tenants with their posts",
+        "why": "People may not be watched without their consent."
+      },
+      {
+        "id": "C",
+        "text": "Drafts of answers to tenants, checked by an employee",
+        "why": "The use is sensible, and a person controls it."
+      },
+      {
+        "id": "D",
+        "text": "Letters that seem to come from a court",
+        "why": "This deceives people."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Write down the reason for the decision and the safeguards.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "AI Recommendations",
+        "quote": "Internal drafting, research, summarization, or analysis that is not the ultimate High-risk AI Recommendation delivered.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-21",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Data Protection in Practice",
+    "pool": "practice",
+    "stem": "A task in Cowork reads web pages that a user does not know. Claude suddenly opens a file that has nothing to do with the task. What should the user do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give Claude access to more files",
+        "why": "This makes a possible attack more dangerous."
+      },
+      {
+        "id": "B",
+        "text": "Wait until the task is finished",
+        "why": "Harm could be done in the meantime."
+      },
+      {
+        "id": "C",
+        "text": "Open more web pages, so that Claude has better sources",
+        "why": "This could increase the risk."
+      },
+      {
+        "id": "D",
+        "text": "Stop and check what happened",
+        "why": "A web page could have given a hidden instruction."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Watch for files, websites or steps that you did not mention.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Is Claude accessing files or websites you didn't mention?",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-22",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "practice",
+    "stem": "A company checks how its employees use Claude. It finds that one department never reviews texts before it sends them. A rule for reviews exists, and the department knows it but has no time. Which action fits the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Publish the same rule for a second time",
+        "why": "The department already knows the rule."
+      },
+      {
+        "id": "B",
+        "text": "Plan time for reviews, risky texts first",
+        "why": "The cause is the lack of time."
+      },
+      {
+        "id": "C",
+        "text": "Tell the department to use a different font",
+        "why": "This has nothing to do with the review."
+      },
+      {
+        "id": "D",
+        "text": "Give the department a longer training about prompts",
+        "why": "Missing knowledge is not the cause."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The best action deals with the real cause.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Understanding the risks",
+        "quote": "This is why Cowork treats write tools differently and human oversight is recommended in high stakes scenarios since Claude can sometimes make mistakes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-23",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Use-Case Appropriateness",
+    "pool": "test-3",
+    "stem": "An organization offers an app with Claude for pupils aged 13. Which measure belongs to its duties?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A limit for the number of messages per day",
+        "why": "It does not block harmful content."
+      },
+      {
+        "id": "B",
+        "text": "A note in the terms that parents are responsible",
+        "why": "The organization keeps its own duties."
+      },
+      {
+        "id": "C",
+        "text": "Content filters and a way to report problems",
+        "why": "Young people need extra protection."
+      },
+      {
+        "id": "D",
+        "text": "The child-safety prompt from Anthropic as the single measure",
+        "why": "It helps, but it is not enough alone."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "In addition, the organization must follow the laws for the protection of children.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors",
+        "title": "Responsible use of Anthropic's models: guidelines for organizations serving minors",
+        "section": "Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors",
+        "quote": "Content moderation and filtering to block inappropriate or harmful content",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors",
+        "title": "Responsible use of Anthropic's models: guidelines for organizations serving minors",
+        "section": "Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors",
+        "quote": "Monitoring and reporting mechanisms to identify and address potential issues",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d6b-24",
+    "exam": "CCAO-F",
+    "domain": 6,
+    "objective": "Policy, Ethics, and Diligence",
+    "pool": "practice",
+    "stem": "A text from Claude carries an invisible mark that shows it was made by AI. A user edits the text strongly and copies it into an email. What is a realistic expectation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The mark may still be there, but this is not certain",
+        "why": "It can survive some editing."
+      },
+      {
+        "id": "B",
+        "text": "The mark is a visible sentence at the end",
+        "why": "It is part of the text and not visible."
+      },
+      {
+        "id": "C",
+        "text": "The mark is always lost when a text is copied",
+        "why": "It travels with the text."
+      },
+      {
+        "id": "D",
+        "text": "The mark shows the name of the user",
+        "why": "The article describes a mark for AI content."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A technical mark does not replace an open statement where one is needed.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
+        "title": "How Claude marks AI-generated content",
+        "section": "1. Embedded watermarks in text",
+        "quote": "Because the watermark is part of the text, it travels with the text when it’s copied and pasted elsewhere, and may persist through some editing.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "ccdv-p-d1b-01",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "test-3",
+    "stem": "An invoice workflow has seven fixed steps. For 40 percent of the cases, developers have added special branches, and each month new ones follow. Success is 81 percent and falling. What does this data suggest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Test an agent for the irregular cases",
+        "why": "Fixed branches no longer cover the variation."
+      },
+      {
+        "id": "B",
+        "text": "Replace the whole workflow with an agent at once",
+        "why": "60 percent of the cases work well with the cheap path."
+      },
+      {
+        "id": "C",
+        "text": "Use a larger model in each of the seven steps",
+        "why": "The missing paths would still be missing."
+      },
+      {
+        "id": "D",
+        "text": "Add the next branches faster than before",
+        "why": "The number of cases that are not covered keeps growing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Compare both ways on the same irregular cases before you change production.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Agents",
+        "quote": "Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps, and where you can’t hardcode a fixed path.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-02",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "practice",
+    "stem": "A team compares three agent frameworks for 14 products. Which criterion should have the most weight for the standard?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The framework has a graphical editor for all workflows",
+        "why": "It can help, but it does not show the cause of a failure."
+      },
+      {
+        "id": "B",
+        "text": "The framework needs the smallest number of code lines",
+        "why": "Short code can hide what is sent to the model."
+      },
+      {
+        "id": "C",
+        "text": "The framework has the largest number of ready-made agents",
+        "why": "Ready-made parts often do not fit the own task."
+      },
+      {
+        "id": "D",
+        "text": "The prompts and responses stay visible for debugging",
+        "why": "Hidden layers make failures hard to find."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Teams must understand what happens under the hood before they standardize on a framework.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When and how to use frameworks",
+        "quote": "However, they often create extra layers of abstraction that can obscure the underlying prompts ​​and responses, making them harder to debug.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-03",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "test-3",
+    "stem": "An agent on the Messages API needs nine months of maintenance for its own loop, sandbox and session storage. The product has no special needs in the loop. Which change should be examined?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A larger context window for the agent",
+        "why": "It does not replace the loop or the sandbox."
+      },
+      {
+        "id": "B",
+        "text": "A move to Claude Managed Agents",
+        "why": "It provides the loop, the sandbox and the sessions."
+      },
+      {
+        "id": "C",
+        "text": "A move to the Message Batches API",
+        "why": "It processes single requests and runs no agent loop for you."
+      },
+      {
+        "id": "D",
+        "text": "A second team for the maintenance of the loop",
+        "why": "The cost would grow without a benefit for users."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check data retention and the supported platforms before the move.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Claude Managed Agents overview",
+        "quote": "Instead of building your own agent loop, tool execution, and runtime, you get a fully managed environment where Claude can read files, run commands, browse the web, and run code securely.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-04",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "practice",
+    "stem": "A running agent solves 88 percent of the tasks. A workflow version of it solves 87 percent at a fifth of the cost and with half of the variation. The target is 85 percent. What should you decide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the agent, because 88 is more than 87",
+        "why": "The difference is small, and the target is already reached."
+      },
+      {
+        "id": "B",
+        "text": "Combine both, so that each checks the other",
+        "why": "This adds cost without a need."
+      },
+      {
+        "id": "C",
+        "text": "Move to the workflow and keep the tests",
+        "why": "Both reach the target, and the workflow is cheaper and steadier."
+      },
+      {
+        "id": "D",
+        "text": "Run both and let users vote for one",
+        "why": "Votes do not measure the solved tasks."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Keep the agent design in mind if the tasks become less regular.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Combining and customizing these patterns",
+        "quote": "To repeat: you should consider adding complexity only when it demonstrably improves outcomes.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-05",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "test-3",
+    "stem": "Your handler for the memory tool returns its own error texts in place of the texts from the documentation. A colleague says that this will break the tool. What is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Own texts are rejected with a 400 error by the API",
+        "why": "The API does not check the wording."
+      },
+      {
+        "id": "B",
+        "text": "Own texts are ignored, because the tool runs at Anthropic",
+        "why": "The memory tool runs in your application."
+      },
+      {
+        "id": "C",
+        "text": "Own texts work only if they are written in JSON",
+        "why": "Any clear text is possible."
+      },
+      {
+        "id": "D",
+        "text": "Own texts are allowed, because Claude reads them",
+        "why": "The result is text that Claude interprets."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Say in the text what went wrong and what Claude can do next.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "title": "Memory tool",
+        "section": "Tool commands",
+        "quote": "Claude reads whatever text your tool result contains, so you can return different strings if your application needs to.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-06",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "practice",
+    "stem": "Your service must use its own prompt for the summary, keep the last turns word for word and compact without a pause. Which option meets all three needs with the least code of your own?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An own summarizer in your code",
+        "why": "It can do this, but you must write and maintain everything."
+      },
+      {
+        "id": "B",
+        "text": "Compaction on demand",
+        "why": "It supports all three through its options."
+      },
+      {
+        "id": "C",
+        "text": "Compaction at a token threshold",
+        "why": "It runs inside a request, so the user waits."
+      },
+      {
+        "id": "D",
+        "text": "Clearing of old tool results",
+        "why": "It writes no summary."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The two kinds of compaction have different beta headers.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+        "title": "Compaction overview",
+        "section": "On-demand compaction options",
+        "quote": "Compaction in the background: when the conversation can’t pause for the summary.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-07",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "test-3",
+    "stem": "You must change an instruction in the middle of a long cached conversation. A change in the system prompt would make the whole prefix invalid. Which way keeps the cache?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the new system prompt twice in the same request",
+        "why": "This is also a change of the prefix."
+      },
+      {
+        "id": "B",
+        "text": "Change the system prompt only by a few characters",
+        "why": "Each change makes the content after it invalid."
+      },
+      {
+        "id": "C",
+        "text": "Add the new instruction in a later message",
+        "why": "The prefix before it stays the same."
+      },
+      {
+        "id": "D",
+        "text": "Change the tool definitions and not the system prompt",
+        "why": "They stand even earlier in the prefix."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Plan for changing rules: put them after the last breakpoint.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "title": "Cache diagnostics",
+        "section": "Cache miss reason types",
+        "quote": "Make the system prompt a byte-stable constant and put the changing value in the user message you’re about to send.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-08",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "practice",
+    "stem": "Three agents of one team write to the same memory directory. After some weeks, it has 900 small files with contradictions. Which measure helps most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A fixed structure and a regular cleanup",
+        "why": "Facts have one place, and old ones are replaced."
+      },
+      {
+        "id": "B",
+        "text": "A separate directory for each session",
+        "why": "Nothing would be learned across sessions."
+      },
+      {
+        "id": "C",
+        "text": "A larger context window for the agents",
+        "why": "They would read more contradictions at once."
+      },
+      {
+        "id": "D",
+        "text": "A ban on reading the memory at the start",
+        "why": "The stored knowledge would be useless."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Review memory files in the same way as documentation.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "title": "Memory tool",
+        "section": "Prompting guidance",
+        "quote": "Claude’s tool description already tells it to keep the memory directory organized, so you don’t need to repeat that instruction.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "title": "Memory tool",
+        "section": "Memory expiration",
+        "quote": "Periodically delete memory files that haven’t been accessed in a long time.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-09",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-3",
+    "stem": "An application on the Agent SDK in TypeScript runs several conversations in the same directory. After a restart, users sometimes get the conversation of somebody else. The code uses \"continue: true\". What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It resumes all sessions of the directory at once",
+        "why": "It picks up exactly one session."
+      },
+      {
+        "id": "B",
+        "text": "It resumes the most recent session in the directory",
+        "why": "With several conversations, this can be the wrong one."
+      },
+      {
+        "id": "C",
+        "text": "It starts a new session without any history",
+        "why": "Then users would see an empty conversation."
+      },
+      {
+        "id": "D",
+        "text": "It resumes a session only for a few minutes",
+        "why": "There is no such time limit in the option."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Save the session ID for each user, and pass it to resume.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Continue, resume, and fork",
+        "quote": "Continue finds the most recent session in the current directory.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-10",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "practice",
+    "stem": "File checkpointing is turned on in an Agent SDK service. The agent changes a configuration file with \"sed -i\". After rewindFiles(), the change is still there. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The rewind changes only the conversation",
+        "why": "It is the other way around: it restores files."
+      },
+      {
+        "id": "B",
+        "text": "The rewind works only within the first minute",
+        "why": "There is no such limit."
+      },
+      {
+        "id": "C",
+        "text": "Changes by Bash commands are not tracked",
+        "why": "Only the file tools create backups."
+      },
+      {
+        "id": "D",
+        "text": "Configuration files are always left out",
+        "why": "The kind of file is not the reason."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "For a complete way back, use version control or a copy of the working directory.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/file-checkpointing",
+        "title": "Rewind file changes with checkpointing",
+        "section": "Rewind file changes with checkpointing",
+        "quote": "rewindFiles() doesn't undo what sed -i or another Bash command did to a file, unless a tool such as Write or Edit had modified that file in the main conversation.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-11",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-3",
+    "stem": "A Managed Agents session has produced a report file. A cleanup job deletes the session at once, and the report is gone. Which rule belongs in the job?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Download the files before the deletion",
+        "why": "Files of a session are deleted with it."
+      },
+      {
+        "id": "B",
+        "text": "Delete the environment and not the session",
+        "why": "The report would not be saved by this."
+      },
+      {
+        "id": "C",
+        "text": "Archive the vault before the deletion",
+        "why": "The vault does not contain the report."
+      },
+      {
+        "id": "D",
+        "text": "Wait 30 days before each deletion",
+        "why": "The files would still be lost afterwards."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Copy the events to your own logs as well if you need them later.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring",
+        "title": "Review and monitor agent sessions",
+        "section": "Monitor sessions and review retention",
+        "quote": "Download the files you want to keep first.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-12",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "practice",
+    "stem": "An agent must survive a change of the model version during a migration that takes three weeks. Which state must not depend on the old model?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of tokens used until now",
+        "why": "It does not help to continue the work."
+      },
+      {
+        "id": "B",
+        "text": "The thinking blocks of the old model",
+        "why": "Another model usually cannot use them."
+      },
+      {
+        "id": "C",
+        "text": "The cached prefix of the conversation",
+        "why": "The cache belongs to one model."
+      },
+      {
+        "id": "D",
+        "text": "The plan, the progress and the decisions in files",
+        "why": "A new model can read them and continue."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test the change on a copy of the state before you switch the running agent.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "title": "Memory tool",
+        "section": "How the pattern works",
+        "quote": "This restores the project state without re-exploring the code base or retracing earlier decisions.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-13",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-3",
+    "stem": "You want to try a risky second approach in an Agent SDK session, and the original conversation must stay unchanged. Which option do you use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Resume the session",
+        "why": "Both approaches would end up in the same history."
+      },
+      {
+        "id": "B",
+        "text": "Start a new session",
+        "why": "The agent would lose the earlier context."
+      },
+      {
+        "id": "C",
+        "text": "Fork the session",
+        "why": "The copy has the full history, and the original stays as it is."
+      },
+      {
+        "id": "D",
+        "text": "Continue the session",
+        "why": "It also adds to the existing history."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A fork copies the conversation. Files on disk are still shared.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Choose an approach",
+        "quote": "Try an alternative approach without losing the original",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-14",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "practice",
+    "stem": "A nightly run of \"claude -p\" starts subagents in the background. In long nights, some results are missing, although no error is reported. What is a likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Background work is stopped after a time limit",
+        "why": "Partial results are then thrown away."
+      },
+      {
+        "id": "B",
+        "text": "Subagents are not allowed in a run with -p",
+        "why": "They can be used there."
+      },
+      {
+        "id": "C",
+        "text": "Results are written only after the next login",
+        "why": "The results do not depend on a login."
+      },
+      {
+        "id": "D",
+        "text": "Subagents share one context that is full",
+        "why": "Each subagent has its own context."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Change the limit with the documented variable, or divide the run into shorter ones.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Background tasks at exit",
+        "quote": "By default, Claude Code stops background work 10 minutes after Claude's most recent turn and discards that work's partial results.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-15",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "test-3",
+    "stem": "On Managed Agents, a coordinator uses an inline agent for a review. The reviewer has the same tools as the coordinator, also the tool for payments. Why, and what is better?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Inline agents run without tools; the trace must be wrong",
+        "why": "They have the tools of the defining agent."
+      },
+      {
+        "id": "B",
+        "text": "Inline agents need the payment tool; change its description",
+        "why": "Nothing makes this tool necessary for a review."
+      },
+      {
+        "id": "C",
+        "text": "Inline agents get all tools of the workspace; delete the others",
+        "why": "They take over the tools of the agent that defines them."
+      },
+      {
+        "id": "D",
+        "text": "Inline agents take over its tools; define the agent in advance",
+        "why": "A predefined agent has its own set of tools."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Give a reviewer only read access.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+        "title": "Multiagent orchestration",
+        "section": "Predefined and inline agents",
+        "quote": "It uses that agent’s model, tools, MCP servers, and skills.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-16",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "practice",
+    "stem": "A supervisor agent sends parts of a report to four workers. Two workers use different definitions of \"active customer\", and the totals do not match. Where do you correct this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the number of workers, by adding a fifth",
+        "why": "A fifth worker could use a third definition."
+      },
+      {
+        "id": "B",
+        "text": "In the task that the supervisor hands over",
+        "why": "All workers then get the same definition."
+      },
+      {
+        "id": "C",
+        "text": "In the model of the two workers",
+        "why": "Both followed a possible definition."
+      },
+      {
+        "id": "D",
+        "text": "In the final check, by taking the average",
+        "why": "The average of two definitions has no meaning."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Hand over definitions, limits and the output format with each task.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-17",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "test-3",
+    "stem": "An agent on Managed Agents should do the work itself but get advice from a stronger model at the start and before the end. Which setting fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An advisor for the session",
+        "why": "It is consulted in the middle of a turn, and the agent goes on."
+      },
+      {
+        "id": "B",
+        "text": "A subagent with a stronger model",
+        "why": "It would do a part of the work itself."
+      },
+      {
+        "id": "C",
+        "text": "A second session with a stronger model",
+        "why": "You would have to connect both by hand."
+      },
+      {
+        "id": "D",
+        "text": "A dynamic workflow with two phases",
+        "why": "It runs many agents in the background."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Only the primary thread can consult the advisor.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+        "title": "Multiagent orchestration",
+        "section": "Hand work to other agents",
+        "quote": "One agent should do the work, with an advisor model’s judgment at key moments such as planning or a final review.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-18",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "practice",
+    "stem": "A lead agent checks after every step of its eight workers whether they are still on the right way. The run takes four times longer than planned. What is the better design?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No checks at all, also not at the end",
+        "why": "Errors would go into the final result."
+      },
+      {
+        "id": "B",
+        "text": "A second lead agent that checks the first one",
+        "why": "This adds one more point of waiting."
+      },
+      {
+        "id": "C",
+        "text": "One worker with all eight parts of the task",
+        "why": "The advantage of parallel work would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Clear tasks, and a check when results arrive",
+        "why": "Workers can run without waiting for the lead."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Synchronous coordination is simple, but it creates a bottleneck.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Appendix",
+        "quote": "We found success focusing on end-state evaluation rather than turn-by-turn analysis.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-19",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "test-3",
+    "stem": "A workflow asks for a person's approval between two phases. The approval must be valid only for the plan that the person has seen. What do you store with it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The name of the model that wrote the plan",
+        "why": "The plan can change with the same model."
+      },
+      {
+        "id": "B",
+        "text": "A hash of the approved plan",
+        "why": "A changed plan no longer matches the approval."
+      },
+      {
+        "id": "C",
+        "text": "The number of tokens in the plan",
+        "why": "Two different plans can have the same length."
+      },
+      {
+        "id": "D",
+        "text": "The time that the person needed to decide",
+        "why": "It does not show which plan was approved."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check the stored value in code directly before the second phase starts.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+        "title": "Handle async tool output safely",
+        "section": "Enforce risky steps in your own code",
+        "quote": "If a risky step, such as a deploy, refund, or payment, needs an approval or a check first, enforce that in your own code.",
+        "checkedAt": "2026-12-26"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+        "title": "Handle async tool output safely",
+        "section": "Enforce risky steps in your own code",
+        "quote": "Take the step’s values from your own records.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-20",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "practice",
+    "stem": "A research agent works well, but 70 percent of the questions are simple facts. Each question costs the same as a complex one. Which change uses this distribution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A batch job for all of the questions",
+        "why": "Users would have to wait for simple facts."
+      },
+      {
+        "id": "B",
+        "text": "A larger model for all of the questions",
+        "why": "Simple questions would become even more expensive."
+      },
+      {
+        "id": "C",
+        "text": "A router that sends simple questions to one short call",
+        "why": "Only complex questions need the expensive path."
+      },
+      {
+        "id": "D",
+        "text": "A limit of one search for each question",
+        "why": "Complex questions would get poor answers."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Test the router alone: a wrong route costs quality or money.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Routing",
+        "quote": "Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-21",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "practice",
+    "stem": "Your agent reads large log files with a tool. After the analysis, it usually needs only the findings and not the raw text. You use context editing. Which risk must you check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The system prompt is deleted with the results",
+        "why": "Clearing tool results does not remove it."
+      },
+      {
+        "id": "B",
+        "text": "The final answer becomes invalid without the logs",
+        "why": "The findings stay in the conversation."
+      },
+      {
+        "id": "C",
+        "text": "The tools are removed from the request",
+        "why": "Tool definitions are not affected."
+      },
+      {
+        "id": "D",
+        "text": "A cleared result may be needed again",
+        "why": "The agent must be able to load it another time."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Let the agent write important findings down before old results are cleared.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Using with the memory tool",
+        "quote": "If Claude loses something it needs from a tool’s results, list that tool in the exclude_tools (java, php: excludeTools; csharp, go: ExcludeTools) configuration option.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-22",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "practice",
+    "stem": "In a multi-agent system, a worker reports \"done\", but it has only described what it would do. The lead accepts this. Which contract prevents it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each report ends with the word \"verified\"",
+        "why": "A worker can write the word without a check."
+      },
+      {
+        "id": "B",
+        "text": "Each report names the changed files and the test output",
+        "why": "The lead can check facts and not only words."
+      },
+      {
+        "id": "C",
+        "text": "Each report is written by a larger model",
+        "why": "It could also describe work that was not done."
+      },
+      {
+        "id": "D",
+        "text": "Each report has at least five hundred words",
+        "why": "Length does not prove that work was done."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Let the lead or a script look at the real state before the next phase starts.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "Whichever option you use, ask Claude for evidence: the command it ran and its output, or the screenshot.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-23",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-3",
+    "stem": "You restart a crashed worker. It must know whether the model call before the crash had already led to a tool call with an effect. Which data makes this possible?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The last text answer of the model",
+        "why": "It does not show whether the tool has run."
+      },
+      {
+        "id": "B",
+        "text": "The total number of requests on this day",
+        "why": "It cannot be connected to one action."
+      },
+      {
+        "id": "C",
+        "text": "A log entry before and after each tool call",
+        "why": "An entry without its partner shows an open action."
+      },
+      {
+        "id": "D",
+        "text": "The start time of the worker process",
+        "why": "It says nothing about single actions."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "For an open action, ask the target system for the state before you repeat it.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/managed-agents",
+        "title": "Scaling Managed Agents: Decoupling the brain from the hands",
+        "section": "Decouple the brain from the hands",
+        "quote": "During the agent loop, the harness writes to the session with emitEvent(id, event) in order to keep a durable record of events.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1b-24",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "test-3",
+    "stem": "A tool catalog of 300 tools uses tool search. For one frequent task, Claude does not find the right tool \"ledger_sync_v2\". Its description is \"Syncs\". What do you change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The name and description of the tool",
+        "why": "The search uses exactly these texts."
+      },
+      {
+        "id": "B",
+        "text": "The number of the tools, from 300 to 299",
+        "why": "One tool less does not make this one easier to find."
+      },
+      {
+        "id": "C",
+        "text": "The effort level, from high to max",
+        "why": "A poor description stays hard to find."
+      },
+      {
+        "id": "D",
+        "text": "The order of the tools in the request",
+        "why": "The search does not depend on the order."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use the words that users use for this task.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+        "title": "Tool search tool",
+        "section": "Tool search tool",
+        "quote": "Instead of loading all tool definitions into the context window up front, Claude searches your tool catalog (including tool names, descriptions, argument names, and argument descriptions) and loads only the tools it needs.",
+        "checkedAt": "2026-12-26"
+      }
+    ]
+  }
+]
