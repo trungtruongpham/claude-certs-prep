@@ -10,6 +10,7 @@ import {
 } from '@/lib/storage';
 import type { Answers, Exam, Question } from '@/lib/types';
 import { QuestionCard } from './question-card';
+import { QuestionControls } from './question-controls';
 
 const inDomain = (questions: Question[], domain: number) =>
   domain ? questions.filter((q) => q.domain === domain) : questions;
@@ -91,6 +92,11 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
         <p className="text-base text-muted">
           {done.length} of {visible.length} answered, {right} correct
         </p>
+        {done.length > 0 && (
+          <button type="button" className="button" onClick={clearVisible}>
+            Clear these answers
+          </button>
+        )}
       </aside>
 
       <div className="lg:col-start-1 lg:row-start-1">
@@ -113,7 +119,7 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <QuestionControls index={index} total={visible.length} onGo={goTo} nextIsPrimary={revealed}>
           {!revealed && (
             <button
               type="button"
@@ -124,23 +130,7 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
               Check answer
             </button>
           )}
-          <button type="button" className="button" disabled={index === 0} onClick={() => goTo(index - 1)}>
-            Previous
-          </button>
-          <button
-            type="button"
-            className={`button ${revealed ? 'button-primary' : ''}`}
-            disabled={index === visible.length - 1}
-            onClick={() => goTo(index + 1)}
-          >
-            Next
-          </button>
-          {done.length > 0 && (
-            <button type="button" className="button sm:ml-auto" onClick={clearVisible}>
-              Clear these answers
-            </button>
-          )}
-        </div>
+        </QuestionControls>
       </div>
     </div>
   );

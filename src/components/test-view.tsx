@@ -12,6 +12,7 @@ import { clearSession, loadSession, saveSession } from '@/lib/storage';
 import type { Exam, Question, TestSession } from '@/lib/types';
 import { AnswerSheet } from './answer-sheet';
 import { QuestionCard } from './question-card';
+import { QuestionControls } from './question-controls';
 import { TestResults } from './test-results';
 
 function formatTime(ms: number) {
@@ -184,18 +185,7 @@ export function TestView({ exam, questions }: { exam: Exam; questions: Question[
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" className="button" disabled={index === 0} onClick={() => goTo(index - 1)}>
-            Previous
-          </button>
-          <button
-            type="button"
-            className="button button-primary"
-            disabled={index === testQuestions.length - 1}
-            onClick={() => goTo(index + 1)}
-          >
-            Next
-          </button>
+        <QuestionControls index={index} total={testQuestions.length} onGo={goTo} nextIsPrimary>
           <button
             type="button"
             className="button"
@@ -211,7 +201,7 @@ export function TestView({ exam, questions }: { exam: Exam; questions: Question[
           >
             {flagged ? 'Remove flag' : 'Flag for review'}
           </button>
-        </div>
+        </QuestionControls>
       </div>
 
       <nav aria-label="Answer sheet" className="form self-start p-5 lg:sticky lg:top-4">

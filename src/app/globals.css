@@ -66,6 +66,11 @@
 }
 
 @layer base {
+  /* Keeps a focused control clear of the bar at the bottom of the window. */
+  html {
+    scroll-padding-bottom: 5rem;
+  }
+
   body {
     background: var(--paper);
     color: var(--ink);

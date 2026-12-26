@@ -148,6 +148,26 @@ test('practice starts at the first question when the saved one is no longer in t
   expect(errors).toEqual([]);
 });
 
+for (const mode of ['practice', 'test'] as const) {
+  test(`${mode}: Previous and Next stay on a phone screen without scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(`/ccar-f/${mode}/`);
+    if (mode === 'test') await page.getByRole('button', { name: /^Start full test/i }).click();
+    const next = page.getByRole('button', { name: 'Next' });
+    const previous = page.getByRole('button', { name: 'Previous' });
+    const action = page.getByRole('button', { name: mode === 'test' ? 'Flag for review' : 'Check answer' });
+
+    await expect(next).toBeInViewport({ ratio: 1 });
+    expect((await action.boundingBox())!.y).toBe((await next.boundingBox())!.y);
+    await next.click();
+    await expect(page.getByRole('heading', { name: /^Question 2 of/ })).toBeInViewport();
+    await expect(previous).toBeInViewport({ ratio: 1 });
+    await previous.click();
+    await expect(page.getByRole('heading', { name: /^Question 1 of/ })).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  });
+}
+
 test('the keyboard alone can answer and check a question', async ({ page }) => {
   await page.goto('/ccdv-f/practice/');
   await page.locator('fieldset input').first().focus();
