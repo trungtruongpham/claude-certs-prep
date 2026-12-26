@@ -2,9 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isCorrect } from '@/lib/test-session';
-import { loadPractice, savePractice } from '@/lib/storage';
+import {
+  loadPractice,
+  loadPracticePosition,
+  savePractice,
+  savePracticePosition,
+} from '@/lib/storage';
 import type { Answers, Exam, Question } from '@/lib/types';
 import { QuestionCard } from './question-card';
+
+const inDomain = (questions: Question[], domain: number) =>
+  domain ? questions.filter((q) => q.domain === domain) : questions;
 
 export function PracticeView({ exam, questions }: { exam: Exam; questions: Question[] }) {
   const [domain, setDomain] = useState(0);
@@ -13,12 +21,17 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
   const [checked, setChecked] = useState<Answers>({});
   const top = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setChecked(loadPractice(exam.slug)), [exam.slug]);
+  useEffect(() => {
+    setChecked(loadPractice(exam.slug));
+    const position = loadPracticePosition(exam.slug);
+    if (!position) return;
+    const savedIndex = inDomain(questions, position.domain).findIndex((q) => q.id === position.questionId);
+    if (savedIndex === -1) return;
+    setDomain(position.domain);
+    setIndex(savedIndex);
+  }, [exam.slug, questions]);
 
-  const visible = useMemo(
-    () => (domain ? questions.filter((q) => q.domain === domain) : questions),
-    [domain, questions],
-  );
+  const visible = useMemo(() => inDomain(questions, domain), [domain, questions]);
   const question = visible[index];
   const revealed = Boolean(checked[question.id]);
   const done = visible.filter((q) => checked[q.id]);
@@ -29,9 +42,18 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
     savePractice(exam.slug, next);
   }
 
-  function goTo(next: number) {
-    setIndex(next);
+  function open(nextDomain: number, nextIndex: number) {
+    setDomain(nextDomain);
+    setIndex(nextIndex);
     setDraft([]);
+    savePracticePosition(exam.slug, {
+      domain: nextDomain,
+      questionId: inDomain(questions, nextDomain)[nextIndex].id,
+    });
+  }
+
+  function goTo(next: number) {
+    open(domain, next);
     top.current?.focus();
     top.current?.scrollIntoView({ block: 'start' });
   }
@@ -55,11 +77,7 @@ export function PracticeView({ exam, questions }: { exam: Exam; questions: Quest
           Domain
           <select
             value={domain}
-            onChange={(e) => {
-              setDomain(Number(e.target.value));
-              setIndex(0);
-              setDraft([]);
-            }}
+            onChange={(e) => open(Number(e.target.value), 0)}
             className="min-h-11 max-w-full rounded-form border-[1.5px] border-edge bg-paper px-3 font-normal"
           >
             <option value={0}>All domains</option>

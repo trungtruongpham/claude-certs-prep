@@ -51,6 +51,14 @@ export type Question = {
 
 export type Answers = Record<string, string[]>;
 
+/** Where the learner stopped in practice mode. */
+export type PracticePosition = {
+  /** 0 means all domains. */
+  domain: number;
+  /** An ID, so the place survives questions being added to or removed from the bank. */
+  questionId: string;
+};
+
 export type TestSession = {
   version: 1;
   examSlug: string;

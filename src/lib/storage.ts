@@ -1,7 +1,8 @@
-import type { Answers, TestSession } from './types';
+import type { Answers, PracticePosition, TestSession } from './types';
 
 const sessionKey = (slug: string) => `cited-prep:test:${slug}`;
 const practiceKey = (slug: string) => `cited-prep:practice:${slug}`;
+const positionKey = (slug: string) => `cited-prep:practice-position:${slug}`;
 
 function read<T>(key: string): T | null {
   try {
@@ -42,3 +43,7 @@ export function clearSession(slug: string) {
 /** Answers the learner has already checked in practice mode. */
 export const loadPractice = (slug: string) => read<Answers>(practiceKey(slug)) ?? {};
 export const savePractice = (slug: string, answers: Answers) => write(practiceKey(slug), answers);
+
+export const loadPracticePosition = (slug: string) => read<PracticePosition>(positionKey(slug));
+export const savePracticePosition = (slug: string, position: PracticePosition) =>
+  write(positionKey(slug), position);

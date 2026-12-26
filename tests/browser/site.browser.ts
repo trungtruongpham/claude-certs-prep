@@ -117,6 +117,37 @@ test('practice explains a wrong answer, links to the quote and remembers the res
   expect(errors).toEqual([]);
 });
 
+test('practice reopens at the same question and domain after leaving the page', async ({ page }) => {
+  await page.goto('/ccar-f/practice/');
+  await page.getByLabel('Domain').selectOption('2');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  const heading = page.getByRole('heading', { name: /^Question 3 of/ });
+  const title = (await heading.textContent())!;
+  const stem = (await page.locator('legend').textContent())!;
+
+  await page.goto('/');
+  await page.goto('/ccar-f/practice/');
+  await expect(heading).toHaveText(title);
+  await expect(page.locator('legend')).toHaveText(stem);
+  await expect(page.getByLabel('Domain')).toHaveValue('2');
+});
+
+test('practice starts at the first question when the saved one is no longer in the bank', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/ccar-f/practice/');
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'cited-prep:practice-position:ccar-f',
+      JSON.stringify({ domain: 2, questionId: 'removed-question' }),
+    ),
+  );
+  await page.reload();
+  await expect(page.getByRole('heading', { name: /^Question 1 of/ })).toBeVisible();
+  await expect(page.getByLabel('Domain')).toHaveValue('0');
+  expect(errors).toEqual([]);
+});
+
 test('the keyboard alone can answer and check a question', async ({ page }) => {
   await page.goto('/ccdv-f/practice/');
   await page.locator('fieldset input').first().focus();
