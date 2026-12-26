@@ -4,7 +4,7 @@ export type SheetCell = {
   id: string;
   filled: boolean;
   flagged: boolean;
-  /** Set only on the results page. */
+  /** Set once the learner may see the result: after a submitted test or a checked practice answer. */
   correct?: boolean;
 };
 

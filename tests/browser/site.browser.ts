@@ -148,6 +148,42 @@ test('practice starts at the first question when the saved one is no longer in t
   expect(errors).toEqual([]);
 });
 
+test('the practice answer sheet shows results, opens any question and follows the domain', async ({ page }) => {
+  const errors = watchErrors(page);
+  const bank = new Map(readBank('ccar-f').map((q) => [q.stem, q]));
+  await page.goto('/ccar-f/practice/');
+  const sheet = page.getByRole('navigation', { name: 'Answer sheet' });
+  const legend = page.locator('legend');
+  const total = await sheet.getByRole('button').count();
+  expect(total).toBe([...bank.values()].filter((q) => q.pool === 'practice').length);
+
+  const first = bank.get((await legend.textContent())!)!;
+  await choose(page, first, first.correct);
+  await expect(sheet.getByRole('button', { name: 'Question 1, not answered' })).toBeVisible();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(sheet.getByRole('button', { name: 'Question 1, correct' })).toBeVisible();
+
+  await sheet.getByRole('button', { name: /^Question 2,/ }).click();
+  const second = bank.get((await legend.textContent())!)!;
+  const wrong = second.options.filter((o) => !second.correct.includes(o.id)).map((o) => o.id);
+  await choose(page, second, wrong.slice(0, second.correct.length));
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(sheet.getByRole('button', { name: 'Question 2, not correct' })).toBeVisible();
+
+  await sheet.getByRole('button', { name: new RegExp(`^Question ${total},`) }).click();
+  await expect(page.getByRole('heading', { name: `Question ${total} of ${total}` })).toBeInViewport();
+  await expect(sheet.locator('[aria-current]')).toBeInViewport({ ratio: 1 });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: `Question ${total} of ${total}` })).toBeVisible();
+  await expect.poll(() => sheet.locator('div').evaluate((box) => box.scrollTop)).toBeGreaterThan(0);
+
+  await page.getByLabel('Domain').selectOption('2');
+  const inDomain = await sheet.getByRole('button').count();
+  expect(inDomain).toBeLessThan(total);
+  await expect(page.getByRole('heading', { name: `Question 1 of ${inDomain}` })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 for (const mode of ['practice', 'test'] as const) {
   test(`${mode}: Previous and Next stay on a phone screen without scrolling`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
