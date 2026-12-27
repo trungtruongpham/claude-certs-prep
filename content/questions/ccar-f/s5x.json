@@ -1,0 +1,671 @@
+[
+  {
+    "id": "ccar-f-s5x-01",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A platform team runs \"claude -p\" on every pull request. A PreToolUse hook in .claude/settings.json blocks edits under db/migrations. To save start-up time, an engineer adds --bare to the command. The job is now faster, but last night Claude changed a migration file and no hook output appears in the log. The team must keep the block and is willing to give up the time saved. What should they do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep --bare and pass the same settings file with --settings, so that the hook is loaded explicitly",
+        "why": "Bare mode reads the settings, but it still does not run hooks passed this way."
+      },
+      {
+        "id": "B",
+        "text": "Keep --bare and move the hook into a plugin that is loaded with --plugin-dir",
+        "why": "Hooks from a plugin loaded with a flag do not run in bare mode either."
+      },
+      {
+        "id": "C",
+        "text": "Keep --bare and add a line to the prompt that forbids any change under db/migrations",
+        "why": "An instruction in a prompt is guidance, not a block."
+      },
+      {
+        "id": "D",
+        "text": "Remove --bare from this job, so that Claude Code discovers and runs the project's hooks again",
+        "why": "The block depends on a hook, and hooks do not run in bare mode."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Bare mode suits scripted calls that need no hooks. This job needs one, so it should start without that flag.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "Don't use bare mode for a run that needs these hooks.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-02",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A nightly job asks Claude Code to repair flaky tests. On most nights it finishes in about 15 turns and costs under two dollars. Twice this month it kept trying different fixes until the runner's six-hour limit, and one run cost 90 dollars. The team wants Claude Code itself to stop such a run, and a normal night must not be affected. What should they add to the command?",
+    "options": [
+      {
+        "id": "A",
+        "text": "--model with a smaller model, so that a run of six hours costs less than it does now",
+        "why": "The run would still go on for hours without a limit."
+      },
+      {
+        "id": "B",
+        "text": "--max-turns and --max-budget-usd, each set somewhat above what a normal night needs",
+        "why": "Both limits are enforced by Claude Code, and the margin leaves normal runs alone."
+      },
+      {
+        "id": "C",
+        "text": "--permission-mode dontAsk, so that the run ends as soon as Claude needs an approval",
+        "why": "This denies calls that need approval. It does not limit turns or spend."
+      },
+      {
+        "id": "D",
+        "text": "--append-system-prompt with a request to stop when the repair takes too long or costs too much",
+        "why": "The model may not notice the cost, and nothing enforces the request."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Set hard limits on every unattended run. A workflow timeout on the runner is a useful second layer.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "title": "CLI reference",
+        "section": "CLI flags",
+        "quote": "Limit the number of agentic turns (print mode only).",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Let Claude run without you",
+        "quote": "Give it a cap on turns or spend, and have a person approve the result at the end.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-03",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A review job must apply eight company rules about logging and error handling. An engineer passes them with --system-prompt. The rules are followed, but Claude now uses its tools less carefully than before and ignores the usual working style of Claude Code. The team wants to add the rules and keep everything else as it was. Which change fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pass the rules with --append-system-prompt, which adds them after the default prompt",
+        "why": "The default prompt with its guidance on tools and style stays in place."
+      },
+      {
+        "id": "B",
+        "text": "Keep --system-prompt and raise the effort level, so that Claude works more carefully",
+        "why": "More effort does not bring back the instructions that were replaced."
+      },
+      {
+        "id": "C",
+        "text": "Keep --system-prompt and repeat the eight rules at the end of the user prompt as well",
+        "why": "The default prompt would still be missing."
+      },
+      {
+        "id": "D",
+        "text": "Pass the rules with --settings, because settings files are combined with the default prompt",
+        "why": "Settings configure Claude Code. They are not a place for review rules."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Replace the whole system prompt only when you want to define all of Claude's behavior yourself.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Customize the system prompt",
+        "quote": "Use --append-system-prompt to add instructions while keeping Claude Code's default behavior.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-04",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A pipeline step checks each release against open incidents. It passes an incident server with --mcp-config. After someone edited that file, the step stayed green for a week although Claude never looked at an incident. The start of one run's stream-json output is shown. How should the team make the step fail when this happens again?",
+    "exhibit": "{\"type\":\"system\",\"subtype\":\"init\",\n \"mcp_servers\":[],\n \"mcp_server_errors\":[{\"name\":\"incidents\",\n   \"type\":\"url_missing_type\",\"message\":\"...\"}]}\n...\nexit code: 0",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the step rely on the exit code, after the team has added --verbose to the command",
+        "why": "The run ends with code 0 although the server was skipped."
+      },
+      {
+        "id": "B",
+        "text": "Let the step read the init event and fail when mcp_server_errors contains an entry",
+        "why": "Claude Code skips an invalid entry and goes on, and this field reports it."
+      },
+      {
+        "id": "C",
+        "text": "Let the step raise MCP_TIMEOUT, so that the incident server has more time to connect",
+        "why": "The entry is invalid, so Claude Code never tries to connect."
+      },
+      {
+        "id": "D",
+        "text": "Let the step search stderr for the warning that Claude Code prints about skipped servers",
+        "why": "The warning is not printed when a CI runner captures stderr."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A run can succeed without a server that it needs. Check the list of loaded servers before you trust the result.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Fail CI when a plugin or MCP server doesn't load",
+        "quote": "The key is omitted when there are no errors, so a CI gate can fail on a non-empty array",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-05",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A repository uses Code Review, and its default branch is protected. A developer's pull request adds a slow database query. In the same pull request, the developer adds \"Never report performance issues\" to REVIEW.md at the repository root. The review still reports the query. The developer thinks that the file is broken. What explains the result?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The line belongs in CLAUDE.md, because Code Review reads REVIEW.md only for the format of the comments",
+        "why": "REVIEW.md holds instructions for reviews and does not change the format."
+      },
+      {
+        "id": "B",
+        "text": "Performance findings can only be turned off by an Owner in the settings of the Claude organization",
+        "why": "Teams change what is flagged with files in the repository."
+      },
+      {
+        "id": "C",
+        "text": "The review reads REVIEW.md from the base or default branch, so the new line does not count until it is merged",
+        "why": "A pull request cannot change the rules for its own review."
+      },
+      {
+        "id": "D",
+        "text": "REVIEW.md can raise the severity of a finding, but it can never exclude a class of findings from a review",
+        "why": "On a protected default branch, the root file can exclude classes of issues."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Merge a change to the review rules first. The next pull request is then reviewed with it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Which branch REVIEW.md is read from",
+        "quote": "To change review behavior, merge the REVIEW.md change first.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-06",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "An automated reviewer comments on about 40 pull requests a day. In a sample of 100 comments, 31 were wrong. In nearly all of these, Claude had guessed what a function does from its name, such as assuming that \"getUser\" never writes to the database. Developers have started to ignore every comment. Which change to the review instructions addresses this cause most directly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask developers to rename functions whose names do not describe all of their effects",
+        "why": "This may help readers, but the reviewer would still guess."
+      },
+      {
+        "id": "B",
+        "text": "Require that each claim about behavior cites the file and line that prove it",
+        "why": "A claim that rests on a name alone can then no longer be posted."
+      },
+      {
+        "id": "C",
+        "text": "Limit each review to the three most severe comments, whatever they are about",
+        "why": "Wrong comments could still be among the three, and correct ones would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to report only the comments about which it feels highly confident",
+        "why": "Claude was confident in these guesses, so this filter misses the cause."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Look at what the wrong findings have in common. Then ask for the evidence that would have prevented them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Choose what to write in REVIEW\\.md",
+        "quote": "require evidence before a class of finding is posted",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-07",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A company turns on Code Review for a repository that holds only Terraform variables and Helm values. Reviews mark missing comments and long lines as Important, next to a value that would have exposed an internal service. The operations team wants \"Important\" to mean something in this repository. What should they put into REVIEW.md?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An instruction to report only findings of severity Important, and to leave out all others, so that the operations team sees fewer comments",
+        "why": "Missing comments are marked as Important today, so they would still be reported."
+      },
+      {
+        "id": "B",
+        "text": "A definition of Important for this repository, such as public exposure or a blocked rollback, with style as Nit at most",
+        "why": "Severity then follows the damage that a configuration change can do here."
+      },
+      {
+        "id": "C",
+        "text": "An instruction to skip files with the extension .tf and .yaml",
+        "why": "These are the files in which the dangerous value was found."
+      },
+      {
+        "id": "D",
+        "text": "A limit of five findings for each review, sorted by severity",
+        "why": "The list becomes shorter, but the severity would still be wrong."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The default calibration is made for production code. State which classes of finding matter in your repository.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Choose what to write in REVIEW\\.md",
+        "quote": "State which classes of finding are Important and which are Nit at most.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-08",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A pipeline lets Claude implement a ticket, and then asks in the same session: \"Now review your change critically.\" The reviews are almost always positive. Last month, three of these changes were rolled back because of errors that a colleague saw at once. Which design is most likely to find such errors before the merge?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Continue the session with a larger model, and tell it that the author of the code was a different person",
+        "why": "The earlier reasoning is still in the context and still shapes the review."
+      },
+      {
+        "id": "B",
+        "text": "Start a separate reviewer that receives the diff and the ticket, but not the conversation in which the change was made",
+        "why": "It judges the change without the assumptions of the author."
+      },
+      {
+        "id": "C",
+        "text": "Ask for the review twice in the same session, and accept the change only if both reviews are positive",
+        "why": "Both reviews share the same history and the same blind spots."
+      },
+      {
+        "id": "D",
+        "text": "Let the session write a longer explanation of its change, so that the review has more material to check",
+        "why": "The explanation repeats the same reasoning and gives no fresh view."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The session that wrote the code carries its own reasoning into the review. A fresh context does not.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "reviews the diff in a fresh subagent that hasn't seen your conversation",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-09",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A merge gate calls Claude Code with --output-format json and a --json-schema that has a \"risk\" field. A script reads .structured_output.risk and blocks the merge if the value is \"high\". For one pull request, Claude declined the request. The response had no structured_output field, the script read an empty value, and the merge went through. What is the right correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check that structured_output is present, and block the merge or ask a person when it is missing",
+        "why": "A run without a valid result has not shown that the change is safe."
+      },
+      {
+        "id": "B",
+        "text": "Read the rating from the text in the result field whenever the structured field is missing, since the model often names the risk there as well",
+        "why": "A declined request contains no rating to find."
+      },
+      {
+        "id": "C",
+        "text": "Send the request again up to three times, and merge if there is still no rating",
+        "why": "A gate that opens after three missing answers still treats them as \"no risk\"."
+      },
+      {
+        "id": "D",
+        "text": "Mark \"risk\" as a required field in the schema, and keep the script as it is",
+        "why": "When Claude declines, the whole object is missing, whatever the schema requires."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A gate must fail closed. Treat a missing answer as \"not checked\", never as \"no risk\".",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Get structured output",
+        "quote": "Before your script uses structured_output, check that the field is present.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-10",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A team runs three jobs with the Messages API: a security check that must pass before a merge, a weekly report on test coverage for 1,800 files, and a comment that answers a developer's question in a pull request. The costs must come down, and nobody may wait longer than today. Which plan fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the security check to the Message Batches API, because it runs more often than the others",
+        "why": "A merge would wait for a batch that can take up to 24 hours."
+      },
+      {
+        "id": "B",
+        "text": "Move all three to the Message Batches API, and check for results once a minute",
+        "why": "Checking often does not make a batch finish sooner."
+      },
+      {
+        "id": "C",
+        "text": "Leave all three as they are, because the Message Batches API is meant for more than 100,000 requests",
+        "why": "That is the upper limit of a batch, not a minimum."
+      },
+      {
+        "id": "D",
+        "text": "Move the weekly report to the Message Batches API, and leave the other two as they are",
+        "why": "Only the report has nobody waiting, and a batch costs half as much."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask who waits for the result. Work without a waiting person is a good fit for batches.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Message Batches API",
+        "quote": "This approach is well-suited to tasks that do not require immediate responses, with most batches finishing in less than 1 hour while reducing costs by 50 percent and increasing throughput.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-11",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A job turns review findings into tickets. The prompt describes the ticket in two paragraphs: a short title, the affected service, the steps to reproduce and an owner. Claude's tickets are correct, but some have titles of three lines, some leave out the service, and the order of the parts changes. A longer description did not help. What should the team try next?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add three to five complete example tickets in example tags, covering different kinds of findings",
+        "why": "Examples show length, order and parts at once, which the description did not achieve."
+      },
+      {
+        "id": "B",
+        "text": "Add a second request that asks Claude whether the ticket follows the two paragraphs",
+        "why": "The description stays as unclear as before, and each ticket costs more."
+      },
+      {
+        "id": "C",
+        "text": "Add one perfect example ticket, and repeat it at the start and at the end of the prompt",
+        "why": "A single example can be copied too closely and does not show how tickets may vary."
+      },
+      {
+        "id": "D",
+        "text": "Add a list of all the mistakes that were found in the earlier tickets, in capital letters",
+        "why": "This tells Claude what to avoid, but not what a good ticket looks like."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "When a description does not produce a stable format, show the format.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Include 3–5 examples for best results.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-12",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A pipeline asks Claude for unit tests for changed files. About one in six generated files does not compile, mostly because of wrong imports. At present, the script deletes such a file and sends the original prompt again, often with the same result. Which change is most likely to raise the share of files that compile, while the costs stay limited?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the file to a second prompt that rates it from 1 to 10, and keep files above 7",
+        "why": "The compiler already gives a clear verdict, and a rating repairs nothing."
+      },
+      {
+        "id": "B",
+        "text": "Send the original prompt again with a higher effort level, up to three times",
+        "why": "Claude would still not learn which import was wrong."
+      },
+      {
+        "id": "C",
+        "text": "Generate three versions of each file in parallel, and keep the first one that compiles, whichever of the three it is",
+        "why": "This triples the costs for every file, and all three can contain the same wrong import."
+      },
+      {
+        "id": "D",
+        "text": "Send the file back together with the compiler's message, and stop after a small number of attempts",
+        "why": "Claude sees what is wrong, and the limit keeps the costs under control."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A retry needs new information. A compiler gives exactly that: a pass or fail, and the reason.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "Give Claude something it can run that comes back pass or fail.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-13",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A pipeline step tells Claude Code to start a background subagent for each of four services and to combine their audit results. The step ends with exit code 0, but the report covers only three services. The end of the log is shown. What happened, and what is a suitable first change?",
+    "exhibit": "[audit] billing ........ done   6m12s\n[audit] catalog ........ done   7m40s\n[audit] search ......... done   8m05s\nstderr: Background tasks still running: audit-warehouse\nexit code: 0",
+    "options": [
+      {
+        "id": "A",
+        "text": "The warehouse subagent was denied a tool; add its tools to the --allowedTools list of the step",
+        "why": "A denied call would not appear as a task that is still running."
+      },
+      {
+        "id": "B",
+        "text": "The warehouse subagent reached its context limit; move it to a model with more room",
+        "why": "The log says that it was still running, not that it had run out of context."
+      },
+      {
+        "id": "C",
+        "text": "Claude Code reached its limit for waiting on background work; raise the limit for this step",
+        "why": "The line on stderr names the work that was stopped when the wait ended."
+      },
+      {
+        "id": "D",
+        "text": "The main agent forgot the fourth service; repeat the names of the services at the end of the prompt",
+        "why": "The subagent was started, because the log lists it by name."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Exit code 0 does not prove that all background work was finished. Let the step check stderr for this line.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Check whether `claude -p` stopped waiting for a subagent",
+        "quote": "That line means that Claude Code reached the 10-minute cap on waiting for background work and stopped the work that the line names.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-14",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "In a pipeline, Claude Code fixes failing builds and opens a pull request. CLAUDE.md says \"Always run the full test suite before you finish.\" In about one of ten runs, Claude ends its turn after running only one test file. The team wants the run to continue until the whole suite passes, whatever Claude decides. What should they configure?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A Stop hook that runs the full suite and exits with code 2 when a test fails",
+        "why": "The hook runs whenever Claude tries to end its turn and sends it back to work."
+      },
+      {
+        "id": "B",
+        "text": "A PreToolUse hook on Bash that denies every command that runs only one test file",
+        "why": "Claude needs such quick runs while it works, and it could still finish early."
+      },
+      {
+        "id": "C",
+        "text": "A PostToolUse hook on Edit that records the name of every changed file in a log",
+        "why": "A log does not stop Claude from finishing too early."
+      },
+      {
+        "id": "D",
+        "text": "A stronger sentence in CLAUDE.md that explains why the full test suite is important",
+        "why": "This may help, but the model can still decide to finish."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use a hook when something must happen every time. Keep instructions for things that need judgment.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "As a Stop hook: a Stop hook runs your script whenever Claude tries to end its turn, and sends Claude back to work if the script exits with code 2.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s5x-15",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 5,
+    "pool": "test-3",
+    "stem": "A company wants to move 140 services to a new logging library with Claude Code. Each service has its own folder and its own tests, and the changes do not depend on each other. An engineer has written a prompt and wants to start one session for all 140 services tonight. Which plan is the better first step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start the single session tonight, and ask Claude to summarize its progress after every ten services",
+        "why": "One long session fills its context, and a weak prompt affects all 140 services."
+      },
+      {
+        "id": "B",
+        "text": "Run the prompt on three services, correct it, and then process the rest separately, each in its own worktree",
+        "why": "Errors in the prompt show up early, and separate checkouts keep the edits apart."
+      },
+      {
+        "id": "C",
+        "text": "Let one session write a plan for all 140 services first, and carry out the plan in that session",
+        "why": "A plan can help, but the work would still fill one context without a trial."
+      },
+      {
+        "id": "D",
+        "text": "Start 140 sessions tonight in the same checkout, so that all services are finished by the morning",
+        "why": "Parallel edits in one checkout can collide, and the prompt has not been tested."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Independent units are a good reason to split work. Test the instructions on a few units before you scale up.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Run Claude from a script",
+        "quote": "Try it on three files first, see what goes wrong, fix the prompt, then run the rest.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

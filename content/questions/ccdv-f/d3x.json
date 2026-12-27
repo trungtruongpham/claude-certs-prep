@@ -1,0 +1,262 @@
+[
+  {
+    "id": "ccdv-f-d3x-01",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-4",
+    "stem": "A team writes a hook that should block commands with \"terraform destroy\". The hook is registered for Bash as a PreToolUse command hook. In a test, the script writes its message, but the command is carried out anyway. The developer has checked that the script really runs and reaches the marked line. What is wrong?",
+    "exhibit": "#!/bin/bash\ncmd=$(jq -r '.tool_input.command')\nif [[ \"$cmd\" == *\"terraform destroy\"* ]]; then\n  echo \"Blocked: destroy is not allowed\" >&2\n  exit 1        # <-- reached in the test\nfi\nexit 0",
+    "options": [
+      {
+        "id": "A",
+        "text": "The message goes to the error output; it must go to the standard output, so that Claude Code reads it as a ban",
+        "why": "With exit code 2, the error output is exactly the right place."
+      },
+      {
+        "id": "B",
+        "text": "The script ends with exit code 1, which does not block here; the command is stopped, for example, by exit code 2",
+        "why": "Exit code 1 counts as an error of the hook, and the work goes on."
+      },
+      {
+        "id": "C",
+        "text": "The script needs more rights; it must be run as an administrator, so that it can stop other programs",
+        "why": "The script does not stop a program. It returns a decision."
+      },
+      {
+        "id": "D",
+        "text": "The hook is registered for the wrong event; only a PostToolUse hook can prevent that a command is carried out",
+        "why": "PostToolUse hooks run after the tool."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A check that enforces a rule needs a result that blocks: exit code 2 or a decision in JSON. Test every such hook with a forbidden command.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "title": "Hooks reference",
+        "section": "Other exit codes",
+        "quote": "Exit code 1 without valid JSON output is a non-blocking error unless the hook is one whose failure blocks the action.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3x-02",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-4",
+    "stem": "A team has a checklist for database migrations with 14 steps. It is in CLAUDE.md and is loaded in every session, although only about one in 20 sessions concerns a migration. The developers want Claude to use the checklist by itself when it is relevant. It must be the same for all members of the team. What is the best place for it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A hook that inserts the complete checklist into the conversation before each of the commands",
+        "why": "The checklist would be loaded far more often than before."
+      },
+      {
+        "id": "B",
+        "text": "A second CLAUDE.md in the root, which is imported by the first one at the start of each session",
+        "why": "Imported files are also loaded in every session."
+      },
+      {
+        "id": "C",
+        "text": "A skill in the repository, whose description says that it is meant for database migrations",
+        "why": "Only the description is loaded all the time. The steps are loaded when they are needed."
+      },
+      {
+        "id": "D",
+        "text": "The personal settings of each developer, who copies the checklist there and keeps it up to date",
+        "why": "The versions would soon differ from each other."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Knowledge for special cases belongs in a skill. CLAUDE.md is for what applies to nearly every session.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "When to add to CLAUDE.md",
+        "quote": "If an entry is a multi-step procedure or only matters for one part of the codebase, move it to a skill or a path-scoped rule instead.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3x-03",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Customization and Extension",
+    "pool": "test-4",
+    "stem": "A developer adds an MCP server for the company's documentation to a project. The file .mcp.json contains the entry shown. When Claude Code starts, the server does not appear, and a configuration error is reported. A colleague can open the address in the browser. What is missing?",
+    "exhibit": "{\n  \"mcpServers\": {\n    \"docs\": {\n      \"url\": \"https://docs-mcp.internal/mcp\"\n    }\n  }\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "The name of the user, as each project server belongs to the person who has added it",
+        "why": "A project server is meant for the whole team."
+      },
+      {
+        "id": "B",
+        "text": "A list of all the tools, because Claude Code connects only to servers whose tools are known in advance",
+        "why": "The server names its tools itself after the connection."
+      },
+      {
+        "id": "C",
+        "text": "The port number, which has to stand at the end of the address of an MCP server",
+        "why": "The address can be reached as it is."
+      },
+      {
+        "id": "D",
+        "text": "The type of the connection, such as \"type\": \"http\"; an entry without a type is read as a local program",
+        "why": "Claude Code would expect a command for a local server."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "An address alone does not say how the server is to be reached. State the type for remote servers.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Option 1: Add a remote HTTP server",
+        "quote": "A JSON entry that has a url but no type is a configuration error, because Claude Code reads an entry with no type as a stdio server.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3x-04",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-4",
+    "stem": "A developer asks Claude Code to replace the authentication in an unknown repository with 90 files. After 20 minutes, 34 files have been changed, but in a way that contradicts the architecture of the project. The developer discards everything. For the next attempt, the developer wants to be able to correct the direction before files are changed. What is the best way to proceed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start with the same prompt, approve each edit by hand, and stop as soon as a change looks wrong",
+        "why": "The direction would again become visible only after the first changes, and up to 90 edits would need a click."
+      },
+      {
+        "id": "B",
+        "text": "Commit after every ten files, so that a wrong direction can be undone with little effort",
+        "why": "Undoing becomes easier, but the direction is still not discussed before the changes."
+      },
+      {
+        "id": "C",
+        "text": "Divide the work among several subagents, each with the files of one folder and its own copy of the task",
+        "why": "Without a common plan, the changes would not fit together."
+      },
+      {
+        "id": "D",
+        "text": "Start in plan mode, let Claude examine the code and propose a plan, and correct the plan before the work begins",
+        "why": "A wrong direction costs a few minutes and not 34 changed files."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "For large changes in unknown code, first understand, then plan, then change.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Analyze before you edit with plan mode",
+        "quote": "Plan mode tells Claude to research and propose changes before starting the work.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3x-05",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-4",
+    "stem": "During a long session, a developer asks Claude Code to examine the logs of 12 services. The session fills with about 80,000 tokens of log text. After that, Claude forgets agreements that were made at the beginning. From the logs, the developer needs only a list of the errors for each service. How should this kind of work be done in the future?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In a subagent, which reads the logs in its own context and returns only the list of errors",
+        "why": "The main conversation stays short, and the agreements stay visible."
+      },
+      {
+        "id": "B",
+        "text": "In the same session, but in 12 separate messages, so that each message contains less log text",
+        "why": "The same amount of text would be in the context at the end."
+      },
+      {
+        "id": "C",
+        "text": "In the same session, but after the agreements have been repeated three times at the beginning",
+        "why": "The logs would still take up most of the context."
+      },
+      {
+        "id": "D",
+        "text": "In the same session, but with the request to read the logs quickly and not to remember them",
+        "why": "Text that has been read is in the context, whatever the request says."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Move work with a lot of intermediate text into a separate context. Only the result should come back.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "title": "Create custom subagents",
+        "section": "Create custom subagents",
+        "quote": "Use one when a side task would flood your main conversation with search results, logs, or file contents you won't reference again: the subagent does that work in its own context and returns only the summary.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d3x-06",
+    "exam": "CCDV-F",
+    "domain": 3,
+    "objective": "Claude Code Operation",
+    "pool": "test-4",
+    "stem": "A developer writes the rule \"Use the new logging library\" into the CLAUDE.md of a project. In the next session, Claude still uses the old library. The developer suspects that the file is not loaded, because there is a second CLAUDE.md in the home directory. Before changing the wording, the developer wants to know what Claude Code has really loaded. What is the most direct way?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write the rule in capital letters, and start a new session with the same task",
+        "why": "This is a change to the wording and not a check of what was loaded."
+      },
+      {
+        "id": "B",
+        "text": "Use the command /context all, and look at the list of memory files",
+        "why": "It shows which files are part of the current session."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude whether it knows the rule, and trust the answer that it gives",
+        "why": "Claude may answer from the question itself or remember incorrectly."
+      },
+      {
+        "id": "D",
+        "text": "Delete the file in the home directory, and see whether the behavior changes",
+        "why": "This changes the setup before the cause is known."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "First check whether an instruction arrives. Only then does it make sense to work on its wording.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Set up a project CLAUDE.md",
+        "quote": "To confirm the file loaded, run /context all in a new session and check the list under Memory files.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

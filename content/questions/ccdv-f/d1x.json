@@ -1,0 +1,534 @@
+[
+  {
+    "id": "ccdv-f-d1x-01",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-4",
+    "stem": "A developer builds an agent with the Messages API. It should look up an order and then answer the customer. In practice, the program always ends after the first response, and the customer sees only the sentence \"I will look up your order.\" The tool is defined correctly, and the response contains a tool_use block. What is missing in the code?",
+    "exhibit": "response = client.messages.create(\n    model=MODEL, max_tokens=1024,\n    tools=[get_order], messages=messages)\n\nfor block in response.content:\n    if block.type == \"text\":\n        show_to_customer(block.text)",
+    "options": [
+      {
+        "id": "A",
+        "text": "A loop that runs the requested tool, sends its result back and continues as long as the stop reason is \"tool_use\"",
+        "why": "Claude only asks for the tool. The program must run it and continue the conversation."
+      },
+      {
+        "id": "B",
+        "text": "A sentence in the system prompt which says that Claude has to wait for the result of the tool before it answers",
+        "why": "Without the result, waiting would not help."
+      },
+      {
+        "id": "C",
+        "text": "A higher value for max_tokens, because the answer with the order data did not fit into the 1,024 tokens",
+        "why": "The response ended with a tool request and was not cut off."
+      },
+      {
+        "id": "D",
+        "text": "A second request with the same messages, because Claude runs the tool between the first and the second request",
+        "why": "Claude does not run client tools, and nothing would have changed."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A tool request is a question to your program. The agent loop answers it until Claude is finished.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "The agentic loop (client tools)",
+        "quote": "In practice, this reads as: while stop_reason == \"tool_use\", run the tools and continue the conversation.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-02",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-4",
+    "stem": "A company sorts incoming e-mails into five fixed categories and then sends one of five standard replies. A developer has built an agent with 12 tools and up to 20 turns for this. It takes 25 seconds for each e-mail, and in 4 percent of the cases it does something unexpected, such as opening a ticket. The categories and replies have not changed for a year. What is the best simplification?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same agent with a more capable model, so that the unexpected actions become less frequent",
+        "why": "The unexpected actions are possible only because the agent has tools that it does not need."
+      },
+      {
+        "id": "B",
+        "text": "Two agents that check each other's actions before a ticket is changed or a reply is sent",
+        "why": "This makes a simple task even more complex."
+      },
+      {
+        "id": "C",
+        "text": "The same agent with a limit of 10 turns and a stricter instruction on what it must not do",
+        "why": "It could still open tickets, and the design would stay more complex than the task."
+      },
+      {
+        "id": "D",
+        "text": "One request that returns the category, followed by ordinary code that sends the matching reply",
+        "why": "The steps are known in advance, so the agent's freedom only adds time and errors."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use an agent when the steps cannot be known in advance. A fixed sequence belongs in code.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Combining and customizing these patterns",
+        "quote": "To repeat: you should consider adding complexity only when it demonstrably improves outcomes.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-03",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-4",
+    "stem": "A coding agent works on a task until it says that it is finished. In many cases, the tests fail afterwards. The team's instruction says, \"Implement the function and make sure that it is correct.\" The agent has access to Bash but does not run the tests in most sessions. A developer looks at each result and sends it back with the error text. Which change removes this manual step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let a second agent read the code and confirm that it is correct before the task is reported as finished",
+        "why": "A second reader can find some errors, but nobody runs the tests."
+      },
+      {
+        "id": "B",
+        "text": "Name the test command, and require that all tests pass before the agent reports the task as finished",
+        "why": "The agent can then see its own errors and correct them without a person."
+      },
+      {
+        "id": "C",
+        "text": "Let the agent write a list of its changes with a reason for each before it reports the end",
+        "why": "The reasons can sound convincing although the tests fail."
+      },
+      {
+        "id": "D",
+        "text": "Raise the effort level, and ask the agent to think through all edge cases before it writes code",
+        "why": "Better thinking may lower the number of errors, but the agent still does not see them."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Give an agent a check that it can run by itself. The result of the check replaces the person's message.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Let Claude run without you",
+        "quote": "Before a run goes unattended, make sure it knows what done looks like, can check its own work, and can only touch what it should.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-04",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent Pattern Diagnosis",
+    "pool": "test-4",
+    "stem": "An agent for market research starts a subagent for each question, even for simple ones like \"In which year was company X founded?\" A simple question takes 90 seconds and uses 15 times as many tokens as a direct search. Complex questions are answered well. The instruction for the lead agent says, \"Always use subagents for research.\" What should the developer change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Limit each subagent to three tool calls, whatever the question is",
+        "why": "This would also shorten the research for complex questions, which works well today."
+      },
+      {
+        "id": "B",
+        "text": "Give rules for the effort: a direct search for simple facts, and several subagents only for broad questions",
+        "why": "The lead agent can then choose an effort that fits the question."
+      },
+      {
+        "id": "C",
+        "text": "Remove the subagents, and let the lead agent carry out all the searches itself",
+        "why": "Complex questions are answered well with the subagents."
+      },
+      {
+        "id": "D",
+        "text": "Use a smaller model for the subagents, and keep the instruction for the lead agent, so that simple questions cost less than today",
+        "why": "A simple question becomes cheaper, but it still starts a subagent without a need."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An instruction with \"always\" prevents a sensible choice. Describe when which effort is appropriate.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Overthinking and excessive thoroughness",
+        "quote": "Replace blanket defaults with more targeted instructions.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-05",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-4",
+    "stem": "A developer wants to prevent an agent from changing the file \"prod-config.yml\". The hook shown is registered. In a test, the agent cannot change the file with the Edit tool. Later, a colleague finds that the file has been changed. The transcript contains the command \"echo debug: true >> prod-config.yml\". What is the cause?",
+    "exhibit": "hooks={\n  \"PreToolUse\": [\n    HookMatcher(matcher=\"Write|Edit\",\n                hooks=[protect_prod_config])\n  ]\n}",
+    "options": [
+      {
+        "id": "A",
+        "text": "The function has the wrong name, because a hook must have the same name as the tool that it checks",
+        "why": "The name of the function is free."
+      },
+      {
+        "id": "B",
+        "text": "The matcher covers only Write and Edit, so the hook does not run for a command with the Bash tool",
+        "why": "Another matcher and a check of the command, or a sandbox rule for the file, are necessary."
+      },
+      {
+        "id": "C",
+        "text": "The hook works only once in each session, so the second change in the same session is no longer checked",
+        "why": "Hooks run for every matching call."
+      },
+      {
+        "id": "D",
+        "text": "The hook runs too late, because PreToolUse hooks are called only after the tool has changed the file",
+        "why": "PreToolUse hooks run before the tool."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A matcher filters by the name of the tool. A file can be changed in several ways, so protect all of them.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "How hooks work",
+        "quote": "The `Write|Edit` matcher limits this hook to the Write and Edit tools.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-06",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-4",
+    "stem": "An agent built with the Agent SDK should answer questions about a repository and must not change anything. The developer sets allowed_tools to Read, Grep and Glob, and the permission mode to \"bypassPermissions\", \"so that no questions appear\". In a test, the agent creates a file with the Write tool. The developer had expected that only the three listed tools could be used. What is the right explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "allowed_tools applies only to the first turn; in all later turns, the agent can choose its tools freely",
+        "why": "The setting applies to the whole query."
+      },
+      {
+        "id": "B",
+        "text": "allowed_tools only approves the listed tools in advance; other tools still exist, and this mode lets them run",
+        "why": "To exclude tools, restrict the available tools or use deny rules."
+      },
+      {
+        "id": "C",
+        "text": "allowed_tools works only for tools from MCP servers; built-in tools such as Write are not affected by it",
+        "why": "The setting also applies to built-in tools."
+      },
+      {
+        "id": "D",
+        "text": "allowed_tools must be written in small letters; otherwise, the SDK ignores the list and allows all tools",
+        "why": "The names of the tools are written with capital letters."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Approving in advance and making available are two different settings. \"Bypass\" turns off the questions that would have protected you.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions",
+        "section": "Allow and deny rules",
+        "quote": "Any other tool not listed in `allowed_tools` is still available to Claude",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-07",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-4",
+    "stem": "A developer writes a tool for the Agent SDK that reads the status of a machine from an internal service. If the service does not answer, the function raises an exception with a long technical text. Claude then often ends the task with a general apology, although a second attempt after 30 seconds would work. How should the tool deal with this case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return an empty result, and write the technical text to a log file for the developers",
+        "why": "Claude would take the empty result for a real answer."
+      },
+      {
+        "id": "B",
+        "text": "Return a result with an error flag and a message such as \"Service busy, try again in 30 seconds\"",
+        "why": "Claude sees what happened and what it can do next."
+      },
+      {
+        "id": "C",
+        "text": "Return the last known status of the machine, without a note on its age, so that the task can go on",
+        "why": "Claude would present an old value as the current state."
+      },
+      {
+        "id": "D",
+        "text": "Raise the exception again, but with the status code of the service at the beginning of the text",
+        "why": "A code does not say whether a second attempt makes sense."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An error message for a model should name the problem and the next step.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Quick reference",
+        "quote": "Return `isError: true` to compose the message instead of surfacing the raw exception.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-08",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-4",
+    "stem": "An agent works through a list of repairs. The run ends, and the program saves the text of the result in a database. For 30 of 400 runs, the text is empty. The developer looks at the final message of such a run. How should the program handle this case?",
+    "exhibit": "type:           result\nsubtype:        error_max_turns\nis_error:       true\nnum_turns:      25\ntotal_cost_usd: 1.84\nsession_id:     5f0c...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check the subtype before the result is saved, and resume the session with a higher limit if it is worthwhile",
+        "why": "The run stopped at its limit, so there is no final answer, but the work so far is not lost."
+      },
+      {
+        "id": "B",
+        "text": "Save the empty text together with the date, and mark the run as one without any repairs to be made",
+        "why": "The run did not finish, so nothing is known about the repairs."
+      },
+      {
+        "id": "C",
+        "text": "Remove the limit for all runs, so that this subtype can no longer appear in any final message",
+        "why": "A run could then continue without an end and without a limit for the costs."
+      },
+      {
+        "id": "D",
+        "text": "Start the run again from the beginning with the same prompt and with the same limit for the turns",
+        "why": "The run would probably reach the same limit again."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Read the subtype first. A result message also exists when the task was not finished.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Message types",
+        "quote": "Check the subtype and is_error fields to determine whether the task succeeded, failed, or hit a limit.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-09",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Agent SDK Construction and Hooks",
+    "pool": "test-4",
+    "stem": "A web service with the Agent SDK serves many users at the same time. To continue a conversation, the code uses the option for continuing the latest session. In a test with one user, everything works. In production, users sometimes see answers that refer to the questions of other users. All processes run in the same directory. What must the developer change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wait one second between two requests, so that the sessions of two users do not start at the same time",
+        "why": "Even then, the most recent session can belong to another user."
+      },
+      {
+        "id": "B",
+        "text": "Put the name of the user in front of each message, and tell Claude to keep the conversations apart",
+        "why": "The wrong conversation would still be loaded, and its contents would be visible."
+      },
+      {
+        "id": "C",
+        "text": "Fork the latest session for each message, and give every copy the name of the user",
+        "why": "The copy would still contain the conversation of another user."
+      },
+      {
+        "id": "D",
+        "text": "Save the session ID for each user, and resume exactly this session with the next message",
+        "why": "\"Continue\" takes the most recent session in the directory, whichever user it belongs to."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "\"The latest session\" is fine for one person at a computer. A service for several users needs the ID.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Continue, resume, and fork",
+        "quote": "Required when you have multiple sessions (for example, one per user in a multi-user app)",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-10",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-4",
+    "stem": "A developer wants to add a function to an existing web application: a button translates the text in a form field into one of six languages. The text has up to 300 words. No files, tools or earlier messages are needed. A colleague suggests the Agent SDK, \"because we will certainly need agents later\". What is the most suitable solution for this function?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A translation tool on an MCP server, which the application calls for each click",
+        "why": "The server would only pass the text on to the same API and would have to be operated as well."
+      },
+      {
+        "id": "B",
+        "text": "An agent with the Agent SDK, without any tools and with a limit of one turn",
+        "why": "This works, but it starts an agent process for a single request."
+      },
+      {
+        "id": "C",
+        "text": "A session with Managed Agents, which stays open for each user",
+        "why": "A stored session is not needed, as no earlier messages play a role."
+      },
+      {
+        "id": "D",
+        "text": "One request to the Messages API for each click",
+        "why": "The task has a single step and needs no tools and no loop."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose the solution for the task that you have. A later need can be met later.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works",
+        "section": "When to use tools (and when not to)",
+        "quote": "Summarization, translation, and general-knowledge questions don’t need a tool round trip.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-11",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-4",
+    "stem": "A startup wants to offer an agent that analyzes the uploaded spreadsheets of customers. The agent has to run Python code. A task takes up to 40 minutes, and users should be able to close the browser in the meantime. The team has two developers and does not want to operate its own servers for the execution. Which option fits these requirements best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Message Batches API, which runs the generated Python code within 24 hours at half of the usual price",
+        "why": "Batches process requests. They are no environment for long tasks with the customer's files."
+      },
+      {
+        "id": "B",
+        "text": "The Agent SDK in the backend, which stops each task after 60 seconds, so that no server is under load for long",
+        "why": "Tasks take up to 40 minutes, and the team would have to operate the servers."
+      },
+      {
+        "id": "C",
+        "text": "Claude Managed Agents, where the agent loop and the sandbox run on Anthropic's infrastructure",
+        "why": "Long tasks continue without the browser, and the team does not operate an environment for the code."
+      },
+      {
+        "id": "D",
+        "text": "The Messages API, which is called from the browser and whose generated code is run in the browser of the user",
+        "why": "The work would end as soon as the user closes the browser."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Compare the options by duration, code execution and operation. These three points decide here.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Claude Managed Agents overview",
+        "quote": "Instead of building your own agent loop, tool execution, and runtime, you get a fully managed environment where Claude can read files, run commands, browse the web, and run code securely.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d1x-12",
+    "exam": "CCDV-F",
+    "domain": 1,
+    "objective": "Architecture and Runtime Selection",
+    "pool": "test-4",
+    "stem": "A developer moves an agent with the Agent SDK from a laptop to a cloud platform with several containers. On the laptop, users could continue a conversation on the next day. In the cloud, this fails in about two of three cases with the message that the session does not exist. The platform sends each request to any free container and replaces containers every night. Which two solutions are suitable? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set a higher limit for the turns of each conversation",
+        "why": "The users want to continue on the next day."
+      },
+      {
+        "id": "B",
+        "text": "Set up a SessionStore that saves the transcripts in a shared storage",
+        "why": "Every container can then load the conversation."
+      },
+      {
+        "id": "C",
+        "text": "Increase the memory of each container, so that sessions are kept for a longer time",
+        "why": "The disk of another container is still not reachable."
+      },
+      {
+        "id": "D",
+        "text": "Save the important results in the application's own database, and start a new session with them",
+        "why": "The continuation then no longer depends on a local file."
+      },
+      {
+        "id": "E",
+        "text": "Give all containers the same name and the same working directory",
+        "why": "The files are still on different disks."
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "Session files are stored locally. As soon as there are several computers, the state needs a common place.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Resume across hosts",
+        "quote": "Session files are local to the machine that created them.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "State that lives on local disk",
+        "quote": "To persist transcripts across hosts, configure a `SessionStore` adapter.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

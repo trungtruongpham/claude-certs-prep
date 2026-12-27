@@ -1,0 +1,532 @@
+[
+  {
+    "id": "ccar-p-d4x-01",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-4",
+    "stem": "A company sends each commit to Claude for a security review, about 6,000 a day for 1,200 pull requests. Developers push several times before they ask for a colleague's review, so about 70 percent of the reviewed versions are replaced within an hour. The findings are good, developers need them within ten minutes, and nobody wants a weaker review of what is merged in the end. The costs must fall by half. Which measure should the architect propose first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Review every commit as before, but with a smaller model that costs less than half as much per token",
+        "why": "This may weaken the review of exactly the versions that are merged."
+      },
+      {
+        "id": "B",
+        "text": "Review every second commit, which halves the costs exactly and keeps the model and the prompt unchanged",
+        "why": "The merged version could be one that was left out."
+      },
+      {
+        "id": "C",
+        "text": "Review when a pull request is ready and once more before the merge, but not after every single push",
+        "why": "Two reviews for 1,200 pull requests are 2,400 instead of 6,000, and the merged version is still checked."
+      },
+      {
+        "id": "D",
+        "text": "Review every commit as before, but through the Message Batches API, which halves the price of each request",
+        "why": "The price fits, but a batch can take up to 24 hours, and developers need the findings within ten minutes."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "First remove work that nobody uses. This saves money without lowering the quality.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-costs",
+        "title": "Code Review costs and usage",
+        "section": "How often reviews run",
+        "quote": "runs on each push, multiplying cost by the number of pushes",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-02",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-4",
+    "stem": "An agent repairs failed builds. The team compares effort levels on 200 real failures. At high effort, 84 percent are repaired at 1.00 dollar each. At low effort, 66 percent are repaired at 0.30 dollars each, and a second attempt at low effort repairs hardly any of the others. A repair counts only if the build then passes, which the pipeline checks automatically. The team wants to keep the rate of about 84 percent and lower the costs. Which plan should be tested?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run all failures at low effort twice, and accept the first repair whose build passes",
+        "why": "This is cheap, but the second attempt at low effort repairs hardly any further builds, so the rate would stay near 66 percent."
+      },
+      {
+        "id": "B",
+        "text": "Run all failures at low effort, and repeat at high effort only those whose build still fails",
+        "why": "About a third needs the second attempt, so the average cost is roughly 0.64 dollars."
+      },
+      {
+        "id": "C",
+        "text": "Run all failures at both levels at the same time, and use whichever build passes first",
+        "why": "Every failure would then cost 1.30 dollars."
+      },
+      {
+        "id": "D",
+        "text": "Run all failures at high effort, and reduce the limit for output tokens until the costs fall",
+        "why": "Repairs could be cut off in the middle, and the rate would fall."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A reliable automatic check makes a cheap first attempt possible. Pay more only for the cases that need it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Re-run failures at higher effort",
+        "quote": "run every task at a low setting and re-run only the failures at a higher one",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-03",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "test-4",
+    "stem": "A change board decides which releases need an additional security check. Claude should prepare this decision. The team wants to evaluate the assistant with 50 general questions about security from the internet. The architect looks at the process: the board has recorded its decisions and reasons for 400 releases, and it considers a missed check much worse than an unnecessary one. Which evaluation fits the process?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Test cases from the 400 recorded releases, scored by whether the decision matches, with missed checks weighted higher",
+        "why": "The test then measures the real task and the costs of its errors."
+      },
+      {
+        "id": "B",
+        "text": "Test cases from the 400 recorded releases, scored by the share of decisions that match, with all errors weighted equally",
+        "why": "A missed check is much worse for the board than an unnecessary one, and this score would hide the difference."
+      },
+      {
+        "id": "C",
+        "text": "A trial with the next ten releases, scored by whether the members of the board are satisfied with the preparation",
+        "why": "Ten cases are few, and satisfaction does not measure missed checks."
+      },
+      {
+        "id": "D",
+        "text": "Test cases written by the team for 50 invented releases, scored by a second model for the quality of the reasons",
+        "why": "Invented cases and good reasons do not show whether the assistant decides like the board."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Take the test cases and the scale from the process itself. The costs of the different errors belong in the scoring.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Design evals that mirror your real-world task distribution.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-04",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-4",
+    "stem": "A review agent is tested with 120 pull requests, each of which contains one known error. The agent finds 88 percent of them. After the release, developers turn it off, because it also reports three to five problems for changes without any error. The team is surprised, since the evaluation looked good. What was missing in the evaluation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pull requests without errors, together with a target for how rarely the agent may raise a false alarm",
+        "why": "The test measured only what the agent finds and not what it reports without a reason."
+      },
+      {
+        "id": "B",
+        "text": "More pull requests with errors, because a set of 120 cases is always too small for a reliable statement",
+        "why": "More cases of the same kind would not have shown the false alarms."
+      },
+      {
+        "id": "C",
+        "text": "A longer time limit, because the agent could have found the remaining 12 percent of the errors with more time",
+        "why": "The complaints concern unnecessary reports and not missed errors."
+      },
+      {
+        "id": "D",
+        "text": "A second judge model that confirms once again that the 88 percent were counted correctly by the first one",
+        "why": "The number was correct. It answered only half of the question."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Test both directions: cases in which the behavior should occur, and cases in which it should not.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "One-sided evals create one-sided optimization.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-05",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-4",
+    "stem": "A coding agent passes 98 percent of the tasks in the pipeline's evaluation. In production, only 80 percent of its changes are accepted. An analysis shows: in the evaluation, all tasks run one after another in the same container, and the files of earlier tasks stay there. Some solutions could be copied from the results of previous tasks. In addition, dependencies are already installed, which is not the case in production. Which two changes should the architect require? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run each task three times in the same container, and use the mean of the results",
+        "why": "The mean would contain the same advantage from the remaining files."
+      },
+      {
+        "id": "B",
+        "text": "Start each task in a fresh environment, without files from earlier tasks",
+        "why": "Results can then no longer benefit from the remains of other tasks."
+      },
+      {
+        "id": "C",
+        "text": "Set up the environment of the evaluation in the same way as the one in production",
+        "why": "The agent then meets the same obstacles, such as missing dependencies."
+      },
+      {
+        "id": "D",
+        "text": "Compare the solutions with those of earlier tasks, and remove tasks with a similar solution",
+        "why": "This hides some copies, but the environment would still differ from production."
+      },
+      {
+        "id": "E",
+        "text": "Replace the tasks that the agent has always solved with more difficult ones",
+        "why": "The rate would fall, but files from earlier tasks could still help."
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": "A good score is worth something only if the test resembles real use and each run starts clean.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "the agent in the eval functions roughly the same as the agent used in production",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "Each trial should be “isolated” by starting from a clean environment.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-06",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "test-4",
+    "stem": "A team compares a new prompt for its release assistant with the current one. In one run over 60 cases, the new prompt reaches 78 percent and the current one 75 percent. The model version was changed in the same comparison, because an update was available anyway. The product manager wants to introduce both today. What should the architect point out?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The new prompt is better, but only by three points, so the team should first compare its costs with those of the current one",
+        "why": "Nobody can say yet whether the prompt, the new model or chance caused the difference."
+      },
+      {
+        "id": "B",
+        "text": "The 60 cases are too few, so the same comparison should be repeated once with 200 cases and both changes together",
+        "why": "More cases lower the influence of chance, but the two changes would still be mixed."
+      },
+      {
+        "id": "C",
+        "text": "The model version should be introduced today, as an update by the provider does not need a test of its own",
+        "why": "A new model version can change the results considerably."
+      },
+      {
+        "id": "D",
+        "text": "Two things were changed at once, and three points in a single run may be chance; test each change separately in several runs",
+        "why": "Only then can the team say what caused a difference and whether it is real."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Change one thing at a time, and find out how much the result varies without any change.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "The structure of an evaluation",
+        "quote": "Because model outputs vary between runs, we run multiple trials to produce more consistent results.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-07",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "test-4",
+    "stem": "An architect wants to know whether a new design of a triage agent is better in real use. The offline evaluation shows a clear improvement. The agent handles 9,000 tickets a day and may assign them but not close them. A wrong assignment delays a ticket by about two hours. The team can direct requests to different versions. Which next step gives a reliable answer at a limited risk?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the offline evaluation ten times, and introduce the new version for all tickets if it wins each time",
+        "why": "This confirms the offline result, but it does not show the effect in real use."
+      },
+      {
+        "id": "B",
+        "text": "Give all tickets to the new version for one week, and compare the result with that of the same week in the previous year",
+        "why": "Many other things have changed in a year, and all tickets carry the risk."
+      },
+      {
+        "id": "C",
+        "text": "Give the easy tickets to the new version and the difficult ones to the old version, and compare the two groups",
+        "why": "The groups are different, so the comparison says nothing about the versions."
+      },
+      {
+        "id": "D",
+        "text": "Give a randomly chosen small share of the tickets to the new version, and compare both groups by the same measures",
+        "why": "Real tickets are used, the groups are comparable, and few tickets are affected by an error."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "An A/B test needs a random split, the same measures for both groups and enough cases.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "A/B testing validates significant changes once you have sufficient traffic.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-08",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-4",
+    "stem": "A team uses Claude as a judge for release notes. The judge gives a total score from 1 to 10. Two versions of the notes get 7 and 8, but nobody can explain the difference, and the score for the same text varies by up to three points. Release managers care about three things: all breaking changes are named, no change is invented, and customers understand the text. How should the judge be redesigned?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Three separate judgments, each of which gives a score from 1 to 10 for the general impression of the text",
+        "why": "Three general impressions are no clearer than one."
+      },
+      {
+        "id": "B",
+        "text": "One judgment by the same prompt, repeated 50 times for each text, with the mean value as the final score",
+        "why": "The mean would be more stable, but still nobody would know what it stands for."
+      },
+      {
+        "id": "C",
+        "text": "Three separate judgments, each with clear conditions for pass and fail, compared with ratings by release managers",
+        "why": "Each judgment is easier to explain, and the comparison shows whether it can be trusted."
+      },
+      {
+        "id": "D",
+        "text": "One judgment with a scale from 1 to 100, so that even small differences between two texts can be seen more clearly",
+        "why": "A finer scale does not make an unclear judgment more reliable."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Break \"good\" down into questions that can be answered with yes or no. Then compare the answers with experts.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "create clear, structured rubrics to grade each dimension of a task, and then grade each dimension with an isolated LLM-as-judge",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-09",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-4",
+    "stem": "A judge model compares two code explanations and chooses the better one. The team finds that it chooses the first one in 68 percent of the cases, even when both texts are exchanged. It also prefers longer texts. The results decide which prompt goes into production. The team wants to keep the comparison in pairs. Which measure makes the results more reliable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Judge each pair in both orders, count only matching decisions, and check a sample against ratings by people",
+        "why": "An influence of the position becomes visible and can be removed from the result."
+      },
+      {
+        "id": "B",
+        "text": "Always place the current prompt first and the new prompt second, so that all comparisons have the same structure",
+        "why": "The preference for the first position would then always help the current prompt."
+      },
+      {
+        "id": "C",
+        "text": "Accept the result, because a preference of 68 percent balances itself out when enough pairs are compared",
+        "why": "If one version is always first, the error does not balance itself out."
+      },
+      {
+        "id": "D",
+        "text": "Ask the judge to be fair and to ignore the order and the length, and use its decisions without any further check",
+        "why": "The instruction may help, but nobody would know whether it works."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Test a judge like any other component. An exchange of the order is a simple way to find a bias.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "LLM-as-judge graders should be closely calibrated with human experts to gain confidence that there is little divergence between the human grading and model grading.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-10",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "test-4",
+    "stem": "A model that a company uses in 14 pipelines will be retired in ten weeks. The team plans to replace the model ID in all pipelines on the last day, because \"the interface stays the same\". In a first test with the new model, two requests return a 400 error, and one prompt gives longer answers than before. Which plan should the architect recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the least important pipeline now, and switch the other 13 on the last day if there are no complaints",
+        "why": "Each pipeline has its own prompts, so one of them says little about the others."
+      },
+      {
+        "id": "B",
+        "text": "Switch on the last day, but keep the old model ID as an automatic fallback for requests that return an error",
+        "why": "Requests to a retired model fail, so there would be no fallback."
+      },
+      {
+        "id": "C",
+        "text": "Correct the two requests with the 400 error now, and switch all 14 pipelines together in the following week",
+        "why": "The longer answers show that the behavior has changed too, and this would not be tested."
+      },
+      {
+        "id": "D",
+        "text": "Start now: check the API differences, evaluate each pipeline with the new model, and switch step by step",
+        "why": "Errors and changed behavior are found while the old model is still available."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A new model ID can change the interface and the behavior. Plan the tests well before the retirement date.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Best practices",
+        "quote": "Test your applications with newer models well before the retirement date of your current model.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-11",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "test-4",
+    "stem": "A review pipeline is to be moved to a newer model. The regression suite passes with 96 percent, as before. The architect still does not want to switch all repositories at once, because the suite contains only errors from the last year. A wrong review can block a release. The pipeline can call two models for the same pull request. What is a careful next step before the switch?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the new model review a part of the real pull requests in the background, and compare without publishing its results",
+        "why": "Differences become visible in real cases, and no release is blocked by them."
+      },
+      {
+        "id": "B",
+        "text": "Let the new model review all pull requests and publish the results, and let the old model run in the background",
+        "why": "All repositories would immediately depend on the new model."
+      },
+      {
+        "id": "C",
+        "text": "Extend the regression suite with 500 cases that the new model has generated and also solved by itself",
+        "why": "The new model would then be tested with cases that suit its own strengths."
+      },
+      {
+        "id": "D",
+        "text": "Wait until the old model has been retired, because the comparison is then no longer necessary for the team",
+        "why": "The team would lose the chance to compare and to go back."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A shadow run shows how a new version behaves with real traffic, without consequences for users.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Measure on your own workload",
+        "quote": "Run the winner in shadow on a traffic slice before cutover, then keep the suite running.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4x-12",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-4",
+    "stem": "Since Tuesday, a release assistant has sometimes left out breaking changes. On Tuesday, the prompt was shortened. On Monday, the version of the ticket tool was updated. The model ID has not changed. The trace of a wrong answer is shown. Where is the cause most likely to be found?",
+    "exhibit": "Fri  tool list_changes  -> 48 items, 3 labeled \"breaking\"\n     answer: names all 3\nWed  tool list_changes  -> 20 items, 1 labeled \"breaking\"\n     field \"has_more\": true\n     answer: names 1 of 3",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the shortened prompt, because a shorter prompt always leads to answers in which some facts are missing",
+        "why": "The one breaking change in the result was named, so the prompt did its job."
+      },
+      {
+        "id": "B",
+        "text": "In the ticket system, because two of the three breaking changes were probably deleted there on Tuesday",
+        "why": "The field \"has_more\" shows that there are more entries."
+      },
+      {
+        "id": "C",
+        "text": "In the model, because its behavior can change at any time although the model ID has stayed the same",
+        "why": "A model ID stands for a fixed version, and the trace shows a different input."
+      },
+      {
+        "id": "D",
+        "text": "In the updated tool, which now returns the changes in pages, so that the assistant saw only the first 20 of them",
+        "why": "The answer names everything that the tool returned. The rest never reached the model."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Compare the input of the model before you judge its output. Here the input has changed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

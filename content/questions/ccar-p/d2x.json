@@ -1,0 +1,409 @@
+[
+  {
+    "id": "ccar-p-d2x-01",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "test-4",
+    "stem": "A review service sends the same 30,000 tokens of coding rules with every pull request. Caching is turned on, but the share of cached tokens is almost zero. The start of the request is shown. The service handles about 200 pull requests an hour. What should the architect change?",
+    "exhibit": "system:\n  \"Review run 48121, started 2026-12-27T09:14:55Z\"\n  [30,000 tokens of coding rules]   <- cache breakpoint\nmessages:\n  user: [diff of the pull request]",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the line with the run number and the time out of the system prompt and into the user message",
+        "why": "The start of the prompt is then identical each time, and the rules can be read from the cache."
+      },
+      {
+        "id": "B",
+        "text": "Shorten the coding rules to 10,000 tokens, and move the examples into the user message",
+        "why": "The first line would still differ in each request, and long prompts are the best case for caching."
+      },
+      {
+        "id": "C",
+        "text": "Move the cache breakpoint from the end of the rules to the end of the diff, so that more tokens are covered",
+        "why": "The first line would still differ in each request, and the diff is different every time as well."
+      },
+      {
+        "id": "D",
+        "text": "Extend the lifetime of the cache from five minutes to one hour, and leave the prompt as it is",
+        "why": "With 200 requests an hour, the short lifetime is long enough. The prefix never matches."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The cache needs an identical beginning. A single changing value at the start makes everything after it new.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "What breaks the cache",
+        "quote": "Put nothing that changes per request, such as a timestamp or a queue position, ahead of the stable prefix",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-02",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "test-4",
+    "stem": "Ten product teams use Claude for the same tasks in their pipelines: a check of database migrations, a check of API changes and a security checklist. Each team has copied the instructions into its own system prompt. The copies differ by now, and every request carries all three checklists, although most changes need only one. The architect wants one maintained version for each checklist and smaller prompts. Which packaging fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One skill with all three checklists in its description, so that Claude always knows the full contents of all three",
+        "why": "The description is always loaded, so this would not make the prompts smaller."
+      },
+      {
+        "id": "B",
+        "text": "Three skills in a shared repository, each with a description that says for which kind of change it applies",
+        "why": "Only the names and descriptions are always loaded, and a checklist is read when it is needed."
+      },
+      {
+        "id": "C",
+        "text": "Three MCP servers, each of which returns a checklist as text when Claude calls its only tool",
+        "why": "A server is unnecessary effort for text that needs no connection to a system."
+      },
+      {
+        "id": "D",
+        "text": "One shared system prompt with all three checklists, which the ten teams import when their job starts",
+        "why": "There would be one version, but each request would still carry everything."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Put reusable procedures into skills. Write the description so that Claude can recognize the right moment.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "title": "Agent Skills",
+        "section": "Level 1: Metadata (always loaded)",
+        "quote": "This lightweight approach means you can install many Skills without context penalty: until a Skill is triggered, only its name and description occupy context.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-03",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "test-4",
+    "stem": "An agent for incident analysis receives the following in each turn: the instructions (2,000 tokens), 38 tool definitions (24,000 tokens), and the results of all earlier log queries (up to 110,000 tokens). An evaluation shows that Claude uses only six of the tools and that old log results are hardly ever needed again. The answers become less accurate after about 15 turns. Which two changes improve both the accuracy and the costs? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the limit for output tokens, and ask Claude to think longer in each of its turns",
+        "why": "The input is the problem here and not the length of the output."
+      },
+      {
+        "id": "B",
+        "text": "Remove old tool results automatically, after Claude has written the important findings into notes",
+        "why": "The findings are kept, and most of the text that is no longer needed goes away."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the instructions after each log result, close to the point at which Claude decides",
+        "why": "This adds more text and does not remove the cause."
+      },
+      {
+        "id": "D",
+        "text": "Cache the entire context, because tokens from the cache no longer count toward the context window",
+        "why": "Caching lowers the price of the tokens. They still take up space in the context."
+      },
+      {
+        "id": "E",
+        "text": "Load the rarely used tools only on demand with tool search, and keep the six common ones available",
+        "why": "Most of the 24,000 tokens disappear from the turns that do not need them."
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": "List what is in the context, and ask what each part contributes to the next step.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "title": "Context windows",
+        "section": "How the context window works",
+        "quote": "As token count grows, accuracy and recall degrade, a phenomenon known as *context rot*.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Using with the memory tool",
+        "quote": "Claude can write those details to memory files, then look them up after the results are cleared.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-04",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Model Tier Selection",
+    "pool": "test-4",
+    "stem": "A company wants to use Claude in three steps of its pipeline: sorting 50,000 log lines a day into five categories, reviewing changes to the payment code, and writing commit summaries. A colleague suggests using the most capable model for all three steps, so that there is \"only one model to maintain\". The company has 300 labeled examples for each step. How should the architect choose the models?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Test a small and a larger model on the examples for each step, and use the cheapest one that meets the target there",
+        "why": "The choice then rests on results, and it can differ between the steps."
+      },
+      {
+        "id": "B",
+        "text": "Use the most capable model everywhere, because a uniform configuration always costs less than several models",
+        "why": "50,000 simple decisions a day would be paid for at a price that they do not need."
+      },
+      {
+        "id": "C",
+        "text": "Use the model with the best result in public benchmarks for each step, because these cover all kinds of tasks",
+        "why": "Public benchmarks do not show how a model performs on the company's own data."
+      },
+      {
+        "id": "D",
+        "text": "Use the smallest model everywhere, and replace it only when developers complain about the results",
+        "why": "Errors in the review of the payment code could reach production before anyone complains."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose the model for each task with your own examples. The best choice for one step may be wasteful for another.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Decide whether to upgrade or change models",
+        "quote": "Having a good evaluation set is the most important step in the process.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-05",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Model Tier Selection",
+    "pool": "test-4",
+    "stem": "An agent migrates old services to a new framework. Most of its turns are simple edits, but in about one of ten tasks it chooses a wrong approach at the start and then works for an hour in the wrong direction. With the most capable model, this almost never happens, but the costs would be five times as high. The team wants better decisions without paying the high price for each edit. Which design should the architect test?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The cheaper model does the work and asks a more capable model as an advisor for difficult decisions",
+        "why": "Most tokens are billed at the lower price, and the decisive points get better judgment."
+      },
+      {
+        "id": "B",
+        "text": "The cheaper model does the work with a longer time limit, so that it notices a wrong approach by itself",
+        "why": "The tasks already run for an hour without the mistake being noticed."
+      },
+      {
+        "id": "C",
+        "text": "The cheaper model does the work, and the more capable model repeats each edit to check whether it was right",
+        "why": "Each edit would then be paid for twice, although edits are not the problem."
+      },
+      {
+        "id": "D",
+        "text": "The more capable model does the work, and the cheaper model writes the summaries of the finished tasks",
+        "why": "Nearly all tokens would still be billed at the high price."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look at where the errors come from. A few difficult decisions do not justify an expensive model for every step.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool",
+        "title": "Advisor tool",
+        "section": "Advisor tool",
+        "quote": "This pattern fits long-horizon agentic workloads (coding agents, computer use, multistep research pipelines) where most turns are mechanical but having an excellent plan is crucial.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-06",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Prompting Technique Selection",
+    "pool": "test-4",
+    "stem": "A release assistant reads 14 documents: architecture decisions, test reports and old incident reports, about 90,000 tokens in total. The question, \"Is there a reason not to release version 8 today?\", is at the very start of the prompt, followed by the documents without separation. Claude often mixes up statements from different reports and overlooks an incident in the middle. No document can be left out. Which change to the prompt should be tested first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Put each document in its own tags with its source, place the question at the end, and ask for relevant quotes first",
+        "why": "Claude can tell the documents apart, and the task follows directly after the material."
+      },
+      {
+        "id": "B",
+        "text": "Number the documents, repeat the question before each one, and keep the rest of the prompt as it is now",
+        "why": "Numbers help a little, but there are still no clear limits, and the task is not at the end."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude for a summary of each document in 14 separate requests, and ask the question about the summaries",
+        "why": "The one incident that matters could be missing from its summary."
+      },
+      {
+        "id": "D",
+        "text": "Keep the order, and add a sentence that Claude must consider every document and must not mix up the reports",
+        "why": "This does not show where one document ends and the next one begins."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Structure helps with long inputs: documents at the top with their source, the question at the end.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Long context prompting",
+        "quote": "Queries at the end can improve response quality by up to 30 percent in tests, especially with complex, multidocument inputs.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-07",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "test-4",
+    "stem": "A pipeline uses the same model for two steps. Step one assigns a label to each commit. Step two looks for race conditions in changes to a scheduler. Both steps run at the highest effort level. Step one takes 40 seconds per commit and gives no better labels than in a test at low effort. Step two finds twice as many real errors as at low effort. What should the architect decide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the highest effort for both steps, but process the commits in parallel, so that step one takes less time",
+        "why": "The run gets shorter, but the additional tokens for the labels still bring no better quality."
+      },
+      {
+        "id": "B",
+        "text": "Use medium effort for both steps, as a middle level is a good compromise when two steps have different needs",
+        "why": "The labels would be slower than necessary, and the effect on the race conditions has not been measured."
+      },
+      {
+        "id": "C",
+        "text": "Use low effort for both steps, and run step two twice, since two cheap runs find as much as an expensive one",
+        "why": "Nobody has measured this, and both runs could miss the same errors."
+      },
+      {
+        "id": "D",
+        "text": "Use low effort for the labels and the highest effort for the race conditions, and record both results",
+        "why": "The effort then follows the benefit that was measured for each step."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Effort is a setting for each task. Test several levels, and choose the lowest one that keeps the quality.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "title": "Effort",
+        "section": "How effort works",
+        "quote": "The effort parameter affects **all tokens** in the response",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-08",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "test-4",
+    "stem": "A migration agent works for several hours. Its context is compacted automatically when it is nearly full. In two of ten runs, the agent later repeated an approach that had already failed, because the summary did not mention the failure. The team can control the point of compaction and the instructions for the summary, and the agent can write files. Which two measures should the architect introduce? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the point of compaction as far as possible, so that it happens less often",
+        "why": "It happens later, but the summary can still leave out the failure."
+      },
+      {
+        "id": "B",
+        "text": "Instruct the summary to keep failed attempts, open decisions and the reasons for them",
+        "why": "The summary then contains what is needed to avoid the same mistake."
+      },
+      {
+        "id": "C",
+        "text": "Let the agent keep a file with decisions and failed attempts, and read it again after each compaction",
+        "why": "The information no longer depends on the summary alone."
+      },
+      {
+        "id": "D",
+        "text": "Add an instruction to the first prompt that Claude must not repeat a failed approach",
+        "why": "Claude cannot follow this if it no longer knows which approach has failed."
+      },
+      {
+        "id": "E",
+        "text": "Use a model that can hold more context, and keep the instructions for the summary",
+        "why": "A run of several hours can fill this window as well, and the same gap would appear."
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": "A summary decides what the agent will still know. Tell it what must be kept, and store the most important facts outside.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Compaction",
+        "quote": "Start by maximizing recall to ensure your compaction prompt captures every relevant piece of information from the trace, then iterate to improve precision by eliminating superfluous content.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2x-09",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "System Prompt Diagnosis and Revision",
+    "pool": "test-4",
+    "stem": "A review agent in a pipeline has a system prompt with 74 rules that were added over a year, most of them after a single complaint. Rule 12 says, \"Always suggest an improvement.\" Rule 58 says, \"Comment only on errors.\" The comments vary from run to run. The team plans to add rule 75, \"Be consistent.\" What should the architect advise?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add rule 75 at the start of the prompt, and mark it as more important than all of the other rules",
+        "why": "Rules 12 and 58 would still contradict each other."
+      },
+      {
+        "id": "B",
+        "text": "Move the 74 rules without changes into a skill, which the agent loads at the beginning of each review",
+        "why": "The same contradictions would be in another place."
+      },
+      {
+        "id": "C",
+        "text": "Remove contradictions and outdated rules, keep a few clear principles, and test on known pull requests",
+        "why": "The variation comes from rules that cannot all be followed at once."
+      },
+      {
+        "id": "D",
+        "text": "Give each of the 74 rules a priority from 1 to 3, and ask Claude to follow the higher one whenever two of them conflict",
+        "why": "This settles some conflicts, but the prompt gets longer and keeps rules that nobody needs."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A prompt that grows with each complaint collects contradictions. Revise it like code, with tests.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "The anatomy of effective context",
+        "quote": "the minimal set of information that fully outlines your expected behavior",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

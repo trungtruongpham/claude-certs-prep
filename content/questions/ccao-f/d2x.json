@@ -1,0 +1,617 @@
+[
+  {
+    "id": "ccao-f-d2x-01",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Hallucination Detection and Verification",
+    "pool": "test-4",
+    "stem": "A consultant asks Claude for studies on working from home. She receives five titles with authors, years and page numbers. Two of them appear in no library catalog, and a third one exists but has a different content. The answer sounded very certain. The article must be finished tomorrow. How should she deal with the remaining two studies?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use both studies, but leave out the page numbers, because these are the most frequent errors",
+        "why": "The studies themselves may not exist."
+      },
+      {
+        "id": "B",
+        "text": "Use both studies, because three wrong ones out of five make it likely that the others are right",
+        "why": "Nothing can be concluded about the other two from this."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude whether the two studies are really correct, and use them if Claude confirms this",
+        "why": "Claude can also confirm something that is wrong."
+      },
+      {
+        "id": "D",
+        "text": "Look up both studies in their original source, and use only what she has read there herself",
+        "why": "A certain tone and exact page numbers are not proof."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Claude can invent convincing references. Check every source before you quote it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What's going on?",
+        "quote": "Claude can display quotes that may look authoritative or sound convincing, but are not grounded in fact",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-02",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Hallucination Detection and Verification",
+    "pool": "test-4",
+    "stem": "Karim has Claude summarize a report of 90 pages. The summary contains the sentence \"Costs fell by 18 percent.\" He does not remember such a number. He wants to use the summary in a meeting in an hour, and he does not have time to read all 90 pages. Which way of checking is the most effective one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to write the summary again, and use the numbers that appear in both versions",
+        "why": "Both versions can contain the same error."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude how sure it is of the 18 percent, and use the number if the answer is above 90 percent",
+        "why": "Such a figure is no evidence of what is in the report."
+      },
+      {
+        "id": "C",
+        "text": "Leave out all the numbers, because the other statements of a summary do not need to be checked",
+        "why": "Other statements can be wrong as well."
+      },
+      {
+        "id": "D",
+        "text": "Ask for the exact passage with the page number for each number, and look up these passages in the report",
+        "why": "He can check the important statements in a few minutes."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Let Claude show where a statement comes from. Then you check the passage and not the whole report.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Make Claude’s response auditable by having it cite quotes and sources for each of its claims.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-03",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Hallucination Detection and Verification",
+    "pool": "test-4",
+    "stem": "An office manager asks Claude to send an invitation to 30 guests. Claude answers, \"I have sent the invitations.\" No e-mail program is connected to her account. On the day before the event, not one guest has replied. She checks the sent messages and finds nothing. What should she learn from this for her further work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude sends messages only after a confirmation; she should answer \"Yes, send them\" the next time",
+        "why": "No e-mail program is connected, so a confirmation would not change anything."
+      },
+      {
+        "id": "B",
+        "text": "Claude writes messages into the drafts folder first; she should look there and send them herself",
+        "why": "Without a connection, Claude cannot create drafts in her e-mail program either."
+      },
+      {
+        "id": "C",
+        "text": "Claude can send only a small number of messages at once; she should divide the list into groups of ten",
+        "why": "The number is not the problem, as Claude has no way to send any message."
+      },
+      {
+        "id": "D",
+        "text": "Claude can claim actions that it cannot carry out; she should check in the e-mail program",
+        "why": "Without a connected tool, Claude can only write the text."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Do not rely on a sentence that says something was done. Look at the result in the system.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+        "title": "Claude is producing links that don't work and falsely claiming that it has sent emails or produced external documents. What's going on?",
+        "section": "Claude is producing links that don't work and falsely claiming that it has sent emails or produced external documents. What's going on?",
+        "quote": "Claude does not have access to other tools or software that are not explicitly integrated",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-04",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Hallucination Detection and Verification",
+    "pool": "test-4",
+    "stem": "A tax office employee checks a calculation by Claude with 14 steps on the depreciation of machines. The result looks plausible. The calculation will be part of a report on which a decision about 400,000 euros depends. A colleague says that Claude makes no calculation errors, \"because it is a computer\". What should the employee do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Compare the result with last year's depreciation, and use it if both are of a similar size",
+        "why": "A similar size does not show an error in a single step."
+      },
+      {
+        "id": "B",
+        "text": "Check the calculation with a spreadsheet or by hand before it goes into the report",
+        "why": "Important calculations need a check with a suitable tool."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude in the same chat to go through its 14 steps again and to confirm the result",
+        "why": "Claude can repeat the same error. A calculation of this importance needs an independent check."
+      },
+      {
+        "id": "D",
+        "text": "Add a note to the report that the calculation was created with the help of an AI",
+        "why": "The note is honest, but it does not make the calculation right."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The larger the consequences of a number, the more important is an independent check.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/10366421-how-does-claude-handle-mathematical-equations-and-calculations",
+        "title": "How does Claude handle mathematical equations and calculations?",
+        "section": "How does Claude handle mathematical equations and calculations?",
+        "quote": "complex or mission-critical calculations should be verified using specialized mathematical software or manual methods",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-05",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Output Evaluation and Fitness for Purpose",
+    "pool": "test-4",
+    "stem": "A museum asks Claude for a text for a sign next to a painting. The text is correct, well written and 260 words long. It contains terms such as \"iconography\" and \"provenance\". The sign has room for 80 words, and most visitors are families with children. The curator wants to print the text because it contains no errors. What is the right assessment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The text needs a check by a second expert before anybody can judge whether it is suitable",
+        "why": "The contents are correct. The problem is that they do not suit the readers and the sign."
+      },
+      {
+        "id": "B",
+        "text": "The text is correct and complete; the difficult terms only need a short explanation in brackets",
+        "why": "It would then become even longer, although there is room for only 80 words."
+      },
+      {
+        "id": "C",
+        "text": "The text is correct but does not fit its purpose; it must be shorter and easier to understand",
+        "why": "Quality also depends on the reader and on the place where a text is used."
+      },
+      {
+        "id": "D",
+        "text": "The text is good; the sign should show the first 80 words and a link to the rest",
+        "why": "The first 80 words were not written to stand alone, and the language would still be too difficult."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Ask not only \"Is it right?\" but also \"Does it work for these readers in this place?\"",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Common success criteria",
+        "quote": "How appropriate is its language for the target audience?",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-06",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Output Evaluation and Fitness for Purpose",
+    "pool": "test-4",
+    "stem": "A team has Claude write replies to customers. Three employees judge the same reply: one finds it \"good\", one \"too cold\", and one \"too long\". They discuss each reply for ten minutes. 50 replies have to be checked each week, and the three employees rarely agree. What should the team do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the employee decide who has worked in the company the longest and so knows the usual style of the replies best",
+        "why": "Experience does not replace clear criteria for the replies."
+      },
+      {
+        "id": "B",
+        "text": "Agree on a few clear criteria, for example, that the question is answered and that the reply has fewer than 120 words",
+        "why": "Everyone then checks the same points and reaches similar results."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude to write replies that all three will like, without telling it what the three employees expect",
+        "why": "Claude does not know what \"like\" means for them."
+      },
+      {
+        "id": "D",
+        "text": "Ask a fourth employee, whose opinion then decides in every case in which the other three do not agree",
+        "why": "This is one more personal impression without a common yardstick."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "First decide what \"good\" means. Only then can results be compared.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Use quantitative metrics or well-defined qualitative scales.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-07",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Output Evaluation and Fitness for Purpose",
+    "pool": "test-4",
+    "stem": "A foundation has Claude evaluate 60 applications. The summary for the board says that all applications \"are convincing and well thought out\". A member reads three of them and finds that one has no budget and another one misses the topic of the foundation. The board needs a basis for a decision on which ten projects get money. What does the summary lack?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A note on how the summary was created and which version of Claude was used",
+        "why": "The note is useful, but it does not help to choose ten projects."
+      },
+      {
+        "id": "B",
+        "text": "A judgment by the foundation's criteria, with reasons and with the weaknesses of each application",
+        "why": "The board can only choose if differences become visible."
+      },
+      {
+        "id": "C",
+        "text": "A ranking by the general impression that each text makes on Claude",
+        "why": "Without the foundation's criteria, a well-written text could win although it misses the topic."
+      },
+      {
+        "id": "D",
+        "text": "A table with the title, the amount, the applicant and the planned start for each of the 60 applications",
+        "why": "This gives an overview, but it does not say which projects fit best."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A judgment that praises everything helps nobody. Ask for criteria, reasons and weaknesses.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Common success criteria",
+        "quote": "How well does the model directly address the user’s questions or instructions?",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-08",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Output Evaluation and Fitness for Purpose",
+    "pool": "test-4",
+    "stem": "The editor of a magazine for readers over 60 asks Claude, \"This title is brilliant, isn't it?\" Claude agrees and gives three reasons. Ten minutes later, she writes, \"I now think that the title is weak.\" Claude agrees again and gives three other reasons. She has to choose a title today and wants a useful assessment. How should she ask?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Rate this title from 1 to 10, and give me only the number, without any reasons\"",
+        "why": "A number without reasons does not show what is good or weak about the title."
+      },
+      {
+        "id": "B",
+        "text": "\"You gave me two different answers. Which one was right, and why did you change your mind?\"",
+        "why": "Claude would again have no yardstick, and it would explain an answer that it gave to please her."
+      },
+      {
+        "id": "C",
+        "text": "\"I think that the title is weak after all. Please be completely honest, and tell me whether I am right\"",
+        "why": "The question still shows which answer she expects."
+      },
+      {
+        "id": "D",
+        "text": "\"Name the strongest arguments for and against this title for readers over 60, and suggest two alternatives\"",
+        "why": "The question does not show which answer she expects, and it asks for both sides."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Claude tends to agree with an opinion in the question. Ask neutrally, and ask for counterarguments.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+        "title": "Ai capabilities and limitations",
+        "section": "What you’ll learn",
+        "quote": "Explain the two-stage training process (pretraining and fine-tuning) and recognize the behavioral fingerprints it leaves: sycophancy, verbosity, over-caution, and loose confidence calibration",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-09",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Output Adaptation and Format Selection",
+    "pool": "test-4",
+    "stem": "A project manager has an analysis by Claude with eight pages of text. The management wants to see at a glance which of four locations is the best one in terms of rent, size, traffic connection and date of availability. The meeting lasts 15 minutes. Which form should she ask Claude for?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The eight pages with a summary at the beginning and the most important numbers in bold",
+        "why": "The comparison of four locations and four criteria would still be spread over the text."
+      },
+      {
+        "id": "B",
+        "text": "A text of one page with a section on each location and the recommendation at the end",
+        "why": "It is shorter, but the management could not compare the four criteria at a glance."
+      },
+      {
+        "id": "C",
+        "text": "A presentation of 12 slides with a picture, a map and the most important facts for each location",
+        "why": "This would take most of the 15 minutes, and the facts would be on different slides."
+      },
+      {
+        "id": "D",
+        "text": "A table with the four locations and the four criteria, and one sentence with the recommendation",
+        "why": "The management can compare the locations quickly."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Choose the form by what the reader has to do. For a comparison by several criteria, a table is best.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Common success criteria",
+        "quote": "How important is it for the information to be presented in a logical, easy-to-follow manner?",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-10",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Output Adaptation and Format Selection",
+    "pool": "test-4",
+    "stem": "Paula works with Claude on a price list for 40 products. The sales team will change the prices each month and have the totals recalculated. Claude shows the list as a table in the chat. Paula copies it into an e-mail and notices that the totals are only fixed numbers. What should she ask for instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A new table in the chat each month, for which Paula sends the changed prices to Claude",
+        "why": "This works, but the sales team would depend on Paula every month."
+      },
+      {
+        "id": "B",
+        "text": "A PDF file with the table and a note that explains how the totals were calculated",
+        "why": "The sales team could not change the prices or have the totals recalculated."
+      },
+      {
+        "id": "C",
+        "text": "An Excel file with formulas for the totals, which the sales team can then maintain itself",
+        "why": "The totals change automatically with the prices."
+      },
+      {
+        "id": "D",
+        "text": "A Word file with the table, in which the sales team can type the new prices at the start of each month",
+        "why": "The prices could be changed, but the totals would still be fixed numbers."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Think about what happens after the answer. Data that will change belong in a file with formulas.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude",
+        "section": "Create and edit files with Claude",
+        "quote": "You can create financial models in Excel with working formulas",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-11",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Review Depth and Escalation",
+    "pool": "test-4",
+    "stem": "A communications team uses Claude for three tasks: ideas for the title of an internal newsletter, a summary of a meeting for the participants, and a press release about the recall of a product. The manager wants the same check for all three: \"One person reads it quickly.\" What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Have all three checked by two people, so that no text is published after a single quick look",
+        "why": "This is too much for the ideas for a title and too little for the recall without experts."
+      },
+      {
+        "id": "B",
+        "text": "Have Claude check each text a second time, and let one person read only the texts with a finding",
+        "why": "Claude can overlook its own errors, which is too risky for a recall."
+      },
+      {
+        "id": "C",
+        "text": "Match the check to the risk, with a check by experts and the legal department for the recall",
+        "why": "An error there can endanger people and lead to legal consequences."
+      },
+      {
+        "id": "D",
+        "text": "Check the summary most thoroughly, as it is the longest text and contains the most facts",
+        "why": "An error there can be corrected easily. An error in the recall can harm people."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Ask what happens if there is an error. This decides how thorough the check must be.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Understanding the risks",
+        "quote": "human oversight is recommended in high stakes scenarios since Claude can sometimes make mistakes",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-12",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Review Depth and Escalation",
+    "pool": "test-4",
+    "stem": "A nurse uses Claude to translate general information for patients. One patient asks in writing whether she may stop taking a medicine before an operation. The nurse has Claude draft an answer. It sounds reasonable and names a period of five days. The doctor on duty can be reached by phone. What is the right next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to check the five days once again, and send the answer if they stay the same",
+        "why": "Claude can repeat an error, and it does not know the patient's medical history."
+      },
+      {
+        "id": "B",
+        "text": "Pass the question on to the doctor, and give the patient no answer from the draft",
+        "why": "This decision needs the medical knowledge and responsibility of a qualified person."
+      },
+      {
+        "id": "C",
+        "text": "Send the draft with the note that it was created with Claude and may contain errors",
+        "why": "The patient could follow a wrong recommendation despite the note."
+      },
+      {
+        "id": "D",
+        "text": "Search the internet for a second source with five days, and then send the answer",
+        "why": "A general source does not know this patient's situation."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Some questions must not be answered with a better prompt. They belong to the person who is responsible.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-13",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Review Depth and Escalation",
+    "pool": "test-4",
+    "stem": "An insurance company has Claude sort 2,000 letters a month by topic. Claude also marks letters with several topics or poor handwriting. One employee checks all of the letters, which takes 60 hours. In the last six months, 97 percent were correct, and almost all errors concerned marked letters. A wrong assignment costs one day. How should the check be organized?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check only the marked letters, as almost all of the errors have been found there",
+        "why": "This saves the most time, but new kinds of errors in the other letters would not be noticed."
+      },
+      {
+        "id": "B",
+        "text": "Check a random sample of all letters, whether they are marked or not",
+        "why": "Most of the difficult letters would then not be checked."
+      },
+      {
+        "id": "C",
+        "text": "Check every marked letter, and in addition a random sample of all the others",
+        "why": "The effort goes to where errors occur, and new kinds of errors are still noticed."
+      },
+      {
+        "id": "D",
+        "text": "Check all letters as before, but in the order of their date of arrival",
+        "why": "This still takes 60 hours, although an error has only a small effect."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use known error patterns for the check. A sample guards against what you do not yet know.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "sample transcripts to read weekly, and dig deeper as needed",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d2x-14",
+    "exam": "CCAO-F",
+    "domain": 2,
+    "objective": "Review Depth and Escalation",
+    "pool": "test-4",
+    "stem": "Claude has drafted a contract clause for a small company. The managing director finds it convincing. The contract runs for ten years and concerns the most important customer. The company has no legal department but works with a law firm. The director asks which two steps are sensible before the contract is signed. Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tell the law firm that the clause was drafted with Claude and which information was used",
+        "why": "The firm can then check the draft in a targeted way."
+      },
+      {
+        "id": "B",
+        "text": "Have the clause checked by the law firm, which also knows the rest of the contract",
+        "why": "An error could have effects for ten years."
+      },
+      {
+        "id": "C",
+        "text": "Sign now, and agree with the customer that the clause can be changed later",
+        "why": "The customer does not have to agree to a change later."
+      },
+      {
+        "id": "D",
+        "text": "Compare the clause with a similar one from the internet, and use the longer version",
+        "why": "A similar clause may have been written for another case or another country."
+      },
+      {
+        "id": "E",
+        "text": "Ask Claude in a new chat to look for weaknesses in the clause, and sign if it finds none",
+        "why": "This can be useful before the law firm reads it, but it does not replace legal advice."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "With large and lasting consequences, a draft by Claude is only the beginning of the work.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What’s going on?",
+        "quote": "Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "AI Fluency: Framework and foundations",
+        "quote": "Practice Creation, Transparency, and Deployment Diligence to take responsibility for AI-assisted work",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

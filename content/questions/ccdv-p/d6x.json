@@ -1,0 +1,267 @@
+[
+  {
+    "id": "ccdv-p-d6x-01",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-4",
+    "stem": "A company compares two models for a coding agent. Model A costs 0.30 dollars per run and solves 45 percent of the tasks. Model B costs 0.52 dollars per run and solves 90 percent. A failed run is noticed by automatic tests, and the task is started again with the same model until it succeeds. The purchasing department wants model A, because \"it costs 42 percent less\". Which calculation is suitable for the decision?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The costs per run: 0.30 dollars for A and 0.52 for B, because the invoice is based on the runs and not on the results",
+        "why": "The invoice also contains the repeated runs."
+      },
+      {
+        "id": "B",
+        "text": "The costs per solved task: about 0.67 dollars for A and about 0.58 dollars for B, because failed runs are also paid",
+        "why": "The expected number of runs is one divided by the success rate."
+      },
+      {
+        "id": "C",
+        "text": "The costs per month: they are the same for both, because the number of the tasks does not depend on the model",
+        "why": "The number of runs that are needed for the same tasks is different."
+      },
+      {
+        "id": "D",
+        "text": "The costs per token: they depend only on the price list, so no test with the company's own tasks is needed",
+        "why": "The number of tokens and the success rate differ between models."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Compare what a finished task costs. A cheap attempt that often fails can be the more expensive choice.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Compare models on cost per task",
+        "quote": "Compare models on cost per completed task, not per token, because you pay for failed attempts too.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6x-02",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-4",
+    "stem": "A company uses an agent for long analyses with 80 turns on average. The costs per analysis are 9 dollars. The team examines where they come from. The system prompt is short, the answers are short, and no cache is used. Each turn sends all earlier messages and tool results again. An engineer suggests saving 20 percent by shortening the answers. Where is the largest saving likely to be found?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the number of turns, with a limit of 20 for each analysis and a new start after that",
+        "why": "Long analyses can be sensible, and a new start would lose what the agent has found."
+      },
+      {
+        "id": "B",
+        "text": "In the system prompt, because it is sent 80 times and could be reduced to a single sentence",
+        "why": "It is short and makes up only a small part of the repeated input."
+      },
+      {
+        "id": "C",
+        "text": "In the answers, as suggested, for example with a limit of 200 output tokens for each of them",
+        "why": "The answers are short, so there is little to save."
+      },
+      {
+        "id": "D",
+        "text": "In caching the history that is sent again in each turn, and in clearing old tool results that are no longer needed",
+        "why": "With 80 turns, the repeated input makes up most of the costs, and cached input is much cheaper."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The costs of a long run grow with the history. Look at the repeated input first.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Why caching comes first",
+        "quote": "by default every turn of an agentic task resends the entire growing conversation",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6x-03",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-4",
+    "stem": "A platform team gives 30 internal teams access to Claude through one common API key. At the end of the month, the finance department wants to divide the costs of 48,000 dollars among the teams. In addition, one team used up half of the budget in a weekend with a faulty script. Which structure solves both problems with the functions of the platform?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One separate organization for each team, with its own contract, its own administrators and its own invoice",
+        "why": "This would separate the costs, but it creates a lot of administrative work without a need."
+      },
+      {
+        "id": "B",
+        "text": "One common key as before, and a table in which each team enters the estimated number of its requests every week",
+        "why": "Estimates do not match the invoice and do not stop a faulty script."
+      },
+      {
+        "id": "C",
+        "text": "One common key as before, and an e-mail to all teams as soon as half of the total budget has been used",
+        "why": "The message would not show the cause, and it would stop nothing."
+      },
+      {
+        "id": "D",
+        "text": "One workspace for each team or product, with its own keys, a spend limit and reports for each workspace",
+        "why": "Costs can be assigned, and a faulty script reaches only the limit of its own workspace."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Workspaces separate teams, keys, limits and costs, while the administration stays in one place.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+        "title": "Workspaces",
+        "section": "Workspaces",
+        "quote": "Use workspaces to separate different projects, environments, or teams while maintaining centralized billing and administration.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6x-04",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Cost Architecture at Scale",
+    "pool": "test-4",
+    "stem": "A company enriches 2 million product texts each quarter. The work runs through the Messages API in real time during the day, although the results are used only a week later. All requests contain the same 6,000 tokens of instructions. In the last test, a smaller model reached the same quality at a third of the price. Which two measures lower the costs without a disadvantage for the users of the results? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn on fast mode for the instructions, so that each request ends sooner",
+        "why": "Fast mode does not reduce tokens, and it costs more."
+      },
+      {
+        "id": "B",
+        "text": "Shorten the instructions from 6,000 to 1,000 tokens, and release them without a test",
+        "why": "This would be cheaper, but the quality could fall without anyone noticing."
+      },
+      {
+        "id": "C",
+        "text": "Combine 100 product texts in one request, and release this without a test",
+        "why": "The instructions would be sent less often, but errors and mix-ups could increase."
+      },
+      {
+        "id": "D",
+        "text": "Use the smaller model, since it reached the same quality in the test",
+        "why": "The measured quality is the same at a lower price."
+      },
+      {
+        "id": "E",
+        "text": "Process the texts through the Message Batches API",
+        "why": "The results have a week of time, and batch processing costs half as much."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Work without a hurry belongs in a batch. A smaller model is a good choice if a test supports it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Optimizing for cost and intelligence",
+        "quote": "Free wins cut spend without touching quality: prompt caching, token hygiene, a prompt audit against the model you are running, and batch processing at 50% off for work that can wait up to 24 hours.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6x-05",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-4",
+    "stem": "Users of an assistant complain that \"nothing happens\" after they send a question. The measurements for a typical request are shown. The complete answer has about 700 words, and users read it from top to bottom. The team wants to improve the experience without a change to the content or to the model. What should it do first?",
+    "exhibit": "search in the index          0.3 s\ntime to first token          0.9 s\ngeneration of the answer    11.8 s\ndisplay                      after the complete answer",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the search to a faster index, and load it into memory before the first question of the day",
+        "why": "It takes only 0.3 of about 13 seconds."
+      },
+      {
+        "id": "B",
+        "text": "Show a progress bar that fills up over 13 seconds, until the complete answer is displayed",
+        "why": "Users would be informed, but they would still wait for the whole time."
+      },
+      {
+        "id": "C",
+        "text": "Cache the instructions of the prompt, so that the time to the first token falls by half",
+        "why": "Users see nothing before the end of the answer, so half a second would hardly be noticed."
+      },
+      {
+        "id": "D",
+        "text": "Stream the answer, so that users can begin to read after about one second",
+        "why": "The total time stays the same, but the waiting time that users notice becomes much shorter."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Look at the moment when users see something. Streaming uses the time in which the rest is still being written.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "title": "Reducing latency",
+        "section": "3. Stream responses",
+        "quote": "This can significantly improve the perceived responsiveness of your application, as users can see the model’s output in real time.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d6x-06",
+    "exam": "CCDV-P",
+    "domain": 6,
+    "objective": "Latency Engineering",
+    "pool": "test-4",
+    "stem": "An agent answers questions about a customer. It calls five tools: contact data, contracts, invoices, tickets and payments. None of them needs the result of another, and all of them only read. At the moment, the agent calls them one after another in five turns. A request takes 21 seconds, 13 of which are model requests between the calls. The team has already ruled out a smaller model for quality reasons. Which change is the most effective one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Combine contracts and invoices in one tool, which lowers the number of turns from five to four",
+        "why": "This saves one turn, but four of them would still run in sequence."
+      },
+      {
+        "id": "B",
+        "text": "Stream the answer, and show the user which tool is running at the moment",
+        "why": "The user would see the progress, but the request would still take 21 seconds."
+      },
+      {
+        "id": "C",
+        "text": "Let the agent request all five tools in one turn, and run them at the same time",
+        "why": "Four model requests disappear, and the waiting time for the tools falls to that of the slowest one."
+      },
+      {
+        "id": "D",
+        "text": "Cache the prompt, so that each of the five model requests between the calls takes less time than now",
+        "why": "The requests get a little shorter, but all of them remain."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Independent reading steps do not need an order. Every saved turn also saves a model request.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use",
+        "section": "Execution semantics",
+        "quote": "Independent, read-only operations are usually safe to run in parallel for lower latency.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

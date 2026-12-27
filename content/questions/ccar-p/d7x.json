@@ -1,0 +1,223 @@
+[
+  {
+    "id": "ccar-p-d7x-01",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "test-4",
+    "stem": "Claude Code creates about half of the changes in a company. After an outage, the developer who had merged the change says, \"Claude wrote that; I only pressed the button.\" No second person had seen the change, because the repository does not require an approval. The management asks for a clear assignment of responsibility that does not slow down small changes too much. What should the architect propose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second Claude session reviews each change and approves it, and the developer is responsible only for its own code",
+        "why": "A review by Claude can help, but it does not replace a person who answers for the change."
+      },
+      {
+        "id": "B",
+        "text": "Every change by Claude gets a label in the ticket system, and the team lead is responsible for all changes with it",
+        "why": "A label creates transparency, but the team lead has not seen the changes and cannot answer for them."
+      },
+      {
+        "id": "C",
+        "text": "Every change by Claude needs the approval of two people, whatever its size and the part of the system",
+        "why": "This would slow down small changes, which the management does not want."
+      },
+      {
+        "id": "D",
+        "text": "The person who submits a change is responsible for it, and risky paths need an approval by a second person",
+        "why": "Responsibility stays with people, and the additional effort arises only where it matters."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Changes from an AI tool need the same owner as any other change. Rules in the repository should prevent self-approval.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/security",
+        "title": "Security",
+        "section": "User responsibility",
+        "quote": "You're responsible for reviewing proposed code and commands for safety before approval.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7x-02",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "test-4",
+    "stem": "A company uses Claude Approvals for its repositories. For the folder infra/, the policy requires two approvals. The check \"Claude Approvals\" shows \"1/2\" for a pull request, but the author was able to merge it. In the settings of the repository, only the check \"unit-tests\" is marked as required, and the policy file contains \"mode: observe\". Which two changes are necessary so that the rule takes effect? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the policy file to the folder infra/, to which the rule applies",
+        "why": "A policy in the root of the repository can contain rules for folders."
+      },
+      {
+        "id": "B",
+        "text": "Make the \"Claude Approvals\" check a required check in the branch rules of the repository",
+        "why": "Without this, GitHub does not stop a merge when the check is not fulfilled."
+      },
+      {
+        "id": "C",
+        "text": "Raise the number of approvals for infra/ from two to three",
+        "why": "A higher number has no effect as long as nothing is enforced."
+      },
+      {
+        "id": "D",
+        "text": "End the observe mode in the policy file, so that the rules are enforced",
+        "why": "In observe mode, the check only shows what the policy would decide."
+      },
+      {
+        "id": "E",
+        "text": "Remove \"unit-tests\" from the required checks, which has taken the place of the approval check",
+        "why": "A repository can have several required checks."
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "The observe mode is good for a trial. After that, the policy must be enforced and the check must be required.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/approvals",
+        "title": "Claude Approvals",
+        "section": "Merges without human review",
+        "quote": "You leave the check optional: for the Claude Approvals check to block a merge, make it a required check in GitHub and enforce the policy",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7x-03",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-4",
+    "stem": "A company distributes security settings for Claude Code to 900 computers. A developer needs an additional permission for a test tool, and the team lead wants to give it to the whole project. The company's settings contain a deny rule \"Bash(curl *)\". The team lead adds \"Bash(curl https://test.internal/*)\" to the allow list of the project. The call is still refused. Which explanation is correct?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Allow rules may not contain addresses, so the team lead has to replace the address with the name of the tool",
+        "why": "Allow rules can contain a pattern for the command."
+      },
+      {
+        "id": "B",
+        "text": "Deny rules are checked before allow rules, so a more precise allow rule cannot make an exception to them",
+        "why": "The company would have to change its own rule or offer a different way."
+      },
+      {
+        "id": "C",
+        "text": "The rule in the project is too short; it needs a number for its priority that is higher than that of the company",
+        "why": "Rules have no number for their priority."
+      },
+      {
+        "id": "D",
+        "text": "The project settings are read only after a restart of the computer, so the team lead has to wait until tomorrow",
+        "why": "The order of the rules is the cause and not the time at which they are read."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The order is fixed: deny, then ask, then allow. Plan exceptions before you distribute a broad deny rule.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permissions",
+        "title": "Configure permissions",
+        "section": "Manage permissions",
+        "quote": "An allow rule can't carve an exception out of a deny rule.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7x-04",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-4",
+    "stem": "A platform team offers an agent as a service. It uses the Agent SDK and works in repositories that customers name. In a test, the behavior changed from repository to repository: in one, a hook of the customer ran, and in another, the agent followed instructions from the customer's CLAUDE.md. The service should behave in the same way everywhere and should use only the team's own rules. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Delete the .claude folder in each customer's repository before the agent starts, and restore it at the end of the run",
+        "why": "This changes files of the customers and can fail in the middle of a run."
+      },
+      {
+        "id": "B",
+        "text": "Add an instruction to the system prompt that the agent should ignore the configuration of the repository in all cases",
+        "why": "Hooks are run by the program and do not depend on an instruction to the model."
+      },
+      {
+        "id": "C",
+        "text": "Turn off the user, project and local settings with an empty settingSources list, and pass its own options",
+        "why": "The agent then no longer takes over the configuration of the repositories."
+      },
+      {
+        "id": "D",
+        "text": "Ask each customer to remove hooks and CLAUDE.md from their repositories before they use the service of the team",
+        "why": "Customers need these files for their own work."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "By default, the SDK loads the same settings as the command line. A service should decide on this itself.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+        "title": "Use Claude Code features in the SDK",
+        "section": "Control filesystem settings with settingSources",
+        "quote": "pass an empty array to disable user, project, and local settings",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7x-05",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-4",
+    "stem": "A platform team publishes a plugin with a release checklist in an internal marketplace. The plugin.json file contains \"version\": \"2.0.0\". On Monday, the team corrected an error in the checklist and pushed the change. On Thursday, 160 developers still use the old checklist, although their computers look for updates. A few pipelines install the plugin freshly in each run and have the new version. What is the cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The marketplace can hold only one version, so the developers have to delete the plugin and install it again",
+        "why": "New versions can be published in the same marketplace."
+      },
+      {
+        "id": "B",
+        "text": "The version number was not changed, so existing installations see no new version; raise it with each release",
+        "why": "Clients compare the version and not the contents."
+      },
+      {
+        "id": "C",
+        "text": "The developers have too few rights, so an administrator has to push the change once more from their own account",
+        "why": "The change has been published, as the pipelines show."
+      },
+      {
+        "id": "D",
+        "text": "The plugin contains a skill, and skills are never updated after they have been installed on a computer once",
+        "why": "Skills in a plugin are updated together with the plugin."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Treat a plugin like any other software: every published change needs a new version number.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+        "title": "Host and maintain a marketplace",
+        "section": "Release a new version",
+        "quote": "If you set `\"version\": \"1.0.0\"` and push new commits without changing it, users don't receive them.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

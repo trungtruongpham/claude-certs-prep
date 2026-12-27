@@ -1,0 +1,518 @@
+[
+  {
+    "id": "ccdv-p-d1x-01",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "test-4",
+    "stem": "A service answers questions about internal documentation for 30,000 employees. The first version is an agent with nine tools. An analysis of 5,000 requests shows that 93 percent follow the same path: one search, then one answer. The remaining seven percent need several searches that build on each other. The median response time is 14 seconds, and the target is five. Which architecture should the team test?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same agent with a stronger model, because a more capable model needs fewer tools to reach an answer in the same time",
+        "why": "The agent loop itself takes the time in the simple cases."
+      },
+      {
+        "id": "B",
+        "text": "A fixed path with one search for most requests, and the agent only for the complex ones",
+        "why": "The common case gets short and predictable, and the rare case keeps its flexibility."
+      },
+      {
+        "id": "C",
+        "text": "A fixed path with one search for all of the requests, including complex ones",
+        "why": "Seven percent of the requests would get poor answers."
+      },
+      {
+        "id": "D",
+        "text": "Nine subagents, one for each tool, which all work on every request at the same time and send their results to a coordinator",
+        "why": "This raises the costs of requests that need a single search."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Look at the real distribution of the requests. Do not pay for flexibility where the path is always the same.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "optimizing single LLM calls with retrieval and in-context examples is usually enough",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-02",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "test-4",
+    "stem": "A company wants to offer a research agent to its customers. The team has three engineers and three months. It does not want to operate sandboxes, an agent loop or session storage. The data is not covered by special retention agreements, and Anthropic's cloud is allowed. In the future, the same agent definition should be used for thousands of sessions with a controlled version. Which basis fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Claude Code command line in a separate container for each customer",
+        "why": "The team would operate the containers, and there would be no central version of an agent."
+      },
+      {
+        "id": "B",
+        "text": "Claude Managed Agents, with a versioned agent and one session for each task",
+        "why": "The loop, the sandbox and the session storage are part of the service."
+      },
+      {
+        "id": "C",
+        "text": "The Messages API with the tool runner of an SDK and a sandbox from a third provider",
+        "why": "The team would have to connect and operate the loop, the sandbox and the storage."
+      },
+      {
+        "id": "D",
+        "text": "The Agent SDK in the team's own containers, with an adapter that stores the sessions in a database",
+        "why": "This would work, but the team would operate containers and storage, which it wants to avoid."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Compare what each option leaves to your team: the loop, the sandbox, the state and the operation.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Claude Managed Agents overview",
+        "quote": "Instead of building your own agent loop, tool execution, and runtime, you get a fully managed environment where Claude can read files, run commands, browse the web, and run code securely.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-03",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Architecture Selection at Scale",
+    "pool": "test-4",
+    "stem": "A team builds a system that writes migration scripts. A second Claude call checks each script against 14 written rules and returns the violations. The first call then corrects the script. In a test, the number of violations fell from 5.1 to 1.2 in the first round, to 0.4 in the second, and it stayed at 0.4 in the third to eighth. The present design repeats the loop until there are no violations. How should the loop end?",
+    "options": [
+      {
+        "id": "A",
+        "text": "After exactly eight rounds in all cases, so that each script costs the same amount and the invoice can be predicted",
+        "why": "Scripts without violations would go through unnecessary rounds."
+      },
+      {
+        "id": "B",
+        "text": "After the first round, with a person for each script that still has a violation",
+        "why": "The second round still brought a clear improvement, so people would do work that the loop can do."
+      },
+      {
+        "id": "C",
+        "text": "After the rules are met or after two or three rounds, with a person for the rest",
+        "why": "Further rounds showed no benefit, and an unsolved case needs a different treatment."
+      },
+      {
+        "id": "D",
+        "text": "Only when there are no more violations, whatever the number of rounds is",
+        "why": "The measurement shows no improvement after the second round, so the loop may never end."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An evaluator loop needs clear criteria and a limit. Take the limit from the measured benefit of each round.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Agents",
+        "quote": "The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-04",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "test-4",
+    "stem": "A lead agent divides an analysis of 80 suppliers among eight subagents. The instruction for each is \"Research some of the suppliers and report what is important.\" The result: 19 suppliers were examined twice, 11 not at all, and the reports have eight different structures. The model and the tools are suitable. Which change to the lead agent solves the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A ninth subagent compares the eight reports and brings them into one structure",
+        "why": "The structure would be uniform, but 11 suppliers would still be missing."
+      },
+      {
+        "id": "B",
+        "text": "Each subagent gets a fixed list of suppliers, the questions to answer and an output format",
+        "why": "Clear boundaries prevent gaps and double work, and the results can be combined."
+      },
+      {
+        "id": "C",
+        "text": "Each subagent gets ten suppliers at random from the full list and the same open instruction as before",
+        "why": "The random choice can again contain suppliers twice, and the reports would still differ."
+      },
+      {
+        "id": "D",
+        "text": "Each subagent writes its suppliers to a shared file before it starts with the search",
+        "why": "This can prevent some double work, but nobody checks whether all 80 are covered or what the reports contain."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The lead agent is responsible for the division. A subagent knows only what is in its task.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-05",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "test-4",
+    "stem": "A team lets subagents start further subagents in the Agent SDK. It has raised the default limit for the depth. In a test, one request led to 240 subagents in four levels and cost 310 dollars. The lead agent had an instruction to \"use subagents economically\". The team wants to keep the function, because two levels are useful for large tasks. What should limit this behavior?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A smaller model for the subagents in the third and fourth level",
+        "why": "The number of subagents could still grow without a limit."
+      },
+      {
+        "id": "B",
+        "text": "A message to the team as soon as the costs of a request are higher than 300 dollars, so that it can end the run by hand",
+        "why": "Most of the money would already have been spent."
+      },
+      {
+        "id": "C",
+        "text": "Limits in the configuration for the depth, the number at the same time and the total cost of the query",
+        "why": "Limits outside the model apply, whatever the lead agent decides."
+      },
+      {
+        "id": "D",
+        "text": "A more precise instruction to the lead agent, with the number of subagents that is suitable for a small, a medium and a large task",
+        "why": "This is useful guidance, but it does not guarantee an upper limit."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use instructions for good judgment and limits for safety. Both are needed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Cap subagent depth, concurrency, and spend",
+        "quote": "how deeply subagents nest, how many run at once, and how much the whole query spends",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-06",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Multi-Agent Orchestration",
+    "pool": "test-4",
+    "stem": "Three subagents examine a system for security, performance and accessibility. The results go into one report. At present, the lead agent waits for each subagent, although none of them needs the results of the others. An engineer also suggests that the subagents should edit the affected files at once, while they are searching. All three work in the same checkout. Which design should the team choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The three examinations run in parallel without write access, and one agent makes the changes afterwards",
+        "why": "Reading in parallel is safe, and a single writer avoids conflicting edits."
+      },
+      {
+        "id": "B",
+        "text": "One subagent carries out all three examinations and edits the files, with one combined instruction",
+        "why": "This gives up the short run time and the specialized instructions."
+      },
+      {
+        "id": "C",
+        "text": "The three examinations run in sequence without write access, because subagents cannot run in parallel",
+        "why": "Independent subagents can work in parallel."
+      },
+      {
+        "id": "D",
+        "text": "The three examinations run in parallel and edit files at once, and conflicts are corrected at the end",
+        "why": "Edits by three agents in one checkout can overwrite each other."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Reading can usually be parallel. Collect the changes, and let one place carry them out.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Multi-agent container",
+        "quote": "Give each agent its own working directory so they do not overwrite each other's files",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-07",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "test-4",
+    "stem": "A support agent uses the memory tool across sessions. In a security test, a tester brought the agent to request the path \"/memories/../../etc/app/secrets.env\". The team's handler opened the file and returned its contents. A developer wants to add to the system prompt that Claude must use only paths in /memories. What is the necessary correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The handler resolves each path and rejects everything outside of /memories",
+        "why": "The application carries out the file operation, so the application must check it."
+      },
+      {
+        "id": "B",
+        "text": "The handler rejects each path that contains the text \"../\", and opens all others",
+        "why": "Other spellings, such as an encoded or an absolute path, would still leave the folder."
+      },
+      {
+        "id": "C",
+        "text": "The system prompt permits only paths in /memories, and the handler writes each violation to a log",
+        "why": "The contents would still be revealed, and the violation would be noticed only afterwards."
+      },
+      {
+        "id": "D",
+        "text": "The handler runs under an account that can read the whole server but not write to it",
+        "why": "Reading is exactly the problem here."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The memory tool only requests operations. Your code carries them out and is responsible for the limits.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "title": "Memory tool",
+        "section": "Getting started",
+        "quote": "Your handler must reject paths outside /memories, so read Path traversal protection before you write it.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-08",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "test-4",
+    "stem": "A voice agent handles calls that last up to 90 minutes. When the context is nearly full, a summary is written, and the caller hears nothing for eight seconds. In addition, callers sometimes have to repeat the last sentence, because it appears only in general terms in the summary. The team controls the requests itself. Which design solves both problems?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write the summary with a faster model, and replace all turns with it as before",
+        "why": "The pause gets shorter, but the last sentence would still appear only in general terms."
+      },
+      {
+        "id": "B",
+        "text": "Write no summary, and remove the oldest turns when the context is nearly full",
+        "why": "There is no pause, but information from the beginning would be lost completely."
+      },
+      {
+        "id": "C",
+        "text": "Write the summary earlier, at half of the context, and then replace all of the turns with it",
+        "why": "The pause would come earlier and more often, and the last sentence would still be changed."
+      },
+      {
+        "id": "D",
+        "text": "Write the summary in the background for the older turns, and keep the latest turns word for word",
+        "why": "The conversation goes on during the summary, and the last sentences are not changed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Decide what must stay word for word and when the summary is written. These are two separate decisions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+        "title": "Compaction overview",
+        "section": "On-demand compaction options",
+        "quote": "when the conversation can’t pause for the summary. The request runs while work continues, and you swap the block in when it arrives",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-09",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Context and Memory Architecture",
+    "pool": "test-4",
+    "stem": "An agent removes old tool results from its context to save tokens. After each removal, the costs of the next request rise sharply. The log shows a removal in nearly every turn, each time about 1,500 tokens. The unchanged part before the removed results has 60,000 tokens, and the part after them has 90,000. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn off the prompt cache for this agent, and keep the removal of tool results as it is",
+        "why": "They can be combined if removals are rare and large enough."
+      },
+      {
+        "id": "B",
+        "text": "Remove the first 60,000 tokens instead, because these cause the highest costs in every single request",
+        "why": "They are read from the cache at a low price and contain the instructions."
+      },
+      {
+        "id": "C",
+        "text": "Remove an even smaller amount each time, for example 1,000 tokens in each of the requests",
+        "why": "The cache after the change is lost, however small the change is."
+      },
+      {
+        "id": "D",
+        "text": "Remove a larger amount at once and less often, for example with a minimum amount for each removal",
+        "why": "Each removal makes the cache after that point invalid, so it must be worth it."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Every change in the middle of the prompt has a price. Collect small removals into a large one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Context editing and prompt caching",
+        "quote": "To account for this, clear enough tokens to make the cache invalidation worthwhile.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-10",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-4",
+    "stem": "An agent built with the Agent SDK works on orders in containers. The team has set up a SessionStore, so that another container can continue a session. After a container failed, a new one continued the conversation, but the agent reported that the file \"analysis.csv\", which it had created before, did not exist. The team thought that the session had been saved completely. What is missing?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A separate storage for files in the working directory, because the store keeps only the transcript",
+        "why": "The conversation was restored, but the file was on the disk of the lost container."
+      },
+      {
+        "id": "B",
+        "text": "An instruction to create the file again whenever it is not found",
+        "why": "This hides the cause and could lead to different results."
+      },
+      {
+        "id": "C",
+        "text": "A second SessionStore for the same session, because one of the two could fail at the same time as the container",
+        "why": "Two stores would both contain only the transcript."
+      },
+      {
+        "id": "D",
+        "text": "A longer lifetime of the session, because the store deletes files that are older than one hour in the standard configuration",
+        "why": "The store never contained the file."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Conversation and files are two kinds of state. Plan the storage for both.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Session and state persistence",
+        "quote": "`SessionStore` mirrors transcripts, not `CLAUDE.md` memory files or other working-directory artifacts.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-11",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-4",
+    "stem": "An agent processes 2,000 invoices in one run of about five hours. For each invoice, it reads the document, creates a booking and sends a confirmation. After three hours, the process was ended by an update of the server. The restart began with invoice 1, and 1,180 suppliers got a second confirmation. Which design is robust against such an interruption?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Record each finished step for each invoice, and check this record before a step is carried out",
+        "why": "A restart then continues at the right place and repeats no booking or confirmation."
+      },
+      {
+        "id": "B",
+        "text": "Send the confirmations only at the end of the run, when all of the bookings have been created",
+        "why": "After an interruption, the bookings would still be created twice."
+      },
+      {
+        "id": "C",
+        "text": "Divide the run into ten runs of 200 invoices, and start a failed run again from its first invoice",
+        "why": "Fewer invoices would be affected, but up to 200 suppliers could still get a second confirmation."
+      },
+      {
+        "id": "D",
+        "text": "Resume the session of the agent after the restart, and let it continue from its conversation",
+        "why": "The conversation may not contain the last step, so a booking could be created twice."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Save the progress outside the process, and make each step safe to repeat.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Production reliability and engineering challenges",
+        "quote": "deterministic safeguards like retry logic and regular checkpoints",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d1x-12",
+    "exam": "CCDV-P",
+    "domain": 1,
+    "objective": "Durable Execution and State Management",
+    "pool": "test-4",
+    "stem": "A team lets a coding agent work with file checkpointing. In one run, the agent changed three files with the Edit tool and then ran a script through Bash that deleted a fourth file, which it had never edited. The result was wrong, and the team rewound the files to the starting point. Three files were restored, but the fourth is still missing. How should the team protect itself in the future?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Allow the agent only one edit in each run, so that never more than one file has to be restored by the team",
+        "why": "The missing file was not changed by an edit."
+      },
+      {
+        "id": "B",
+        "text": "Create a checkpoint after each single edit, because the missing file was changed between two checkpoints of the run",
+        "why": "The number of checkpoints does not matter for a file that is not tracked."
+      },
+      {
+        "id": "C",
+        "text": "Repeat the rewind until the fourth file appears again, because large files need several steps",
+        "why": "The checkpoint does not contain this file."
+      },
+      {
+        "id": "D",
+        "text": "Create a commit in Git before each run, because checkpoints do not cover every change by a command",
+        "why": "Git can restore every file that was committed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "File checkpointing follows the edit tools. For everything else, use version control or a disposable environment.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/file-checkpointing",
+        "title": "Rewind file changes with checkpointing",
+        "section": "Rewind file changes with checkpointing",
+        "quote": "rewindFiles() doesn't undo what sed -i or another Bash command did to a file, unless a tool such as Write or Edit had modified that file in the main conversation.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

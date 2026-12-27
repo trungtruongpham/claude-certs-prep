@@ -1,0 +1,669 @@
+[
+  {
+    "id": "ccar-f-s6x-01",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A data team extracts invoices into a schema. The field \"purchase_order\" is required and has the type string. About eight percent of the invoices have no order number. In these cases, Claude sometimes writes \"N/A\", sometimes copies the invoice number, and once invented a number. A downstream job in the nightly pipeline then fails or books to the wrong order. How should the schema be changed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the field from the schema, and let the downstream job look for the order number by itself",
+        "why": "The 92 percent of invoices with a number would lose it as well."
+      },
+      {
+        "id": "B",
+        "text": "Keep the field as it is, and set its minimum length to eight characters, so that \"N/A\" is no longer possible",
+        "why": "Claude would then have even more reason to fill in a wrong number."
+      },
+      {
+        "id": "C",
+        "text": "Keep the field as it is, and add a rule to the prompt that forbids invented order numbers in capital letters",
+        "why": "The schema would still demand a string, although there is none."
+      },
+      {
+        "id": "D",
+        "text": "Keep the field required, but allow null, and say in the description that null means \"not on the document\"",
+        "why": "Claude gets an honest way to say that the value is missing."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A required field without a way out invites invented values. Allow null where a document may lack the value.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+        "title": "Structured outputs schema rules",
+        "section": "Property ordering",
+        "quote": "To avoid losing values on any model, it’s good practice to make each property required and to allow null for a value that your input might lack.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-02",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A pipeline uses structured outputs for contracts. Since its introduction, there has not been a single parsing error, and the team has removed all checks after the extraction. An audit now finds contracts in which the end date is before the start date, and totals that do not match the sum of the items. The developers are surprised, because \"the schema guarantees correct data\". What is the right correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send each contract twice, and accept the result if both answers match the schema",
+        "why": "Both answers would match the schema even if both are wrong."
+      },
+      {
+        "id": "B",
+        "text": "Check the values in code, such as the order of the dates and the sum, because a schema fixes only the form",
+        "why": "The output can match the schema perfectly and still contain wrong values."
+      },
+      {
+        "id": "C",
+        "text": "Add descriptions to the schema that state the right order of the dates and the rule for the sum of the items in each contract",
+        "why": "Descriptions may guide Claude, but they enforce nothing."
+      },
+      {
+        "id": "D",
+        "text": "Add \"format\": \"date\" to both dates and \"type\": \"number\" to the total",
+        "why": "The form of each value would be right, but nothing would compare the values with each other."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The schema replaces the check of the format. The check of the meaning is still your task.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Structured outputs",
+        "quote": "Structured outputs make Claude’s responses follow a specific schema, so your code can parse them.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-03",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "An extraction job checks each result and sends a failed document to Claude again, up to three times. The log of one night is shown. The team wants to use the retries where they help. Which documents should be sent again together with the error message?",
+    "exhibit": "doc 118  net + tax != total (net read as 1,050 instead of 1,500)\ndoc 204  date \"13/2026\" is not valid (document shows 03/2026)\ndoc 377  tax number missing (page 2 was never scanned)\ndoc 412  tax number missing (field is empty on the original)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Documents 377 and 412, because a missing value is a more serious problem than an incorrect value",
+        "why": "No retry can find a value that is not in the input."
+      },
+      {
+        "id": "B",
+        "text": "All four documents, because each further attempt raises the probability of a correct result",
+        "why": "For two documents, more attempts only raise the risk of an invented value."
+      },
+      {
+        "id": "C",
+        "text": "None of the documents, because a model makes the same mistake again when it sees the same document",
+        "why": "With the error message, it has new information about what to check."
+      },
+      {
+        "id": "D",
+        "text": "Documents 118 and 204, because the correct value is in the document and was only read incorrectly",
+        "why": "The error message can lead Claude to the right value."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A retry helps with reading errors and format errors. It cannot supply information that the document does not contain.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "The stop reason is `schema_enforcement_failed`",
+        "quote": "Sending it again might not help if the input lacks a value that your schema requires",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-04",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Apply few-shot prompting to improve output consistency and quality",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A team extracts working hours from time sheets of 40 suppliers. The prompt works well for tables. In sheets that contain running text, such as \"Mon to Wed 8 each, Thu off\", Claude often returns empty fields. The regression test in the pipeline shows an accuracy of 97 percent for tables and 61 percent for text. What is the most suitable next change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convert the sheets with running text into tables with a first request that uses the same prompt",
+        "why": "The first request would meet the same difficulty with the same missing examples."
+      },
+      {
+        "id": "B",
+        "text": "Add examples of sheets with running text, each with the correct result, next to the examples with tables",
+        "why": "Claude sees how the same information looks in a different form."
+      },
+      {
+        "id": "C",
+        "text": "Add ten more examples with tables from the suppliers with the best results",
+        "why": "Tables already work, and the examples would strengthen the pattern that misses text."
+      },
+      {
+        "id": "D",
+        "text": "Add an instruction that empty fields are not allowed",
+        "why": "Claude would have to fill a field even when it does not understand the text, so values could be invented."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Choose examples that cover the variety of the real documents, especially the forms that fail.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Use examples effectively",
+        "quote": "Cover edge cases and vary enough that Claude doesn’t pick up unintended patterns.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-05",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A company processes 40,000 forms every month in a batch. This month, the prompt was changed on the last day before the run. In the results, 38,000 requests succeeded and 2,000 failed because the forms were too long. The results are also in a different order than the forms, and a script has already assigned some of them to the wrong customers. Which two changes should the team make for the next run? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send all 40,000 forms again after each run in which at least one request has failed",
+        "why": "This pays a second time for 38,000 correct results."
+      },
+      {
+        "id": "B",
+        "text": "Send the forms one by one in the desired order, so that the results come back in the same order",
+        "why": "This gives up the lower price and is not needed with a unique ID."
+      },
+      {
+        "id": "C",
+        "text": "Divide the forms that are too long, and send only the failed requests again in a new batch",
+        "why": "The successful results stay valid, and the cause of the failure is removed."
+      },
+      {
+        "id": "D",
+        "text": "Wait 29 days before the results are read, so that they are complete and in the right order",
+        "why": "Waiting does not change the order, and the results are deleted later."
+      },
+      {
+        "id": "E",
+        "text": "Match each result to its form with the custom_id, and not by its position in the results",
+        "why": "The order of the results is not guaranteed."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "Give each request an ID that leads back to the document. This also makes it easy to repeat only the failures.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Retrieving batch results",
+        "quote": "To correctly match results with their corresponding requests, always use the `custom_id` field.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-06",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design efficient batch processing strategies",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A team wants to process 60,000 old contracts with a new prompt in several large batches. In a previous project, a missing parameter was noticed only after the whole batch had ended, and all requests had failed. The new prompt has been tested only in the chat window with two short contracts. The result is needed within five days. What should the team do before the full run?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the Messages API for all 60,000 contracts, where errors are reported immediately",
+        "why": "This costs twice as much, and the quality of the prompt would still be untested."
+      },
+      {
+        "id": "B",
+        "text": "Test one request directly with the Messages API, then a sample of varied contracts, and correct the prompt",
+        "why": "Errors in the request and weaknesses of the prompt show up at low cost."
+      },
+      {
+        "id": "C",
+        "text": "Validate the JSON of all 60,000 requests against a schema of their own, and submit them in batches as soon as no error is found",
+        "why": "This can find a missing parameter but not a weak prompt."
+      },
+      {
+        "id": "D",
+        "text": "Submit the first batch with 20,000 contracts, and check its results before the others",
+        "why": "An error in the prompt would still be paid for 20,000 times."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A batch checks its requests only after it has been created. Test the form of the request and the quality first.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Best practices for effective batching",
+        "quote": "Dry run a single request shape with the Messages API to avoid validation errors.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-07",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "Claude marks contract clauses as \"unusual\". Lawyers reject 60 percent of these marks. The prompt says, \"Mark all clauses that appear unusual or risky to you.\" An analysis shows that nearly all rejected marks concern payment periods of 45 days, which are normal in this industry. The marks for liability are almost always correct. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask the lawyers to approve all marks about payment periods, so that the rejection rate goes down",
+        "why": "The number would look better, but the marks would still be wrong."
+      },
+      {
+        "id": "B",
+        "text": "Define for each type of clause what counts as unusual, such as payment periods of more than 60 days",
+        "why": "Claude then uses the limits of the industry and not a general impression."
+      },
+      {
+        "id": "C",
+        "text": "Stop marking clauses of any type, until a larger model with more legal knowledge is available",
+        "why": "The marks for liability are useful and would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to mark only clauses for which it feels at least 90 percent certain that they are unusual",
+        "why": "Claude is certain about the 45 days, because no limit is given."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Find the category with the many false alarms, and give it a clear limit. Leave the categories that work unchanged.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Be specific about the output format and constraints you want.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-08",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Design multi-instance and multi-pass review architectures",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A team extracts data from medical device reports. Errors are expensive, so each result gets a second check by Claude. At present, the second request contains the document, the first result, and the reasoning of the first run. It confirms 99.5 percent of the results, but a manual sample shows errors in four percent. How should the second check be designed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It receives the document and the schema, extracts the data independently, and code compares the two results",
+        "why": "Differences then show places that a person should look at."
+      },
+      {
+        "id": "B",
+        "text": "It receives the document and the first result, but no longer the reasoning, and is asked to confirm the result",
+        "why": "This is better than now, but the first result still draws the check toward the same answer."
+      },
+      {
+        "id": "C",
+        "text": "It receives the same input as now, but runs on a larger model with a higher effort level",
+        "why": "The reasoning of the first run would still influence the check."
+      },
+      {
+        "id": "D",
+        "text": "It receives the same input as now, and is told that about four percent of the results are wrong",
+        "why": "Claude would look for errors to reach the number and not judge each document independently."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A second opinion is useful when it is independent. The reasoning of the first run draws the check toward the same answer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Inconsistencies across outputs could indicate hallucinations.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-09",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Enforce structured output using tool use and JSON schemas",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A pipeline sorts incoming documents into six categories with an enum. Last quarter, a new type of document appeared. For three weeks, Claude put these documents into the category \"other_invoice\", because each document had to get one of the six values. Nobody noticed until the accounts were closed. The team expects more new types in the future. Which change to the design fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the six categories, and add a confidence value that is stored with each document and shown in the monthly report",
+        "why": "The value may be low, but nobody is told, and the document still gets a wrong category."
+      },
+      {
+        "id": "B",
+        "text": "Remove the enum, and group the free text of Claude into categories once a month",
+        "why": "The downstream steps could no longer rely on fixed values."
+      },
+      {
+        "id": "C",
+        "text": "Add the most likely new types to the enum after a workshop with the departments",
+        "why": "Nobody knows all future types, and the next unknown one would again be forced into a category."
+      },
+      {
+        "id": "D",
+        "text": "Add the value \"unknown\" and a text field for the reason, and send these documents to a person",
+        "why": "New types become visible at once, and nothing is forced into a wrong category."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A closed list needs a value for \"does not fit\". Count how often it is used, and extend the list when needed.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "To avoid hallucinations, give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-10",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A service extracts data with a tool named \"save_invoice\". The request sets tool_choice to \"auto\". In four percent of the calls, Claude answers with a sentence such as \"This document looks like a reminder\" and does not call a tool. The next step of the pipeline expects a tool call. There are now three tools, one each for invoices, reminders and credit notes. The team uses a model that supports forced tool calls. Which setting fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "tool_choice \"any\", so that Claude must call one of the three tools and chooses which one",
+        "why": "Every document leads to a tool call, and the type of document stays Claude's decision."
+      },
+      {
+        "id": "B",
+        "text": "tool_choice \"auto\" with a higher max_tokens value, so that there is enough room for the tool call",
+        "why": "The calls are not cut off. Claude chooses to answer in text."
+      },
+      {
+        "id": "C",
+        "text": "tool_choice \"none\", so that Claude does not answer with a sentence and the pipeline can go on",
+        "why": "Claude could then not call any tool."
+      },
+      {
+        "id": "D",
+        "text": "tool_choice \"tool\" with the name \"save_invoice\", so that each document leads to the same tool",
+        "why": "Reminders and credit notes would be stored as invoices."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Use \"any\" when a call is required but the right tool depends on the input.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Tool choice options",
+        "quote": "Claude must call one of the tools, and it picks which.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-11",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "Claude calls a \"convert_amount\" tool during the extraction. In the logs, 11 percent of the calls fail. Typical inputs are \"1.200,50 EUR\" and \"1200.5 euro\". The parameter is called \"value\", has the type string, and has no description. The function expects a number and an ISO currency code. The developers want to lower the error rate without a new model. What should they change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the parameter, and let Claude repeat a failed call up to five times",
+        "why": "Claude would have to guess the format each time, and the calls would cost more."
+      },
+      {
+        "id": "B",
+        "text": "Keep the parameter, and let the function remove all letters and points before the conversion",
+        "why": "\"1200.5\" would become 12005, so a failed call would turn into a wrong amount."
+      },
+      {
+        "id": "C",
+        "text": "Keep the parameter, and add the sentence \"Use the right format\" to the tool description",
+        "why": "This does not say which format is expected."
+      },
+      {
+        "id": "D",
+        "text": "Split the parameter into \"amount\" as a number and \"currency_code\" as a string, and describe both with an example",
+        "why": "The names, types and descriptions then show what the function expects."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Many errors with invalid parameters point to an unclear interface. Improve the names, types and descriptions first.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Analyzing results",
+        "quote": "lots of tool errors for invalid parameters might suggest tools could use clearer descriptions or better examples",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-12",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "An extraction agent writes its results to an accounting system through an MCP server. During a release of the accounting system, all calls failed for ten minutes. The agent marked 300 documents as \"rejected by accounting\", and employees checked them all by hand. In fact, not one of the documents had an error. What should the tool return in such a case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An error of the type \"validation\", with the full text of the accounting system",
+        "why": "The document was never checked, so this type would be wrong."
+      },
+      {
+        "id": "B",
+        "text": "A successful result with the status \"pending\", which the agent can look up later as soon as the release has ended, and mark the document as sent",
+        "why": "Nothing was stored, so there is nothing to look up, and the documents would be missing."
+      },
+      {
+        "id": "C",
+        "text": "An error of the type \"temporary\", with the note that nothing was stored and that the call can be repeated later",
+        "why": "The agent can then keep the documents and try again after the release."
+      },
+      {
+        "id": "D",
+        "text": "An error without a type, with the technical message \"connection refused\"",
+        "why": "The agent would have to guess whether the document or the system was the cause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "State in the error whether the input was wrong or the system was not available. The next steps are different.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is\\_error",
+        "quote": "include what went wrong and what Claude should try next",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-13",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Implement multi-step workflows with enforcement and handoff patterns",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "An extraction pipeline has these steps: read the document, extract the data, check it, and write it to the ledger. The team considers an agent that chooses the order of the steps by itself. So far, the order has been the same for all 200,000 documents, and the auditors require proof that no entry was written without a check. Which architecture should the architect recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An agent with all four tools and a detailed prompt that describes the correct order of the steps",
+        "why": "The order would only be probable, and this is hard to prove to an auditor."
+      },
+      {
+        "id": "B",
+        "text": "An agent for each step, and a further agent that decides which of them should work next",
+        "why": "This adds cost and uncertainty to a sequence that never changes."
+      },
+      {
+        "id": "C",
+        "text": "A fixed workflow in code that calls Claude for the extraction and writes only checked results",
+        "why": "The order is known and must be proven, so nothing speaks for a free choice."
+      },
+      {
+        "id": "D",
+        "text": "An agent that is free to choose, and a monthly report on how often the check was left out",
+        "why": "The auditors do not accept any entry without a check."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Choose the simplest design that does the job. Known steps belong in code.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "workflows offer predictability and consistency for well-defined tasks",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-14",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "A team wants to send only uncertain extractions to a person. Claude returns a confidence between 0 and 1 for each field, and the team has set the limit at 0.9 by feeling. After the release, employees find many errors in fields with a confidence of 0.95, while many fields with 0.8 are correct. The capacity for manual checks cannot be increased. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Raise the limit to 0.97 for all fields, which covers the errors at 0.95",
+        "why": "More correct fields would need a check, and the capacity cannot be increased."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude for a reason with each confidence value, and keep the limit at 0.9, so that employees can judge the uncertain cases more quickly",
+        "why": "A reason may sound convincing, but the number would still have no proven meaning."
+      },
+      {
+        "id": "C",
+        "text": "Compare the confidence with the real error rate on labeled documents, and set limits for each field from this",
+        "why": "The limit then rests on measured errors and not on a feeling."
+      },
+      {
+        "id": "D",
+        "text": "Let Claude rate each field three times, and use the mean with a limit of 0.9",
+        "why": "The mean varies less, but it still has not been compared with real errors."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A confidence value is useful only after it has been compared with results. The relation can differ from field to field.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "closely calibrated with human experts to gain confidence that there is little divergence",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s6x-15",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 6,
+    "pool": "test-3",
+    "stem": "An extraction system reports an accuracy of 97 percent. On this basis, management wants to end all manual checks with the next release. The architect divides the result by type of document: typed invoices 99.4 percent, scanned invoices 96 percent, handwritten receipts 71 percent. Handwritten receipts are only three percent of the volume, but they contain expense claims of employees. What should the architect recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "End the checks for typed invoices only, keep them for handwritten receipts, and keep taking samples everywhere",
+        "why": "The decision follows the risk of each type, and samples show later changes."
+      },
+      {
+        "id": "B",
+        "text": "End the checks for all types, and introduce a monthly sample of 100 documents",
+        "why": "The average hides that nearly a third of the handwritten receipts are wrong, and a sample does not correct them."
+      },
+      {
+        "id": "C",
+        "text": "End the checks for typed invoices and handwritten receipts, which are only a small share of the volume",
+        "why": "These receipts have the most errors, whatever their share."
+      },
+      {
+        "id": "D",
+        "text": "Keep the checks for all types until the average has reached 99 percent",
+        "why": "This gives up the benefit for typed invoices, and the average would still hide weak groups."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look at the results for each group before you automate. An average can hide a weak group.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "The most effective teams combine these methods: automated evals for fast iteration, production monitoring for ground truth, and periodic human review for calibration.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

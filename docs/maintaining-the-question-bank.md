@@ -18,6 +18,7 @@ The site is a static Next.js export. Questions are JSON files in `content/questi
 
 - Write original questions. Never use live exam content or the sample questions from the exam guides.
 - Set `pool` to `practice` or to a full test: `test-1`, `test-2` and so on. CCAR-F questions also need a `scenario`.
+- Prefer a realistic case: who does what, what went wrong, and which limits apply. Put a log, configuration or command output in the optional `exhibit` field, not in the stem.
 - Keep each question in one pool. A learner must not see a practice question again in a full test.
 - Never change the `id` of a published question. Browsers save progress under it.
 - Give every option a `why`, and do not refer to options by letter.

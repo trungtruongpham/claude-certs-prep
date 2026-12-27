@@ -1,0 +1,662 @@
+[
+  {
+    "id": "ccar-f-s2x-01",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A team keeps three rules in CLAUDE.md. \"Prefer small functions\" is a wish. \"Never open files under secrets/ with the file tools\" must hold each time. \"Run the formatter after every edit\" must also happen each time. Claude follows all three most of the time. An audit now requires the second and the third to be enforced. How should the team distribute the rules?",
+    "options": [
+      {
+        "id": "A",
+        "text": "All three become PreToolUse hooks, because hooks are applied by Claude Code and not by the model",
+        "why": "\"Prefer small functions\" needs judgment, and a formatter runs after the edit."
+      },
+      {
+        "id": "B",
+        "text": "Small functions become a deny rule, and the other two move into a skill that Claude loads when needed",
+        "why": "A deny rule cannot judge the length of a function, and a skill enforces nothing."
+      },
+      {
+        "id": "C",
+        "text": "All three stay in CLAUDE.md, and the second and third are marked as IMPORTANT at the top of the file",
+        "why": "Stronger wording may help, but nothing is enforced."
+      },
+      {
+        "id": "D",
+        "text": "Small functions stay in CLAUDE.md, secrets/ becomes a deny rule, and the formatter becomes a hook",
+        "why": "A wish stays guidance, a prohibition becomes a permission rule, and a fixed action becomes a hook."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Decide for each rule whether it is a preference, a prohibition or an action that must run every time. A deny rule covers the file tools and common file commands; a script that opens files itself is stopped only by a sandbox.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Enforce the rules that can't have exceptions",
+        "quote": "For a rule you don't want left to Claude's judgment, use a hook, a deny rule, or a managed setting.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-02",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Apply path-specific rules for conditional convention loading",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A monorepo has React code, Go services and SQL migrations. The root CLAUDE.md has grown to 900 lines, most of them about migrations. Migration files live in 14 different folders named \"migrations\". Developers who work on React report that Claude forgets simple rules. The conventions for migrations must still reach Claude when it opens such a file. What should the team do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move them to a separate file and import it into the root CLAUDE.md with the @ syntax",
+        "why": "An imported file is loaded at the start, so the context stays just as full."
+      },
+      {
+        "id": "B",
+        "text": "Move them to a skill, and ask developers to start it before they work on a migration",
+        "why": "Developers can forget to start it, and the rules would then be missing."
+      },
+      {
+        "id": "C",
+        "text": "Move them to a file in .claude/rules with a paths pattern such as \"**/migrations/**\"",
+        "why": "The rules then load only when Claude works with a matching file, in any of the 14 folders."
+      },
+      {
+        "id": "D",
+        "text": "Move them to a CLAUDE.md in each of the 14 folders, and keep the 14 copies in step by hand",
+        "why": "This loads them on demand, but 14 copies of one text will drift apart."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use path patterns for rules that belong to a type of file rather than to one folder.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Compare similar features",
+        "quote": "Rules with paths frontmatter only load when Claude works with matching files, saving context.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-03",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Create and configure custom slash commands and skills",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A team writes a \"release\" skill that tags the repository and starts a deployment to production. A developer asks Claude, \"Are we ready for a release?\" Claude loads the skill and begins with the first step. The skill must stay available to the whole team, but it may only start when a person asks for it by name. Which change does this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set disable-model-invocation: true in the frontmatter of the skill",
+        "why": "Claude can then no longer start it, and a person can still type its name."
+      },
+      {
+        "id": "B",
+        "text": "Set context: fork in the frontmatter of the skill",
+        "why": "The skill would run in a subagent, but Claude could still start it."
+      },
+      {
+        "id": "C",
+        "text": "Set user-invocable: false in the frontmatter of the skill",
+        "why": "This does the opposite: the skill disappears from the menu, and Claude can still start it."
+      },
+      {
+        "id": "D",
+        "text": "Move the skill from the project folder to the home folder of the release manager",
+        "why": "The rest of the team would lose it, and Claude could still start it there."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Skills with side effects such as a deployment should not depend on the model's guess about what you meant.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Put team procedures in skills",
+        "quote": "Claude then can't start the skill on its own",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-04",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Determine when to use plan mode vs direct execution",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A developer has four tasks for the morning. Which one gains most from starting in plan mode, with an approval of the plan before any file is edited?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Changing the rounding in one billing function, where a failing test shows the expected value",
+        "why": "The change is important but well defined, and the test shows whether it works."
+      },
+      {
+        "id": "B",
+        "text": "Replacing the session store that 23 files use, where Redis and signed cookies are both possible",
+        "why": "Many files are affected and an architectural choice is open, so a plan can prevent wasted work."
+      },
+      {
+        "id": "C",
+        "text": "Adding a missing null check in the checkout, where the stack trace names the exact line and the variable that is empty",
+        "why": "The fix is well defined, so a plan would only add a step."
+      },
+      {
+        "id": "D",
+        "text": "Renaming a private method that is used 14 times in one file",
+        "why": "There are many places but no open decision, and the file is easy to review."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Plan first when several approaches are possible or many files are affected. Work directly when the change is obvious.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Analyze before you edit with plan mode",
+        "quote": "Plan mode tells Claude to research and propose changes before starting the work.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-05",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Apply iterative refinement techniques for progressive improvement",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A developer wants Claude to add a rate limiter. The first version counted requests per server. The developer corrected this, and the second version forgot the exception for health checks. After the next correction, the limit per server was back. The conversation is now long. What is the most promising next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Correct the mistake a third time in the same session, and ask Claude to read all earlier messages again",
+        "why": "The conversation already contains two failed attempts, and another one adds to them."
+      },
+      {
+        "id": "B",
+        "text": "Accept the current version, and add the exception for health checks by hand after the release",
+        "why": "The counter is wrong as well, so the released limiter would not work."
+      },
+      {
+        "id": "C",
+        "text": "Run /clear, and write one new prompt with the shared counter, the exception and a way to test both",
+        "why": "A clean context and complete requirements replace a history of failed attempts."
+      },
+      {
+        "id": "D",
+        "text": "Run /compact, and then repeat the last correction in the same words as before",
+        "why": "The summary would carry the confusion along, and the requirements stay spread out."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "After two failed corrections, start again with a prompt that contains what you have learned.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Steer the session",
+        "quote": "after two failed corrections run `/clear` and write a better prompt instead of a third",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-06",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Create and configure custom slash commands and skills",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A team has a skill that analyzes the dependencies of a service. It reads up to 200 files and prints long tables. Developers like the result, but after using it, Claude often loses track of the feature that they were building. The skill's instructions are complete and need nothing from the conversation. Which change keeps the skill useful and protects the session?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add allowed-tools: Read, so that the skill can no longer print its long tables",
+        "why": "This pre-approves a tool. It does not keep output out of the conversation."
+      },
+      {
+        "id": "B",
+        "text": "Split the skill into five smaller skills that each read 40 of the 200 files",
+        "why": "All the files would still end up in the same conversation."
+      },
+      {
+        "id": "C",
+        "text": "Ask developers to run /compact every time the skill has finished its analysis",
+        "why": "The session would lose details of the feature as well, and people would have to remember it."
+      },
+      {
+        "id": "D",
+        "text": "Add context: fork, so that the skill runs in a subagent and only its result comes back",
+        "why": "The files and tables stay in the subagent's own context."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A forked skill does not see the conversation, so its instructions must be complete. Here they are.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills",
+        "section": "Frontmatter reference",
+        "quote": "Set to `fork` to run in a forked subagent context.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-07",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A team wants the same Claude Code setup on every machine and in the pipeline: shared permissions, two hooks and one MCP server. At the moment, each developer keeps this in ~/.claude, and the pipeline has none of it. One developer also uses a personal server with a private token. What should be committed to the repository?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nothing; each developer and the pipeline should run the same setup script from the wiki",
+        "why": "A script on a wiki changes without review, and copies drift apart."
+      },
+      {
+        "id": "B",
+        "text": "The shared settings in .claude/settings.local.json and both servers in .mcp.json",
+        "why": "The local file is meant for one person, and the personal server would be shared."
+      },
+      {
+        "id": "C",
+        "text": "The complete ~/.claude folder of the most experienced developer, including the personal server",
+        "why": "This publishes private settings and a token to everyone with access."
+      },
+      {
+        "id": "D",
+        "text": "The shared settings in .claude/settings.json and the shared server in .mcp.json, but not the personal server",
+        "why": "Project files reach every clone, and the private token stays out of version control."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Put what the team shares into project files. Keep personal servers in the local scope.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Project scope",
+        "quote": "Check `.mcp.json` into version control so everyone on your team gets the same MCP tools and services.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-08",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A new developer clones a repository. For her, Claude writes commit messages in a different style than for everyone else. The tech lead says, \"But I wrote our commit style into my CLAUDE.md months ago, and it works for me.\" In the repository, no file mentions commits. What is the most likely cause, and what is the fix?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The rule is in the project's CLAUDE.local.md; ask her to pull the latest version of the branch",
+        "why": "This file is personal and normally not in the repository, so a pull does not bring it."
+      },
+      {
+        "id": "B",
+        "text": "The new developer has not approved the project's settings yet; ask her to accept the trust dialog",
+        "why": "The repository contains no rule on commits that could be loaded after the approval."
+      },
+      {
+        "id": "C",
+        "text": "The rule is in the tech lead's ~/.claude/CLAUDE.md; move it to the project's CLAUDE.md",
+        "why": "A file in the home folder applies to one person only and is not in the repository."
+      },
+      {
+        "id": "D",
+        "text": "The rule was lost in a compaction of her session; ask her to run /clear and to start again",
+        "why": "Her session never had the rule, so a new start does not change anything."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "When a rule works for one person only, check first in which file it is stored.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Choose where to put CLAUDE.md files",
+        "quote": "Personal preferences for all projects",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-09",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A developer wants to use Claude Code for two independent tickets at the same time: a fix in the payment module and a new export feature. Both touch the shared file routes.ts. In a first attempt, two sessions ran in the same folder, and each one overwrote the other's edits. Which setup avoids this and still gives two pull requests at the end?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start the second session with --continue, so that it knows what the first one has changed",
+        "why": "This opens the most recent conversation and does not separate the files."
+      },
+      {
+        "id": "B",
+        "text": "Start one session, and let two subagents edit both tickets in the current folder at once",
+        "why": "Subagents in one checkout can overwrite each other's edits in the same way."
+      },
+      {
+        "id": "C",
+        "text": "Start both sessions in the same folder, and tell each one to leave routes.ts for the end",
+        "why": "Both would still change the same file in the same checkout."
+      },
+      {
+        "id": "D",
+        "text": "Start each session with --worktree, so that each has its own files and its own branch",
+        "why": "The edits cannot collide, and any conflict in routes.ts is resolved when the branches are merged."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A worktree separates the files of parallel sessions. The conflict in the shared file then appears where Git can handle it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/worktrees",
+        "title": "Run parallel sessions with worktrees",
+        "section": "Run parallel sessions with worktrees",
+        "quote": "Running each Claude Code session in its own worktree gives it a separate copy of the files to edit",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-10",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Manage session state, resumption, and forking",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A developer works with Claude Code on three topics in the same repository: a bug in the login, a new export and an update of the test framework. Each conversation lasts several days. In the morning, the developer starts \"claude --continue\" and yesterday often got the conversation about the wrong topic. Copying long session IDs into a note is tedious. What is the best way to return to a certain conversation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Record the state of each topic in CLAUDE.md, and start a new session every morning, in which Claude reads this state first",
+        "why": "All three topics would load each time, and the earlier conversation would not be opened."
+      },
+      {
+        "id": "B",
+        "text": "Keep one session for all three topics, and run /compact before each change of topic",
+        "why": "The topics would share one context, and the summaries could mix them."
+      },
+      {
+        "id": "C",
+        "text": "Give each session a name, such as \"login-bug\", when it is started, and resume it by this name",
+        "why": "A name identifies one conversation, however many others were used in between."
+      },
+      {
+        "id": "D",
+        "text": "Start each topic with \"claude --continue\" and name the topic in the first prompt",
+        "why": "It opens the most recent conversation, whatever the prompt says."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "\"Continue\" means the latest conversation in the folder. For several topics, use names.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "title": "CLI reference",
+        "section": "CLI flags",
+        "quote": "Set a display name for the session, shown in `/resume` and the terminal title.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-11",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design task decomposition strategies for complex workflows",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A team must add authorization to an old service with 60 endpoints and few tests. Nobody knows how the endpoints use the shared helper functions. A manager asks for a fixed list of 60 equal steps, one for each endpoint, before the work begins. What should the architect propose instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude for one single change that covers all 60 endpoints, and test the service after it is finished",
+        "why": "With few tests, an error in such a large change would be hard to find."
+      },
+      {
+        "id": "B",
+        "text": "Accept the list, because a fixed chain of prompts always gives more predictable results than an adaptive plan",
+        "why": "Fixed chains suit work whose steps are known, and here they are not."
+      },
+      {
+        "id": "C",
+        "text": "Map the helpers and the riskiest endpoints first, then plan the steps and adjust them as dependencies appear",
+        "why": "The number and the kind of steps depend on what the first look reveals."
+      },
+      {
+        "id": "D",
+        "text": "Send all 60 endpoints to 60 parallel subagents, and combine their changes at the end of the day",
+        "why": "The endpoints share helpers, so parallel changes would conflict."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use a fixed sequence when the subtasks are known. Let the plan grow when the work must first be explored.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Orchestrator-workers",
+        "quote": "This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task).",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-12",
+    "exam": "CCAR-F",
+    "domain": 4,
+    "objective": "Implement validation, retry, and feedback loops for extraction quality",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "Users report that they cannot log in after their session has expired. A developer wants Claude to fix this and to be sure that the fix works. Which prompt gives Claude the best way to check its own work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Login fails after a session times out. Please find the bug, fix it carefully, and double-check that everything works.\"",
+        "why": "\"Double-check\" gives Claude nothing that it can run."
+      },
+      {
+        "id": "B",
+        "text": "\"Login fails after a session times out. Suggest five possible causes and rate each of them from 1 to 10.\"",
+        "why": "A rating of causes does not show whether a fix works."
+      },
+      {
+        "id": "C",
+        "text": "\"Login fails after a session times out. Look at the token refresh in src/auth, write a failing test that shows it, then fix it.\"",
+        "why": "The failing test proves the problem first and the fix afterwards."
+      },
+      {
+        "id": "D",
+        "text": "\"Login fails after a session times out. Fix it, and explain in detail why your solution is certainly correct.\"",
+        "why": "An explanation can sound convincing although the code is wrong."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A test that fails before the fix and passes after it is better evidence than any statement.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Write a specific prompt",
+        "quote": "write a failing test that reproduces it, then fix it",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-13",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage context effectively in large codebase exploration",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A developer asks Claude to change how invoices are rounded in a repository with 4,000 files. To find all places, Claude reads file after file in the main session. After 90 files, its answers become vague, and it mentions \"typical patterns\" instead of real class names. What should the developer do next time?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let a subagent search for the places and report the list, and make the change in the main session",
+        "why": "The files stay in the subagent's context, and the main session keeps the facts that it needs."
+      },
+      {
+        "id": "B",
+        "text": "Switch to a model that can hold more context, and read the remaining files in the main session as before",
+        "why": "The files would still fill the session, and the answers would become vague later."
+      },
+      {
+        "id": "C",
+        "text": "Import the billing folder into CLAUDE.md, so that its contents are loaded at the start",
+        "why": "The contents would then use the context of every session."
+      },
+      {
+        "id": "D",
+        "text": "Run /compact after every 30 files, and continue the search in the main session",
+        "why": "Each summary can lose class names, which is exactly what is missing now."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Exploration produces much text that is needed only once. Keep it out of the session that does the work.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/common-workflows",
+        "title": "Common workflows",
+        "section": "Delegate research to subagents",
+        "quote": "The subagent reads files in its own context window and reports a summary.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-14",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Manage conversation context to preserve critical information across long interactions",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "A migration with Claude Code will take four days. Each evening, the developer closes the session. In the mornings, Claude does not reliably know which modules are finished, which decisions were made, and why two modules were skipped. The developer wants a method that also works in a fresh session and for a colleague. What should the developer set up?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A daily \"claude --continue\", which opens the conversation of the previous day with its full history",
+        "why": "The history grows and is summarized, and a colleague does not have it."
+      },
+      {
+        "id": "B",
+        "text": "Keep a progress file in the repository with finished modules, decisions and open points, and read it at the start",
+        "why": "The state is stored outside the conversation and survives any session."
+      },
+      {
+        "id": "C",
+        "text": "A /compact command with a focus on decisions at the end of each working day",
+        "why": "The summary stays in the session and can lose details, and a fresh session does not have it."
+      },
+      {
+        "id": "D",
+        "text": "An instruction to repeat the list of finished modules at the end of each answer",
+        "why": "This costs context in every turn and is lost in a new session."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Write down what the next session needs. A file is easy to check and correct.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Structured note-taking",
+        "quote": "Structured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s2x-15",
+    "exam": "CCAR-F",
+    "domain": 5,
+    "objective": "Design human review workflows and confidence calibration",
+    "scenario": 2,
+    "pool": "test-3",
+    "stem": "Claude Code opens about 60 pull requests a week in a repository. Two reviewers cannot read all of them carefully and have begun to approve without looking. The changes range from corrected comments to edits in the payment code. Management does not want to reduce the number of pull requests. Which policy uses the reviewers' time best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Require two approvals for every pull request, with one reviewer from another team",
+        "why": "This doubles the work that already leads to approvals without reading."
+      },
+      {
+        "id": "B",
+        "text": "Require a full human review of a random sample of ten percent, and merge the others after passing checks",
+        "why": "A change to the payment code could be merged without any review."
+      },
+      {
+        "id": "C",
+        "text": "Require more reviewers for risky paths such as payments, and lighter review for routine changes with passing checks",
+        "why": "Attention goes where an error would be expensive."
+      },
+      {
+        "id": "D",
+        "text": "Require Claude to rate the risk of its own change, and send only high ratings to a reviewer who knows the part of the repository",
+        "why": "The author's own rating is not an independent check."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Set the depth of the review by the risk of the change, and enforce it with branch rules.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/approvals",
+        "title": "Claude Approvals",
+        "section": "Claude Approvals",
+        "quote": "with more on risky changes and fewer on routine ones",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

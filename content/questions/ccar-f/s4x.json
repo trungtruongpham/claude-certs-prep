@@ -1,0 +1,670 @@
+[
+  {
+    "id": "ccar-f-s4x-01",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Manage session state, resumption, and forking",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "An internal assistant built with the Agent SDK helps engineers to understand an old scheduler. After two hours of analysis, an engineer wants to try two designs: a queue in the database and a separate message broker. Both should start from the same analysis, and neither attempt should influence the other. A colleague also wants to continue the original session tomorrow. The team has already set up separate branches for the code. What should the assistant do with the session?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Resume the original session for the first design, and tell Claude to forget it before the second design begins",
+        "why": "The first attempt stays in the context, and the original session is changed."
+      },
+      {
+        "id": "B",
+        "text": "Fork the session once for each design, and leave the original session as it is",
+        "why": "Each fork starts with a copy of the history, and the original does not change."
+      },
+      {
+        "id": "C",
+        "text": "Start two empty sessions, and ask Claude in each of them to analyze the scheduler again from the beginning",
+        "why": "The two hours of analysis would be done two more times."
+      },
+      {
+        "id": "D",
+        "text": "Continue the most recent session in both terminals, so that both designs can use the same history",
+        "why": "Both attempts would add to the same session and mix with each other."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A fork copies the conversation and not the files. The separate branches are therefore still needed.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions",
+        "section": "Fork to explore alternatives",
+        "quote": "Forking creates a new session that starts with a copy of the original's history but diverges from that point.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-02",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Configure subagent invocation, context passing, and spawning",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "An assistant has three subagents: one for database questions, one for the front end and one for the build system. Engineers notice that the main agent answers build questions by itself and sends database questions to the front-end subagent. The three descriptions are \"Expert for DB\", \"Helper\" and \"Can do builds\". The prompts of the subagents are detailed and correct. What should the team correct first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of the subagents, so that a single subagent answers all questions about the system",
+        "why": "This avoids the choice, but it also gives up the specialized prompts."
+      },
+      {
+        "id": "B",
+        "text": "The descriptions, so that each one says for which tasks and questions the subagent should be used",
+        "why": "The main agent decides by the description, and these three say too little."
+      },
+      {
+        "id": "C",
+        "text": "The models of the subagents, so that all three use the same model as the main agent does",
+        "why": "The model of a subagent has no influence on whether it is chosen."
+      },
+      {
+        "id": "D",
+        "text": "The prompts of the subagents, so that each one begins with a list of the two other subagents and their tasks",
+        "why": "A subagent reads its prompt only after it has been chosen."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A description is an instruction for the main agent. Write in it when to use the subagent, and not only what it is.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Automatic invocation",
+        "quote": "Claude automatically decides when to invoke subagents based on the task and each subagent's `description`.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-03",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Apply Agent SDK hooks for tool call interception and data normalization",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "A productivity assistant may run shell commands in a checkout. The security team requires a record of every command, with the time and the user, in its own logging service. The service sometimes needs two seconds to answer, and engineers complain that the assistant has become slow since the hook was added. The record is never used to block a command. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Limit the hook to commands that contain \"rm\" or \"sudo\", because all other commands are harmless",
+        "why": "The security team requires a record of every command."
+      },
+      {
+        "id": "B",
+        "text": "Let the hook deny the command when the logging service does not answer within half a second",
+        "why": "Harmless commands would then fail because of a slow service."
+      },
+      {
+        "id": "C",
+        "text": "Return an async output from the hook, so that the record is written while the assistant goes on",
+        "why": "The hook only records something, so the agent does not need to wait for it."
+      },
+      {
+        "id": "D",
+        "text": "Remove the hook, and ask Claude in the system prompt to report each command to the logging service",
+        "why": "A report by the model can be forgotten and is not a reliable record."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An async hook can no longer influence the action. It fits records and notifications, but not blocks.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+        "title": "Intercept and control agent behavior with hooks",
+        "section": "Asynchronous output",
+        "quote": "If your hook performs a side effect, such as logging or sending a webhook, and doesn't need to influence the agent's behavior, you can return an async output instead.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-04",
+    "exam": "CCAR-F",
+    "domain": 1,
+    "objective": "Design and implement agentic loops for autonomous task execution",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "An assistant built with the Agent SDK updates dependencies every night. A script reads the final message and posts its text in a chat. This morning, the post was empty, and the pull request contained only half of the updates. The result message is shown. What should the script do in the future?",
+    "exhibit": "type:            result\nsubtype:         error_max_turns\nnum_turns:       40\ntotal_cost_usd:  3.18\nsession_id:      6f1c...",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start the run again with the same prompt and a limit of 40 turns",
+        "why": "The run would begin from zero and probably reach the same limit again."
+      },
+      {
+        "id": "B",
+        "text": "Post the text of the last assistant message in the transcript instead of the result, and add a link to the pull request for more details",
+        "why": "The last message can be a tool call or a remark in the middle of the work."
+      },
+      {
+        "id": "C",
+        "text": "Check num_turns, and treat every run with more than 30 turns as failed",
+        "why": "A long run can end successfully, and the subtype already says how it ended."
+      },
+      {
+        "id": "D",
+        "text": "Check the subtype first, and report that the run reached its limit and can be continued with the session ID",
+        "why": "The run ended at the turn limit, so no final answer exists."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The end of a run is not the same as success. The subtype says why the run has ended.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works",
+        "section": "Message types",
+        "quote": "Check the subtype and is_error fields to determine whether the task succeeded, failed, or hit a limit.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-05",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "An engineer asks the assistant, \"Which services still call the function chargeCard?\" The repository has 6,000 files in four languages, and the Read, Glob and Grep tools are enabled. In its first attempt, the assistant listed all files whose names contain \"payment\" and read 45 of them completely. It missed two services in which the call is inside a file named \"utils\". Which approach should the assistant use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read all files of the repository with Read, in the order in which they appear in the folders",
+        "why": "This would fill the context long before the end."
+      },
+      {
+        "id": "B",
+        "text": "Search the file contents for \"chargeCard\" with Grep, and then read only the places that were found",
+        "why": "The question is about contents, and the name of the function is known."
+      },
+      {
+        "id": "C",
+        "text": "Ask the engineer for the names of all services that could possibly call the function, and read those",
+        "why": "The engineer asked because this is not known."
+      },
+      {
+        "id": "D",
+        "text": "Search for file names with Glob and the pattern \"**/*charge*\", and then read every file that was found",
+        "why": "The name of the file does not have to contain the name of the function."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Glob finds files by name. Grep finds text inside files.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Grep tool behavior",
+        "quote": "The Grep tool searches file contents for patterns.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-06",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "The assistant should change a time limit in a configuration file with 700 lines. The line \"timeout: 30\" appears nine times, once for each service. The Edit tool returns an error, because the text to be replaced is not unique. The engineer wants to change only the value for the \"invoice\" service, and all other lines must stay exactly as they are. What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use Edit again, with a longer text that includes the line with the name of the invoice service",
+        "why": "The surrounding lines make the place unique, and nothing else is changed."
+      },
+      {
+        "id": "B",
+        "text": "Use Write to create the whole file again with the changed value",
+        "why": "The other 699 lines would have to be repeated, and any of them could change by mistake."
+      },
+      {
+        "id": "C",
+        "text": "Use Edit with replace_all, and then set the other eight values back to 30, so that only the invoice service differs",
+        "why": "This first creates eight errors, which then have to be repaired one by one."
+      },
+      {
+        "id": "D",
+        "text": "Use Bash with sed to replace the first \"timeout: 30\" in the file",
+        "why": "The first place does not have to belong to the invoice service."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If a text appears several times, add enough of its surroundings. This keeps the change small and easy to review.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference",
+        "section": "Edit tool behavior",
+        "quote": "supplies a longer string with enough surrounding context to pin down one occurrence",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-07",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "A team connects its assistant to an internal wiki through an MCP server. Engineers often ask which pages exist. For each such question, the assistant calls the search tool six or seven times with different words. The list of pages is short, changes rarely, and could be offered by the server. Which addition to the server fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An MCP prompt that asks engineers to name the exact title of the page in their question",
+        "why": "The engineers ask because they do not know the titles."
+      },
+      {
+        "id": "B",
+        "text": "A lower limit for the number of search calls, so that the assistant stops after the second search",
+        "why": "It would stop earlier, but it still would not know the pages."
+      },
+      {
+        "id": "C",
+        "text": "An MCP resource that contains the list of pages, so that the assistant can read what exists",
+        "why": "A resource offers content directly, without a series of searches."
+      },
+      {
+        "id": "D",
+        "text": "A second search tool that accepts longer queries and returns up to 200 pages for each call",
+        "why": "The assistant would still have to guess suitable words."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Tools carry out actions. Resources are a good fit for catalogs and other content that is only read.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Use MCP resources",
+        "quote": "Claude Code automatically provides tools to list and read MCP resources when servers support them",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-08",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Integrate MCP servers into Claude Code and agent workflows",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "A company gives its engineers an assistant that can use a ticket system through an MCP server. The architect finds the configuration shown in the repository, which 80 people can read. The same token has write access to all projects. The assistant must continue to work for everyone without manual steps in the code. Which two changes should be made? Select two.",
+    "exhibit": "{\"mcpServers\": {\"tickets\": {\n   \"type\": \"http\",\n   \"url\": \"https://tickets.example.com/mcp\",\n   \"headers\": {\"Authorization\": \"Bearer tk_live_9f2...\"}\n}}}",
+    "options": [
+      {
+        "id": "A",
+        "text": "Withdraw the current token, and issue new ones with only the access that the assistant needs",
+        "why": "The old token remains in the Git history, and its rights are too wide."
+      },
+      {
+        "id": "B",
+        "text": "Replace the token in the file with an environment variable that each machine or pipeline supplies",
+        "why": "The file can then stay in the repository without a secret."
+      },
+      {
+        "id": "C",
+        "text": "Remove the token from the file in a new commit, and store the same token as a CI secret",
+        "why": "The token is still in the Git history, and it keeps its wide rights."
+      },
+      {
+        "id": "D",
+        "text": "Move the file to a separate repository that only the 80 engineers can read",
+        "why": "The same 80 people would still see a token with write access to all projects."
+      },
+      {
+        "id": "E",
+        "text": "Encode the token in Base64, and let a start script decode it",
+        "why": "Anyone can decode Base64, so this protects nothing."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "A secret that was once in a repository must be treated as known. Replace it, and keep the new one outside of the code.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Environment variable expansion in `.mcp.json`",
+        "quote": "allowing teams to share configurations while maintaining flexibility for machine-specific paths and sensitive values like API keys",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-09",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Design effective tool interfaces with clear descriptions and boundaries",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "A team offers its deployment system to an assistant through a single tool named \"deployment\" with 14 optional parameters. Depending on the parameters, it lists releases, starts a deployment, or rolls back. In a test, Claude wanted to show the last release and rolled it back, because one parameter was missing. The team now designs a second version. Which design lowers this risk most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same tool with a longer description that explains all possible combinations of the 14 parameters",
+        "why": "A single mistake in a parameter could still start a rollback."
+      },
+      {
+        "id": "B",
+        "text": "The same tool with default values for all 14 parameters, so that a call can never be incomplete",
+        "why": "A default could start an action that nobody asked for."
+      },
+      {
+        "id": "C",
+        "text": "Separate tools for reading, deploying and rolling back, each with a clear purpose and its own required parameters",
+        "why": "A missing parameter can then no longer turn a question into a change."
+      },
+      {
+        "id": "D",
+        "text": "Separate tools for each of the 14 parameters, so that Claude sets only one value with each call",
+        "why": "This creates many tools without a clear purpose of their own."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Reading and changing should not differ by one optional parameter. Separate tools can also have separate permissions.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Choosing the right tools for agents",
+        "quote": "Make sure each tool you build has a clear, distinct purpose.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-10",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Distribute tools appropriately across agents and configure tool choice",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "A team wants a \"code-explainer\" subagent that answers questions about old modules. It must never change anything, because engineers use it on their main checkout while a release is being prepared. The first version has all tools and the sentence \"You only read.\" In one case, it corrected a typing error in a file by itself. How should the subagent be defined?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With a tool list that contains only Read, Grep and Glob",
+        "why": "It then has no tool with which it could change a file."
+      },
+      {
+        "id": "B",
+        "text": "With all tools except Edit, and a stronger sentence in its prompt",
+        "why": "It could still change files with Write or Bash."
+      },
+      {
+        "id": "C",
+        "text": "With all tools and a rule that it must report each change to the engineer",
+        "why": "The report would come after the change."
+      },
+      {
+        "id": "D",
+        "text": "With all tools and a limit of five turns, so that it has no time for corrections",
+        "why": "One turn is enough to change a file."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A list of allowed tools is a clear limit. A sentence in the prompt is only a request.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK",
+        "section": "Tool restrictions",
+        "quote": "For a code reviewer that shouldn't edit files, list [\"Read\", \"Grep\", \"Glob\"]",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-11",
+    "exam": "CCAR-F",
+    "domain": 2,
+    "objective": "Implement structured error responses for MCP tools",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "An assistant starts builds through a tool that the team has written with the Agent SDK. When the build server refuses a request, the handler throws an exception with the text \"ERR_4031\". In the logs, Claude then tries random changes to the parameters. The build server's documentation says that the code means \"the branch is locked during a release\". What should the handler do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return isError: true with the code and a link to the build server's documentation, so that Claude can look up the meaning of the code",
+        "why": "Claude would still have to open and interpret the page before it knows the cause."
+      },
+      {
+        "id": "B",
+        "text": "Repeat the call inside the handler with exponential backoff for up to a minute",
+        "why": "A release can take much longer, and Claude would still get the unclear code at the end."
+      },
+      {
+        "id": "C",
+        "text": "Return isError: true with a message that the branch is locked during a release and that a retry now is pointless",
+        "why": "Claude can then stop trying and inform the engineer."
+      },
+      {
+        "id": "D",
+        "text": "Return a normal result with the text \"build not started\"",
+        "why": "Claude learns that there is no build but not why, and it may try again."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Translate internal codes into a message that names the cause and the next possible step.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Quick reference",
+        "quote": "Return `isError: true` to compose the message instead of surfacing the raw exception.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-12",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Integrate Claude Code into CI/CD pipelines",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "A script starts Claude Code every evening to update the documentation of an internal tool. Claude may read files, edit files under docs/ and run one build command. Any other action that would need an approval must be refused without a question, because nobody is at the computer. In the first night, the run used a command that nobody had expected. Which call fits the requirement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "claude -p with --permission-mode acceptEdits, because this mode permits only changes to files",
+        "why": "It approves edits in general and not only those under docs/."
+      },
+      {
+        "id": "B",
+        "text": "claude -p with --permission-mode bypassPermissions and a prompt that names the three permitted actions",
+        "why": "Nearly everything would run without a check, and the prompt enforces nothing."
+      },
+      {
+        "id": "C",
+        "text": "claude -p with --permission-mode plan, because Claude then only describes what it would like to change",
+        "why": "The documentation would not be updated."
+      },
+      {
+        "id": "D",
+        "text": "claude -p with --permission-mode dontAsk and an allow list for reading, for edits under docs/ and for the build command",
+        "why": "Listed calls run, and calls that would need an approval are denied."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "For runs without a person, state what is allowed and let everything else that needs an approval fail. Read-only commands still run in this mode.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Auto-approve tools",
+        "quote": "Claude Code denies every call that would otherwise prompt, which is useful for locked-down CI runs",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-13",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "In a large repository, the assistant follows a rule about indentation from the first answer of every session. The team abolished this rule long ago, and the project's CLAUDE.md does not contain it. The team suspects a personal file or a CLAUDE.md in a parent folder, but nobody knows which files are loaded at the start. What is the most direct way to find out?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add the opposite rule to the project's CLAUDE.md, and start a new session",
+        "why": "Two rules would then contradict each other, and Claude may follow either one."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude which file contains the rule, and correct the file that it names",
+        "why": "Claude's answer may be a guess. The list shows what was really loaded."
+      },
+      {
+        "id": "C",
+        "text": "Search the repository for CLAUDE.md files, and read each one that mentions indentation",
+        "why": "Personal files and files in parent folders are not in the repository."
+      },
+      {
+        "id": "D",
+        "text": "Run /context all in the session, and look at the list of memory files that were loaded",
+        "why": "It shows which files are really part of this session."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Look at what was loaded before you change anything. The list shows the files that load at the start; a CLAUDE.md in a subfolder loads later, when Claude reads files there.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/large-codebases",
+        "title": "Set up Claude Code in a monorepo or large codebase",
+        "section": "Layer CLAUDE.md files by directory",
+        "quote": "To confirm which files loaded, run `/context all` and check the list under **Memory files**.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-14",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Create and configure custom slash commands and skills",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "Eight teams use the same five skills, two hooks and one MCP server for their daily work. So far, each team has copied the files into its own repository. After a correction to one hook, three teams still used the old version for weeks. The platform team wants to publish a version, and the teams should be able to install it as a whole. What should it provide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A plugin with the skills, hooks and server, offered through a marketplace of the company",
+        "why": "The parts are packaged as one unit with a version, and teams can receive updates."
+      },
+      {
+        "id": "B",
+        "text": "A separate repository with the files, which every team changes directly according to its own needs",
+        "why": "The versions would drift apart even more."
+      },
+      {
+        "id": "C",
+        "text": "A wiki page with the current files, and a monthly reminder to copy them into each repository",
+        "why": "Copying by hand is what led to the old versions."
+      },
+      {
+        "id": "D",
+        "text": "A single long CLAUDE.md with the contents of all files, which every team imports at the start",
+        "why": "Text in CLAUDE.md cannot replace hooks or a server, and it fills the context."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Files in one repository suit one team. A plugin suits a set that several repositories share.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview",
+        "title": "Extend Claude Code",
+        "section": "Match features to your goal",
+        "quote": "A plugin bundles skills, hooks, subagents, and MCP servers into a single installable unit.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-f-s4x-15",
+    "exam": "CCAR-F",
+    "domain": 3,
+    "objective": "Determine when to use plan mode vs direct execution",
+    "scenario": 4,
+    "pool": "test-3",
+    "stem": "An engineer uses the assistant in an unfamiliar repository and wants to replace a logging library that 60 files use. She does not yet know how the library is wrapped. She starts in plan mode. After ten minutes, Claude proposes to change all 60 files directly, although two of its findings show a central wrapper. She does not agree with the plan. What should she do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Leave plan mode, and ask for the change in the wrapper without a new plan",
+        "why": "She does not yet know how the wrapper is used, and nobody would check the approach first."
+      },
+      {
+        "id": "B",
+        "text": "Stay in plan mode, point out the wrapper, and ask for a new plan before anything is changed",
+        "why": "Correcting a plan costs little, and correcting 60 files costs a lot."
+      },
+      {
+        "id": "C",
+        "text": "Approve the plan with automatic edits, and mention the wrapper when Claude reaches the first file",
+        "why": "The work would begin with a plan that is known to be wrong."
+      },
+      {
+        "id": "D",
+        "text": "Approve the plan with a manual approval of each edit, and reject the edits that ignore the wrapper",
+        "why": "She would have to correct up to 60 files one by one and not the plan once."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A plan is a draft that you can still change. Use this step to bring in what you know.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Review and approve a plan",
+        "quote": "stay in plan mode and tell Claude what to change",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

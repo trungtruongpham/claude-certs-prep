@@ -1,0 +1,349 @@
+[
+  {
+    "id": "ccdv-p-d3x-01",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-4",
+    "stem": "A web application starts an agent with the Agent SDK for each request. Both send traces to the same backend. The team expected to see the agent's steps inside the trace of the web request. Instead, the agent runs of a whole day appear together in one strange trace that has no connection to any request. The code that starts the agent is shown. What is the cause?",
+    "exhibit": "with tracer.start_as_current_span(\"handle_request\"):\n    options = ClaudeAgentOptions(env={\n        \"CLAUDE_CODE_ENABLE_TELEMETRY\": \"1\",\n        \"CLAUDE_CODE_ENHANCED_TELEMETRY_BETA\": \"1\",\n        \"OTEL_TRACES_EXPORTER\": \"otlp\",\n        \"TRACEPARENT\": DEFAULT_TRACEPARENT,   # constant\n    })\n    async for message in query(prompt=p, options=options):\n        ...",
+    "options": [
+      {
+        "id": "A",
+        "text": "The agent and the web application must not use the same backend, because their traces then overwrite each other",
+        "why": "Several services can send their traces to one backend, and this is the purpose of a trace."
+      },
+      {
+        "id": "B",
+        "text": "The span \"handle_request\" is started too early; it must begin only after the agent has given its complete answer",
+        "why": "The span has to be active while the agent is being started."
+      },
+      {
+        "id": "C",
+        "text": "The exporter for traces is set to the wrong value; with \"console\", the steps would appear in the trace of the request",
+        "why": "The exporter decides where the data go and not to which trace they belong."
+      },
+      {
+        "id": "D",
+        "text": "The fixed TRACEPARENT replaces the context of the current request; without this line, the SDK passes on the right one",
+        "why": "The SDK normally takes over the active span, but not when a value is set explicitly."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The connection between two services is made by the trace context. A constant value connects everything with the same trace.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Link traces to your application",
+        "quote": "Auto-injection is skipped when you set `TRACEPARENT` explicitly in `options.env`, so you can pin a specific parent context if needed.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-02",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-4",
+    "stem": "Short agent jobs run as containers that end directly after the answer. The team exports traces from the Agent SDK. For jobs of more than 20 seconds, the traces are nearly complete. For jobs of three seconds, there is often nothing in the backend. A test shows that the container is ended by the scheduler with a hard stop as soon as the answer has been written. The collector works. What is the most likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The SDK writes traces only for jobs with at least two tool calls, and short jobs usually have no tool calls",
+        "why": "The number of tool calls does not decide whether a trace is created."
+      },
+      {
+        "id": "B",
+        "text": "The jobs are too fast for tracing, so the team should add a pause of 20 seconds to the prompt of each job",
+        "why": "A pause in the prompt makes each job slower and does not address the cause."
+      },
+      {
+        "id": "C",
+        "text": "The data are collected and sent at intervals, so a hard stop loses what has not been exported",
+        "why": "A shorter interval and an orderly end of the process give the export enough time."
+      },
+      {
+        "id": "D",
+        "text": "The collector rejects traces of jobs that run for less than five seconds, because they are considered incomplete",
+        "why": "The collector works, and no such limit is mentioned."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Telemetry is sent in batches. Processes that live only for a short time need an orderly end.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Flush telemetry from short-lived calls",
+        "quote": "The CLI batches telemetry and exports on an interval.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-03",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Telemetry and Instrumentation",
+    "pool": "test-4",
+    "stem": "A hospital group wants to trace its internal agent. The security officer allows durations, model names, tool names and token counts in the monitoring system, but no text from patient files. A developer has set the variables shown before the first test. The backend is used by 40 employees. Which change makes the setup meet the requirement?",
+    "exhibit": "CLAUDE_CODE_ENABLE_TELEMETRY=1\nCLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1\nOTEL_TRACES_EXPORTER=otlp\nOTEL_METRICS_EXPORTER=otlp\nOTEL_LOG_USER_PROMPTS=1\nOTEL_LOG_TOOL_CONTENT=1",
+    "options": [
+      {
+        "id": "A",
+        "text": "Replace the exporter for traces with \"console\", because the contents are then removed before the data are stored",
+        "why": "The exporter determines where the data go and not what they contain."
+      },
+      {
+        "id": "B",
+        "text": "Remove the first variable, because telemetry without this setting contains only durations, names and token counts",
+        "why": "Without it, no telemetry is sent at all."
+      },
+      {
+        "id": "C",
+        "text": "Remove the last two variables, because prompts and tool contents are recorded only if they are turned on",
+        "why": "Durations, names and token counts stay available without these two."
+      },
+      {
+        "id": "D",
+        "text": "Keep all variables, and ask the 40 employees not to read any patient files",
+        "why": "The text would still be stored in the monitoring system."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The structure of a run is recorded by default, and the contents are not. Turn on contents only with a good reason.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Control sensitive data in exports",
+        "quote": "The content your agent reads and writes is not recorded by default.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-04",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-4",
+    "stem": "A support agent has run without technical alarms for months. The dashboard shows errors, latency and tokens, and all values are normal. A sample shows that since the last change of the product catalog, 12 percent of the answers name articles that are no longer sold. The first customer complaint was 16 days ago. Which addition to the monitoring would have shown this kind of problem earlier?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lower threshold for the existing error alarm, with a separate value for each tool of the agent",
+        "why": "The requests did not fail. They returned wrong content."
+      },
+      {
+        "id": "B",
+        "text": "A thumbs-down button in the chat, with an alarm when more than five percent of the users press it",
+        "why": "Few users press such buttons, and many do not notice that an article is no longer sold."
+      },
+      {
+        "id": "C",
+        "text": "An alarm for unusual changes in the length of the answers and in the number of tool calls for each request",
+        "why": "Both can stay normal when an answer names an old article."
+      },
+      {
+        "id": "D",
+        "text": "A regular automatic check of sampled answers against the current catalog, with an alarm when more are wrong",
+        "why": "It measures whether answers are right and not only whether they were delivered."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Technical health and quality of the content are different things. Both need their own signals.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How evals fit with other methods for a holistic understanding of agents",
+        "quote": "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-05",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-4",
+    "stem": "A service uses a fallback model for refused requests. In the monitoring, the team counts refusals and answers from the fallback model. For weeks, both lines ran close together. Since Monday, there have been about 300 refusals an hour and only 90 answers from the fallback. The rate of errors is unchanged. A new background job was introduced on Monday. How should the team read this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The fallback model is overloaded, so the first model should be tried more often",
+        "why": "An overload would show as errors, and the first model would usually refuse again."
+      },
+      {
+        "id": "B",
+        "text": "The number of refusals is counted twice since Monday, because each refusal also causes an entry in the error log",
+        "why": "The rate of errors is unchanged, and nothing points to double counting."
+      },
+      {
+        "id": "C",
+        "text": "The fallback model answers several refused requests at once, so the smaller number is a sign of better efficiency",
+        "why": "A fallback answers one request at a time."
+      },
+      {
+        "id": "D",
+        "text": "Some requests are refused without a fallback, probably from the new job, so its path should be checked first",
+        "why": "The gap between the two numbers shows requests that nobody answered."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Alert on the gap between refusals and fallback answers. Each path in the code needs its own fallback.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "Best practices",
+        "quote": "Log each refusal and each response that a fallback model served, then alert on the gap between the two counts.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-06",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Production Monitoring and Alerting",
+    "pool": "test-4",
+    "stem": "A team runs Managed Agents and learns through webhooks when a session needs an approval. On Friday, the team's endpoint was down for 20 minutes. Eleven sessions waited for a confirmation until Monday, and nobody noticed. The team wants to prevent this without watching the console all the time. Which addition is the most suitable one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second endpoint at the same server, to which each webhook is delivered as well",
+        "why": "Both endpoints would fail together with the server."
+      },
+      {
+        "id": "B",
+        "text": "A rule that approves waiting sessions automatically when nobody has answered within an hour",
+        "why": "This would give up the control that the approval is there for."
+      },
+      {
+        "id": "C",
+        "text": "A daily restart of all sessions, so that a missed webhook is created again with the next start of the session",
+        "why": "A restart would interrupt work and does not guarantee an approval."
+      },
+      {
+        "id": "D",
+        "text": "A scheduled job that lists the sessions and reports those that have been idle for longer than expected",
+        "why": "It finds waiting sessions even if a single delivery was missed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Webhooks are fast but can be missed. Combine them with a regular comparison of the actual state.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring",
+        "title": "Review and monitor agent sessions",
+        "section": "Monitor sessions and review retention",
+        "quote": "You can miss a webhook delivery, so also list your sessions on a schedule and check the idle ones.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-07",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-4",
+    "stem": "Requests to an agent sometimes take more than a minute. The team compares a slow trace with a normal one. Users say that \"the model has become slower\". Based on the two traces, where should the team continue?",
+    "exhibit": "                        normal     slow\nmodel request 1          2.1 s     2.3 s\ntool get_customer        0.4 s     0.4 s\nmodel request 2          2.6 s     2.4 s\ntool search_contracts    0.9 s    58.7 s\n  permission wait        0.0 s    57.9 s\nmodel request 3          3.0 s     3.1 s",
+    "options": [
+      {
+        "id": "A",
+        "text": "At the database behind search_contracts, which needs an index for large customers with many contracts",
+        "why": "Without the waiting time, the tool took less than a second."
+      },
+      {
+        "id": "B",
+        "text": "At the model requests, whose time should be reduced with a smaller model or a lower effort level",
+        "why": "They take the same time in both traces."
+      },
+      {
+        "id": "C",
+        "text": "At the approval for search_contracts, where the run waited nearly 58 seconds for a decision",
+        "why": "The tool itself needed less than a second. The rest was waiting time."
+      },
+      {
+        "id": "D",
+        "text": "At the number of model requests, which should fall from three to one",
+        "why": "Both traces contain three requests of similar length."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Compare the parts of a trace before you believe an explanation. Waiting for a person looks like slowness to the user.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Read agent traces",
+        "quote": "with child spans for the permission wait",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d3x-08",
+    "exam": "CCDV-P",
+    "domain": 3,
+    "objective": "Trace Analysis at Scale",
+    "pool": "test-4",
+    "stem": "A team has 80,000 agent runs a week. Two percent of them fail. So far, an engineer has read ten random failed runs each Friday, and the team has corrected whatever stood out. After two months, the rate is still two percent. Management asks which causes are the most important ones. The traces contain the tool, the error type and the last step. Which way of working gives a better answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Group all failed runs by these features, count the groups, and then read some runs from the largest",
+        "why": "The numbers show where the effort is worthwhile, and the reading explains the cause."
+      },
+      {
+        "id": "B",
+        "text": "Read the failed runs with the highest costs, since these cause the greatest loss",
+        "why": "Frequent causes may appear in cheap runs."
+      },
+      {
+        "id": "C",
+        "text": "Let Claude read ten random failed runs a day, and collect its suggestions in a list",
+        "why": "The selection would still be small and random, and the list would show no frequencies."
+      },
+      {
+        "id": "D",
+        "text": "Read 50 instead of ten random runs each Friday, and correct whatever the engineer finds most often in them",
+        "why": "This is better than ten, but the features of all the failed runs are already in the traces."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "First count, then read. Single traces explain a problem, but they do not show how common it is.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Converting user-reported failures into test cases ensures your suite reflects actual usage; prioritizing by user impact helps you invest effort where it counts.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

@@ -1,0 +1,359 @@
+[
+  {
+    "id": "ccdv-p-d5x-01",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-4",
+    "stem": "A coding agent opens pull requests without supervision. It solves each task in the test set with a probability of about 80 percent. The team presents this value to management as \"The agent is reliable.\" In practice, one feature needs four tasks in a row, each of which builds on the previous one. A failed task stops the feature. Which statement describes the situation best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "All four tasks succeed in only about 41 percent of the cases, so the rate for whole features must be measured",
+        "why": "For independent tasks, 0.8 to the power of four is about 0.41."
+      },
+      {
+        "id": "B",
+        "text": "The feature succeeds in about 99.8 percent of the cases, because the agent gets four attempts to reach the goal",
+        "why": "This would be the chance that at least one of four attempts succeeds."
+      },
+      {
+        "id": "C",
+        "text": "The feature succeeds in 80 percent of the cases, because the rate of the single tasks also applies to the whole",
+        "why": "All four tasks must succeed, so their probabilities are multiplied."
+      },
+      {
+        "id": "D",
+        "text": "The feature succeeds in about 60 percent of the cases, as each further task lowers the rate a little",
+        "why": "The rates of independent tasks are multiplied, and four tasks at 80 percent give about 41 percent."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Decide whether one success is enough or whether every step must succeed. The two values can be far apart.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "pass^k for agents where consistency is essential",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-02",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-4",
+    "stem": "A team builds the evaluation for an agent that changes customer data. A developer wants to compare the agent's steps with a list of the expected tool calls. In the first run, 40 percent of the cases fail. In most of these cases, the agent reached the right result in a different order or with one call less. The company cares about correct data and wants no changes to other customers. What should the evaluation check?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The order of the calls, but with a list that contains every order that the developer can think of",
+        "why": "The agent may find a further valid way that is not in the list."
+      },
+      {
+        "id": "B",
+        "text": "The state of the data at the end, including that no other records were changed",
+        "why": "Both requirements concern the result, whichever way the agent took."
+      },
+      {
+        "id": "C",
+        "text": "The final message of the agent, because it says there whether the data were changed successfully",
+        "why": "The message can claim a success that the data do not show."
+      },
+      {
+        "id": "D",
+        "text": "The number of calls, because an agent with fewer calls works more carefully with customer data",
+        "why": "Fewer calls say nothing about whether the data are correct."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Check the result in the system. Fixed steps punish good solutions that the author did not expect.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "it's often better to grade what the agent produced, not the path it took",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-03",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Evaluation System Design",
+    "pool": "test-4",
+    "stem": "A company has an evaluation with 300 cases for its document agent. The rate has been 100 percent for four months. The team has improved the agent several times in this period, but it cannot say whether the changes had any effect. At the same time, customers report difficulties with scanned tables and with contracts of more than 200 pages. How should the team develop the evaluation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the 300 cases as a regression test, and add new cases from the reported difficulties",
+        "why": "The old cases protect what works, and the new ones can show progress again."
+      },
+      {
+        "id": "B",
+        "text": "Keep the 300 cases, and use a stricter judge that also rates the style of the answers",
+        "why": "A lower rate would then show the style and not the reported difficulties."
+      },
+      {
+        "id": "C",
+        "text": "Keep the 300 cases, and run each of them ten times, so that rare errors become visible",
+        "why": "This makes the result more exact, but scanned tables and long contracts would still be missing."
+      },
+      {
+        "id": "D",
+        "text": "Replace the 300 cases with 300 difficult ones from the complaints of the customers",
+        "why": "The difficult cases are useful, but the old ones still show whether a change breaks something."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A test that is always passed protects against setbacks. For progress, you need cases that are still difficult.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "An eval at 100% tracks regressions but provides no signal for improvement.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-04",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "test-4",
+    "stem": "A judge model rates answers of a support agent for \"correct\", \"complete\" and \"friendly\" in one request and returns one total score. In a comparison with 200 ratings by experts, the total score matches in 61 percent of the cases. Friendly answers with wrong facts often get high scores. The team wants to improve the judge before it uses it for releases. Which two changes address the cause? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the judge rate each answer five times, and use the mean of the total scores",
+        "why": "The result varies less, but a systematic error stays the same."
+      },
+      {
+        "id": "B",
+        "text": "Use a larger model as the judge, with the same request and the same total score",
+        "why": "It may rate better, but friendliness and facts would still be mixed in one score."
+      },
+      {
+        "id": "C",
+        "text": "Rate each of the three features in a separate request with its own criteria",
+        "why": "Friendliness can then no longer hide an error in the facts."
+      },
+      {
+        "id": "D",
+        "text": "Compare each of the three ratings with the experts, and correct the criteria where they differ",
+        "why": "The team can then see which feature the judge does not rate reliably."
+      },
+      {
+        "id": "E",
+        "text": "Give the feature \"correct\" twice the weight in the total score",
+        "why": "The weight changes, but the judge would still mix the three features in one request."
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": "Separate features need separate judgments. Only a comparison with people shows whether a judge can be trusted.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "grade each dimension with an isolated LLM-as-judge rather than using one to grade all dimensions",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "LLM-as-judge graders should be closely calibrated with human experts",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-05",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "test-4",
+    "stem": "A judge checks whether an answer is supported by the documents that were provided. The team notices that the judge also gives \"supported\" or \"not supported\" when the document is empty or in a language that it cannot assess. These cases make up seven percent of the total, and they distort the result in both directions. What is the simplest improvement?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the judge repeat its decision three times and use the majority, so that a guess becomes a safe answer",
+        "why": "Three guesses without the necessary information are still guesses."
+      },
+      {
+        "id": "B",
+        "text": "Give the judge only documents in English, and leave out all the cases with other languages",
+        "why": "The guesses disappear from the test, but the quality for these documents would stay unknown."
+      },
+      {
+        "id": "C",
+        "text": "Allow the judge a third answer, \"unknown\", with a clear condition for it, and count these cases separately",
+        "why": "The judge then does not have to guess, and the team sees how many cases are unclear."
+      },
+      {
+        "id": "D",
+        "text": "Tell the judge to answer \"not supported\" whenever it is unsure, and keep the two answers as they are",
+        "why": "The result would be shifted in one direction, and the cause would stay invisible."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A judge without a way out has to invent a decision. \"Unknown\" is useful information.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-06",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "LLM-as-Judge Engineering",
+    "pool": "test-4",
+    "stem": "A release pipeline uses a judge model for 500 generated SQL queries. The judge reads each query and decides whether it \"looks correct\". The run costs 40 dollars and takes 12 minutes, and two runs on the same queries differ in 6 percent of the cases. For each query, the expected result on a test database is known. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run the queries on the test database and compare the results, and use the judge only for what code cannot check",
+        "why": "The comparison is exact, cheap and gives the same result each time."
+      },
+      {
+        "id": "B",
+        "text": "Ask the judge for a detailed explanation of each decision, and let the team check the explanations by hand",
+        "why": "Reading 500 explanations takes longer than running the queries."
+      },
+      {
+        "id": "C",
+        "text": "Use a more capable judge model, so that two runs differ in fewer than 6 percent of the cases",
+        "why": "The judgment would stay an estimate, although an exact check is possible."
+      },
+      {
+        "id": "D",
+        "text": "Run the judge five times for each query and use the majority of the decisions as the result",
+        "why": "This costs five times as much and is still less reliable than a comparison."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If code can decide, let code decide. Models are meant for judgments that need an understanding of language.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "choosing deterministic graders where possible, LLM graders where necessary",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-07",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Online Quality Measurement",
+    "pool": "test-4",
+    "stem": "A team measures the quality of its writing assistant with a thumbs-up button. 1.4 percent of the users press it or its counterpart, mostly very satisfied or very dissatisfied ones. The value has been stable at 82 percent positive for months. Nevertheless, a study with 50 users shows that many of them rewrite most of the text before they use it. Which additional measure says more about the real benefit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "How many users press the button after a pop-up window has asked them for a rating",
+        "why": "There would be more ratings, but they would still be opinions and not behavior."
+      },
+      {
+        "id": "B",
+        "text": "How much of the suggested text is still there when the user sends or saves the document",
+        "why": "It covers nearly all users and shows what they do with the result."
+      },
+      {
+        "id": "C",
+        "text": "How a judge model rates the style of the suggested texts, compared with the texts of the last version",
+        "why": "This measures the opinion of a model and not what the users do with the text."
+      },
+      {
+        "id": "D",
+        "text": "How many users open the assistant again within a week, compared with the total number of users",
+        "why": "Users may come back although they rewrite most of the text each time."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Voluntary ratings come from a few people. The behavior of the users is a signal for all of them.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "User feedback: Implicit measures such as task completion rates.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d5x-08",
+    "exam": "CCDV-P",
+    "domain": 5,
+    "objective": "Online Quality Measurement",
+    "pool": "test-4",
+    "stem": "A company evaluates its agent with a test set before each release and collects complaints afterwards. Two serious errors were found only by customers in the last quarter. The team can read a few conversations a week and has budget for an automatic judge on part of the traffic. Data protection allows both. A manager asks for the one method that makes the others unnecessary. What should the team answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The regular reading of conversations, as people notice errors for which there is no measure yet",
+        "why": "The team can read only a few conversations a week, so rare errors would be missed."
+      },
+      {
+        "id": "B",
+        "text": "No single method finds everything; combine the test set, monitoring of real traffic and regular reading",
+        "why": "Each method finds errors that the others miss."
+      },
+      {
+        "id": "C",
+        "text": "The test set, if each complaint is added to it within a day and it is run before every release",
+        "why": "This is a good habit, but a test set contains only cases that somebody already knows."
+      },
+      {
+        "id": "D",
+        "text": "The automatic judge on real traffic, if it has been compared with the ratings of experts",
+        "why": "It sees real traffic, but only after the release, and it can still be wrong."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Plan several layers. A gap in one of them is covered by another one.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "Like the Swiss Cheese Model from safety engineering, no single evaluation layer catches every issue.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

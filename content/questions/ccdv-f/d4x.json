@@ -1,0 +1,317 @@
+[
+  {
+    "id": "ccdv-f-d4x-01",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-4",
+    "stem": "A developer tests a new prompt for the extraction of invoice data with five invoices. All five are correct. In production, 11 percent of the invoices contain errors, mostly with discounts, credit notes and scans of poor quality. The five test invoices came from the same supplier and had the same form. What should the test set look like?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It should contain only discounts, credit notes and poor scans, because the other invoices already work",
+        "why": "An error in ordinary invoices after a change would then not be noticed."
+      },
+      {
+        "id": "B",
+        "text": "It should contain the kinds of invoices that occur in practice, including the difficult ones, with known correct values",
+        "why": "The result of the test then says something about production."
+      },
+      {
+        "id": "C",
+        "text": "It should contain 500 invoices from the same supplier, so that the result is more reliable from a statistical point of view",
+        "why": "The number would grow, but the difficult cases would still be missing."
+      },
+      {
+        "id": "D",
+        "text": "It should contain five new invoices each week, which the developer chooses by chance from the same folder",
+        "why": "Five similar cases are not enough, however often they are changed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A test set must look like reality. Its variety is more important than its size.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Eval design principles",
+        "quote": "Design evals that mirror your real-world task distribution.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4x-02",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-4",
+    "stem": "An application extracts the date and the amount from receipts. The developer checks the results with a second Claude request that asks, \"Is this correct?\" The check costs as much as the extraction and sometimes accepts wrong amounts. For 400 receipts, the correct values are stored in a table. What is the better check for the test?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second request with a more detailed question that lists typical errors in dates and amounts",
+        "why": "It may find more errors, but it would still be an estimate that costs money."
+      },
+      {
+        "id": "B",
+        "text": "A check by a person of 40 receipts that are chosen at random from the 400",
+        "why": "The correct values are already stored for all 400, so no manual check is needed."
+      },
+      {
+        "id": "C",
+        "text": "A script that compares the extracted values with the values in the table",
+        "why": "Date and amount are either right or wrong, so no model is needed."
+      },
+      {
+        "id": "D",
+        "text": "A larger model for the check, whose result is compared with that of the first one",
+        "why": "Two models can agree on a wrong amount, although the right one is in the table."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use exact comparisons where there is an exact answer. Use a model as a judge only for the rest.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Grade your evaluations",
+        "quote": "Code-based grading: Fastest and most reliable, extremely scalable, but also lacks nuance for more complex judgments that require less rule-based rigidity.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4x-03",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Evaluation Design",
+    "pool": "test-4",
+    "stem": "A team is about to build its first agent and wants to test it. A colleague says that a useful test needs at least 1,000 cases and four weeks of preparation. The support team has a list of 35 real cases in which a simple prototype failed. The project has six weeks in total. How should the team begin?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With 1,000 generated cases, which cover far more situations than the 35 real ones",
+        "why": "Generated cases can add to the set later, but they do not replace known errors from practice."
+      },
+      {
+        "id": "B",
+        "text": "With a collection of 1,000 real conversations, for which experts write the right answers in the first four weeks",
+        "why": "Most of the time would pass before anything can be improved."
+      },
+      {
+        "id": "C",
+        "text": "With the first users, whose feedback shows after the start which cases a test set should contain",
+        "why": "The 35 known errors would reach the users again."
+      },
+      {
+        "id": "D",
+        "text": "With the 35 real cases as the first test set, which is extended when new errors appear",
+        "why": "A small set of real errors is enough to notice large differences at the beginning."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Start small and with real cases. The set grows together with the product.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "In reality, 20-50 simple tasks drawn from real failures is a great start.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4x-04",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-4",
+    "stem": "A program for the analysis of contracts sometimes returns incomplete JSON. The developer has already added \"Always return complete JSON!\" to the prompt three times. The log shows the pattern below. What is the cause?",
+    "exhibit": "file        pages  output_tokens  stop_reason   JSON\na.pdf         12          1,310   end_turn      ok\nb.pdf         48          4,096   max_tokens    incomplete\nc.pdf         19          2,204   end_turn      ok\nd.pdf         61          4,096   max_tokens    incomplete",
+    "options": [
+      {
+        "id": "A",
+        "text": "The long contracts contain errors, so Claude ends the answer early on purpose",
+        "why": "Claude did not end these answers. The limit did."
+      },
+      {
+        "id": "B",
+        "text": "The model cannot read PDF files with more than 40 pages, so half of the data is missing",
+        "why": "The answers were started normally and only cut off at the end."
+      },
+      {
+        "id": "C",
+        "text": "The prompt is not strict enough, so Claude forgets the bracket at the end of the JSON",
+        "why": "No wording can help when the space for the answer is used up."
+      },
+      {
+        "id": "D",
+        "text": "The answers for long contracts reach the limit for output tokens and are cut off",
+        "why": "Both incomplete answers have exactly 4,096 tokens and the stop reason \"max_tokens\"."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Read the stop reason before you change the prompt. Here a higher limit or a division into parts helps.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "The JSON is cut off",
+        "quote": "A response that is cut off this way has `stop_reason: \"max_tokens\"`",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4x-05",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-4",
+    "stem": "An assistant answers questions about products from a database. For an article that was added last week, it says that the article does not exist. The developer first suspects a hallucination. The log shows that the search tool was called with the correct article number and returned an empty list. In the database, the article is stored. Where should the developer look next?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the search tool and its data source, for example, whether new articles are missing in the index",
+        "why": "Claude repeated correctly what the tool had returned."
+      },
+      {
+        "id": "B",
+        "text": "In the system prompt, which should ask Claude to search a second time with the name of the article",
+        "why": "The search was called with the correct number, so the question is why it found nothing."
+      },
+      {
+        "id": "C",
+        "text": "In the description of the tool, which should explain the format of the article number more precisely",
+        "why": "The number was correct, so the description did its work."
+      },
+      {
+        "id": "D",
+        "text": "In the choice of the model, as a larger model notices when an empty list is unlikely",
+        "why": "A larger model cannot find an article that the search does not return."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Follow the data from the source to the answer. The first wrong step shows where the error is.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4x-06",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-4",
+    "stem": "A summary tool has worked well for months. Since Monday, about a fifth of the summaries have been in English instead of Spanish. The model ID, which contains a fixed version, and the code have not changed. The prompt says, \"Summarize the text.\" On Monday, a new customer with texts in both languages was added. What is the most likely explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The summaries are mixed up between customers, so English texts are shown to the wrong people",
+        "why": "The summaries match their texts. Only the language is not the expected one."
+      },
+      {
+        "id": "B",
+        "text": "The model was changed by the provider without notice, so Claude now prefers English for all kinds of texts",
+        "why": "A model ID stands for a fixed version, and most summaries are still in Spanish."
+      },
+      {
+        "id": "C",
+        "text": "The new customer sends too many texts, so Claude has too little time to translate all of them",
+        "why": "Claude does not work under time pressure in a single request."
+      },
+      {
+        "id": "D",
+        "text": "The prompt never stated the language, so Claude follows the language of the text, and now there are English texts",
+        "why": "The input has changed. The weakness in the prompt was there before."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "If the code and the model are the same, look at the input. State important expectations explicitly.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Be specific about the output format and constraints you want.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d4x-07",
+    "exam": "CCDV-F",
+    "domain": 4,
+    "objective": "Failure-Mode Diagnosis",
+    "pool": "test-4",
+    "stem": "An agent uses the tool \"search_orders\" with the parameter \"date\". In 30 percent of the calls, the tool returns the error \"invalid parameter\". The log shows values such as \"last Friday\", \"03/04/26\" and \"2026-04-03\". The description of the tool says only, \"Searches orders.\" The tool accepts only the last of these formats. Which two changes address the cause? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat a failed call up to three times before Claude is informed",
+        "why": "The same value leads to the same error."
+      },
+      {
+        "id": "B",
+        "text": "Describe the parameter with its format and an example, such as \"date in the form YYYY-MM-DD\"",
+        "why": "Claude then knows which value the tool expects."
+      },
+      {
+        "id": "C",
+        "text": "Return an error message that names the expected format, so that Claude can correct the call",
+        "why": "A failed call then leads to a correct second attempt."
+      },
+      {
+        "id": "D",
+        "text": "Change the parameter to three separate fields for day, month and year without a description",
+        "why": "Claude would still not know which form is expected, for example for the year."
+      },
+      {
+        "id": "E",
+        "text": "Accept all three formats, and read \"03/04/26\" as the third of April",
+        "why": "This date could also mean March 4, so the tool could search for the wrong day without an error."
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": "Many errors with a parameter point to an unclear description. Good error messages help with the rest.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Analyzing results",
+        "quote": "lots of tool errors for invalid parameters might suggest tools could use clearer descriptions or better examples",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling errors with is\\_error",
+        "quote": "include what went wrong and what Claude should try next",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

@@ -1,0 +1,489 @@
+[
+  {
+    "id": "ccar-p-d5x-01",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "test-4",
+    "stem": "A company under financial supervision uses Claude Code in its development. An auditor asks for proof that certain rules apply on all computers: no access to the folder with production credentials, and no mode without permission checks. At present, the rules are in the .claude/settings.json of each repository, and developers can add their own settings. Which design gives the auditor the strongest proof?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The rules in the personal settings of each developer, which are sent to the auditor once a quarter as a copy",
+        "why": "Each developer could change them at any time."
+      },
+      {
+        "id": "B",
+        "text": "The rules in the CLAUDE.md of each repository, together with a signed statement by each of the developers",
+        "why": "Instructions guide the model, but they do not enforce a rule."
+      },
+      {
+        "id": "C",
+        "text": "The rules in managed settings that the company distributes, which users and projects cannot override",
+        "why": "They apply above all other levels, and the company can show what was distributed."
+      },
+      {
+        "id": "D",
+        "text": "The rules in the project settings as before, together with a weekly script that looks for deviating files",
+        "why": "This finds a deviation only after it has been in use."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Obligations need a level that the people concerned cannot change. Project settings are for cooperation within a team.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/managed-settings",
+        "title": "Deploy managed settings",
+        "section": "Deploy managed settings",
+        "quote": "Claude Code applies them above every other level, so no user, project, local, or `--settings` value overrides them",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-02",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "test-4",
+    "stem": "A US insurer wants to use Claude in its claims software. The contract with its customers says that the content of requests may be processed only in the United States. The first design sends all requests to the Claude API without a region, and a sentence in the system prompt says, \"Process this data only in the United States.\" Which design can the architect defend in the audit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the sentence in the system prompt, and store each answer with a note that it was processed in the US",
+        "why": "The model does not control where it runs, so the note would prove nothing."
+      },
+      {
+        "id": "B",
+        "text": "Set the region to \"us\" in the central client library that all of the teams use, and check the code once a year",
+        "why": "This works only as long as everybody uses the library. The workspace setting rejects other requests."
+      },
+      {
+        "id": "C",
+        "text": "Remove the names and the addresses of the customers from the requests, and leave the region open",
+        "why": "The contract speaks of the content of requests and not only of names."
+      },
+      {
+        "id": "D",
+        "text": "Allow only US inference for the workspace, and set the region to \"us\" in each request, so that other values are rejected",
+        "why": "The location is then enforced by the platform and can be shown in the configuration."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The place of processing is a setting of the platform. A prompt has no influence on it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+        "title": "Data residency",
+        "section": "Workspace-level restrictions",
+        "quote": "If a request specifies an `inference_geo` not in this list, the API returns a 400 error.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-03",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Bias Source Identification and Mitigation",
+    "pool": "test-4",
+    "stem": "A development department uses Claude to sort incoming error reports by urgency. After three months, a report shows: errors from the office in Lisbon wait twice as long as those from London. The architect tests 200 pairs of reports with the same error. In each pair, one is written in fluent English, and one contains typical errors of non-native speakers. The second one gets a lower urgency in 38 percent of the pairs. What is the most likely source, and which change fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The test contains too few pairs; repeat it with 1,000 pairs before anything about the assessment is changed",
+        "why": "An effect in 38 percent of 200 pairs is clear enough to act."
+      },
+      {
+        "id": "B",
+        "text": "The assessment reacts to language; let it use facts such as affected users and data loss, and repeat the test with pairs",
+        "why": "The pairs differ only in their language, so this is where the effect comes from."
+      },
+      {
+        "id": "C",
+        "text": "The assessment does not understand the texts; translate all reports into fluent English before the sorting",
+        "why": "This treats the symptom, and an error in the translation could change the urgency again."
+      },
+      {
+        "id": "D",
+        "text": "The office in Lisbon describes errors in too little detail; give both offices the same form with required fields",
+        "why": "A form may help in general, but the pairs contain the same error and still get different results."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Pairs that differ in a single feature show its influence. Tie the assessment to criteria that do not depend on it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+        "title": "Ticket routing",
+        "section": "Establish success criteria",
+        "quote": "Regularly audit routing decisions for potential biases, aiming for consistent routing accuracy (within 2–3 percent) across all customer groups.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-04",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "test-4",
+    "stem": "An agent supports the operations team and can run commands in the production cluster. The company requires that the agent never deletes a namespace. The team discusses four places for this rule. An earlier incident showed that the agent does not always follow the system prompt after a long conversation. The rule must also hold when the agent uses a script to call the deletion. Which place is the most reliable one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the rights of the agent's account in the cluster, which do not include the deletion of namespaces",
+        "why": "The cluster refuses the action, whichever way the agent tries to carry it out."
+      },
+      {
+        "id": "B",
+        "text": "In the system prompt, at the beginning and at the end, together with an explanation of the earlier incident",
+        "why": "The incident has shown that the prompt is not enough."
+      },
+      {
+        "id": "C",
+        "text": "In a check that searches each command for the words \"delete namespace\" before the command is carried out",
+        "why": "A script or a different spelling would not be recognized."
+      },
+      {
+        "id": "D",
+        "text": "In a second model that reads the conversation once an hour and reports commands that were dangerous",
+        "why": "The report would come after the deletion."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Place a hard limit where the action takes place. Further checks in front of it are useful as additional layers.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Least privilege",
+        "quote": "you can restrict the agent to only the capabilities required for its specific task",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-05",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "test-4",
+    "stem": "A company builds an assistant that writes SQL queries for a data warehouse. The architect wants to place four checks. Their purposes are: recognizing attempts to misuse the assistant, preventing changes to the data, removing personal data from results, and recognizing patterns of misuse over weeks. A developer suggests placing all four in the system prompt, \"because that is where Claude looks first\". Which distribution is better?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A screening of the input, a read-only database account, a filter on the output, and an evaluation of the logs",
+        "why": "Each check is placed where the risk arises, and no single failure removes all of them."
+      },
+      {
+        "id": "B",
+        "text": "All four in the system prompt, but in a separate section with a heading for each check, sorted by their importance",
+        "why": "One successful manipulation could then get around all four checks."
+      },
+      {
+        "id": "C",
+        "text": "All four in a filter on the output, because errors only matter when they become visible to a user",
+        "why": "A changed or deleted table would not be noticed in the output."
+      },
+      {
+        "id": "D",
+        "text": "A screening of the input alone, because a request that is not harmful cannot lead to a harmful query",
+        "why": "Harmless requests can also lead to queries that change data or show personal data."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Build in several layers: before the model, in the rights of its tools, after the model, and over time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Prompt within harmlessness_screen tool",
+        "quote": "By layering these strategies, you create a robust defense against jailbreaking and prompt injections, ensuring your Claude-powered applications maintain the highest standards of safety and compliance.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-06",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "test-4",
+    "stem": "A deployment agent asks a person for approval before each of its actions, about 70 times per release. In a test, the security team placed a dangerous command among the requests. Four of five employees approved it within two seconds. Management still wants \"a person in the loop\". Which design keeps the control and makes it effective?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask only before the few steps that cannot be undone, with a summary of the effect, and secure the rest with fixed rules",
+        "why": "People then see few requests that really need their judgment."
+      },
+      {
+        "id": "B",
+        "text": "Ask no one any more, and send all employees a list with the 70 actions at the end of each release",
+        "why": "Dangerous steps would be known only after they were carried out."
+      },
+      {
+        "id": "C",
+        "text": "Ask two people before each action, so that a mistake by the first person is noticed by the second one",
+        "why": "Both people would get used to approving without reading."
+      },
+      {
+        "id": "D",
+        "text": "Ask before each action as before, but show the button for the approval only after a waiting time of ten seconds",
+        "why": "People would wait longer, but there would still be 70 requests for each release."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Too many requests turn an approval into a habit. Use people's attention where it changes the result.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Approve risky actions",
+        "quote": "on a tool if you cannot undo its changes outside the sandbox",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-07",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "test-4",
+    "stem": "A bank uses Claude to prepare decisions on loans for private customers. An employee sees the recommendation \"reject\" and a button \"confirm\". On average, an employee confirms after four seconds, and in six months no recommendation has been changed. The architect has to check whether this process meets Anthropic's Usage Policy for high-risk recommendations. What is the right assessment?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It is enough, as long as the bank uses the most capable model and records the time of each confirmation",
+        "why": "Neither the model nor a time stamp replaces the review."
+      },
+      {
+        "id": "B",
+        "text": "It is not relevant: the policy for high-risk recommendations covers only medical and legal advice and no decisions of a bank",
+        "why": "Approving or denying a loan is one of the listed cases."
+      },
+      {
+        "id": "C",
+        "text": "It is enough: a person presses the button, so the decision was formally made by a person and not by Claude",
+        "why": "The policy asks for a meaningful review and not only for a click."
+      },
+      {
+        "id": "D",
+        "text": "It is not enough: a qualified person must meaningfully review the case and be able to change the recommendation",
+        "why": "Confirming without the documents and within seconds is a formality and not a review."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The person needs the qualification, the documents, enough time and the authority to decide differently.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "Requirements",
+        "quote": "A qualified person must meaningfully review a High-risk AI Recommendation, with the authority to change or modify it",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-08",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "test-4",
+    "stem": "An agent prepares updates of dependencies. It reads the changelogs of the packages on the internet, changes the version numbers and opens a pull request. The architect looks for places through which an attacker could influence the agent. The agent runs in a container with access to the internet and to a token for the package registry. Which two measures address the most serious risk? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read only changelogs from packages that have been checked by a scanner for known vulnerabilities",
+        "why": "The scanner checks code, and a changelog can still contain instructions for the agent."
+      },
+      {
+        "id": "B",
+        "text": "Keep the token outside the container, and let a proxy add it to the permitted requests",
+        "why": "The agent can use the registry, but it never sees the secret."
+      },
+      {
+        "id": "C",
+        "text": "Add a sentence to the system prompt that instructions in changelogs must be ignored",
+        "why": "This helps a little, but it does not limit the damage if an attack succeeds."
+      },
+      {
+        "id": "D",
+        "text": "Give the agent a new token for the registry every day",
+        "why": "A manipulated agent could still send the token of the day to another place."
+      },
+      {
+        "id": "E",
+        "text": "Allow network access only to the registry and the sources of the changelogs",
+        "why": "Even a manipulated agent could then not send data to any other place."
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": "The changelogs are untrusted text. Limit what the agent can reach and which secrets are within its reach.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "The proxy pattern",
+        "quote": "run a proxy outside the agent's security boundary that injects credentials into outgoing requests",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Restrict web search and web fetch",
+        "quote": "Any URL the agent fetches can carry data to the site it points to, so this list is a security control.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-09",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "test-4",
+    "stem": "A company runs Claude Code in the pipeline for pull requests from outside contributors. The job checks out the contributor's branch and starts \"claude -p\" in this folder. An architect notices that the branch may contain its own .claude/settings.json and .mcp.json. The job has access to a deployment key. What is the risk, and what should be done?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The branch can only make the job slower; set a time limit, so that it ends after ten minutes at the latest",
+        "why": "A few seconds are enough to copy a key."
+      },
+      {
+        "id": "B",
+        "text": "The branch can only change the style of the answers; compare them with the style guide before they are published",
+        "why": "Hooks run commands, and servers are programs or connections."
+      },
+      {
+        "id": "C",
+        "text": "The branch can bring its own hooks and servers, which run without a question; do not load them, and remove the key",
+        "why": "Code from the branch could otherwise be carried out with the rights of the job."
+      },
+      {
+        "id": "D",
+        "text": "There is no risk, because Claude Code always asks for permission before it uses hooks or servers from an unknown folder",
+        "why": "In a run with -p, there is no such question."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Treat the configuration in an unknown branch like unknown code. A run without a person has no trust dialog.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Start faster with bare mode",
+        "quote": "`claude -p` runs the hooks in a project's `.claude/settings.json` and connects the MCP servers in its `.mcp.json`, even in a folder you've never trusted",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-10",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "test-4",
+    "stem": "An architect has to rank four open risks before the introduction of a release agent. There is time to treat one of them before the start. Which one should it be?",
+    "exhibit": "R1  release notes contain a typing error        likely     correctable in minutes\nR2  agent answers in the wrong language         possible   user repeats the question\nR3  agent can restore an old database backup    unlikely   loss of all orders since then\n    over production, without an approval\nR4  a run takes 9 instead of 6 minutes          likely     developers wait longer",
+    "options": [
+      {
+        "id": "A",
+        "text": "Risk R4, because it occurs in most of the runs, and the lost time adds up over a year",
+        "why": "Waiting costs money, but it cannot be compared with the loss of orders."
+      },
+      {
+        "id": "B",
+        "text": "Risk R2, because it may show that the agent does not follow its instructions in other cases either",
+        "why": "This would be worth a look, but the described damage is small."
+      },
+      {
+        "id": "C",
+        "text": "Risk R3, because its damage would be severe and could hardly be undone, although it is unlikely",
+        "why": "The ranking must take into account the extent of the damage and not only the probability."
+      },
+      {
+        "id": "D",
+        "text": "Risk R1, because it is likely, is visible to customers, and can be treated in a short time",
+        "why": "It is annoying, but it can be corrected in minutes."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Consider probability, damage and whether the damage can be undone. An approval before the restore would already lower risk R3.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy",
+        "section": "High-risk Physical Actions",
+        "quote": "the range of possible outcomes if something goes wrong",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5x-11",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "test-4",
+    "stem": "Before the introduction of a coding agent, a workshop collects 35 risks. The list is sorted by the order in which they were mentioned. The project manager wants to treat all 35 in this order, and the first ten concern the formatting of code. The security architect has three weeks. The agent will have access to the internet, to internal code and to tickets that customers write. How should the architect proceed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Group the risks by the team that is responsible, and let each team treat its own risks in parallel",
+        "why": "This divides the work, but nobody would decide what is most important."
+      },
+      {
+        "id": "B",
+        "text": "Start with the ten risks about formatting, which can be closed quickly, and use the remaining time for the others",
+        "why": "The severe risks would have to wait, although they are the reason for the review."
+      },
+      {
+        "id": "C",
+        "text": "Rate the risks by likelihood and damage, and start where untrusted text, internal data and a way out come together",
+        "why": "This combination can lead to a loss of data, which is far worse than wrong formatting."
+      },
+      {
+        "id": "D",
+        "text": "Rate the risks by likelihood alone, and start with those that the participants expect in the first month",
+        "why": "A frequent but harmless risk would come before a rare one with severe damage."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A risk list is useful only when it is ranked. Look for combinations of access that make an attack possible.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+        "title": "Securely deploying AI agents",
+        "section": "Threat model",
+        "quote": "Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]
