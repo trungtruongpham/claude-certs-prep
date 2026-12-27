@@ -4,6 +4,8 @@ import type { Question } from '@/lib/types';
 import { chooseOption, isCorrect } from '@/lib/test-session';
 
 const COUNT_WORDS: Record<number, string> = { 1: 'one answer', 2: 'two answers', 3: 'three answers' };
+/** Longer stems are read as text, so they get a lighter style than a one-line question. */
+const LONG_STEM = 200;
 export const letter = (index: number) => String.fromCharCode(65 + index);
 
 type Props = {
@@ -21,8 +23,27 @@ export function QuestionCard({ question, selected, revealed, onSelect }: Props) 
 
   return (
     <div>
-      <fieldset>
-        <legend className="max-w-[60ch] text-[1.375rem] font-semibold leading-snug">{question.stem}</legend>
+      {/* A fieldset is as wide as its content by default, so a long exhibit line would widen the page. */}
+      <fieldset className="min-w-0">
+        <legend
+          className={
+            question.stem.length > LONG_STEM
+              ? 'max-w-[68ch] text-lg font-medium leading-relaxed'
+              : 'max-w-[60ch] text-[1.375rem] font-semibold leading-snug'
+          }
+        >
+          {question.stem}
+        </legend>
+        {question.exhibit && (
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="Exhibit"
+            className="mt-5 overflow-x-auto border-[1.5px] border-line bg-sheet p-4 font-mono text-[0.9375rem] leading-relaxed focus-visible:outline-3 focus-visible:outline-focus"
+          >
+            {question.exhibit}
+          </pre>
+        )}
         <p className="mt-4 text-base text-muted" aria-live="polite">
           Select {COUNT_WORDS[needed] ?? `${needed} answers`}.
           {!revealed && full && ' Clear one to change your answer.'}

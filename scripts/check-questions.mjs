@@ -42,6 +42,7 @@ function checkQuestion(q, exam, report) {
   for (const field of ['id', 'objective', 'pool', 'stem', 'explanation']) {
     if (typeof q[field] !== 'string' || !q[field].trim()) report(`missing ${field}`);
   }
+  if ('exhibit' in q && (typeof q.exhibit !== 'string' || !q.exhibit.trim())) report('exhibit is empty');
   if (q.exam !== exam.code) report(`exam is ${q.exam}, expected ${exam.code}`);
   if (!exam.domains.some((d) => d.id === q.domain)) report(`unknown domain ${q.domain}`);
   if (!['practice', ...testPools(exam)].includes(q.pool)) report(`unknown pool ${q.pool}`);
