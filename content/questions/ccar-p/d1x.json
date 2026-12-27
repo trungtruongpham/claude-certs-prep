@@ -1,0 +1,588 @@
+[
+  {
+    "id": "ccar-p-d1x-01",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-4",
+    "stem": "A bank wants Claude to support its release process. For every release, the same steps are needed: collect merged changes, write release notes, check them against a list of regulated services, and pass them to the change board. The order has not changed in four years, and auditors ask for the same evidence each time. One team proposes an autonomous agent that plans each release by itself. Another proposes a workflow in code with Claude calls for the writing and the check. Which proposal should the architect support, and why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The workflow, because the steps are known and the evidence must look the same for each release",
+        "why": "Fixed steps in code give predictable results, and Claude is used where language is needed."
+      },
+      {
+        "id": "B",
+        "text": "A workflow in code without Claude, since text by a model cannot be used as evidence in a regulated process",
+        "why": "Drafts by a model can be checked and approved by people like any other draft."
+      },
+      {
+        "id": "C",
+        "text": "The agent, with a prompt that names all the steps and a rule that it must record a reason for each one that it skips",
+        "why": "Each release could take another path, and the auditors expect the same evidence each time."
+      },
+      {
+        "id": "D",
+        "text": "The agent, limited to read access, with a second agent that checks whether all the steps were carried out",
+        "why": "Two models would then decide on an order that has been fixed for four years."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose an agent only when the path cannot be known in advance. A known path is easier to test and to audit in code.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "When (and when not) to use agents",
+        "quote": "workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-02",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-4",
+    "stem": "A platform team receives about 900 failed builds a day. About 70 percent have one of four well-known causes, for example an expired token or a full disk. For these, a short instruction is enough. The rest need a look at logs, code and recent changes, and nobody can say in advance how many steps this takes. A single agent handles all failures today. It is thorough, but the simple cases cost as much as the difficult ones. Which design fits this load?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A classification step that sends the known causes to a short prompt and all other failures to the agent",
+        "why": "Simple cases become cheap, and difficult cases keep the flexible investigation."
+      },
+      {
+        "id": "B",
+        "text": "The same agent with a limit of three steps for each failure, so that all cases cost the same small amount",
+        "why": "The difficult cases would end before the cause has been found."
+      },
+      {
+        "id": "C",
+        "text": "A classification step that sends all failures to the four short prompts, so that the agent can be switched off",
+        "why": "About 270 failures a day would get an instruction that does not fit."
+      },
+      {
+        "id": "D",
+        "text": "Two agents that both examine each failure, and a third agent that chooses the better answer",
+        "why": "This would raise the costs of the simple cases even more."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Routing is useful when there are clear groups that need different treatment.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Workflow: Routing",
+        "quote": "Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-03",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-4",
+    "stem": "A medical software company wants an agent that repairs failed builds in its pipeline. The code and the logs contain patient data from test systems, and the company needs Zero Data Retention for every model call. The security team also requires that the agent runs in the company's own network. The team would like to write as little of the agent loop as possible, and it does not want to operate a complete agent platform. Which two statements should guide the choice of the runtime? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Managed Agents, as hosted by Anthropic, does not fit, because it is not covered by Zero Data Retention",
+        "why": "The requirement rules out this option, however convenient it is."
+      },
+      {
+        "id": "B",
+        "text": "Only a loop written by the team itself on the Messages API can run in the company's own network",
+        "why": "The Agent SDK also runs in an environment of your own."
+      },
+      {
+        "id": "C",
+        "text": "The Claude Agent SDK fits, because the ready-made agent loop runs in a process that the company operates",
+        "why": "The team does not write its own loop, and the agent stays in its network."
+      },
+      {
+        "id": "D",
+        "text": "The Agent SDK fits only if the logs are removed from the prompts, as tool results are never covered",
+        "why": "The arrangement depends on the API feature that is used and not on whether a text comes from a tool."
+      },
+      {
+        "id": "E",
+        "text": "Managed Agents hosted by Anthropic fits as soon as its tools run in a sandbox of the company",
+        "why": "A self-hosted sandbox moves the tools but not the sessions, so the coverage does not change."
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": "Check the compliance requirements first. A self-hosted sandbox is not the same as operating the whole Managed Agents service yourself, which has its own rules and means operating a platform.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+        "title": "Claude Managed Agents overview",
+        "section": "Beta access",
+        "quote": "Managed Agents is not currently eligible for Zero Data Retention or HIPAA Business Associate Agreement (BAA) coverage",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+        "title": "Agent SDK overview",
+        "section": "Compare the Agent SDK to other Claude tools",
+        "quote": "Embed Claude Code's agent in your own Python or TypeScript application, in a process you operate",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-04",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-4",
+    "stem": "A company with 60 repositories on GitHub wants automatic reviews of all pull requests. It has a Claude Enterprise plan without special data arrangements. The three platform engineers do not want to maintain workflow files, runners or prompts for reviews. Each team should still be able to say what counts as an important finding. Reviews may run outside the company's network. Which option fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The /code-review command, which each developer runs on their own computer before opening a pull request",
+        "why": "Reviews would depend on people and would not be automatic for all pull requests."
+      },
+      {
+        "id": "B",
+        "text": "Code Review, with a REVIEW.md file in each repository for the rules of the team",
+        "why": "It runs as a managed service, and each team controls the findings through a file."
+      },
+      {
+        "id": "C",
+        "text": "The Claude Code GitHub Action, with a separate workflow file and prompt in each of the 60 repositories",
+        "why": "This works, but the engineers would have to maintain exactly what they want to avoid."
+      },
+      {
+        "id": "D",
+        "text": "A service of their own on the Messages API that receives a webhook for each pull request",
+        "why": "This is the largest amount of development and operation of all four options."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Compare who operates each option. A managed service fits when the team wants results and no infrastructure.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Customize Code Review",
+        "quote": "instructions for reviews alone. Use it to say what your team wants flagged, at what severity, and what to skip",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-05",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-4",
+    "stem": "A team hosts a coding agent with the Agent SDK in Kubernetes. Each user session is one agent process. During a load test with 200 sessions, pods were stopped because they ran out of memory, although the CPU was almost idle. A second problem followed: when a user's next request reached a different pod, the agent did not know the conversation. The team wants to go live in four weeks. Which two changes should the architect request? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add more CPU to each pod, and raise the number of sessions for each pod in the same proportion",
+        "why": "The CPU was almost idle, so it was not the limit."
+      },
+      {
+        "id": "B",
+        "text": "Set the number of sessions for each pod by its memory, and add pods when this number is reached",
+        "why": "Each session needs its own process, so memory is the limit here."
+      },
+      {
+        "id": "C",
+        "text": "Let all 200 sessions share one agent process, so that the history has to be stored only once",
+        "why": "Sessions need separate processes, and sharing one would mix up the users."
+      },
+      {
+        "id": "D",
+        "text": "Restart all pods every hour during the day, before their memory runs out",
+        "why": "This would end running sessions and lose their local history."
+      },
+      {
+        "id": "E",
+        "text": "Store the transcripts outside the pods, or send each session to the same pod every time",
+        "why": "The history must be available wherever the next request arrives."
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": "An agent process has local state. Plan its memory and its storage before you scale.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Long-running sessions",
+        "quote": "Size the container so it can hold the maximum number of concurrent sessions in memory.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
+        "title": "Hosting the Agent SDK",
+        "section": "Scaling and concurrency",
+        "quote": "pin each session to one container using consistent hashing on `sessionId`",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-06",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-4",
+    "stem": "A company on GitLab wants Claude to answer comments in merge requests and to propose changes. Its policy says that inference must go through its existing AWS account, that no long-lived keys may be stored in the pipeline, and that changes must pass the usual approvals. Developers already use Claude Code on their computers. Which design meets the policy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Code on each developer's computer, with a request to copy the answers into the merge request",
+        "why": "This is not automatic, and the policy for the pipeline would not be implemented."
+      },
+      {
+        "id": "B",
+        "text": "Code Review as a managed service, because it posts its comments directly in the merge requests",
+        "why": "It works with repositories on GitHub and not with GitLab."
+      },
+      {
+        "id": "C",
+        "text": "A GitLab job that runs Claude Code with a Claude API key in a masked variable of the project",
+        "why": "This is a long-lived key, and the inference does not go through the AWS account."
+      },
+      {
+        "id": "D",
+        "text": "A GitLab job that runs Claude Code with Amazon Bedrock and gets temporary credentials through OIDC",
+        "why": "The inference stays in the AWS account, and the pipeline stores no static key."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Read the policy as a list of filters: code host, path of the inference, kind of credentials.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/gitlab-ci-cd",
+        "title": "Claude Code GitLab CI/CD",
+        "section": "Using with Amazon Bedrock and Google Cloud",
+        "quote": "Configure AWS to allow GitLab CI jobs to assume an IAM role via OIDC (no static keys).",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-07",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-4",
+    "stem": "An architect evaluates the design shown for an agent that repairs failing builds. The company requires that no change reaches production before a person has approved it. Which weakness must be fixed before the pilot?",
+    "exhibit": "trigger:   build failed (branches of the company's own repository)\nagent:     reads log, edits code, runs tests in container\n           no network except package registry\npush:      directly to main, if the tests pass\ndeploy:    every commit on main goes to production",
+    "options": [
+      {
+        "id": "A",
+        "text": "The network access: the package registry should be blocked too, as a package could contain instructions for the agent",
+        "why": "This lowers another risk, but a change would still reach production without a person."
+      },
+      {
+        "id": "B",
+        "text": "The direct push to main: the agent should open a pull request, and branch rules should require an approval",
+        "why": "With the current design, a passing test run is enough to reach production."
+      },
+      {
+        "id": "C",
+        "text": "The tests in a container: they should run in a staging environment, which is closer to production",
+        "why": "Better tests find more errors, but passing tests would still be enough for a deployment."
+      },
+      {
+        "id": "D",
+        "text": "The reading of the log: a second model should check the log for hidden instructions before the agent reads it",
+        "why": "This is a useful protection against manipulation, but nobody would approve the change."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Follow a change from the trigger to production, and look for the first point at which nobody can stop it.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Start runs on a schedule or an event",
+        "quote": "protect `main` with a GitHub branch rule the task can't bypass",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-08",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-4",
+    "stem": "A design for a release assistant has five components: a router, a planner, a writer, a critic and a formatter. Each is a separate Claude call. The architect measures 400 real requests. The result of the complete chain is accepted in 91 percent of the cases. A single prompt with two good examples reaches 90 percent, costs a fifth, and answers in 6 instead of 31 seconds. The difference in quality is within the variation between runs. What should the evaluation recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the five components, since separate steps are easier to test, and lower the costs with prompt caching",
+        "why": "Caching may lower the costs, but the steps have not shown any benefit in quality."
+      },
+      {
+        "id": "B",
+        "text": "Start with the single prompt, and add a component only when a measurement shows that it improves the result",
+        "why": "The additional steps have not shown a benefit that justifies their cost."
+      },
+      {
+        "id": "C",
+        "text": "Keep the router and the critic, which usually contribute most, and combine the other three in one call",
+        "why": "This may be true elsewhere, but no measurement shows it for this system."
+      },
+      {
+        "id": "D",
+        "text": "Repeat the test with a larger model in all five components, until the difference is larger than the variation",
+        "why": "This searches for a result that supports the design and raises the costs further."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Complexity must earn its place. Compare each design with the simplest version that could work.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents",
+        "section": "Combining and customizing these patterns",
+        "quote": "To repeat: you should consider adding complexity only when it demonstrably improves outcomes.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-09",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-4",
+    "stem": "A company wants to use several agents for a new checkout function. The first plan has one agent for the database schema, one for the API, one for the user interface and one for the tests, and all start at the same time. In a trial, the API agent used field names that the schema agent had changed twice, and the tests checked a version that no longer existed. What should the architect conclude?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The plan needs four more agents, each of which checks the work of one of the first four agents",
+        "why": "More agents do not remove the dependency between the parts."
+      },
+      {
+        "id": "B",
+        "text": "The parts depend on each other, so one agent should do them in sequence, with subagents only for separate side tasks",
+        "why": "Agents that need the same changing information are a poor fit for parallel work."
+      },
+      {
+        "id": "C",
+        "text": "The agents need a chat channel, so that all four of them can report each change of a name to the others",
+        "why": "This adds much communication and still leaves four agents that change the same basis."
+      },
+      {
+        "id": "D",
+        "text": "The agents need more capable models, because these can predict the names that the other agents will choose for the same function",
+        "why": "No model can know the decisions that another agent has not yet made."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Split work along lines with few dependencies. If the parts share decisions, keep them together.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Benefits of a multi-agent system",
+        "quote": "some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-10",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-4",
+    "stem": "Every month, a security team checks 180 services for the same 12 configuration errors. The services are independent, each check needs between 20 and 60 files, and the team only wants a table with the findings. In a single session, the agent forgot rules after about 25 services. The first design with subagents returned all files that had been read to the main agent, and it failed in the same way. Which design should the architect choose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One session with all services, in which the 12 rules are repeated in the prompt after each service",
+        "why": "The files would still fill the context."
+      },
+      {
+        "id": "B",
+        "text": "One subagent for each group of services, with the 12 rules in its prompt and a fixed short format for the findings",
+        "why": "The files stay with the subagents, and the main agent receives only rows for the table."
+      },
+      {
+        "id": "C",
+        "text": "One subagent for all 180 services, which returns its complete transcript, so that nothing is lost for the main agent",
+        "why": "This moves the overload into a different context and then back."
+      },
+      {
+        "id": "D",
+        "text": "One subagent for each of the 12 rules, which reads all files of all 180 services one after another",
+        "why": "Each subagent would face the same amount of files that overloaded the single session."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "State what a subagent must return. Without a format, the details flow back into the main context.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "section": "Prompt engineering and evaluations for research agents",
+        "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-11",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "test-4",
+    "stem": "An online shop introduces Claude into its deployment process. Four tasks are discussed: writing release notes from merged changes, sorting failed tests by probable cause, deciding whether a database column is deleted in production, and drafting a message to customers about downtime. The operations manager wants to use people only where it matters. Which assignment should the architect recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude does all four tasks, and a person approves each result in a list at the end of the day",
+        "why": "The person would also have to approve drafts and sorting, and a deletion needs a decision of its own."
+      },
+      {
+        "id": "B",
+        "text": "Claude drafts, sorts and sends the message to customers, and a person decides only about the deletion",
+        "why": "A wrong message to customers cannot be taken back."
+      },
+      {
+        "id": "C",
+        "text": "Claude drafts and sorts, a person approves the message to customers, and a person decides about the deletion",
+        "why": "People take the steps that go outside or that cannot be undone."
+      },
+      {
+        "id": "D",
+        "text": "Claude drafts the notes, and people do the sorting, the message and the decision about the deletion",
+        "why": "Sorting is easy to correct, so people would spend time where it matters little."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Look at the consequences of a mistake and at whether it can be undone. Technical difficulty alone is not a good measure.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Let Claude run without you",
+        "quote": "then a person approving the merge, the deploy, or anything else you can't take back",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-12",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-4",
+    "stem": "A software company wants to use Claude in its development process. Its board names one goal for the year: a shorter time from a finished change to its release, which is now six days on average. An analysis shows: writing code half a day, waiting for a review 3.5 days, waiting for a manual regression test 1.5 days, deployment half a day. Four pilots are possible, and there is a budget for one. Which one should the architect propose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An assistant for writing code, because developers ask for it most often and it can be introduced quickly",
+        "why": "Even if it halved the time for writing, only a quarter of a day would be saved."
+      },
+      {
+        "id": "B",
+        "text": "An automatic deployment by an agent, because the deployment is the last step before the release",
+        "why": "It accounts for only half a day of the six days."
+      },
+      {
+        "id": "C",
+        "text": "A first review by Claude on each pull request, so that human reviewers get prepared and smaller tasks",
+        "why": "It works on the longest waiting time and so contributes most to the goal."
+      },
+      {
+        "id": "D",
+        "text": "A chatbot for questions about the development process, because all employees could benefit from it",
+        "why": "It has no clear effect on the time from a change to its release."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Start with the goal and with the measured bottleneck. Popular ideas often improve a step that hardly matters.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Align your criteria with your application’s purpose and user needs.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1x-13",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-4",
+    "stem": "A team compares two designs for an agent that writes missing tests. Design A costs 0.40 dollars per attempt, and 45 percent of its tests are accepted by the reviewers. Design B costs 0.70 dollars per attempt, and 90 percent are accepted. For every rejected test, a developer spends about ten minutes. The purchasing department prefers design A because of its lower price. How should the architect present the decision?",
+    "options": [
+      {
+        "id": "A",
+        "text": "By the cost of an attempt, as rejected tests are deleted and so cause no further costs for the company",
+        "why": "Each rejected test costs ten minutes of a developer's time."
+      },
+      {
+        "id": "B",
+        "text": "By the cost of an accepted test without the developers' time, where both designs cost about the same",
+        "why": "A costs about 0.89 and B about 0.78 dollars, and the time for rejected tests makes the difference much larger."
+      },
+      {
+        "id": "C",
+        "text": "By the cost of an accepted test, including the developers' time, which clearly speaks for design B",
+        "why": "A costs about 0.89 dollars per accepted test and B about 0.78, before the time for rejected tests is added."
+      },
+      {
+        "id": "D",
+        "text": "By the acceptance rate alone, as the costs of the model are always small compared with those of a developer",
+        "why": "This leads to B here, but it hides the costs and would favor any expensive design."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Compare the full cost of a usable result. A low price per attempt can be the more expensive choice.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Compare models on cost per task",
+        "quote": "Compare models on cost per completed task, not per token, because you pay for failed attempts too.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

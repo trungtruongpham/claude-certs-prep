@@ -1,0 +1,303 @@
+[
+  {
+    "id": "ccdv-p-d8x-01",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Organization-Wide Coding Agent Configuration",
+    "pool": "test-4",
+    "stem": "A company with 1,200 developers wants to collect usage data of Claude Code centrally. The platform team writes the exporter variables into the .claude/settings.json of all 340 repositories. After a week, the collector has received no data from these repositories. The variables are spelled correctly, and the collector works with a test from the command line. What is the reason, and what is the right place?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude Code ignores these variables in project settings; they belong in the managed settings for all users",
+        "why": "A repository should not be able to decide where data are sent."
+      },
+      {
+        "id": "B",
+        "text": "The variables are read only once a month; the team should wait for the next start of the billing period",
+        "why": "The settings are read when Claude Code starts."
+      },
+      {
+        "id": "C",
+        "text": "The collector needs a separate address for each repository; they must be entered one by one in the 340 files",
+        "why": "The address is not the problem, because the variables are not used at all."
+      },
+      {
+        "id": "D",
+        "text": "The variables work only after each developer has confirmed them; the team should send an e-mail to everyone",
+        "why": "There is no such confirmation that would make variables in this file effective."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Rules for the whole company belong in managed settings. A repository is not a trusted place for telemetry settings.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/monitoring-usage",
+        "title": "Monitoring",
+        "section": "Administrator configuration",
+        "quote": "Claude Code ignores the OpenTelemetry exporter variables in a repository's .claude/settings.json and .claude/settings.local.json, so a repository can't use them to turn telemetry on, choose where it goes, or capture content.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8x-02",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Organization-Wide Coding Agent Configuration",
+    "pool": "test-4",
+    "stem": "A monorepo contains 60 services. The CLAUDE.md in the root has grown to 1,400 lines, because each team has added its own rules. Developers report that Claude often overlooks rules and sometimes applies the conventions of another service. The rules themselves are correct. Which structure should the platform team introduce?",
+    "options": [
+      {
+        "id": "A",
+        "text": "No files at all, because Claude can recognize the conventions of a service from its code without any help",
+        "why": "Not every rule can be seen in the code."
+      },
+      {
+        "id": "B",
+        "text": "60 files in the root, one for each service, which are all imported into the main file at the start of a session",
+        "why": "Imported files are loaded as well, so the amount stays the same."
+      },
+      {
+        "id": "C",
+        "text": "One file in the root with all 1,400 lines, but sorted by the alphabet and with a table of contents at the top",
+        "why": "All rules would still be loaded in each session."
+      },
+      {
+        "id": "D",
+        "text": "A short file in the root with common rules, and a separate file with its own rules in the folder of each service",
+        "why": "Claude then loads the rules that belong to the code it is working on."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Load what is needed at the place where it is needed. Too many rules at once weaken each single one.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/large-codebases",
+        "title": "Set up Claude Code in a monorepo or large codebase",
+        "section": "Settings on this page",
+        "quote": "Load only the conventions for the code you touch, instead of one root file covering every subsystem",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8x-03",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Parallel Agent Orchestration for Engineering Work",
+    "pool": "test-4",
+    "stem": "A developer starts four Claude Code sessions in the same checkout for four independent tasks. After half an hour, two sessions have changed the same configuration file, tests fail because of half-finished work by another session, and one session has undone a change of another one. The tasks themselves are well described. Which way of working should the developer use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same checkout, but a start of the four sessions at intervals of five minutes, so that they do not collide",
+        "why": "After five minutes, all sessions would again be working at the same time."
+      },
+      {
+        "id": "B",
+        "text": "One worktree with its own branch for each session, and a merge through separate pull requests",
+        "why": "Each session then sees only its own changes, and conflicts appear in an orderly way at the merge."
+      },
+      {
+        "id": "C",
+        "text": "The same checkout, but a rule that sessions ask each other before a change",
+        "why": "The sessions do not see each other's work reliably, and half-finished files would remain."
+      },
+      {
+        "id": "D",
+        "text": "One session for all four tasks, because Claude Code does not support work on several tasks at the same time",
+        "why": "Parallel sessions are supported if they are separated."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Parallel work needs separate working copies. This applies to agents as it does to people.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/common-workflows",
+        "title": "Common workflows",
+        "section": "Common workflows",
+        "quote": "Run parallel sessions with worktrees so concurrent edits don't collide",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8x-04",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Unattended and Event-Driven Agent Operations",
+    "pool": "test-4",
+    "stem": "A nightly job runs Claude Code with -p and passes the text of the result to a ticket system. On Tuesday morning, a ticket contained the sentence \"Credit balance is too low\" as the description of an error in the product. The job reads the field \"result\" from the JSON output, and it does not look at anything else. Which change prevents such tickets?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run the job twice each night, and create a ticket only if both runs return exactly the same text",
+        "why": "Both runs could return the same error, and correct answers are often worded differently."
+      },
+      {
+        "id": "B",
+        "text": "Check the field is_error before the result is used, and report failed runs to the team through a separate channel",
+        "why": "The text of an error is then not mistaken for an answer by Claude."
+      },
+      {
+        "id": "C",
+        "text": "Search the result for the word \"balance\", and create no ticket if the word appears anywhere in the text",
+        "why": "Other error texts would get through, and real tickets on this subject would be lost."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude in the prompt to write no error messages into the result, because the ticket system cannot process them",
+        "why": "The message does not come from Claude's answer but from the failed run."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An automated run needs the same error handling as any other program.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Get structured output",
+        "quote": "To avoid treating an error as Claude's answer, check the is_error field before you use the result field.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8x-05",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Unattended and Event-Driven Agent Operations",
+    "pool": "test-4",
+    "stem": "A team wants an agent to look at each alert from its monitoring system, collect the relevant logs and prepare a first assessment for the person on call. The alerts arrive at any time, about 15 a day. So far, a job has asked every five minutes whether there is an alert, and most runs end without work. The agent should not change anything in production. Which setup fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A task that runs every hour and assesses all new alerts together, with read access only",
+        "why": "The person on call needs the assessment when the alert occurs."
+      },
+      {
+        "id": "B",
+        "text": "A task that runs every minute, ends at once when there is no alert, and has read access only",
+        "why": "Alerts would be noticed sooner, but almost all runs would still be without work."
+      },
+      {
+        "id": "C",
+        "text": "A task that the monitoring system starts through an API trigger with the alert text, with read access only",
+        "why": "The agent starts only when there is a reason, and it cannot change anything in production."
+      },
+      {
+        "id": "D",
+        "text": "A task with an API trigger, which also gets the right to restart a service when the cause is clear",
+        "why": "The agent should not change anything in production."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "If an event is the reason for the work, let the event start the work. Give the run only the rights it needs.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/routines",
+        "title": "Automate work with scheduled tasks",
+        "section": "Example use cases",
+        "quote": "Alert triage: your monitoring tool calls the scheduled task's API endpoint when an error threshold is crossed, passing the alert body as text.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8x-06",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Verification and AI Code Review Operations",
+    "pool": "test-4",
+    "stem": "Automatic reviews by Claude create 30 to 40 comments for each pull request in a large repository. Most of them concern generated files, formatting and names. Developers have started to ignore all comments, and last week they overlooked a correct warning about missing authorization. The linter in the pipeline already checks the format. What should the team change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rules in REVIEW.md that skip generated files and format, and that define what is important",
+        "why": "The important warnings become visible again, and nothing that matters is turned off."
+      },
+      {
+        "id": "B",
+        "text": "A rule that the author must answer each comment before the merge, so that no warning can be overlooked",
+        "why": "This increases the effort for unimportant comments and the frustration of the developers."
+      },
+      {
+        "id": "C",
+        "text": "A higher effort level for the review, so that Claude recognizes by itself which findings are important",
+        "why": "The review may get better, but generated files and format would still be commented on."
+      },
+      {
+        "id": "D",
+        "text": "A summary at the top of each review that lists all 30 to 40 comments, sorted by file",
+        "why": "The important warning would still be hidden among the minor ones."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A review is useful only if people read it. Use rules to separate important findings from the rest.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review-customize",
+        "title": "Customize Code Review",
+        "section": "Choose what to write in REVIEW\\.md",
+        "quote": "State which classes of finding are Important and which are Nit at most.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d8x-07",
+    "exam": "CCDV-P",
+    "domain": 8,
+    "objective": "Verification and AI Code Review Operations",
+    "pool": "test-4",
+    "stem": "A team lets Claude Code implement tasks without supervision. In the last four weeks, seven tasks were reported as \"finished\", although a part was missing. Each time, the same session that had written the code also judged whether it was complete. The team has a written specification for each task. Which check is the most reliable addition?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second session reads the final report of the first one, and confirms that it is complete",
+        "why": "The report describes what was done and does not show what is missing."
+      },
+      {
+        "id": "B",
+        "text": "A new session or a subagent that has not seen the work compares the change with the specification",
+        "why": "It judges the result without the assumptions of the session that wrote the code."
+      },
+      {
+        "id": "C",
+        "text": "The session must run all the tests that it has written, and may report the end only if they pass",
+        "why": "Tests by the same session do not cover a part that it has forgotten."
+      },
+      {
+        "id": "D",
+        "text": "The same session gets the specification again at the end, and checks its own work point by point",
+        "why": "This finds some gaps, but the session judges its own work with the same assumptions."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The author of a piece of work overlooks gaps more easily. A fresh reviewer needs the specification as a yardstick.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code",
+        "section": "Give Claude a check to run",
+        "quote": "By someone who didn't write the code",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

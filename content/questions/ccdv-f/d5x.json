@@ -1,0 +1,348 @@
+[
+  {
+    "id": "ccdv-f-d5x-01",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-4",
+    "stem": "A chat application sends the same instructions of 9,000 tokens with each request. The developer has set a cache breakpoint at the end of the instructions. Still, the usage data show a cache write and no cache read for every request. The beginning of the prompt is shown. Which change makes the cache work?",
+    "exhibit": "system:\n  \"Current time: 2026-12-14 09:31:07\n   You are the assistant of the Holm company.\n   ... 9,000 tokens of rules ...\"   <- cache_control\nmessages:\n  user: \"Where is my parcel?\"",
+    "options": [
+      {
+        "id": "A",
+        "text": "Move the time out of the system prompt and into the user's message, after the breakpoint",
+        "why": "The time changes with each request, so the beginning is never the same."
+      },
+      {
+        "id": "B",
+        "text": "Shorten the rules to less than 1,000 tokens, and keep the time in the first line",
+        "why": "Long texts benefit most, and very short ones are not cached at all."
+      },
+      {
+        "id": "C",
+        "text": "Move the breakpoint to the first line, directly after the time and before the rules",
+        "why": "The cached part would then contain only the changing time."
+      },
+      {
+        "id": "D",
+        "text": "Add the time a second time at the end of the rules, so that the beginning and the end are equal",
+        "why": "The beginning would still change with each request."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The cache compares the prompt from its beginning. One changing character makes everything after it new.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "What breaks the cache",
+        "quote": "Put nothing that changes per request, such as a timestamp or a queue position, ahead of the stable prefix",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-02",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-4",
+    "stem": "A developer has to assign keywords to 80,000 archived articles. The results are needed at the end of the week. In a test with 200 articles over the Messages API, the quality was good. The budget covers only about 60 percent of the calculated costs. Neither the model nor the prompt should be changed. What should the developer do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the articles through the Message Batches API, which costs half as much and has enough time here",
+        "why": "Most batches finish within an hour, and the deadline is days away."
+      },
+      {
+        "id": "B",
+        "text": "Send several articles in one request without a test, because then the instructions are paid only once",
+        "why": "This changes the prompt, and the quality of the results would be unknown."
+      },
+      {
+        "id": "C",
+        "text": "Send only 60 percent of the articles, and give the other articles the keywords of similar ones",
+        "why": "Two fifths of the articles would get results of unknown quality."
+      },
+      {
+        "id": "D",
+        "text": "Send the articles in real time during the night, because requests cost less outside business hours",
+        "why": "The price does not depend on the time of day."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If nobody is waiting for the answer, a batch is the simplest way to save money.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Pricing",
+        "quote": "All usage is charged at 50 percent of the standard API prices.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-03",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Cost Diagnosis and Optimization",
+    "pool": "test-4",
+    "stem": "The costs of an agent are higher than expected. In a run with 30 turns, the usage data show about 40,000 input tokens for each turn at the end. A look at the messages shows that the tool \"get_customer\" returns the complete record each time, including the history of changes, internal codes and 60 empty fields. The agent needs the name, the status and the open invoices. What should the developer change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of turns, which should be limited to 15, so that the run ends earlier",
+        "why": "The run could stop before the task is finished."
+      },
+      {
+        "id": "B",
+        "text": "The system prompt, which should tell Claude to use only three fields of the record",
+        "why": "Ignored text is still sent and paid for."
+      },
+      {
+        "id": "C",
+        "text": "The tool, so that it returns only the fields that the agent needs for its work",
+        "why": "Each result stays in the conversation and is sent again with every later turn."
+      },
+      {
+        "id": "D",
+        "text": "The prompt cache, which should cover the tool results, so that they cost less in each turn",
+        "why": "This lowers the price, but the unnecessary fields would still fill the context."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A tool result is paid for in every following turn. Shorten it where it is created.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "include only the fields Claude needs to reason about its next step",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-04",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "test-4",
+    "stem": "A developer updates an application from Claude Opus 4.6 to Claude Opus 5.6 and changes only the model ID. The request shown now fails with a 400 error. The developer wants the model to think thoroughly about difficult tasks. How should the request be changed?",
+    "exhibit": "client.messages.create(\n  model=\"claude-opus-5-6\",\n  max_tokens=16000,\n  thinking={\"type\": \"enabled\", \"budget_tokens\": 8000},\n  messages=messages)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the thinking parameter with its budget, and control the depth with the effort level",
+        "why": "Thinking is always on with this model, and the effort determines how much it thinks."
+      },
+      {
+        "id": "B",
+        "text": "Remove the thinking parameter, and set the temperature to zero for difficult tasks",
+        "why": "Sampling parameters are not accepted, and they do not control the depth."
+      },
+      {
+        "id": "C",
+        "text": "Keep the thinking parameter, and raise the budget to 16,000, so that it matches max_tokens",
+        "why": "A thinking budget is no longer accepted, whatever its size is."
+      },
+      {
+        "id": "D",
+        "text": "Keep the thinking parameter, and add a beta header for extended thinking to the request",
+        "why": "No header makes the new model accept the old parameter."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Read the migration guide before you change a model ID. Parameters can also change.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "title": "Claude Opus 5.6 migration guide",
+        "section": "Claude Opus 5.6 migration guide",
+        "quote": "If you change only the model ID, requests that work on your current model can return a 400 error on Claude Opus 5.6.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-05",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "test-4",
+    "stem": "An assistant answers questions about a company's internal travel rules. Its system prompt says, \"You are an expert on our travel rules. Answer briefly and precisely.\" There are no tools and no further texts in the request. Many answers are wrong. The developer raises the effort level. The answers now take twice as long, cost more and are just as wrong. What is the right conclusion?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The model is too small for this task; a larger one knows the usual travel rules of companies better",
+        "why": "Usual rules are not the rules of this company."
+      },
+      {
+        "id": "B",
+        "text": "Claude needs the text of the rules, for example, through a search tool; more thinking does not add missing facts",
+        "why": "The request contains no rules. The effort level can be reduced again and tested."
+      },
+      {
+        "id": "C",
+        "text": "The effort level needs an adaptation of the prompt; with \"think step by step\", Claude derives the rules more reliably",
+        "why": "Internal rules cannot be derived by thinking."
+      },
+      {
+        "id": "D",
+        "text": "The prompt needs examples of the style; with three good answers, Claude recognizes how precise it has to be",
+        "why": "Examples show the form, but they do not contain the rules for other questions."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Ask what is missing: facts or thinking. Only the second one can be improved with effort.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "What thinking does",
+        "quote": "Thinking doesn’t add facts: Claude still works from your prompt, tool results, and its training.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-06",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Generation Mechanics and Model Options",
+    "pool": "test-4",
+    "stem": "A developer wants to force Claude to always use the tool \"save_record\" and sets tool_choice to this tool. With the previous model, this worked. After the change to Claude Opus 5.6, the API returns a 400 error for every request. The aim of the forced call was to get the data in a fixed structure. No real action takes place in the tool. What is the best solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set tool_choice to \"auto\", and repeat the request until Claude uses the tool",
+        "why": "This works in many cases, but it gives no guarantee and costs more."
+      },
+      {
+        "id": "B",
+        "text": "Ask for JSON in the prompt, and take the text between the first and the last bracket",
+        "why": "The structure would not be guaranteed, which was the aim of the forced call."
+      },
+      {
+        "id": "C",
+        "text": "Set tool_choice to \"any\", which also makes sure that Claude calls a tool",
+        "why": "This is a forced call as well, and the model does not support it."
+      },
+      {
+        "id": "D",
+        "text": "Define the structure as a JSON output with a schema, and read the data from the answer",
+        "why": "This reaches the aim directly, without a tool that does nothing."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Ask what the forced call was for. If it was only for the structure, structured outputs are the right function.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Forcing tool use",
+        "quote": "Use an alternative to forced tool use on the following models, which return a 400 error for both types regardless of thinking settings",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-07",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "test-4",
+    "stem": "A startup builds a service that sorts 300,000 short messages a day into eight categories. The answer must arrive within a second. The team has 500 messages with the correct category. A developer wants to use the most capable model, \"so that we are on the safe side\". Which way of choosing the model is the better one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start with the most capable model, and move to a smaller one when the costs become too high for the 300,000 messages a day",
+        "why": "The team would pay for 300,000 messages a day without knowing whether this is necessary."
+      },
+      {
+        "id": "B",
+        "text": "Test the most capable model with the 500 messages, and use it if its result is good",
+        "why": "A good result does not show whether a faster and cheaper model would be sufficient."
+      },
+      {
+        "id": "C",
+        "text": "Choose the model with the best result for classification in public rankings",
+        "why": "Rankings do not show how a model works on these eight categories."
+      },
+      {
+        "id": "D",
+        "text": "Test a fast, low-cost model with the 500 messages first, and move to a larger one only if the result is not good enough",
+        "why": "The task is simple and frequent, and the test shows whether the small model is sufficient."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Your own test cases decide. For simple and frequent tasks, begin at the bottom.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Decide whether to upgrade or change models",
+        "quote": "Having a good evaluation set is the most important step in the process.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d5x-08",
+    "exam": "CCDV-F",
+    "domain": 5,
+    "objective": "Model Tier Selection and Release Planning",
+    "pool": "test-4",
+    "stem": "A developer reads that the model used by an application will be retired in ten weeks. The application has 14 prompts, two of which create data for the accounting system. The developer has a test set for six of the prompts. A successor has been named. Which step should come first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create the missing test cases, starting with the two prompts for accounting, and run all prompts with the successor",
+        "why": "Differences then become visible while there is still time to correct them."
+      },
+      {
+        "id": "B",
+        "text": "Replace the model ID for the eight prompts without a test, and keep the old model for the other six until its last day",
+        "why": "The untested prompts include the most important ones, and the old model will soon be gone."
+      },
+      {
+        "id": "C",
+        "text": "Adapt all 14 prompts to the recommendations for the new model, and write the tests after the switch",
+        "why": "Without tests, nobody knows whether the changes help or harm."
+      },
+      {
+        "id": "D",
+        "text": "Run the six existing tests with the successor, and switch all 14 prompts if they pass",
+        "why": "Six prompts say little about the other eight, and accounting could be among them."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Plan the change from its end: first the tests for the important prompts, then the switch.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "title": "Model deprecations",
+        "section": "Best practices",
+        "quote": "Test your applications with newer models well before the retirement date of your current model.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

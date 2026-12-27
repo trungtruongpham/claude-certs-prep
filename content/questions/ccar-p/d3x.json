@@ -1,0 +1,668 @@
+[
+  {
+    "id": "ccar-p-d3x-01",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-4",
+    "stem": "A company moves its GitHub workflows from a Claude API key to Workload Identity Federation. The federation rule and the service account have been tested. After the change, all workflows run without errors. Two weeks later, the security team finds that every request was still made with the old key. The key is still stored as an organization secret, and a shared workflow passes it to all jobs as ANTHROPIC_API_KEY. What explains this, and what is the correct next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The federation rule applies only to jobs with a new token; restart all runners, and leave the key in place",
+        "why": "The jobs find the key first and never ask for a token, so a restart changes nothing."
+      },
+      {
+        "id": "B",
+        "text": "The key and the federation are used in turn; reduce the lifetime of the token until the key is no longer used",
+        "why": "There is a fixed order, and the lifetime of the token does not change it."
+      },
+      {
+        "id": "C",
+        "text": "The federation has failed; the SDK then falls back to the key, so the federation rule has to be created again",
+        "why": "The SDK looks for the key first. It is not a fallback after a failure."
+      },
+      {
+        "id": "D",
+        "text": "The key has priority over federation; remove it from all jobs, check which credential is used, then delete the key",
+        "why": "A leftover key silently wins, so the federation was never used."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Plan the end of a migration as well: which credential is really used, and when the old one is deleted.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Credential precedence",
+        "quote": "sits above the federation tiers, so a leftover key in the environment silently overrides federation",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-02",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-4",
+    "stem": "An internal release agent works for 300 developers. It uses one technical account with write access to all repositories. A developer without rights to the payment repository asked the agent to create a tag there, and the agent did it. The access rules of the repositories were correct for people. Which design prevents this kind of misuse of the agent's higher rights?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The agent acts with the rights of the requesting person, and the target system checks these rights for each call",
+        "why": "The agent can then do no more than the person who gives the instruction."
+      },
+      {
+        "id": "B",
+        "text": "The agent gets a second technical account with the same rights, and both are used alternately",
+        "why": "Two accounts with too many rights are no safer than one."
+      },
+      {
+        "id": "C",
+        "text": "The agent keeps its account, and the system prompt lists which developers may work on which repositories",
+        "why": "The list would be enforced only by the model, and it would soon be out of date."
+      },
+      {
+        "id": "D",
+        "text": "The agent keeps its account, and each request is stored in a log that is checked at the end of the quarter",
+        "why": "A log shows the misuse later, but it does not prevent it."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "This is known as the confused deputy problem: a component with many rights acts for someone who has fewer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/vaults",
+        "title": "Authenticate with vaults",
+        "section": "Authenticate with vaults",
+        "quote": "lose track of which end user an agent acted on behalf of",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-03",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-4",
+    "stem": "A company registers GitHub Actions as an issuer for Workload Identity Federation. The first rule accepts every token from this issuer and maps it to a service account for the production workspace. An architect checks the design before the release. The repository \"website\" is public, and many people can start workflows in other repositories of the organization. What should be required?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A return to a static API key, which is stored as a secret of the release repository",
+        "why": "A static key does not expire and is harder to protect in a pipeline."
+      },
+      {
+        "id": "B",
+        "text": "Match conditions that accept only the release repository and its protected branch",
+        "why": "A valid token from GitHub alone does not prove that this job may use production."
+      },
+      {
+        "id": "C",
+        "text": "A shorter lifetime of the tokens, while the rule for the exchange stays the same",
+        "why": "A stolen token is useful for a shorter time, but the rule still accepts tokens from every repository."
+      },
+      {
+        "id": "D",
+        "text": "A second service account with the same rights, so that the load of the repositories can be distributed",
+        "why": "The rule would still accept tokens from every repository."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Federation replaces the stored secret. The rule still has to say precisely who may use which account.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Federation rules",
+        "quote": "The conditions an incoming JWT must satisfy.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+        "title": "Workload Identity Federation",
+        "section": "Workload Identity Federation",
+        "quote": "Federated authentication is only as strong as the upstream identity provider that signs the JWT.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-04",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-4",
+    "stem": "A team builds a service on the Messages API. Claude should use an inventory system through an existing MCP server. The server runs as a local program that communicates over standard input and output, and it is not reachable from the internet. The team first wanted to use the MCP connector of the API and received an error. The security team does not allow the server to be made public. Which connection fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The MCP connector with the local path of the program in the field for the address of the server",
+        "why": "The connector cannot reach local servers that communicate over standard input and output."
+      },
+      {
+        "id": "B",
+        "text": "A nightly export of the inventory into the system prompt, so that no connection is needed",
+        "why": "The data would be outdated, and Claude could not carry out any action."
+      },
+      {
+        "id": "C",
+        "text": "The MCP connector with a public address that is protected by a name that is difficult to guess",
+        "why": "The security team does not allow a public server, and a secret name is not protection."
+      },
+      {
+        "id": "D",
+        "text": "An MCP client in the team's own service that starts the server and passes its tools to Claude",
+        "why": "The service runs next to the server, so nothing has to be made public."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The MCP connector is for servers that can be reached over HTTP. For local servers, use a client in your own code.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Limitations",
+        "quote": "Local STDIO servers cannot be connected directly.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-05",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-4",
+    "stem": "Three teams need access to the deployment system: Claude Code for 200 developers, a chat service on the Messages API, and an agent built with the Agent SDK. Each team has started to write its own integration. The deployment system's API changes about once a month, and each change currently means work in three places. All three applications need the same six functions with the same access rules. Which approach should the architect propose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "One shared document that describes the API, from which each team generates its own integration again each month",
+        "why": "This would still be three integrations with three sets of errors."
+      },
+      {
+        "id": "B",
+        "text": "One skill with instructions for the API, which contains a token for the deployment system for all users",
+        "why": "A skill teaches a procedure. It is not a protected connection, and a shared token is a risk."
+      },
+      {
+        "id": "C",
+        "text": "One of the three applications as an intermediary, so that the other two send their requests through it",
+        "why": "The other teams would depend on an application that was built for a different purpose."
+      },
+      {
+        "id": "D",
+        "text": "One MCP server for the deployment system, maintained by one team and used by all three applications",
+        "why": "A change is made in one place, and all applications use the same rules."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A standard protocol pays off when several applications need the same functions.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+        "title": "Connect to external tools with MCP",
+        "section": "Connect to external tools with MCP",
+        "quote": "The Model Context Protocol (MCP) is an open standard for connecting AI agents to external tools and data sources.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-06",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-4",
+    "stem": "A review agent runs in the pipelines of 25 teams. In December, the costs doubled. The provider's invoice shows only the total, and the logs contain the text \"review finished\" for each run. The head of development wants to know by tomorrow which team, which model and which kind of run causes the increase. The data does not allow this. What should the architect add, so that this question can be answered next time?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A separate API key for each of the 25 teams, while the logs of the runs stay as they are",
+        "why": "This shows the costs for each team but not for each kind of run."
+      },
+      {
+        "id": "B",
+        "text": "An alarm on the total costs that informs the head of development when they rise by more than 20 percent",
+        "why": "The increase would be noticed earlier, but its cause would still be unknown."
+      },
+      {
+        "id": "C",
+        "text": "Token counts, model, duration, team and type of run as attributes on each run, sent to the central monitoring",
+        "why": "The costs can then be broken down by each of these attributes."
+      },
+      {
+        "id": "D",
+        "text": "The full text of prompts and answers in the central log, from which the costs of each team can be calculated later",
+        "why": "This is a large amount of sensitive data, and it still does not assign a run to a team."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Decide on the questions first, and record the attributes that answer them. Content is usually not needed for this.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Tag telemetry from your agent",
+        "quote": "override the service name and add resource attributes so you can filter by agent in your backend",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-07",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-4",
+    "stem": "An agent answers developers' questions through a web service. Users complain about slow answers. The traces of the web service show one block \"agent run\" of 48 seconds and nothing inside it. The traces of the agent are in the same monitoring system, but as separate entries without any connection to the request. The team cannot say whether the model, a tool or the waiting time for a permission is slow. What should be implemented?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The web service adds the text of the question to its own block, and the team searches for it in the agent's traces",
+        "why": "This is manual work for each case and stores content that is not needed."
+      },
+      {
+        "id": "B",
+        "text": "The time stamps of both systems are compared, and the agent runs are matched to the requests with the nearest start",
+        "why": "With several requests at the same time, the assignment would often be wrong."
+      },
+      {
+        "id": "C",
+        "text": "The agent exports its metrics every second, so that the total for tokens and calls is more precise",
+        "why": "More frequent totals do not show the steps of a single request."
+      },
+      {
+        "id": "D",
+        "text": "The trace context of the request is passed to the agent run, so that model calls and tools appear inside this block",
+        "why": "One trace then shows where the 48 seconds are spent."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Connected traces turn a black box into a sequence of steps with a duration for each.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+        "title": "Observability with OpenTelemetry",
+        "section": "Link traces to your application",
+        "quote": "The agent run then appears inside your application's trace",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-08",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-4",
+    "stem": "An agent in the release pipeline reads tickets through an MCP server that belongs to another department. The server offers 31 tools, among them \"delete_ticket\" and \"change_priority\". The configuration of the agent allows all tools of the server with a wildcard. Last week, the department added a tool \"export_all_tickets\", and the agent could use it at once. The agent needs to read tickets and to add comments. Which configuration should the architect require?",
+    "options": [
+      {
+        "id": "A",
+        "text": "All tools stay on, and the department promises to announce new tools two weeks before their introduction",
+        "why": "Protection would depend on an e-mail that may not arrive."
+      },
+      {
+        "id": "B",
+        "text": "All tools stay on, and the names of the tools that change or export something are added to a list of blocked tools",
+        "why": "A new tool would be available until someone notices it and adds it to the list."
+      },
+      {
+        "id": "C",
+        "text": "All tools are off by default, and only the tools for reading tickets and for adding comments are enabled",
+        "why": "Tools that are added later stay off until someone decides about them."
+      },
+      {
+        "id": "D",
+        "text": "All tools stay on, and the prompt says that the agent may use only two of the 31 tools of this server",
+        "why": "The prompt is a request. The agent could still call any tool."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Allow by name what is needed. A list of forbidden tools is always one step behind the server.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+        "title": "Secure your Managed Agents deployment",
+        "section": "Give the agent the smallest tool set",
+        "quote": "enable named tools, so tools a server adds later stay off",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-09",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-4",
+    "stem": "A pipeline runs a Claude Code job for pull requests in a public repository. The job reads the description of the pull request, which outside contributors write. It has network access, a token that may write to the repository, and the Bash tool without restrictions. Its only task is to add a label such as \"bug\" or \"documentation\". Which two changes reduce the possible damage most? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the job a more capable model, because it recognizes manipulated descriptions with certainty",
+        "why": "No model recognizes every attempt, and the rights would stay as wide as before."
+      },
+      {
+        "id": "B",
+        "text": "Remove Bash and the network access, and give the job only a tool that sets a label from a fixed list",
+        "why": "Even a successful manipulation could then only lead to a wrong label."
+      },
+      {
+        "id": "C",
+        "text": "Run the job only at night, so that a maintainer can check in the morning which commands were carried out",
+        "why": "The damage would already have been done."
+      },
+      {
+        "id": "D",
+        "text": "Add a sentence to the prompt that says that descriptions from outside contributors may contain instructions",
+        "why": "This can help a little, but it does not limit what the job is able to do."
+      },
+      {
+        "id": "E",
+        "text": "Give the job a token that may change labels but may not write to the contents of the repository",
+        "why": "The credential then matches the task and cannot change any code."
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": "Ask what an attacker could do if the model followed every instruction. Then remove everything that the task does not need.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "title": "Mitigate jailbreaks and prompt injections",
+        "section": "Indirect prompt injection",
+        "quote": "Apply the principle of least privilege so that a successful injection can do minimal damage",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-10",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-4",
+    "stem": "A deployment agent calls a tool that creates a change ticket and starts a rollout. When the ticket system answers slowly, the client stops waiting after ten seconds and repeats the call. Last month, this led to two rollouts of the same version at the same time. The ticket system had received both calls. The team does not want to give up the repetition, because the network has short failures. What should the architect require?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The client asks the ticket system for open tickets before it repeats the call, and stops if it finds one",
+        "why": "The first call can still be in progress, so the check may find nothing just before the ticket is created."
+      },
+      {
+        "id": "B",
+        "text": "Each request carries a unique key for the operation, and the system carries out the same key only once",
+        "why": "A repeated call then returns the first result and does not start a second rollout."
+      },
+      {
+        "id": "C",
+        "text": "The client waits for 60 instead of ten seconds, and it repeats the call only once and not several times",
+        "why": "This makes it less frequent, but an answer can also take longer or get lost."
+      },
+      {
+        "id": "D",
+        "text": "The tool description says that Claude must call the tool only once for each version",
+        "why": "The client repeats the call and not Claude, so the description has no influence."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A timeout does not say whether the operation took place. Repeat an action only if a second call has no further effect.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Add tool annotations",
+        "quote": "Repeated calls with the same arguments have no additional effect",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-11",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-4",
+    "stem": "At 9:00, all 120 pipelines of a company start their Claude reviews. Many requests get a 429 error. Each job then repeats its request after exactly five seconds, and the next wave of errors follows. The responses contain a \"retry-after\" header, which the jobs ignore. The limit of tokens per minute is reached for only about four minutes each morning. Reviews may take up to 15 minutes. Which design solves the problem without a higher limit?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A separate API key for each pipeline, so that each of the 120 jobs gets its own limit",
+        "why": "Limits apply to the organization and not to each key."
+      },
+      {
+        "id": "B",
+        "text": "A queue that starts the reviews over several minutes, and repetitions that follow the retry-after header",
+        "why": "The load is spread out, and no request is repeated before it can succeed."
+      },
+      {
+        "id": "C",
+        "text": "A fixed waiting time of one second for all jobs, with up to 30 repetitions for each",
+        "why": "All jobs would come back at the same moment, and this creates even more requests while the limit is reached."
+      },
+      {
+        "id": "D",
+        "text": "An unlimited number of repetitions without a waiting time, until each of the reviews has started",
+        "why": "This would increase the load exactly in these four minutes."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The peak is the problem and not the daily volume. Spread the start, and respect the waiting time that the API names.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "About rate limits",
+        "quote": "Short bursts of requests can exceed the limit and trigger rate limit errors.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Rate limits",
+        "quote": "When the response has a retry-after header, wait that many seconds before retrying.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-12",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Progressive Discovery vs. Monolithic Context Loading",
+    "pool": "test-4",
+    "stem": "An assistant for the operations team has 220 runbooks with a total of 1.4 million tokens. The first design loads the 30 most frequently used runbooks into each prompt. This costs a lot, and questions about the other 190 remain unanswered. Each runbook has a clear title and a short summary, and one question usually concerns one or two of them. The runbooks change several times a day. Which design fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Load the 30 runbooks as before, and select them again each night according to the questions of the last day",
+        "why": "Questions about the other runbooks would still remain unanswered."
+      },
+      {
+        "id": "B",
+        "text": "Load only a list with titles and summaries, and let Claude open the full runbooks that it needs",
+        "why": "All 220 are available, the prompt stays small, and the current version is read each time."
+      },
+      {
+        "id": "C",
+        "text": "Train a model on the 220 runbooks, so that no runbook has to be loaded into the prompt any more",
+        "why": "The runbooks change several times a day, so the knowledge would soon be outdated."
+      },
+      {
+        "id": "D",
+        "text": "Load all 220 runbooks once into a cached prompt, so that later questions cost only a tenth of the price",
+        "why": "The amount does not fit into the context window, and each change would invalidate the cache."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Give Claude an overview and a way to the details. It then loads what the question requires.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Context retrieval and agentic search",
+        "quote": "maintain lightweight identifiers (file paths, stored queries, web links, etc.) and use these references to dynamically load data into context at runtime using tools",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-13",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-4",
+    "stem": "A release check by an agent takes 11 minutes, and developers want no more than about five and a half. Each commit is checked exactly once. A trace shows the parts below. The vulnerability, license and size checks do not depend on each other. Which change reaches the goal?",
+    "exhibit": "model calls ............  1m50s  (6 calls)\ntool: vulnerability ....  3m00s\ntool: license check ....  2m50s\ntool: size check .......  2m40s\nother ..................  0m40s\ntotal 11m00s   tools run one after another",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run the three independent checks at the same time, which shortens the total to about five and a half minutes",
+        "why": "The tools take eight and a half minutes in sequence and only about three in parallel."
+      },
+      {
+        "id": "B",
+        "text": "Run only the vulnerability and the license check at the same time, which shortens the total to about eight minutes",
+        "why": "This helps, but the size check does not depend on them either and could run at the same time."
+      },
+      {
+        "id": "C",
+        "text": "Halve the time of the model calls with a faster model, which shortens the total to about ten minutes",
+        "why": "The model accounts for less than two of the 11 minutes."
+      },
+      {
+        "id": "D",
+        "text": "Store the results of the three checks for each commit, and reuse them when the same commit is checked again",
+        "why": "Each commit is checked only once, so a stored result would never be used."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Work on the longest part first. Here these are tools that wait for each other without a reason.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use",
+        "section": "Execution semantics",
+        "quote": "Independent, read-only operations are usually safe to run in parallel for lower latency.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-14",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-4",
+    "stem": "An assistant answers questions about error codes and configuration keys, such as \"What does E-4471 mean?\" The search uses embeddings of text sections. For general questions, it works well. For codes, it often returns sections about similar codes, such as E-4417. The knowledge base has 3 million tokens and is updated every night in the pipeline. Which change treats the weakness of the search?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Combine the embeddings with a keyword search such as BM25, and merge the results of both",
+        "why": "The keyword search finds the exact code, and the embeddings still cover the meaning."
+      },
+      {
+        "id": "B",
+        "text": "Replace the embeddings with a larger embedding model, and create the index again every hour",
+        "why": "Similar codes would still be close to each other, and the age of the index is not the problem."
+      },
+      {
+        "id": "C",
+        "text": "Return 200 instead of 20 sections for each question, so that the right one is always included",
+        "why": "This fills the context with many sections about the wrong codes."
+      },
+      {
+        "id": "D",
+        "text": "Send the complete knowledge base with each question, because a search can always make mistakes",
+        "why": "Three million tokens are too much for a single request."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Embeddings find similar meanings. Names, codes and keys need an exact match as well.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "A primer on RAG: scaling to larger knowledge bases",
+        "quote": "particularly effective for queries that include unique identifiers or technical terms",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3x-15",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-4",
+    "stem": "A team plans an assistant for its engineering handbook. The handbook has 160 pages, about 80,000 tokens, and is changed every two weeks. The team has designed a pipeline with a vector database, a job that creates the index, and a reranker. The estimated effort is six weeks. About 500 questions a day are expected, most of them between 9 and 12 o'clock. What should the architect ask before this plan is approved?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether the handbook can be shortened to ten pages, so that the index is created faster every two weeks",
+        "why": "This would lose content in order to help a system that may not be needed."
+      },
+      {
+        "id": "B",
+        "text": "Whether the reranker can be replaced by Claude itself, so that one component less has to be operated",
+        "why": "The question is whether a search is needed at all."
+      },
+      {
+        "id": "C",
+        "text": "Whether the whole handbook can be sent in the prompt with caching, so that no search system is needed",
+        "why": "It fits into the context, and caching lowers the costs of the repeated text."
+      },
+      {
+        "id": "D",
+        "text": "Whether a second vector database is needed, so that the assistant still works when the first one fails",
+        "why": "This makes a design more complicated whose basis has not yet been justified."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "For a small and stable body of text, the simplest solution is often to send all of it.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "A note on simply using a longer prompt",
+        "quote": "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

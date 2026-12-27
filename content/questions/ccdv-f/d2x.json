@@ -1,0 +1,622 @@
+[
+  {
+    "id": "ccdv-f-d2x-01",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-4",
+    "stem": "A chat application sends only the newest message of the user with each request. In the test, a user writes \"My name is Ana\" and then asks \"What is my name?\" Claude answers that it does not know the name. The developer thinks that the API has lost the conversation and wants to pass a session number. What is the correct explanation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The API needs the header \"session-id\", so the application must send the same number with both requests",
+        "why": "The Messages API has no such session."
+      },
+      {
+        "id": "B",
+        "text": "The API does not store the conversation, so the application must send all earlier messages with each request",
+        "why": "Claude knows only what is in the current request."
+      },
+      {
+        "id": "C",
+        "text": "The API stores a conversation only for five minutes, so the application must ask the second question faster",
+        "why": "Five minutes is the duration of a cache entry and has nothing to do with a memory."
+      },
+      {
+        "id": "D",
+        "text": "The API needs a system prompt with the user's name, so the application must ask for it before the chat begins",
+        "why": "This would solve this one case but not the missing history."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "With the Messages API, your application keeps the history. This also means that you decide what is sent.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "Multiple conversational turns",
+        "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-02",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-4",
+    "stem": "Claude requests two tools in one response: get_weather and get_calendar. The weather service is not available at the moment. The developer therefore sends only the result of get_calendar, as shown. The API returns a 400 error. How should the user message look?",
+    "exhibit": "assistant: [tool_use id=A get_weather]\n           [tool_use id=B get_calendar]\nuser:      [tool_result tool_use_id=B \"2 meetings\"]",
+    "options": [
+      {
+        "id": "A",
+        "text": "It contains only a text which says that the weather service is not available and that Claude should try again",
+        "why": "A text does not replace the results that are missing."
+      },
+      {
+        "id": "B",
+        "text": "It contains a result for each of the two calls, and the one for get_weather reports the failure with is_error",
+        "why": "Every requested call needs an answer, and Claude can then deal with the failure."
+      },
+      {
+        "id": "C",
+        "text": "It contains the result for get_calendar twice, so that the number of the results matches that of the calls",
+        "why": "Each result must belong to a different call."
+      },
+      {
+        "id": "D",
+        "text": "It contains only the result for get_calendar, but with the ID of get_weather, because this call was the first one",
+        "why": "Claude would take the calendar for the weather."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A failed call is also answered. Use the error flag, and say what went wrong.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls",
+        "section": "Handling results from client tools",
+        "quote": "one `tool_result` block for each `tool_use` block in that content, even if the tool failed",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-03",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-4",
+    "stem": "A developer moves a program to a newer model. The program had placed the beginning of the answer into an assistant message, so that Claude would write only JSON. Now the API returns a 400 error. The developer wants to get data in a fixed structure, and the program should be able to read them without searching the text. What is the best replacement?",
+    "exhibit": "messages=[\n  {\"role\": \"user\", \"content\": text},\n  {\"role\": \"assistant\", \"content\": \"{\"}\n]",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the last message, and define the structure with a JSON schema in output_config.format",
+        "why": "The last message must come from the user, and the schema guarantees the structure."
+      },
+      {
+        "id": "B",
+        "text": "Keep the last message, and set the temperature to zero, so that the bracket is always continued correctly",
+        "why": "The temperature does not change the rule about the last message."
+      },
+      {
+        "id": "C",
+        "text": "Remove the last message, and search the answer for the first and the last bracket in the text",
+        "why": "This works in many cases, but the developer does not want to search the text."
+      },
+      {
+        "id": "D",
+        "text": "Keep the last message, but replace the bracket with \"Here is the JSON:\", which newer models accept",
+        "why": "Any beginning of an answer in the last assistant message is rejected."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "On newer models, the prompt can no longer end with a started answer. Structured outputs do the same task more reliably.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "title": "Using the Messages API",
+        "section": "Alternatives to a prefill",
+        "quote": "In place of a prefill, end `messages` with a `user` message.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Structured outputs",
+        "quote": "Structured outputs make Claude's responses follow a specific schema, so your code can parse them.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-04",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-4",
+    "stem": "An application shows the text of the first content block of each answer. After a change to a model that always thinks, the display stays empty, although the answers are complete and the output tokens are billed. In the log, the developer sees two blocks: one of the type \"thinking\" with an empty text and one of the type \"text\". What should the application do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show the second block instead of the first one in every answer",
+        "why": "The number and the order of the blocks can change, for example, with tools."
+      },
+      {
+        "id": "B",
+        "text": "Turn off streaming, because the first block is lost during the transfer",
+        "why": "The block was transferred. It just contains no visible text."
+      },
+      {
+        "id": "C",
+        "text": "Go through all blocks, and show those with the type \"text\"",
+        "why": "The first block is not always the answer."
+      },
+      {
+        "id": "D",
+        "text": "Send the request again until the first block contains a text",
+        "why": "The new answer would have the same structure and cost money again."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An answer is a list of blocks. Always read it by type and never by position.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+        "title": "Thinking",
+        "section": "Get a response with thinking",
+        "quote": "read the response by block type, because the first block isn’t always the answer",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-05",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-4",
+    "stem": "A developer processes 5,000 product reviews in a batch. After the end of the batch, the summary shown appears. The errors were reported as \"invalid_request_error\", because these reviews contained no text. The developer wants complete results without unnecessary costs. What is the right next step?",
+    "exhibit": "processing_status: ended\nsucceeded: 4,710\nerrored:      30\nexpired:     260",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the 260 expired requests again unchanged, and check the source of the 30 reviews without text before they are sent again",
+        "why": "The expired ones were never sent to the model. The invalid ones have to be corrected or left out."
+      },
+      {
+        "id": "B",
+        "text": "Send all 5,000 requests again in two smaller batches, as a batch with errors cannot be used as a complete result",
+        "why": "The 4,710 results are usable and would be paid for a second time."
+      },
+      {
+        "id": "C",
+        "text": "Wait for the rest of the 24 hours, in which the expired requests are processed at a lower priority",
+        "why": "The batch has ended, and nothing more is processed."
+      },
+      {
+        "id": "D",
+        "text": "Send all 290 requests again unchanged, and pay only for those that succeed this time",
+        "why": "The 30 requests have an error in their content and would fail again."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Each request in a batch has its own result. Treat every kind of failure in its own way.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "Batch processing",
+        "quote": "Batch reached its 24-hour expiration before this request could be sent to the model.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-06",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Messages API Mechanics",
+    "pool": "test-4",
+    "stem": "A streaming application collects the input of a tool call. The code tries to read the JSON after every single event and fails with a syntax error in most cases. The events look like the ones shown. When should the JSON be read?",
+    "exhibit": "content_block_start  tool_use name=book_room\ninput_json_delta     {\"room\": \"A\ninput_json_delta     12\", \"day\ninput_json_delta     \": \"2027-01-08\"}\ncontent_block_stop",
+    "options": [
+      {
+        "id": "A",
+        "text": "With the first input_json_delta, because it contains the name of the most important field",
+        "why": "The first part contains only the beginning of the value."
+      },
+      {
+        "id": "B",
+        "text": "When content_block_stop arrives, after all the parts have been joined in their order",
+        "why": "Only then is the text of the block complete."
+      },
+      {
+        "id": "C",
+        "text": "With each input_json_delta, after a missing bracket has been added at the end of the part",
+        "why": "A part can end in the middle of a word, so the result would be wrong."
+      },
+      {
+        "id": "D",
+        "text": "With content_block_start, because the complete input is already included in this event",
+        "why": "This event contains the name of the tool but not yet the input."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The parts are pieces of a text and not complete JSON objects.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+        "title": "Streaming messages",
+        "section": "Input JSON delta",
+        "quote": "You can accumulate the string deltas and parse the JSON once you receive a `content_block_stop` event",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-07",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-4",
+    "stem": "A program calls the API in its own loop and waits exactly one second after each error. During a busy period, all 200 workers get a 429 error at the same time and try again together after one second. This continues for 15 minutes. The responses contain the header \"retry-after: 20\". Which change to the waiting time is right?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wait at least as long as the header says, wait longer after each further attempt, and add a small random time",
+        "why": "The workers then no longer return too early or all at the same moment."
+      },
+      {
+        "id": "B",
+        "text": "Wait a random time between zero and one second after each error",
+        "why": "The workers would be spread out, but all of them would come back long before the 20 seconds are over."
+      },
+      {
+        "id": "C",
+        "text": "Wait exactly 20 seconds in all workers, and repeat this until the request succeeds",
+        "why": "All 200 workers would come back at the same moment and meet the limit again."
+      },
+      {
+        "id": "D",
+        "text": "Wait one second at first, and double the time after each error up to a maximum, without using the header",
+        "why": "The first attempts would come too early, and the workers would still move in step."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The server says when a new attempt is sensible. Without this information, use growing and random waiting times.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Rate limits",
+        "quote": "When the response has a retry-after header, wait that many seconds before retrying.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-08",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-4",
+    "stem": "A program calls the HTTP API directly, without an SDK, and generates reports with up to 60,000 output tokens. It waits for the complete response without streaming. Short reports arrive without problems. Long reports often fail after about ten minutes with an interrupted connection, and the program starts them again from the beginning. The users need the report immediately after they have requested it. What should the developer change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the Message Batches API, and ask for the result at short intervals",
+        "why": "Results can take up to 24 hours, and the users need the report immediately."
+      },
+      {
+        "id": "B",
+        "text": "Set the number of automatic retries to ten, with a growing waiting time between them",
+        "why": "Each attempt would take just as long and would fail for the same reason."
+      },
+      {
+        "id": "C",
+        "text": "Use streaming, and put the complete text together from the events",
+        "why": "The connection stays active while the text is generated, and long responses arrive safely."
+      },
+      {
+        "id": "D",
+        "text": "Set a limit of 1,000 output tokens, so that each request is finished before ten minutes have passed",
+        "why": "The reports would be cut off."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Long responses need a connection on which data arrive all the time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Long requests",
+        "quote": "Consider using the streaming Messages API or Message Batches API for long-running requests, especially those over 10 minutes.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-09",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-4",
+    "stem": "The developers of an application see many failed requests and want to repeat them automatically. The log contains four kinds of errors. For which one is an automatic repetition of the unchanged request sensible?",
+    "exhibit": "400 invalid_request_error    messages: at least one message is required\n401 authentication_error     invalid API key\n413 request_too_large        request exceeds the maximum size\n529 overloaded_error         overloaded",
+    "options": [
+      {
+        "id": "A",
+        "text": "401, because an access key can be unavailable for a short time while it is being renewed",
+        "why": "The error says that the key is invalid. A person has to correct it."
+      },
+      {
+        "id": "B",
+        "text": "529, because the overload is temporary and the same request can succeed later",
+        "why": "Repeat it with growing waiting times and a limit."
+      },
+      {
+        "id": "C",
+        "text": "413, because the size limit is lower when many requests arrive at the same time",
+        "why": "The size limit is fixed, so the same request stays too large."
+      },
+      {
+        "id": "D",
+        "text": "400, because the message list may have been incomplete when the first attempt was sent",
+        "why": "The unchanged request would contain the same error again."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Repeat only what can change by waiting. Other errors need a correction of the request or the configuration.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "HTTP errors",
+        "quote": "The API is temporarily overloaded.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-10",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Integration Resilience",
+    "pool": "test-4",
+    "stem": "An agent runs the tool \"charge_card\" when a customer confirms an order. The payment service sometimes answers so slowly that the tool call reaches its time limit. The program then reports an error to Claude, and Claude calls the tool again. Last month, 14 customers paid twice, because the first payment had been successful after all. Which correction prevents this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Report a success to Claude when the time limit is reached, because most of the payments were carried out",
+        "why": "Payments that really failed would then be treated as paid."
+      },
+      {
+        "id": "B",
+        "text": "Send the same unique key for the order with each attempt, so that the payment service carries it out only once",
+        "why": "A repetition then returns the result of the first payment."
+      },
+      {
+        "id": "C",
+        "text": "Extend the time limit to one hour, so that the payment service can always answer before the limit is reached",
+        "why": "Customers would have to wait, and a lost connection would still leave the state open."
+      },
+      {
+        "id": "D",
+        "text": "Tell Claude in the description of the tool that it must not call it a second time under any circumstances",
+        "why": "Real failures could then not be repeated, and an instruction is no guarantee."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "After a time limit, nobody knows whether the action took place. Only a repeatable action is safe.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools",
+        "title": "Give Claude custom tools",
+        "section": "Add tool annotations",
+        "quote": "Repeated calls with the same arguments have no additional effect.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-11",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "test-4",
+    "stem": "An application shows Claude's answer word by word while it is being generated. In rare cases, the stream ends after two sentences with the stop reason \"refusal\". Users then see the beginning of an answer that breaks off without an explanation, and some of them use the two sentences as if they were complete. How should the interface react to this stop reason?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the partial text, and send the same question again without informing the user",
+        "why": "The same question is likely to be refused again, and the user waits without knowing why."
+      },
+      {
+        "id": "B",
+        "text": "Keep the partial text, and ask Claude in a new request to complete the last sentence in the same style",
+        "why": "The refused content would be requested again, and the fragment would look like an answer."
+      },
+      {
+        "id": "C",
+        "text": "Remove the partial text, and show a clear message that this request could not be answered",
+        "why": "The user then does not take a fragment for an answer."
+      },
+      {
+        "id": "D",
+        "text": "Keep the partial text, and mark it with a note that the answer may be incomplete",
+        "why": "Users would still use the two sentences, and the reason would stay unclear."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "When you stream, you show text before you know how the answer ends. Plan for a bad ending as well.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "What to do",
+        "quote": "On a refusal, discard any partial output and show the explanation or a message of your own.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-12",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Application Boundary and Surface Behavior",
+    "pool": "test-4",
+    "stem": "An application lets users upload files, which are stored with the Files API. The browser sends the file ID with each question, and the server passes it on to Claude without a check. All customers use the same workspace. A tester enters the ID of a file that belongs to another customer and gets a summary of it. Which correction is necessary?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The browser asks the user to confirm that they have the right to see the file before it sends the question",
+        "why": "Anyone can confirm this without having the right."
+      },
+      {
+        "id": "B",
+        "text": "The browser shows the file ID in a shortened form, so that users can no longer copy the complete ID",
+        "why": "The ID could still be read in the network traffic."
+      },
+      {
+        "id": "C",
+        "text": "The server keeps a list of which file belongs to which user, and accepts only the user's own files",
+        "why": "Within a workspace, the platform does not separate the files by your customers."
+      },
+      {
+        "id": "D",
+        "text": "The server asks Claude to answer only if the file really belongs to the user who asks the question",
+        "why": "Claude cannot know who owns the file."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An ID from the browser is a claim and not proof. Your server decides who may see a file. A separate workspace for each customer adds a further barrier on the side of the platform.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "How the Files API works",
+        "quote": "Never accept `file_id` values from end users or other untrusted sources",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-13",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-4",
+    "stem": "A team uses Claude in a pipeline to check descriptions of database changes. The next step reads the result with a script. The job calls \"claude -p\" and searches the text for \"OK\". Last week, the answer was \"Not everything is OK\", and the script let the change through. The step needs a decision, a reason and a list of affected tables. What is the best way to call Claude?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With JSON output and a JSON schema for the three fields, which the script then reads by name",
+        "why": "The decision is in its own field and does not have to be guessed from a text."
+      },
+      {
+        "id": "B",
+        "text": "With two calls, one of which searches the answer of the other one for hidden problems",
+        "why": "The result would again be a free text."
+      },
+      {
+        "id": "C",
+        "text": "With a script that searches for \"OK\" only at the beginning of the text and ignores the rest",
+        "why": "Small changes to the wording would lead to wrong decisions again."
+      },
+      {
+        "id": "D",
+        "text": "With a prompt that asks Claude to write the word \"OK\" only if there is really no problem at all",
+        "why": "The script would still depend on the wording of a free text."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If a program reads the answer, define its structure. Do not search a sentence for a word.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/headless",
+        "title": "Run Claude Code programmatically",
+        "section": "Get structured output",
+        "quote": "use `--output-format json` with `--json-schema` and a JSON Schema definition",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d2x-14",
+    "exam": "CCDV-F",
+    "domain": 2,
+    "objective": "Configuration and SDLC Integration",
+    "pool": "test-4",
+    "stem": "An application uses Claude in three environments. The prompt is a long text in the middle of the program code. Two weeks ago, a developer changed one sentence directly in production, \"because it was urgent\". Since then, the answers in test and production have been different, and nobody knows which version is the better one. Which two measures bring order into this process? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Run a fixed set of test cases automatically for each change to the prompt",
+        "why": "The team can then see whether a change improves the answers."
+      },
+      {
+        "id": "B",
+        "text": "Keep a separate prompt for each environment, and copy the best one to production every month",
+        "why": "The differences would grow in between, and tests would say little about production."
+      },
+      {
+        "id": "C",
+        "text": "Move the prompt from the code to a database table that can be edited at any time",
+        "why": "A change would become even easier, but it would be neither tested nor traced."
+      },
+      {
+        "id": "D",
+        "text": "Allow changes in production only to two experienced developers, who inform the team by e-mail",
+        "why": "The changes would still be untested, and the environments would differ again."
+      },
+      {
+        "id": "E",
+        "text": "Store the prompt in version control, and deliver it to all environments in the same way as the code",
+        "why": "Every change can then be traced and undone."
+      }
+    ],
+    "correct": [
+      "A",
+      "E"
+    ],
+    "explanation": "A prompt is part of the software. It needs versions, tests and the same way into production.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "An overview of approaches for understanding AI agent performance",
+        "quote": "Automated evals are especially useful pre-launch and in CI/CD, running on each agent change and model upgrade as the first line of defense against quality problems.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

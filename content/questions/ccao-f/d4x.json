@@ -1,0 +1,568 @@
+[
+  {
+    "id": "ccao-f-d4x-01",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "test-4",
+    "stem": "A school secretary's office wants to use Claude for four tasks. Which one is the most suitable for a start?",
+    "exhibit": "A  drafts for replies to frequent questions     20 a day   read before sending\nB  selection of pupils for a support program    2 a year   affects their future\nC  dates of exams copied into certificates      90 a year  no check planned\nD  replies to complaints by parents             5 a year   often personal",
+    "options": [
+      {
+        "id": "A",
+        "text": "Task A, because it occurs often, carries little risk, and each draft is read by a person",
+        "why": "The time saved is large, and errors can be noticed."
+      },
+      {
+        "id": "B",
+        "text": "Task C, because copying dates is a simple task in which hardly anything can go wrong",
+        "why": "A wrong date in a certificate has consequences, and nobody would notice it without a check."
+      },
+      {
+        "id": "C",
+        "text": "Task D, because these replies take the most time and Claude always stays polite",
+        "why": "They are rare and personal, and a wrong tone could make the conflict worse."
+      },
+      {
+        "id": "D",
+        "text": "Task B, because Claude can compare many pupils by the same criteria and saves long meetings",
+        "why": "The decision affects the future of the pupils, so it is not suitable for a start."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Start with frequent tasks of low risk whose results are easy to check.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "Begin with low-risk tasks like generating summaries or compiling information before automating anything more complex.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-02",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "test-4",
+    "stem": "A department creates a weekly report. Six people send their texts, one person combines them, another one shortens them, and a third one checks the numbers. Since January, Claude has shortened the texts. The report still takes nine hours, because the texts arrive late and in different forms. What should the team look at next?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The prompt for shortening, which could produce texts of a more uniform length",
+        "why": "This step is no longer the cause of the delay."
+      },
+      {
+        "id": "B",
+        "text": "The step of checking the numbers, which Claude could also take over to save more time",
+        "why": "This may save a little, but most of the time is lost before this step."
+      },
+      {
+        "id": "C",
+        "text": "The whole process, for example, a common form for the six texts and a fixed deadline",
+        "why": "The delay arises before the step that Claude has taken over."
+      },
+      {
+        "id": "D",
+        "text": "The person who combines the texts, who could start with the first three texts that arrive",
+        "why": "The other three would still be late and in different forms."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Speeding up one step helps little if the time is lost elsewhere. Look at the whole process.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "Ai fluency framework foundations",
+        "quote": "enables more effective, efficient, ethical, and safe human-AI collaboration",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-03",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Delegation and Workflow Redesign",
+    "pool": "test-4",
+    "stem": "A manager has Claude write first drafts for the yearly talks with her 12 employees. The drafts are based on her notes. One employee says that his text \"could be about anybody\". She notices that she now thinks less about each person, because a finished text is already there. The talks are important to her. How should she change the division of the work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "She decides on the assessment and the examples, and Claude helps with the structure and the wording",
+        "why": "The judgment stays with her, and Claude saves time with the writing."
+      },
+      {
+        "id": "B",
+        "text": "Claude writes three versions for each person, and she chooses the most suitable one",
+        "why": "She would choose among finished texts and not form a judgment of her own."
+      },
+      {
+        "id": "C",
+        "text": "She writes all the texts without Claude, since talks with employees must never be prepared with an AI",
+        "why": "She would keep the judgment, but help with structure and wording does no harm."
+      },
+      {
+        "id": "D",
+        "text": "Claude writes the drafts from more detailed notes, and she corrects the style before each talk",
+        "why": "The texts would become more precise, but Claude would still make the assessment first."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Hand over the writing but not the judgment about people.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "Ai fluency framework foundations",
+        "quote": "provided continual vision, expertise, critical judgment, and domain knowledge and made all final decisions",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-04",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "test-4",
+    "stem": "Every Monday, Marek creates an overview of open orders with Claude. He writes the prompt from memory each time. Sometimes he forgets the limit of 30 days, sometimes the sorting by customer. When he is on vacation, his colleague cannot create the overview. The task will stay the same for a long time. What is the best first step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Set up a scheduled task immediately, with the prompt that he used last Monday",
+        "why": "This prompt may lack a rule, so it should be tested and written down first."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude at the end of each overview whether a rule has been forgotten",
+        "why": "Claude does not know the rules that he has not written down."
+      },
+      {
+        "id": "C",
+        "text": "Write down the tested prompt with all the rules, and save it where his colleague can use it too",
+        "why": "The result is then the same each week and no longer depends on one person."
+      },
+      {
+        "id": "D",
+        "text": "Continue the same chat every Monday, as the last prompt with all the rules and the last overview is still there",
+        "why": "The chat gets longer each week, and his colleague cannot use it during his vacation."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A task that repeats needs a fixed template. This makes it independent of memory and of one person.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+        "title": "How to create custom Skills",
+        "section": "How to create custom Skills",
+        "quote": "Solve a specific, repeatable task",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-05",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "test-4",
+    "stem": "A team builds a skill for customer replies. In the first version, it contains rules for complaints, orders, invoices, job applications and press inquiries. Claude often uses rules from the wrong area, and each change to one part affects the others. The team wants to maintain the skill for a long time. How should it be structured?",
+    "options": [
+      {
+        "id": "A",
+        "text": "As five copies of the present skill, each with the name of another area",
+        "why": "Each copy would still contain the rules for all areas, and each change would be needed five times."
+      },
+      {
+        "id": "B",
+        "text": "As several small skills, each of which covers one kind of inquiry and has a clear description",
+        "why": "Claude finds the right one more easily, and changes stay limited to one area."
+      },
+      {
+        "id": "C",
+        "text": "As one skill for the frequent cases, while the rare ones are explained in each chat",
+        "why": "The frequent areas would still be mixed, and the rare ones would be handled differently each time."
+      },
+      {
+        "id": "D",
+        "text": "As one skill with the same contents, but with a table of contents and a heading for each area",
+        "why": "It is easier to read, but the rules would still influence each other when something changes."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Several focused skills are easier to find, to test and to change.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+        "title": "How to create custom Skills",
+        "section": "Best practices",
+        "quote": "Create separate skills for different workflows. Multiple focused skills compose better than one large skill.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-06",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Repeatable Workflow Design",
+    "pool": "test-4",
+    "stem": "Every morning at seven, a scheduled task in Cowork summarizes new inquiries and saves the overview in a folder. The employee who set it up changed departments in the summer. Since then, nobody has read the overview, but the task still runs each day and has access to the mailbox. In a review, the manager finds 14 such tasks. What should she introduce?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A limit of five scheduled tasks for each department",
+        "why": "The number would fall, but the remaining tasks could still run without an owner."
+      },
+      {
+        "id": "B",
+        "text": "A list of the tasks with an owner and a review date, and pausing or deleting what is no longer needed",
+        "why": "Unused tasks then no longer keep access that nobody watches."
+      },
+      {
+        "id": "C",
+        "text": "A rule that each overview is sent to the whole department and not only to one person",
+        "why": "More people would receive it, but nobody would be responsible for the task and its access."
+      },
+      {
+        "id": "D",
+        "text": "A yearly change of the password for the mailbox, after which each of the tasks must be connected again",
+        "why": "Unused tasks could still run for up to a year."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Every automatic task needs a person who is responsible for it and a date on which it is checked.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Cowork safely",
+        "section": "Protect yourself from malicious attackers",
+        "quote": "If you no longer need a scheduled task, pause or delete it rather than leaving it running in the background.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-07",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-4",
+    "stem": "An association wants to create an annual report with Claude. It has figures in a spreadsheet, 30 photos and reports from eight groups. The chairwoman wants to begin with the finished design, \"because it motivates everyone\". The figures will be final in two weeks, and two of the groups have not delivered yet. Which plan makes the most sense?",
+    "options": [
+      {
+        "id": "A",
+        "text": "First agree on the structure and the missing contents, then write and check the text, and do the design at the end",
+        "why": "Changes to the content then do not lead to a new design each time."
+      },
+      {
+        "id": "B",
+        "text": "First create the design with sample texts, and then adapt each group's report to the space that is available",
+        "why": "The contents would be shortened or stretched to fit the design."
+      },
+      {
+        "id": "C",
+        "text": "First ask Claude to invent the reports of the two missing groups, so that the design can begin today",
+        "why": "Invented reports have no place in an annual report."
+      },
+      {
+        "id": "D",
+        "text": "First publish the parts that are finished, and correct the figures in a second version after two weeks",
+        "why": "Members would get preliminary figures."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "From the content to the form: structure, contents, check, design.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Be clear and direct",
+        "quote": "Provide instructions as sequential steps using numbered lists or bullet points when the order or completeness of steps matters.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-08",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-4",
+    "stem": "Noor creates a presentation with Claude for the board. The content comes from an Excel file with sales figures. In the finished presentation, slide 6 shows 4.2 million, slide 11 shows 4.6 million, and the Excel file contains 4.6 million. The meeting begins in two hours. Which two steps should she take before she sends it? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create the whole presentation again, and send it if both slides show the same number",
+        "why": "A new version can contain new errors, and equal numbers can also be wrong."
+      },
+      {
+        "id": "B",
+        "text": "Compare all figures in the presentation with the Excel file",
+        "why": "One wrong figure is a sign that there may be more."
+      },
+      {
+        "id": "C",
+        "text": "Change slide 11 to 4.2 million, because this number appears first in the presentation",
+        "why": "The Excel file contains 4.6 million, so slide 6 is wrong."
+      },
+      {
+        "id": "D",
+        "text": "Correct slide 6, and check whether the statements on this slide still fit the new figure",
+        "why": "A corrected figure can make a conclusion wrong."
+      },
+      {
+        "id": "E",
+        "text": "Ask Claude in the same chat whether all the figures in the presentation are correct now",
+        "why": "Claude has already made an error here. The figures must be compared with the file."
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "Check the finished work against the source and not only against itself.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Always validate critical information, especially for high-stakes decisions.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-09",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-4",
+    "stem": "A small company wants to send a customer newsletter with Claude every two weeks. For the first issue, the owner needed 11 rounds of corrections, because she changed her mind about the topic, the length and the target group during the work. She wants to need less than an hour for the next issue. What should she do before she asks Claude for the first draft?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude for five topics, and have a complete newsletter written for each one",
+        "why": "She would have to read five texts before she knows what she wants."
+      },
+      {
+        "id": "B",
+        "text": "Decide on the topic, the readers, the length and the goal, and put them in a short brief",
+        "why": "The first draft can then already fit what she wants."
+      },
+      {
+        "id": "C",
+        "text": "Give Claude the first issue as an example, and ask for a new one in the same style",
+        "why": "The style would fit, but the topic and the goal of the new issue would still be open."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude for a first draft, and collect all her corrections in one message",
+        "why": "This saves some rounds, but she would still decide on the goal only during the corrections."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Decisions at the beginning are cheaper than corrections at the end.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define your success criteria",
+        "quote": "Clearly define what you want to achieve.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-10",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "End-to-End Deliverable Workflows",
+    "pool": "test-4",
+    "stem": "A trainer has Claude create a handout, a quiz and slides for a course. She creates each of them in a separate chat. The handout says \"customer number\", the slides say \"client ID\", and the quiz asks about a step that was removed from the handout. The course takes place in three weeks and will be repeated every month. How can she get materials that match?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Leave the differences as they are, and add a sentence that all of the terms have the same meaning",
+        "why": "The participants would still see different terms for the same thing."
+      },
+      {
+        "id": "B",
+        "text": "Create the three materials in one long chat on the same day, and copy them into the slides at the end",
+        "why": "A long chat does not replace an approved source, and the terms can still change from part to part."
+      },
+      {
+        "id": "C",
+        "text": "Create a project with the approved handout and a list of terms, and develop the slides and the quiz from these",
+        "why": "All parts then use the same source and the same terms."
+      },
+      {
+        "id": "D",
+        "text": "Create the quiz first, because it is the shortest, and then change the handout and the slides until they fit the questions",
+        "why": "The content of the course would then depend on the quiz."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Several materials need one approved source. Put it where every chat can use it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?",
+        "section": "Add content to project knowledge",
+        "quote": "Anything you upload to this space will be used across all of your chats within that project.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-11",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "test-4",
+    "stem": "A team leader introduces Claude to 20 colleagues. She says, \"Claude knows everything about our company and does not make any mistakes.\" After a week, a colleague has used an invented internal rule in a letter to a customer. Two others no longer want to work with Claude at all. How should she have presented it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "With a list of the ten best prompts, which the colleagues can copy for their daily work",
+        "why": "Good prompts help, but the colleagues would still not know what they have to check."
+      },
+      {
+        "id": "B",
+        "text": "With examples of what it does well, where it makes mistakes, and which results have to be checked",
+        "why": "The colleagues then know when they can rely on it and when they cannot."
+      },
+      {
+        "id": "C",
+        "text": "With a training on how language models work and how they are developed",
+        "why": "Background knowledge is useful, but it does not say which results have to be checked at work."
+      },
+      {
+        "id": "D",
+        "text": "With a warning that every answer can be wrong, so that Claude should be used only in emergencies",
+        "why": "This is as one-sided as the first statement, and the team would not benefit from Claude."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Honest expectations create trust. False promises end with the first mistake.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+        "title": "Ai capabilities and limitations",
+        "section": "Ai capabilities and limitations",
+        "quote": "Each property sits on a spectrum from capability to limitation",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-12",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "test-4",
+    "stem": "A sales director wants to promise customers that inquiries will \"from now on be answered by Claude within a minute, with no errors and without any employees\". In the test, 88 percent of the replies were usable without a change. Prices and delivery dates were wrong most often. She asks the project team for its opinion. Which recommendation is right?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Promise it as planned, because 88 percent is a good value and the customers will hardly notice the remaining errors",
+        "why": "About one in eight replies would need a correction."
+      },
+      {
+        "id": "B",
+        "text": "Promise a fast first reply for simple questions, and have replies with prices and dates checked by employees",
+        "why": "This matches the results of the test and protects customers from the most frequent errors."
+      },
+      {
+        "id": "C",
+        "text": "Promise it as planned, but write in small print that Claude can make mistakes with prices and dates",
+        "why": "The promise would still be wrong, and the errors would reach the customers."
+      },
+      {
+        "id": "D",
+        "text": "Promise nothing and end the project, because a tool that makes mistakes cannot be used for any customer",
+        "why": "For simple questions, it can be a real help."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Promise only what your test supports. Name the limits, and plan people for the critical points.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?",
+        "section": "Claude is providing incorrect or misleading responses. What's going on?",
+        "quote": "Claude can write things that might look correct but are very",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d4x-13",
+    "exam": "CCAO-F",
+    "domain": 4,
+    "objective": "Capability Communication",
+    "pool": "test-4",
+    "stem": "Eva has used Claude for a study for a client. Claude searched for literature, structured it and wrote drafts. Eva checked all the sources, wrote the evaluation herself and corrected the text. The client asks whether AI was used. Its guidelines allow this if it is disclosed. Which answer is the best one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Yes, Claude wrote drafts, so I cannot guarantee that every statement is correct\"",
+        "why": "She checked the sources and is responsible for the result."
+      },
+      {
+        "id": "B",
+        "text": "\"Yes, AI tools were used for parts of the study, as is usual today\"",
+        "why": "This is true but imprecise. The client does not learn which parts are meant."
+      },
+      {
+        "id": "C",
+        "text": "\"No, the evaluation is my own work; Claude was only a tool that helped me, like a word processor\"",
+        "why": "The guidelines ask for disclosure, and Claude also wrote drafts."
+      },
+      {
+        "id": "D",
+        "text": "\"Yes, for the search, the structure and drafts; I checked the sources and wrote the evaluation\"",
+        "why": "The client learns what was done by whom and who is responsible."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Say what AI was used for and what people did. The responsibility stays with you.",
+    "citations": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+        "title": "Ai fluency framework foundations",
+        "section": "Ai fluency framework foundations",
+        "quote": "This disclosure is made in the spirit of transparency",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

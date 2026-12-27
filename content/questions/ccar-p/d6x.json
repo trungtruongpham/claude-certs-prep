@@ -1,0 +1,223 @@
+[
+  {
+    "id": "ccar-p-d6x-01",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-4",
+    "stem": "Eight months ago, a team decided against a multi-agent design for its release assistant. The reasons were the costs and a test with 150 cases. The architect who made the decision has left the company. A new colleague now proposes the multi-agent design again, with the argument that \"nobody ever tried it\". The slides of that time show only the chosen design. What should a decision record contain, so that this situation does not occur again?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The chosen design, its costs, a diagram of the components, the date, and the names of all the people who took part",
+        "why": "The rejected option and the reasons are exactly what is missing now."
+      },
+      {
+        "id": "B",
+        "text": "The complete minutes of the meetings, with all of the statements for and against each design",
+        "why": "The reasons may be in there, but nobody will find them quickly, and the result of the test is not separate."
+      },
+      {
+        "id": "C",
+        "text": "The decision, its date, and a rule that it may be questioned again only after three years",
+        "why": "If prices or models change earlier, a new decision may be sensible."
+      },
+      {
+        "id": "D",
+        "text": "The context, the options considered, the results of the test, the decision, and the conditions for reviewing it",
+        "why": "Others can then see why the option was rejected and whether the reasons still apply."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The reasons and the rejected options are the most valuable part. The chosen design can be seen in the system itself.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "title": "Define success criteria and build evaluations",
+        "section": "Define success criteria and build evaluations",
+        "quote": "clearly defining your success criteria and then designing evaluations to measure performance against them",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6x-02",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-4",
+    "stem": "An architect documents the decision to let a deployment agent run with the Agent SDK on the company's own servers. The draft says, \"We chose the Agent SDK because it is the best solution.\" The security department and the operations team have to work with this document, and the company will check the decision again in a year. Which version of the central sentence is most useful?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Chosen after a comparison of three options by security, operations and development, with a majority for this one\"",
+        "why": "It says who decided but not why."
+      },
+      {
+        "id": "B",
+        "text": "\"Chosen because sessions and tools must run on our own servers; the price is that we operate and scale the agent processes\"",
+        "why": "It names the decisive requirement and the disadvantage that the company accepts."
+      },
+      {
+        "id": "C",
+        "text": "\"Chosen because it offers the same tools and agent loop as Claude Code and is well documented for our developers\"",
+        "why": "This is true, but it does not say why another option was rejected or what the choice costs."
+      },
+      {
+        "id": "D",
+        "text": "\"Chosen because it had the lowest costs in our estimate; we expect no disadvantages in the first year\"",
+        "why": "This is not the reason for own servers, and the effort for operating them is not mentioned."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A good record states the reason and the price of a decision. Both can then be checked in a year.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+        "title": "Agent SDK overview",
+        "section": "Compare the Agent SDK to other Claude tools",
+        "quote": "Embed Claude Code's agent in your own Python or TypeScript application, in a process you operate",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6x-03",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-4",
+    "stem": "A project team hands an agent for failed builds over to the operations team. The package contains the architecture diagram, the source code and a description of the prompt. Two days later, at night, the agent opens 40 identical pull requests. The person on call does not know how to stop it, who may decide this, or whether it is safe to turn it off. Which two parts were missing in the package? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Limits and alarms, such as a maximum number of pull requests per hour, with the normal values",
+        "why": "The unusual behavior would have been noticed or stopped early."
+      },
+      {
+        "id": "B",
+        "text": "The results of the evaluation before the release, with the rate of successful repairs",
+        "why": "They show the quality in normal operation and not what to do in an incident."
+      },
+      {
+        "id": "C",
+        "text": "A more detailed architecture diagram that shows each tool and each connection of the agent",
+        "why": "It helps with understanding, but it does not say how to stop the agent or who decides."
+      },
+      {
+        "id": "D",
+        "text": "A runbook for incidents that says how to stop the agent, what this affects, and whom to call",
+        "why": "The person on call can then act without knowing the architecture."
+      },
+      {
+        "id": "E",
+        "text": "A history of all versions of the prompt, with the reason for each change",
+        "why": "The history can help with an analysis later, but not at night in an incident."
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": "A handoff is complete when the new team can operate, stop and restore the system without the old team.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Set budgets and output caps",
+        "quote": "a session budget caps what one Claude Managed Agents session can spend, and `max_tokens` caps the length of one response",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6x-04",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-4",
+    "stem": "A supplier hands over a document agent that has run for a year. The operations team will also be responsible for changes to the prompt and for new model versions. The package contains runbooks, alarms and access rights. In the first week, the operations team corrects a sentence in the prompt. The answers for one type of document become worse, and nobody notices for 12 days. What should have been part of the handoff?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A history of all versions of the prompt, and the rule that every change is documented with a reason",
+        "why": "This helps with going back, but it does not show that the answers have become worse."
+      },
+      {
+        "id": "B",
+        "text": "A rule that changes to the prompt must be approved by a second member of the operations team",
+        "why": "A second person can overlook the effect of a sentence as well. Only a test shows it."
+      },
+      {
+        "id": "C",
+        "text": "The evaluation set with its target values, and the rule that every change must pass it before the release",
+        "why": "The team could then have seen the effect of the sentence before the change went live."
+      },
+      {
+        "id": "D",
+        "text": "An alarm that reports when the number of errors or the duration of a run rises above the normal value",
+        "why": "The agent ran without errors. Only the content of its answers became worse."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Whoever changes a system needs a way to check the change. The evaluation is part of the product.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "An eval suite is a living artifact that needs ongoing attention and clear ownership to remain useful.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6x-05",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-4",
+    "stem": "A sales department wants to put the following sentence into a contract: \"The review agent finds all security problems in the customer's code, and every review is finished within 60 seconds.\" In measurements, the agent found 83 percent of the known problems in a test set. The reviews took 45 seconds on average, and five percent took more than four minutes. Which commitment can the architect support?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"The agent finds most security problems, and every review is finished within five minutes\"",
+        "why": "\"Most\" cannot be checked, and nobody has measured an upper limit for the time."
+      },
+      {
+        "id": "B",
+        "text": "\"The agent finds all known types of security problems, and 95 percent of the reviews take less than 60 seconds\"",
+        "why": "The agent missed 17 percent of the known problems, and the time has only been measured for four minutes."
+      },
+      {
+        "id": "C",
+        "text": "\"The agent finds 83 percent of all security problems in the customer's code, and a review takes 45 seconds on average\"",
+        "why": "The rate applies to known problems in a test set and not to the customer's code."
+      },
+      {
+        "id": "D",
+        "text": "A described test method with its measured rate, a time for 95 percent of the reviews, and a note that people still decide",
+        "why": "These statements rest on measurements and can be checked by both sides."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Promise what you can measure and influence. A guarantee of completeness is not possible for reviews.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/code-review",
+        "title": "Code Review",
+        "section": "Code Review",
+        "quote": "A review with no findings doesn't mean your code is error-free or secure.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

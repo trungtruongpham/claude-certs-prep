@@ -1,0 +1,447 @@
+[
+  {
+    "id": "ccdv-f-d6x-01",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Structured Output and Defensive Parsing",
+    "pool": "test-4",
+    "stem": "An application extracts contact data from e-mails with a JSON schema. Many e-mails contain no phone number. In these cases, Claude sometimes writes \"000000\" or invents a number, which then ends up in the customer database. The part of the schema that concerns the number is shown. Which change lets the application recognize a missing number?",
+    "exhibit": "\"properties\": {\n  \"name\":  {\"type\": \"string\"},\n  \"phone\": {\"type\": \"string\"}\n},\n\"required\": [\"name\", \"phone\"]",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rename the field to \"real_phone\", so that Claude understands that the number must not be invented",
+        "why": "The schema would still require a text, even if there is no number."
+      },
+      {
+        "id": "B",
+        "text": "Give the field a minimum length of eight characters, so that short false numbers are no longer possible",
+        "why": "Claude would invent longer numbers, and the API does not enforce the length."
+      },
+      {
+        "id": "C",
+        "text": "Keep the field as it is, and delete all numbers that consist only of zeros from the database",
+        "why": "Invented numbers that look real would stay in the database."
+      },
+      {
+        "id": "D",
+        "text": "Keep the field required, but also allow null, and explain when null should be used",
+        "why": "Claude then has a correct way to say that there is no number."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A schema that demands a value gets a value. Allow a missing one explicitly.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "A value is made up or missing",
+        "quote": "Keep the property required, and allow `null` if your input might lack a value for it.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-02",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Structured Output and Defensive Parsing",
+    "pool": "test-4",
+    "stem": "A program uses structured outputs and passes the answer directly to a JSON parser. In about one of 2,000 requests, the program crashes. The log shows three cases: the stop reason was \"refusal\" in two of them and \"max_tokens\" in one. The developer thought that a schema always guarantees valid JSON. What should the program do before it reads the answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the schema, and describe the JSON format in the prompt with an example",
+        "why": "Without a schema, there would be even fewer guarantees."
+      },
+      {
+        "id": "B",
+        "text": "Catch the error of the parser, and save an empty record with a note in the log",
+        "why": "Missing data would be stored, and the log does not repair it."
+      },
+      {
+        "id": "C",
+        "text": "Send the same request again until the JSON is valid, since the schema guarantees this in the end",
+        "why": "A refusal or a limit that is too low usually leads to the same result again."
+      },
+      {
+        "id": "D",
+        "text": "Check the stop reason, read the JSON only if Claude finished normally, and treat the other cases separately",
+        "why": "A refusal or a cut-off answer does not have to match the schema."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The schema applies to complete answers. Look at how the answer ended first.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+        "title": "Troubleshooting structured outputs",
+        "section": "Troubleshooting structured outputs",
+        "quote": "Parse JSON output only when stop_reason is end_turn, and a strict tool’s input only when it’s tool_use.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-03",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Structured Output and Defensive Parsing",
+    "pool": "test-4",
+    "stem": "A developer defines a schema for product data. The price must be between 1 and 10,000, and the name may have at most 80 characters. The request fails with a 400 error because of the limits for the price. After these have been removed, the request works, but a name with 140 characters appears, although \"maxLength\": 80 is in the schema. How should the developer secure both rules?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write both limits into the descriptions of the fields, and rely on the schema for the rest",
+        "why": "Descriptions guide Claude, but they enforce nothing."
+      },
+      {
+        "id": "B",
+        "text": "Send the request again with a higher effort level when a name is longer than 80 characters",
+        "why": "This may help, but it costs money and gives no guarantee."
+      },
+      {
+        "id": "C",
+        "text": "Check both limits in the application's own code after the answer has arrived",
+        "why": "The schema determines the structure, but these limits are not enforced by the API."
+      },
+      {
+        "id": "D",
+        "text": "Use maxLength for the name as before, and a list of allowed values for the price",
+        "why": "The length would still not be enforced, and a list of 10,000 prices is not practical."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Know what a schema can enforce. Check the rest with ordinary code.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "title": "Structured outputs",
+        "section": "Considerations",
+        "quote": "The API doesn’t enforce string lengths or some nonstandard keywords. Check these values in your code.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-04",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Prompt Revision",
+    "pool": "test-4",
+    "stem": "A prompt for product descriptions contains the sentences shown. The results vary: some are too long, some contain lists, and others have an advertising style. The developer wants short, factual paragraphs. Which revision is the most promising one?",
+    "exhibit": "Write a good product description.\nDon't make it too long.\nDon't use lists.\nDon't sound like an advertisement!!!",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Write a product description of at most 60 words. Do not use lists, adjectives or exclamation marks\"",
+        "why": "It has a clear length, but it still says mostly what is not wanted, and it shows no example."
+      },
+      {
+        "id": "B",
+        "text": "\"You are an experienced technical writer. Write a good product description that is not too long\"",
+        "why": "The role may change the tone, but the length and the contents stay open."
+      },
+      {
+        "id": "C",
+        "text": "\"Write one paragraph of three to four sentences. State material, size and use in a factual tone,\" plus two good examples",
+        "why": "It says what the result should look like and shows it."
+      },
+      {
+        "id": "D",
+        "text": "\"Write a product description. Check afterwards that it is not too long and does not sound like advertising\"",
+        "why": "The check uses the same unclear criteria as the present prompt."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Describe the result that you want. Examples show the style better than adjectives.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices",
+        "section": "Control the format of responses",
+        "quote": "Tell Claude what to do instead of what not to do",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-05",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Prompt Revision",
+    "pool": "test-4",
+    "stem": "A prompt for a support assistant has grown for a year. It contains 60 rules, some of them twice and some that contradict each other: one rule asks for short answers, and another one asks for a complete explanation in every case. After each complaint, someone added a rule. The assistant is moved to a new model, and the results become worse. How should the developer proceed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the prompt, and raise the effort level, so that the new model can weigh the rules against each other",
+        "why": "Two rules that contradict each other cannot both be followed, whatever the effort is."
+      },
+      {
+        "id": "B",
+        "text": "Add a rule at the beginning that short answers are more important when two rules contradict each other",
+        "why": "This settles one conflict, but the duplicates and the other contradictions remain."
+      },
+      {
+        "id": "C",
+        "text": "Reduce the prompt to the necessary rules, resolve the contradictions, and check each change with the test cases",
+        "why": "Fewer clear rules are easier to follow, and the test shows whether something is missing."
+      },
+      {
+        "id": "D",
+        "text": "Sort the 60 rules into sections with headings, and leave their contents unchanged",
+        "why": "The prompt becomes easier to read, but the contradictions remain."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Old rules may be unnecessary for a new model. Clean up a prompt with a test at hand.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+        "title": "Optimizing for cost and intelligence",
+        "section": "Upgrade the model",
+        "quote": "Audit your prompts against it.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-06",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Grounding and Source Citation",
+    "pool": "test-4",
+    "stem": "A legal department wants an assistant that answers questions about 40 internal guidelines. Each statement must point to the exact passage. In the prototype, Claude writes the references itself, such as \"Guideline 12, section 4\". A check shows that three percent of the references lead to a section that does not exist. All guidelines are available as text. What should the developer do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove all references from the answers, so that no wrong ones can appear any more",
+        "why": "The department needs a reference for each statement."
+      },
+      {
+        "id": "B",
+        "text": "Send the guidelines as documents with citations turned on, and show the passages that the API returns",
+        "why": "These references point to text that is really in the documents."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude to write the references only when it is completely sure that the section exists",
+        "why": "Claude can also be sure when it is wrong."
+      },
+      {
+        "id": "D",
+        "text": "Let a second request write the references for the finished answer without the guidelines",
+        "why": "Without the text, the references would only be guessed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Let the API extract the references from the document. A reference written by hand is only text.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+        "title": "Citations",
+        "section": "Citations",
+        "quote": "citations are guaranteed to contain valid pointers to the provided documents",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-07",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Grounding and Source Citation",
+    "pool": "test-4",
+    "stem": "An assistant answers questions about the manual of a machine. If a question is not covered by the manual, Claude answers from its general knowledge, and last month it named a wrong oil pressure. The company wants the assistant to use only the manual. It prefers no answer to a wrong one. The manual is already part of the prompt. Which two instructions should be added? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"If the manual does not contain the answer, use your general knowledge, and mark it as such\"",
+        "why": "The user could still act on a wrong oil pressure, and the company prefers no answer."
+      },
+      {
+        "id": "B",
+        "text": "\"Think carefully about whether your answer is technically plausible\"",
+        "why": "A wrong pressure can also be plausible."
+      },
+      {
+        "id": "C",
+        "text": "\"Give each answer a confidence between 0 and 100 percent\"",
+        "why": "A percentage does not prevent wrong information about the pressure."
+      },
+      {
+        "id": "D",
+        "text": "\"If the manual does not contain the answer, say so, and refer the user to the service team\"",
+        "why": "Claude then has a correct way to react to a gap."
+      },
+      {
+        "id": "E",
+        "text": "\"Use only the information in the manual and not your general knowledge\"",
+        "why": "This sets the manual as the only source."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Limit the source, and allow \"I don't know\". Both together prevent invented values.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Advanced techniques",
+        "quote": "Explicitly instruct Claude to only use information from provided documents and not its general knowledge.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Basic hallucination minimization strategies",
+        "quote": "Explicitly give Claude permission to admit uncertainty.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-08",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Context Management for Long-Running Sessions",
+    "pool": "test-4",
+    "stem": "An agent works on a data migration for six hours. The context has been summarized twice. After the second summary, the agent migrates a table again that was already finished and forgets that column \"legacy_id\" must not be changed. Both facts appeared early in the conversation. How should the developer make the agent more robust?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The agent works on several tables at the same time, so that the migration ends before the second summary",
+        "why": "More work in parallel fills the context faster."
+      },
+      {
+        "id": "B",
+        "text": "The agent repeats the rule on \"legacy_id\" in its answers from time to time",
+        "why": "These answers become part of the summary as well, and the progress would still be missing."
+      },
+      {
+        "id": "C",
+        "text": "The agent gets a model that can hold more context, so that only one summary is needed",
+        "why": "One summary can also leave out the two facts."
+      },
+      {
+        "id": "D",
+        "text": "The agent keeps a file with progress and fixed rules, and reads it again after each summary",
+        "why": "The important facts then no longer depend on what a summary keeps."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Write down state that must not be lost outside the conversation. A summary always leaves something out.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "section": "Structured note-taking",
+        "quote": "Structured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-09",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Context Management for Long-Running Sessions",
+    "pool": "test-4",
+    "stem": "A research agent opens about 50 web pages in a run. Each page remains in the conversation with around 6,000 tokens, although the agent writes the important points into its notes directly after reading. After 25 pages, the answers become less precise, and the costs per turn rise. The notes must remain visible. Which setting suits this pattern?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clear old tool results automatically, and exclude the tool for the notes from this",
+        "why": "The pages have done their work, and the notes stay in the context."
+      },
+      {
+        "id": "B",
+        "text": "Clear all tool results after every single turn, including the results of the tool for the notes",
+        "why": "The notes would be lost, and the cache would be rebuilt in every turn."
+      },
+      {
+        "id": "C",
+        "text": "Clear the system prompt after 25 pages, because it is the oldest part of the conversation",
+        "why": "It contains the instructions, which are needed until the end."
+      },
+      {
+        "id": "D",
+        "text": "Clear nothing, but turn on the prompt cache, so that the old pages no longer count for the context",
+        "why": "The cache lowers the price, but the pages still fill the context."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Remove what has been used, and keep what is still needed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Configuration options for tool result clearing",
+        "quote": "List of tool names whose tool uses and results should never be cleared.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d6x-10",
+    "exam": "CCDV-F",
+    "domain": 6,
+    "objective": "Context Management for Long-Running Sessions",
+    "pool": "test-4",
+    "stem": "A developer builds a chat for long advisory talks. To save costs, the code keeps only the last ten messages. Users complain that the assistant asks again for their budget and their requirements, which they gave at the beginning. A talk has about 60 messages. The developer does not want to send the complete text each time. Which solution is suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep the last 20 instead of the last ten messages, and leave out the older ones, so that more of the talk is available",
+        "why": "With about 60 messages, the beginning would still be lost."
+      },
+      {
+        "id": "B",
+        "text": "Keep the first five and the last five messages, and leave out the ones in between",
+        "why": "Facts from the middle of the talk would be missing, and only five recent messages would remain."
+      },
+      {
+        "id": "C",
+        "text": "Keep a short summary of the facts from older messages, and send it together with the last ten messages",
+        "why": "The early information stays available, and the amount of text remains small."
+      },
+      {
+        "id": "D",
+        "text": "Keep all messages of the user, and leave out all answers of the assistant",
+        "why": "Claude would no longer know what it has already recommended."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A window of the latest messages forgets the beginning. A summary keeps the important facts.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+        "title": "Compaction overview",
+        "section": "On-demand compaction options",
+        "quote": "when the last few turns must reach Claude word for word. The summary covers only the older turns.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

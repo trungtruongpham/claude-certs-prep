@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
-type Bank = { id: string; stem: string; pool: string; correct: string[]; options: { id: string }[] }[];
+type Bank = { id: string; stem: string; exhibit?: string; pool: string; correct: string[]; options: { id: string }[] }[];
 
 const exams: { slug: string; questionCount: number; testCount: number }[] = JSON.parse(
   readFileSync('content/exams.json', 'utf8'),
@@ -51,6 +51,7 @@ for (const { exam, index: testIndex, pool } of fullTests) {
       const question = bank.get(id)!;
       expect(question.pool).toBe(pool);
       await expect(page.locator('legend')).toHaveText(question.stem);
+      await expect(page.getByRole('region', { name: 'Exhibit' })).toHaveCount(question.exhibit ? 1 : 0);
       await expect(page.getByRole('region', { name: 'Explanation' })).toHaveCount(0);
       await choose(page, question, question.correct);
       if (index < questionIds.length - 1) await page.getByRole('button', { name: 'Next' }).click();
@@ -208,6 +209,26 @@ for (const mode of ['practice', 'test'] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   });
 }
+
+test('a wide exhibit scrolls inside its own box on a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const bank = new Map(readBank('ccdv-f').map((q) => [q.id, q]));
+  await page.goto('/ccdv-f/test/');
+  await page.getByRole('button', { name: /^Start full test/i }).nth(3).click();
+  const { questionIds }: { questionIds: string[] } = await savedTest(page, 'ccdv-f');
+  const width = (id: string) => Math.max(...(bank.get(id)!.exhibit ?? '').split('\n').map((line) => line.length));
+  const widest = questionIds.reduce((a, b) => (width(b) > width(a) ? b : a));
+  await page.evaluate((index) => {
+    const key = 'cited-prep:test:ccdv-f';
+    localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), currentIndex: index }));
+  }, questionIds.indexOf(widest));
+  await page.reload();
+
+  const exhibit = page.getByRole('region', { name: 'Exhibit' });
+  await expect(exhibit).toHaveText(bank.get(widest)!.exhibit!);
+  expect(await exhibit.evaluate((box) => box.scrollWidth > box.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
 
 test('the keyboard alone can answer and check a question', async ({ page }) => {
   await page.goto('/ccdv-f/practice/');

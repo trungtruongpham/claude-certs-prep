@@ -1,0 +1,625 @@
+[
+  {
+    "id": "ccdv-p-d2x-01",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-4",
+    "stem": "A service streams long answers to users. The team relies on the SDK to retry failed requests. The log shows several cases like the one below, in which users see half an answer and then nothing. The team had expected the SDK to repeat the request. What should the service do?",
+    "exhibit": "10:41:07  POST /v1/messages  stream=true  -> 200\n10:41:07  message_start\n10:41:19  content_block_delta (412 deltas so far)\n10:41:20  event: error  type=overloaded_error\n10:41:20  stream closed",
+    "options": [
+      {
+        "id": "A",
+        "text": "Check the HTTP status, and show an error message when it is not 200",
+        "why": "The status is 200, so the check would find nothing."
+      },
+      {
+        "id": "B",
+        "text": "Handle errors inside the stream, and decide itself whether to continue or restart the answer",
+        "why": "The request had already returned 200, so the SDK does not repeat it."
+      },
+      {
+        "id": "C",
+        "text": "Raise the number of automatic retries in the SDK from two to ten, so that a short overload is bridged more reliably",
+        "why": "These retries do not apply to an error that arrives in a running stream."
+      },
+      {
+        "id": "D",
+        "text": "Send a ping event to the API every second, so that the connection is not closed because of inactivity",
+        "why": "The API sent an error. The connection was not idle."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A streaming request can fail after it has started. Treat the error event as part of the normal protocol.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "HTTP errors",
+        "quote": "The SDK doesn’t retry an error in a stream.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-02",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-4",
+    "stem": "A company uses a security assistant on a model with safety classifiers. In about two percent of the requests from legitimate penetration testers, users see an empty answer. The monitoring shows no errors, all requests have the status 200, and the retry handler was never active. The response contains \"stop_reason\": \"refusal\". What should the team build in?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A check for this stop reason, a fallback to another model, and a count of both",
+        "why": "The refusal is a normal response, so error handling does not notice it."
+      },
+      {
+        "id": "B",
+        "text": "A sentence in the interface that asks users to write shorter questions, because empty answers come from a full context",
+        "why": "The stop reason names a refusal and not a full context."
+      },
+      {
+        "id": "C",
+        "text": "An alarm for all responses with a status other than 200, because a refusal is reported there with a delay of some minutes",
+        "why": "A refusal has the status 200 and causes no such alarm."
+      },
+      {
+        "id": "D",
+        "text": "A repetition of the same request on the same model, up to five times, before the user gets a message",
+        "why": "The same model usually declines the same request again."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look at the stop reason of every response. A successful status does not mean that there is an answer.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+        "title": "Refusals and fallback",
+        "section": "What refusals and fallback do",
+        "quote": "The HTTP status is still 200, so error handlers and automatic retries don’t catch it.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-03",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-4",
+    "stem": "A service calls Claude and then writes to an order system. The code shown handles failures. During a short failure of the network, the queue of the service grew so much that it was still working off old requests two hours later. Which two weaknesses should the team remove? Select two.",
+    "exhibit": "while True:\n    try:\n        return call_claude(request)\n    except Exception:\n        time.sleep(1)",
+    "options": [
+      {
+        "id": "A",
+        "text": "The code handles one request at a time, and it should start all waiting requests at the same moment",
+        "why": "After a failure, this would cause the next peak of load."
+      },
+      {
+        "id": "B",
+        "text": "The function returns the answer without storing it, so each answer has to be created again later",
+        "why": "Nothing in the case shows this, and it does not explain the queue."
+      },
+      {
+        "id": "C",
+        "text": "The waiting time is fixed at one second, and it should be shorter for a service with a queue",
+        "why": "Waiting times should grow, so that a disturbed service can recover."
+      },
+      {
+        "id": "D",
+        "text": "There is no limit for the attempts, so a request can block a worker for any length of time",
+        "why": "A maximum number or a total time lets the service give up in an orderly way."
+      },
+      {
+        "id": "E",
+        "text": "Every kind of error is repeated, including those that no repetition can solve, such as an invalid request",
+        "why": "Only temporary errors should be repeated."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Repeat only temporary errors, with growing waiting times and a limit. Decide what happens after the last attempt.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors",
+        "title": "Claude API errors",
+        "section": "Retries",
+        "quote": "use backoff and a retry limit",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-04",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Reliability Engineering for Claude Services",
+    "pool": "test-4",
+    "stem": "A tool-using agent stops with an error in the middle of a task. The response contains a text block and a tool_use block for \"create_shipment\", whose JSON input ends after \"\\\"weight\\\": 1\". The stop reason is \"max_tokens\". The present code repairs the JSON by adding a closing bracket and runs the tool. A parcel of 1 kg was announced instead of 14 kg. What is the correct handling?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Do not run the tool, and repeat the request with a higher limit for the output tokens",
+        "why": "The input is cut off, so it is incomplete, even if it can be repaired formally."
+      },
+      {
+        "id": "B",
+        "text": "Repair the JSON as before, but check the result against the schema of the tool before the call",
+        "why": "The value 1 is a valid number, so the wrong weight would pass the check."
+      },
+      {
+        "id": "C",
+        "text": "Run the tool only if all required fields are present in the repaired JSON",
+        "why": "The weight is present but wrong."
+      },
+      {
+        "id": "D",
+        "text": "Return an error for this tool call to Claude, and continue the conversation with the cut-off block",
+        "why": "The block is incomplete, and the next answer could reach the same limit again."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Run a tool only when the stop reason is \"tool_use\". A cut-off input can look valid.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+        "title": "Stop reasons and fallback",
+        "section": "max_tokens",
+        "quote": "you’ll need to retry the request with a higher `max_tokens` value to get the full tool use",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-05",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "test-4",
+    "stem": "A company opens a new region and moves its complete traffic to Claude within one minute, from 50,000 to 900,000 input tokens per minute. The limit of the organization is 2,000,000. Still, a third of the requests fail with a 429 error in the first minutes. The dashboards show that the limit was never reached. What is the most likely cause, and how should the next region be opened?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The limit was calculated incorrectly; open the next region at night, when the counters for the month are set back to zero",
+        "why": "The limits apply per minute, and the dashboards show free capacity."
+      },
+      {
+        "id": "B",
+        "text": "The requests were too long; divide each request into two halves and send them one after another",
+        "why": "The number of tokens per minute was below the limit."
+      },
+      {
+        "id": "C",
+        "text": "The increase was too sharp; raise the traffic step by step",
+        "why": "A sudden increase can lead to 429 errors although the limits are not reached."
+      },
+      {
+        "id": "D",
+        "text": "The new region uses a wrong API key; create one key for each region, so that every region gets its own limit",
+        "why": "A wrong key would lead to an authentication error and not to 429."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Limits are not the only reason for a 429. Plan a ramp for large changes in traffic.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Ramp limits",
+        "quote": "After a sharp increase in usage, requests can return a 429 error even while you’re under your ITPM and OTPM rate limits.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-06",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "test-4",
+    "stem": "Two products use the same organization account. Every night, an internal job analyzes 40,000 documents with the Messages API. In these hours, the customer chat gets 429 errors, although it needs only a small part of the limit. The results of the night job are needed two days later. Which two measures protect the chat? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the products separate workspaces, and set a limit for the workspace of the night job",
+        "why": "The job can then use only a part of the capacity of the organization."
+      },
+      {
+        "id": "B",
+        "text": "Let the chat repeat each failed request every 100 milliseconds, so that it wins against the night job",
+        "why": "This creates more load at the time of the shortage."
+      },
+      {
+        "id": "C",
+        "text": "Move the night job to the Message Batches API, whose use does not count toward the limits of the Messages API",
+        "why": "The two workloads then no longer compete for the same limit."
+      },
+      {
+        "id": "D",
+        "text": "Shorten the answers of the chat to one sentence during the night, so that it needs fewer output tokens",
+        "why": "The chat needs little capacity already. The night job is the cause."
+      },
+      {
+        "id": "E",
+        "text": "Give the chat a second API key in the same workspace, with a separate name for the reports",
+        "why": "Limits do not depend on the number of keys."
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": "Separate work with a deadline of hours from work with a deadline of seconds.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing",
+        "section": "FAQ",
+        "quote": "Usage of the Batches API does not affect rate limits in the Messages API.",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Setting lower limits for workspaces",
+        "quote": "To protect workspaces in your organization from overuse, you can set spend and rate limits for each workspace.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-07",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Scale and Throughput Management",
+    "pool": "test-4",
+    "stem": "A service checks insurance claims and will soon need 6 million input tokens per minute. The limit of the organization for this model is 2 million uncached input tokens per minute. Of each request, 85 percent consists of the same policy text, which is sent without a cache breakpoint. The rest is the individual claim. The operations manager wants to divide the traffic among three organizations. What should the architect check first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A higher number of automatic retries, because rejected requests do not count and succeed in the next minute",
+        "why": "The traffic would stay above the limit in the next minute as well."
+      },
+      {
+        "id": "B",
+        "text": "Caching the policy text, because tokens read from the cache do not count toward this limit",
+        "why": "Only about 0.9 million tokens per minute would then be uncached, which is well below the limit."
+      },
+      {
+        "id": "C",
+        "text": "One API key for each of the three regions, because the limit for input tokens applies to each key separately",
+        "why": "The limit applies to the organization, however many keys it has."
+      },
+      {
+        "id": "D",
+        "text": "Shorter answers, because the limit for input tokens is calculated from the input and the output together",
+        "why": "Input and output have separate limits."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Calculate which tokens really count. A stable part that is cached can multiply the throughput.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits",
+        "title": "Rate limits",
+        "section": "Cache-aware ITPM",
+        "quote": "The API’s default ITPM rate limits count only uncached input tokens.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-08",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-4",
+    "stem": "An agent uses an MCP server of a partner company. On Thursday, the partner renamed the field \"amount\" to \"amount_cents\" in the result of a tool. The name and the description of the tool stayed the same. The agent then showed prices that were 100 times too high for six hours. No request failed. Which measure would have found this earliest?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A sentence in the system prompt that asks Claude to report prices that look implausible",
+        "why": "A price can be plausible in both units, and Claude does not know the usual value."
+      },
+      {
+        "id": "B",
+        "text": "An alarm that reports when the number of errors or the duration of the calls to the server rises",
+        "why": "All calls were successful and as fast as before."
+      },
+      {
+        "id": "C",
+        "text": "A comparison of the tool list with that of the previous day, with an alarm for changed descriptions",
+        "why": "The name and the description stayed the same. The change was in the result."
+      },
+      {
+        "id": "D",
+        "text": "A contract test that regularly calls the tool and compares the result with the expected structure",
+        "why": "It reports a changed field before or shortly after it reaches users."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A foreign server is a dependency that can change without a new version on your side. Test its contract all the time.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Prompt-engineering your tool descriptions",
+        "quote": "Avoid ambiguity by clearly describing (and enforcing with strict data models) expected inputs and outputs.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-09",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-4",
+    "stem": "A company runs its own MCP server for 12 internal agents. The tool \"search_orders\" must get a new required parameter \"region\". Five of the agents belong to other teams that release only once a month. The company wants to avoid a failure of these agents and to remove the old behavior in the end. Which procedure is suitable?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a second tool \"search_orders_v2\", and leave both tools in the server without a date for the end",
+        "why": "Nothing would fail, but the old behavior would never be removed."
+      },
+      {
+        "id": "B",
+        "text": "Make the parameter required at once, and return a clear error message that explains the new parameter",
+        "why": "Claude may correct some calls, but agents with fixed code would fail for up to a month."
+      },
+      {
+        "id": "C",
+        "text": "Add the parameter as optional with a default first, watch its use, and make it required later",
+        "why": "All agents keep working, and the data show when the change is safe."
+      },
+      {
+        "id": "D",
+        "text": "Make the parameter required in the next monthly release, on a date on which all 12 agents are released together",
+        "why": "An error would affect all agents at once, and a delay in one team would stop everybody."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Change an interface in steps: extend it, move the users, then remove the old part.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "title": "Define tools",
+        "section": "Best practices for tool definitions",
+        "quote": "What each parameter means and how it affects the tool’s behavior",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-10",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Production MCP and Change Management",
+    "pool": "test-4",
+    "stem": "A service on the Messages API connects to a CRM through the MCP connector with OAuth. In the first test, everything works. After about an hour, all calls to the server fail with an authentication error, although nothing was changed. The token was obtained once with a script and stored in the configuration. What has the team overlooked?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The server accepts only a fixed number of calls for each token, so the service has to send fewer requests in an hour",
+        "why": "The failure depends on the time and not on the number of calls."
+      },
+      {
+        "id": "B",
+        "text": "The connector stores a token for one hour and then needs a restart of the service to read the same token again",
+        "why": "The same expired token would be rejected after a restart as well."
+      },
+      {
+        "id": "C",
+        "text": "The service itself must obtain a new access token before the old one expires",
+        "why": "With the connector, your application is responsible for the OAuth flow and the renewal."
+      },
+      {
+        "id": "D",
+        "text": "The connector works only for tests, so the team has to use a local server with standard input and output in production",
+        "why": "The connector supports remote servers, and local servers are not supported."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check for every credential in production who renews it and what happens when this fails.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Authentication",
+        "quote": "Complete the OAuth flow to get the token before you call the API. Refresh the token as needed.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-11",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-4",
+    "stem": "A retrieval system finds the right section among the first 40 results in 94 percent of the questions, but only in 61 percent among the first five. For reasons of cost, only five sections are sent to Claude. In most wrong answers, the right section was at position 8 to 25. The answer may take about 300 milliseconds longer. Which addition fits this pattern?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A larger chunk size, so that each of the five sections contains the text of several neighboring sections from the document",
+        "why": "This changes the index and does not solve the order of the results."
+      },
+      {
+        "id": "B",
+        "text": "A prompt that asks Claude to answer from its general knowledge when the five sections do not contain the answer",
+        "why": "The answers would then no longer be based on the documents."
+      },
+      {
+        "id": "C",
+        "text": "A reranker that sorts the 40 results again and passes the best five to Claude",
+        "why": "The right section is already found and only needs a better position."
+      },
+      {
+        "id": "D",
+        "text": "A second embedding model that creates 40 further results, which are all sent to Claude together with the first ones",
+        "why": "Much more text would be sent, although costs are the reason for the limit."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Compare the hit rate at different depths. A large difference shows that the order is the weakness.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Further boosting performance with Reranking",
+        "quote": "Reranking is a commonly used filtering technique to ensure that only the most relevant chunks are passed to the model.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-12",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-4",
+    "stem": "A company divides its contracts into sections of 300 words for a search. A section says, \"The notice period is extended to six months in this case.\" Nobody can see from the section which contract and which case are meant. Questions such as \"What notice period applies to supplier Holm?\" fail. The architects do not want to change the contracts. What should the team add when it creates the index?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A translation of each section into three languages, so that the search finds more words for the same meaning",
+        "why": "The name of the supplier would be missing in all three languages."
+      },
+      {
+        "id": "B",
+        "text": "A larger number of results for each question, for example 50 instead of ten sections",
+        "why": "Claude still could not see which section belongs to supplier Holm."
+      },
+      {
+        "id": "C",
+        "text": "A short context for each section, such as the contract, the supplier and the topic, before the embedding",
+        "why": "The section can then be found by terms that its own text does not contain."
+      },
+      {
+        "id": "D",
+        "text": "A second index with shorter sections of only two or three sentences each",
+        "why": "Shorter sections contain even less information on the supplier to which they belong."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A section loses its surroundings when a document is divided. Add them before the index is created.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Introducing Contextual Retrieval",
+        "quote": "prepending chunk-specific explanatory context to each chunk before embedding",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-13",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-4",
+    "stem": "An assistant answers questions of technicians from 9,000 manuals. For each statement, the interface should show the manual, the section and the original text, and a technician must be able to rely on the fact that the text really exists. The team's own search tool returns the sections. At the moment, Claude writes the reference as free text, and about four percent of them are wrong. Which solution fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return the sections as before, and remove each reference that does not appear in a list of all manuals",
+        "why": "A reference to an existing manual can still point to the wrong section."
+      },
+      {
+        "id": "B",
+        "text": "Return only the names of the manuals, so that Claude cannot mix up the text of two different sections",
+        "why": "Claude would then have no content for an answer."
+      },
+      {
+        "id": "C",
+        "text": "Return the sections as search result blocks with source and title, and turn on citations",
+        "why": "Claude then cites the content that was provided, together with its source."
+      },
+      {
+        "id": "D",
+        "text": "Return the sections as plain text, and ask Claude to write the references more carefully and in a fixed format",
+        "why": "A fixed format does not prevent a wrong reference."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Let the platform create the reference from the source. A reference that the model writes freely can be wrong.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+        "title": "Search results",
+        "section": "Search results",
+        "quote": "Search result content blocks let Claude cite your own content the same way it cites web search results: each citation carries the source and title you provided.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d2x-14",
+    "exam": "CCDV-P",
+    "domain": 2,
+    "objective": "Retrieval and Knowledge Grounding at Scale",
+    "pool": "test-4",
+    "stem": "A team sees wrong answers from its document assistant. For 200 of them, it checks which sections were sent to Claude. In 146 cases, the right section was missing. In 41 cases, it was there, but Claude used an older section that was also included. In 13 cases, the right section was there alone, and the answer was still wrong. The team planned to use a larger model next. What should it work on first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "On the prompt, because all 200 wrong answers have in common that they were written with the same instructions",
+        "why": "The common prompt does not explain the 146 missing sections."
+      },
+      {
+        "id": "B",
+        "text": "On the age of the sections, because the 41 cases with an older version are the most dangerous ones for the users",
+        "why": "This is worth a second step, but it concerns fewer cases."
+      },
+      {
+        "id": "C",
+        "text": "On the search, because in most cases the right section never reached the model",
+        "why": "No model can use a text that it does not get."
+      },
+      {
+        "id": "D",
+        "text": "On the model, as planned, because a larger model can compensate for a missing section with its general knowledge",
+        "why": "This would produce answers that are not based on the documents."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Separate errors of the search from errors of the answer before you change anything.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Evaluating research agents",
+        "quote": "Groundedness checks verify that claims are supported by retrieved sources, coverage checks define key facts a good answer must include, and source quality checks confirm the consulted sources are authoritative, rather than simply the first retrieved.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

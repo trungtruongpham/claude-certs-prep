@@ -1,0 +1,438 @@
+[
+  {
+    "id": "ccao-f-d3x-01",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-4",
+    "stem": "Olga has to write a report on the market for electric cargo bikes in three countries. She needs current sales figures, new laws and the most important suppliers, each with its source. She expects to need at least 20 sources. She has half a day and will check the most important statements herself. Which function of Claude fits this task best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A chat with extended thinking, which plans the structure and then writes the report",
+        "why": "More thinking does not replace current figures and sources."
+      },
+      {
+        "id": "B",
+        "text": "A chat with web search, in which she asks one question about all three countries",
+        "why": "Web search can find current facts, but one question does not give 20 sources and a report."
+      },
+      {
+        "id": "C",
+        "text": "A project with her earlier reports, in which Claude can look for similar markets",
+        "why": "Old reports help with the structure but do not contain current figures or new laws."
+      },
+      {
+        "id": "D",
+        "text": "Research, which carries out many searches and creates a report with sources",
+        "why": "The task needs many sources and several steps of searching."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The more sources and connected questions a task has, the more suitable is Research.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+        "title": "When should I use web search, extended thinking, and Research?",
+        "section": "Research",
+        "quote": "Research is optimal for comprehensive information gathering requiring five or more tool calls",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-02",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-4",
+    "stem": "A sales manager asks Claude for the exchange rate of the Swiss franc, because she wants to send an offer in ten minutes. Claude names a number without a date and without a source. In the chat, there is no sign that Claude has searched the web. The offer has a value of 80,000 francs. What should she do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the number, and write \"exchange rate subject to change\" in the offer",
+        "why": "The number could already be wrong today, and the note does not correct it."
+      },
+      {
+        "id": "B",
+        "text": "Ask the same question again in a new chat, and use the number if both of the answers are the same",
+        "why": "Both answers can come from the same old training data."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude how sure it is about the number, and use it if the answer is \"very sure\"",
+        "why": "Claude can sound sure although its number is old."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude to search the web for today's rate, and compare the number with the cited source",
+        "why": "The number then has a date and a source that she can check."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "For current facts, Claude needs access to current sources.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+        "title": "Enable and use web search",
+        "section": "Enable and use web search",
+        "quote": "Web search expands Claude's knowledge with real-time data",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-03",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-4",
+    "stem": "A finance team writes a comment on the monthly figures every month. There are fixed rules for this: the order of the sections, the limits from which a difference must be explained, and a template in Word. Seven colleagues do this work in turn, and each explains the rules to Claude in a different way. The comments look different every month. What is the best solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A skill with the rules and the template that all seven colleagues use",
+        "why": "Claude then follows the same procedure for everyone whenever the task comes up."
+      },
+      {
+        "id": "B",
+        "text": "A document with the rules, which each colleague reads before writing the prompt",
+        "why": "Each person would still explain the rules to Claude in a different way."
+      },
+      {
+        "id": "C",
+        "text": "One colleague who writes all the comments in the future, with a prompt of their own",
+        "why": "The comments would be uniform, but the work could no longer be done in turn."
+      },
+      {
+        "id": "D",
+        "text": "The best comment of the last year, which each colleague adds as an example to the prompt",
+        "why": "An example helps with the style, but it does not contain all rules, limits and exceptions."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "A repeated task with fixed rules is a typical case for a skill.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are Skills?",
+        "section": "What are Skills?",
+        "quote": "Skills teach Claude how to complete specific tasks in a repeatable way",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-04",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Capability Selection",
+    "pool": "test-4",
+    "stem": "A property manager wants Claude to sort 300 scanned invoices in a folder on her computer, rename them and enter the amounts in a table. She does not want to upload each file by hand. She has to leave for an appointment and would like to see the finished result in two hours. The computer stays switched on, with the Claude desktop app open. The originals are saved in a backup. Which option is the most suitable one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Research, which reads many documents and creates a report with sources",
+        "why": "It is made for questions that need many sources and not for sorting local files."
+      },
+      {
+        "id": "B",
+        "text": "A chat in the browser, to which she uploads the invoices in groups of 20",
+        "why": "This is the manual work that she wants to avoid, and she would have to stay at the computer."
+      },
+      {
+        "id": "C",
+        "text": "A project, to which she adds the invoices as knowledge before she asks for a table",
+        "why": "She would have to upload the files, and Claude could not rename them on her computer."
+      },
+      {
+        "id": "D",
+        "text": "Cowork, with access to a separate folder that contains copies of the invoices",
+        "why": "Claude can work with the local files on its own while she is away."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "For work with many local files and several steps, Cowork is the right place. A separate folder limits the risk.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
+        "title": "Get started with Claude Cowork",
+        "section": "Key capabilities",
+        "quote": "On desktop, Claude can read from and write to your local files without manual uploads or downloads.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-05",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "test-4",
+    "stem": "Samuel works in one chat on three different things: a budget, a job advertisement and a speech for a birthday. The chat has more than 120 messages. When he asks for changes to the budget, sentences from the speech appear, and he reaches his usage limit earlier than usual. He will need all three topics for another two weeks. How should he organize his work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Continue in the same chat, and begin each message with the name of the topic",
+        "why": "The complete chat would still be used for each answer, and the topics could still be mixed."
+      },
+      {
+        "id": "B",
+        "text": "Start a separate chat for each topic, and take along the current version and the important rules",
+        "why": "Claude then sees only what belongs to the topic, and each message uses less."
+      },
+      {
+        "id": "C",
+        "text": "Delete the speech and the advertisement from the chat by asking Claude to forget them",
+        "why": "The messages stay in the chat, even if Claude is asked not to use them."
+      },
+      {
+        "id": "D",
+        "text": "Start one new chat for all three topics, with a summary of the old chat and its rules at the beginning",
+        "why": "The new chat is shorter at first, but the three topics would be mixed again."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "One chat for one topic. This helps the quality and the limits.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+        "title": "How do usage and length limits work?",
+        "section": "Automatic context management",
+        "quote": "Try starting a new conversation if you're approaching your usage limit in a longer chat.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-06",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "test-4",
+    "stem": "A lawyer wants to test an idea for a sensitive case. She does not want the conversation to appear in her chat history or to influence later answers. She uses the Team plan of her law firm. A colleague says that an incognito chat \"leaves no trace anywhere\". What should she know before she decides?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The chat is deleted completely as soon as she closes the window, so there is no need for any further thought",
+        "why": "The contents are kept for at least 30 days."
+      },
+      {
+        "id": "B",
+        "text": "The chat is visible to all colleagues of the law firm, because Team plans share all incognito chats with everyone by default",
+        "why": "Incognito chats are not shared with all colleagues."
+      },
+      {
+        "id": "C",
+        "text": "The chat is not saved to her history or memory, but it is kept for a time and can be in the firm's data exports",
+        "why": "She has to consider this for sensitive contents."
+      },
+      {
+        "id": "D",
+        "text": "The chat is saved in her memory, but it is marked there with a symbol, so that Claude uses it less often",
+        "why": "Incognito chats are not saved to the memory."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "\"Incognito\" means no history and no memory. It does not mean that no data are stored.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats",
+        "section": "Important information for Team and Enterprise plans",
+        "quote": "Incognito chats are included in organizational data exports available to account Owners.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-07",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Context and Memory Management",
+    "pool": "test-4",
+    "stem": "Claude's memory contains the note that Ines works in the marketing department. She moved to the purchasing department two months ago. Since then, Claude has often suggested examples from advertising, although she asks about suppliers. Each time, she only writes, \"Please use another example.\" What is the lasting solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write \"Please use examples from purchasing\" at the beginning of each new chat",
+        "why": "This works in the single chat, but she would have to repeat it each time."
+      },
+      {
+        "id": "B",
+        "text": "Delete all old chats on marketing topics, and keep the entry in the memory",
+        "why": "The outdated entry would still be used."
+      },
+      {
+        "id": "C",
+        "text": "Use incognito chats for all questions on suppliers",
+        "why": "The old note is not used there, but neither is any other useful information from the memory."
+      },
+      {
+        "id": "D",
+        "text": "Open the memory in the settings, and correct the outdated entry",
+        "why": "All later chats then start with the right information."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Memory can become outdated. Look at it from time to time, and correct it.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context",
+        "section": "How Claude reviews your memory",
+        "quote": "You can review and edit your memory any time in Settings.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-08",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "test-4",
+    "stem": "An assistant has Claude correct the spelling in short messages about 80 times a day. She has set the largest model and the highest effort level, \"because then nothing can go wrong\". She waits a long time for each answer and reaches her usage limit at noon. The corrections were just as good with the default settings. What should she do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the default settings for everything, including her difficult work",
+        "why": "This is right for the spelling, but difficult work can benefit from the higher settings."
+      },
+      {
+        "id": "B",
+        "text": "Keep the largest model, and lower only the number of messages by sending several of the texts at once",
+        "why": "This saves some messages, but the simple task would still use the most expensive settings."
+      },
+      {
+        "id": "C",
+        "text": "Keep the settings, and buy a higher usage limit for the afternoon",
+        "why": "She would pay for an effort that has not improved the corrections."
+      },
+      {
+        "id": "D",
+        "text": "Use a lower effort level or a faster model for this task, and keep the high settings for difficult work",
+        "why": "Simple tasks do not benefit from more effort."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Match the model and the effort to the task. More is not always better.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings",
+        "section": "Choose an effort level",
+        "quote": "Low and Medium work well for routine tasks and stretch your usage further.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-09",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "test-4",
+    "stem": "A planner uses Claude to examine a complex question: how to combine the shifts of 60 employees with vacation, qualifications and legal rest periods. With a low effort level, the plan contains contradictions. All the information is already in the chat, and no current facts from the internet are needed. She has time for a longer answer. What should she change first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Turn on web search, and let Claude look for shift plans of similar companies on the internet",
+        "why": "The necessary information is already there, and other plans would not fit."
+      },
+      {
+        "id": "B",
+        "text": "Shorten the list of rules, so that fewer contradictions between the rules and the plan can appear",
+        "why": "The left-out rules would still apply in reality."
+      },
+      {
+        "id": "C",
+        "text": "Raise the effort level for this task, and ask Claude to check the plan against the rules at the end",
+        "why": "The task needs careful thinking about many conditions."
+      },
+      {
+        "id": "D",
+        "text": "Ask for the plan in a different format, for example, as a separate list for each of the employees",
+        "why": "The format does not solve the contradictions."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "More effort helps with difficult thinking. A search helps with missing facts.",
+    "citations": [
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings",
+        "section": "Choose the right settings for your task",
+        "quote": "For complex tasks, raise the effort level, turn on thinking, or both.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccao-f-d3x-10",
+    "exam": "CCAO-F",
+    "domain": 3,
+    "objective": "Model and Effort Selection",
+    "pool": "test-4",
+    "stem": "An analyst has a standard task with Claude: he creates a one-page summary from a report. With the default model, the summaries are good, but one in ten leaves out an important risk. He considers a larger model for all 200 summaries a month. His usage limit is already tight. Which two steps should he try before he changes the model for everything? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use the larger model for every second report, and compare the average length",
+        "why": "The length does not show whether a risk is missing."
+      },
+      {
+        "id": "B",
+        "text": "Ask Claude after each summary whether it is complete",
+        "why": "Claude can answer \"yes\" although a risk is missing, and this doubles the number of messages."
+      },
+      {
+        "id": "C",
+        "text": "Shorten each report to three pages before Claude reads it",
+        "why": "An important risk could already be lost when the report is shortened."
+      },
+      {
+        "id": "D",
+        "text": "Compare both models with the reports in which a risk was left out",
+        "why": "He then sees whether the larger model really solves the problem."
+      },
+      {
+        "id": "E",
+        "text": "Add the rule to the prompt that all risks must be listed in a separate section",
+        "why": "The most frequent error is then addressed directly."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "First improve the prompt and test with difficult cases. A larger model is one option and not the first one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+        "title": "Choosing the right model",
+        "section": "Establish key criteria",
+        "quote": "Tuning effort often works better than switching models.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

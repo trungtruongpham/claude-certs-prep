@@ -1,0 +1,304 @@
+[
+  {
+    "id": "ccdv-f-d8x-01",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-4",
+    "stem": "An agent has the tools shown. In tests, it calls the wrong one in a third of the cases. The developer first thinks of a larger model. The parameters of the tools are correct. What should be improved first?",
+    "exhibit": "get_data      \"Gets data.\"\nfetch_info    \"Fetches information about a customer.\"\nlookup        \"Looks up something in the system.\"",
+    "options": [
+      {
+        "id": "A",
+        "text": "The number of tools, by combining all three into one tool with a \"source\" parameter that names the system to be searched",
+        "why": "This can be useful later, but without a description, Claude would then choose the wrong source."
+      },
+      {
+        "id": "B",
+        "text": "The error messages, so that a wrong tool informs Claude after the call",
+        "why": "This helps after a mistake, but the wrong choice itself would remain."
+      },
+      {
+        "id": "C",
+        "text": "The names and descriptions, so that each tool says what it does, when it is used and when it is not",
+        "why": "Claude chooses a tool by its name and description, and these hardly differ."
+      },
+      {
+        "id": "D",
+        "text": "The system prompt, by adding the sentence \"Choose the right tool carefully\"",
+        "why": "Claude would still not know how the tools differ."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A good description is like an explanation for a new colleague. It is the most effective way to improve the choice.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Namespacing your tools",
+        "quote": "When tools overlap in function or have a vague purpose, agents can get confused about which ones to use.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8x-02",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Tool Design and Response Shaping",
+    "pool": "test-4",
+    "stem": "An agent should arrange appointments. It has the tools list_users, list_events and create_event. For one appointment, it loads all 2,000 users, then all events of the week, and compares them in the conversation. This takes eight turns and about 90,000 tokens. The information that it needs in the end is small. Which design of the tools fits the task better?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same three tools, with a parameter that limits each list to the first 100 entries",
+        "why": "Users or events that matter could be missing, and the comparison would still be in the conversation."
+      },
+      {
+        "id": "B",
+        "text": "The same three tools, with an additional tool that sorts the events by their start time",
+        "why": "The complete lists would still be in the conversation."
+      },
+      {
+        "id": "C",
+        "text": "The same three tools, called at the same time in a single turn, so that the agent needs fewer turns for the appointment",
+        "why": "There would be fewer turns, but all the data would still be loaded."
+      },
+      {
+        "id": "D",
+        "text": "One tool that takes the participants and the period and returns a few common free times, next to create_event",
+        "why": "The search is done in code, and Claude sees only the useful result."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Build tools for the tasks of the agent and not as a copy of the database.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Choosing the right tools for agents",
+        "quote": "you might choose to implement a search_contacts or message_contact tool instead of a list_contacts tool",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8x-03",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-4",
+    "stem": "A developer writes an MCP server with a tool that searches tickets. The search returns up to 3,000 tickets with all comments. After such a call, the agent often loses the thread, or the response is cut off. In most cases, users need only the newest open tickets of one team. How should the tool be changed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write the 3,000 tickets to a file, and return only the path of the file",
+        "why": "The agent would have to read the file, and it would again get far more than it needs."
+      },
+      {
+        "id": "B",
+        "text": "Return all 3,000 tickets, but without the comments, in a more compact format",
+        "why": "The amount would still be far too large for most questions."
+      },
+      {
+        "id": "C",
+        "text": "Add filters for the team and the status, return the first 20 results by default, and offer the next page",
+        "why": "The agent gets what it usually needs and can ask for more."
+      },
+      {
+        "id": "D",
+        "text": "Return the 20 tickets with the most comments, whatever the question is",
+        "why": "Users need the newest open tickets of one team, and these could be missing."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Limit large results with filters, pages and sensible default values.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Optimizing tool responses for token efficiency",
+        "quote": "We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8x-04",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-4",
+    "stem": "A developer has an MCP server that runs as a local program and communicates over standard input and output. It works with Claude Code on the developer's computer. Now a web application should use the same server through the MCP connector of the Messages API. The API cannot reach the server. What does the developer have to do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start Claude Code on the web server, so that the API can use its connection",
+        "why": "The API does not use any connections of Claude Code."
+      },
+      {
+        "id": "B",
+        "text": "Write the path of the program into the field for the address of the server",
+        "why": "The API cannot start programs on the developer's computer."
+      },
+      {
+        "id": "C",
+        "text": "Install the program on the computer of each user, so that the browser can start it",
+        "why": "The connection is made by the API and not by the browser."
+      },
+      {
+        "id": "D",
+        "text": "Make the server available over HTTP at a public address and secure the access",
+        "why": "The connector connects from Anthropic's servers and does not support local programs."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Local servers are for programs on the same computer. The connector needs a remote server.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+        "title": "MCP connector",
+        "section": "Limitations",
+        "quote": "Local STDIO servers cannot be connected directly.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8x-05",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "MCP Server Development and Integration",
+    "pool": "test-4",
+    "stem": "A team wants to share an MCP server for its test environment with all developers of a project. Each developer has a personal token. A colleague suggests writing the server together with a common token into the file .mcp.json in the repository. The configuration should be the same for everyone, and no secret may be in the repository. Which solution is right?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each developer enters the server by hand in the personal settings, together with the own token",
+        "why": "The configuration would soon differ from person to person."
+      },
+      {
+        "id": "B",
+        "text": "The token goes into CLAUDE.md, where Claude can read it and pass it on to the server",
+        "why": "The secret would be in the repository and also in the conversation."
+      },
+      {
+        "id": "C",
+        "text": "The server goes into .mcp.json, and the token is read from an environment variable of each developer",
+        "why": "The configuration is shared, and the secrets stay on the computers of the developers."
+      },
+      {
+        "id": "D",
+        "text": "The server and the common token go into .mcp.json, because the repository is visible only inside the company",
+        "why": "The secret would be in the repository and in its history."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Share the configuration and not the secret. Variables connect both.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP",
+        "section": "Environment variable expansion in `.mcp.json`",
+        "quote": "allowing teams to share configurations while maintaining flexibility for machine-specific paths and sensitive values like API keys",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8x-06",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-4",
+    "stem": "An application gives Claude access to 140 tools from six systems. The definitions alone take up about 60,000 tokens per request, and Claude often chooses a wrong tool. In a typical conversation, three to five tools are needed, but it is not known in advance which ones. Which function of the platform fits this situation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The memory tool, in which Claude notes the names of the tools for later conversations",
+        "why": "Claude would still need the definitions to call a tool."
+      },
+      {
+        "id": "B",
+        "text": "The prompt cache, which removes the definitions from the context after the first request",
+        "why": "The cache lowers the price, but the definitions still take up room in the context."
+      },
+      {
+        "id": "C",
+        "text": "The batch processing, which divides the 140 tools among several requests at the same time",
+        "why": "Batches process independent requests later and do not help with the choice of tools."
+      },
+      {
+        "id": "D",
+        "text": "The tool search, which loads the definitions of the matching tools only when Claude needs them",
+        "why": "The context becomes smaller, and the choice becomes easier."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "With many tools, load only what the current task needs.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+        "title": "Tool search tool",
+        "section": "Tool search tool",
+        "quote": "Tool selection accuracy: Claude’s ability to pick the right tool degrades once you exceed 30–50 available tools.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-f-d8x-07",
+    "exam": "CCDV-F",
+    "domain": 8,
+    "objective": "Capability Mechanism Selection",
+    "pool": "test-4",
+    "stem": "A developer wants Claude to create monthly reports according to fixed rules. The rules fill 12 pages, and there is a template and a script for the calculations. The reports are needed by several applications, about twice a month. At present, each application sends the 12 pages in the system prompt with all requests, including those that have nothing to do with reports. What is a better way to provide this knowledge?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A tool with the name \"report\" whose description contains the 12 pages, the template and the script",
+        "why": "The description of a tool is part of every request."
+      },
+      {
+        "id": "B",
+        "text": "An Agent Skill with the rules, the template and the script, which is loaded only when a report is requested",
+        "why": "Until then, only the name and the description take up space."
+      },
+      {
+        "id": "C",
+        "text": "An MCP server that returns the 12 pages at the beginning of every conversation in each application",
+        "why": "The rules would again be loaded for requests that do not need them."
+      },
+      {
+        "id": "D",
+        "text": "A longer system prompt that also contains the template and the source code of the script",
+        "why": "Even more text would be sent with each request."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Skills suit procedures with instructions and files that are needed only from time to time.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "title": "Agent Skills",
+        "section": "Level 1: Metadata (always loaded)",
+        "quote": "This lightweight approach means you can install many Skills without context penalty: until a Skill is triggered, only its name and description occupy context.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

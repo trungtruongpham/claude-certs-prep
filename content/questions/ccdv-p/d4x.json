@@ -1,0 +1,309 @@
+[
+  {
+    "id": "ccdv-p-d4x-01",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-4",
+    "stem": "Since a release on Tuesday, users have complained about worse answers. The release contained a new prompt, an updated search index and a change to the way in which requests are distributed. The complaints come from only about 15 percent of the users, but always from the same ones. The evaluation in the test environment, which does not use the distribution, shows no change. What should the team examine first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Whether these users always reach the same server or configuration because of the new distribution",
+        "why": "The same users are always affected, and the test environment lacks exactly this part."
+      },
+      {
+        "id": "B",
+        "text": "Whether the search index is incomplete, by building it again from the beginning in the test environment",
+        "why": "All users share the index, and the test environment shows no change."
+      },
+      {
+        "id": "C",
+        "text": "Whether the users ask more difficult questions since Tuesday, by comparing the length of their requests",
+        "why": "It would be a strange coincidence if this affected the same users from the day of the release."
+      },
+      {
+        "id": "D",
+        "text": "Whether the new prompt is worse, by asking some users what they think of it",
+        "why": "All users have the new prompt, but only some of them complain."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Who is affected, and who is not? A constant group points to something that divides the users.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+        "title": "A postmortem of three recent issues",
+        "section": "Timeline of events",
+        "quote": "The overlapping nature of these bugs made diagnosis particularly challenging.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4x-02",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-4",
+    "stem": "A long-running agent on the Messages API works well for the first hour. After that, requests fail with a 400 error that mentions thinking blocks. The team's own code starts to work as soon as the conversation has 40 messages. It then removes text from older messages in order to save tokens. The same agent without this code runs without errors but becomes expensive. What is the best correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the code replace old text with a short summary instead of removing it",
+        "why": "This is also a change to earlier turns, so the same error would appear."
+      },
+      {
+        "id": "B",
+        "text": "Leave the earlier turns unchanged, and use the API's context editing to clear old results",
+        "why": "Changes by the client to earlier turns can make the thinking blocks in later turns invalid."
+      },
+      {
+        "id": "C",
+        "text": "Remove the thinking blocks from all earlier messages as well, and keep the team's own code",
+        "why": "The blocks are needed when tool results are returned."
+      },
+      {
+        "id": "D",
+        "text": "Let the code start only when the conversation has 80 messages, and keep the thinking blocks",
+        "why": "The error would appear later, but its cause would remain."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The history is a connected record. Let the platform shorten it instead of rewriting it yourself.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+        "title": "Context editing",
+        "section": "Context editing occurs server-side",
+        "quote": "Client-side edits to earlier turns can invalidate the thinking blocks in every later assistant turn.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4x-03",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-4",
+    "stem": "The costs of an agent doubled overnight without a release. The number of requests and the length of the answers are unchanged. The usage data show that the share of cache reads fell from 88 to 6 percent. On the evening before, someone changed a feature flag that adds the \"current status of the systems\" to the system prompt. The status changes every 30 seconds. Which correction keeps the information?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Extend the cache duration to one hour, so that entries with an old status can be used for a longer time",
+        "why": "An entry with a different text does not match, however long it is kept."
+      },
+      {
+        "id": "B",
+        "text": "Add a separate breakpoint after the status, and keep it in the system prompt",
+        "why": "The status changes the prefix before the breakpoint, so the entry never matches."
+      },
+      {
+        "id": "C",
+        "text": "Move the status to the first line of the system prompt, before all of the other instructions",
+        "why": "The change would then stand even earlier, and nothing after it could be read from the cache."
+      },
+      {
+        "id": "D",
+        "text": "Keep the system prompt constant, and put the status into the newest user message",
+        "why": "The prefix stays the same and can be read from the cache again."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A small changing value at the beginning makes the whole prompt new. Put it at the end.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "title": "Cache diagnostics",
+        "section": "Cache miss reason types",
+        "quote": "Make the system prompt a byte-stable constant and put the changing value in the user message you’re about to send.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4x-04",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Complex Failure Diagnosis",
+    "pool": "test-4",
+    "stem": "An evaluation of a booking agent with 100 cases fell from 91 to 58 percent. The team had changed nothing in the agent. The transcripts of the failed cases show correct bookings. The test expects the text \"Booking confirmed for 03/04\", and the agent writes \"Your booking for 3 April is confirmed.\" In 38 of 42 failed cases, the database contains the right entry. What is the best next step?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Require the exact sentence in the prompt of the agent, and run the evaluation again",
+        "why": "The rate would rise, but the test would still measure the wording."
+      },
+      {
+        "id": "B",
+        "text": "Accept both sentences in the test, and leave the rest of it unchanged",
+        "why": "The next change in the wording would cause the same problem."
+      },
+      {
+        "id": "C",
+        "text": "Correct the test, so that it checks the entry in the database instead of an exact sentence",
+        "why": "The agent did its task, and the test rejects valid answers."
+      },
+      {
+        "id": "D",
+        "text": "Go back to the last version of the model that reached 91 percent, and look for the cause there",
+        "why": "The bookings are correct in most cases, so the agent is not the main problem."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Read the transcripts before you change the agent. The test itself can be wrong.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Maintain and use the eval long-term",
+        "quote": "the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4x-05",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-4",
+    "stem": "At 14:05, a team notices that an agent has been sending wrong discount codes to customers since a prompt change at 13:30. The cause in the new prompt is not clear yet. The old version is available and can be active again within two minutes. An engineer wants to find the exact cause first, \"because otherwise we learn nothing\". What should the person in charge decide?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a rule to the new prompt that discount codes must be checked, and watch the next conversations",
+        "why": "Without a known cause, this is an untested change during an incident."
+      },
+      {
+        "id": "B",
+        "text": "Go back to the old version now, keep the logs, and look for the cause afterwards",
+        "why": "This ends the damage at once, and the evidence is still there for the analysis."
+      },
+      {
+        "id": "C",
+        "text": "Turn off the agent completely, until the cause has been found and a new prompt has been tested",
+        "why": "This also ends the damage, but it stops the whole service although a good version is available."
+      },
+      {
+        "id": "D",
+        "text": "Find the cause first, while the error is still active and can be observed in new conversations",
+        "why": "More customers would get wrong codes, and the logs already show enough cases."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "First stop the damage, then find the cause. Prompts need a quick way back like any other release.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+        "title": "Skills for enterprise",
+        "section": "Versioning strategy",
+        "quote": "If a new version fails evaluations in production, revert to the last known-good version immediately.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4x-06",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-4",
+    "stem": "After three incidents with the same agent, a team writes a report each time. The reports are detailed and end with the sentence \"We will be more careful with changes to the prompt.\" In the fourth incident, a summary again leaves out the amounts of payments, exactly as in the first one. The evaluation did not notice it. Which two measures would turn incidents into lasting protection? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a rule to the prompt after each incident that names the error",
+        "why": "Without a test, nobody knows whether the rule works, and the prompt grows with every incident."
+      },
+      {
+        "id": "B",
+        "text": "Write a summary of all reports each quarter, and discuss it in the team",
+        "why": "Discussions help to learn, but they do not stop the next release with the same error."
+      },
+      {
+        "id": "C",
+        "text": "Run the evaluation automatically for each change to the prompt, and stop the release if it fails",
+        "why": "A test helps only if it is run every time and has a consequence."
+      },
+      {
+        "id": "D",
+        "text": "Add the inputs of each incident to the evaluation as test cases",
+        "why": "The same error is then noticed before the next release."
+      },
+      {
+        "id": "E",
+        "text": "Let a second person read each change to the prompt before the release",
+        "why": "A second reader can overlook the same error, as nobody runs the known cases."
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": "A good intention does not protect a system. A test case that runs automatically does.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Collect tasks for the initial eval dataset",
+        "quote": "Converting user-reported failures into test cases ensures your suite reflects actual usage",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "ccdv-p-d4x-07",
+    "exam": "CCDV-P",
+    "domain": 4,
+    "objective": "Incident Response and Learning Loops",
+    "pool": "test-4",
+    "stem": "A security team finds an API key of the production service in a public code repository. The key has been there for nine hours. The service uses the same key in 14 places, and nobody has a list of them, but a search can find them within an hour. The service handles payments, so an outage of that length is not acceptable. A manager wants to wait until the weekend, because replacing the key could interrupt the service. The use of the key shows no unusual requests so far. What is the right order of the next steps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Create a new key, change the places over quickly, disable the old key, and check its use since the leak",
+        "why": "The leaked key loses its value soon, and the interruption stays short."
+      },
+      {
+        "id": "B",
+        "text": "Disable the old key immediately, and then look for the 14 places of the service in which a new key is needed",
+        "why": "The leak is closed, but payments would stop until all places have been found."
+      },
+      {
+        "id": "C",
+        "text": "Create a new key for new services, and replace the old one at the next planned maintenance",
+        "why": "Until then, anyone with the key could send requests at the company's expense."
+      },
+      {
+        "id": "D",
+        "text": "Remove the key from the repository and its history, and watch its use for unusual requests",
+        "why": "The key may already have been copied and could be used at any time."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Treat a published key as stolen. Afterwards, reduce the number of places in which a key is stored.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+        "title": "Developer API keys",
+        "section": "Developer API keys",
+        "quote": "Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked.",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]
