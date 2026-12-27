@@ -46,6 +46,8 @@ export type Question = {
   scenario?: number;
   pool: Pool;
   stem: string;
+  /** A log, configuration or command output that belongs to the question. Shown as typed. */
+  exhibit?: string;
   options: Option[];
   correct: string[];
   explanation: string;
