@@ -1,0 +1,495 @@
+[
+  {
+    "id": "ccar-p-d5y-01",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "test-5",
+    "stem": "A sandbox stops an agent from reading or changing files outside the project folder. The network is open. The project folder contains a file with access data. An attacker could manipulate the agent through a document. Which two changes protect the access data? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tell the agent in the prompt not to open this file.",
+        "why": "A manipulated agent may ignore this instruction."
+      },
+      {
+        "id": "B",
+        "text": "Allow network connections only to approved servers.",
+        "why": "The agent can then no longer send the data to a server of the attacker."
+      },
+      {
+        "id": "C",
+        "text": "Make the project folder read-only for the agent.",
+        "why": "The agent could still read the access data and send it away."
+      },
+      {
+        "id": "D",
+        "text": "Move the access data to a place outside the sandbox.",
+        "why": "The agent cannot reveal a file that it cannot read."
+      },
+      {
+        "id": "E",
+        "text": "Record each file that the agent opens in a log.",
+        "why": "The log shows the theft only after it has happened."
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "Limits on files and limits on the network only protect you together. One decides what the agent can reach, and the other decides where it can go.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+        "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+        "section": "Sandboxing: a safer and more autonomous approach",
+        "quote": "effective sandboxing requires both filesystem and network isolation",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-02",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Guardrail Placement",
+    "pool": "test-5",
+    "stem": "A company with Claude Enterprise must check each prompt against its own data rules before a model sees it. This has to work in all Claude products without software on employees' devices. Which control fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A browser extension that checks the text when an employee types it.",
+        "why": "It has to be installed on each device and covers only the browser."
+      },
+      {
+        "id": "B",
+        "text": "An instruction to Claude to ignore prompts that contain internal data.",
+        "why": "The prompt would already have reached the model."
+      },
+      {
+        "id": "C",
+        "text": "Inference hooks that send each prompt to the company's security server first.",
+        "why": "The server allows or denies the prompt before the model runs."
+      },
+      {
+        "id": "D",
+        "text": "A weekly review of all the prompts in the activity records of the company.",
+        "why": "The model would have seen the prompts long before the review."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Put the control at a point that all requests have to pass. A check at the edge is easy to miss, and a check afterwards is too late.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks",
+        "title": "Inference hooks",
+        "section": "Inference hooks",
+        "quote": "a denied request never reaches the model",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-03",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "test-5",
+    "stem": "In 200 tests, Claude did not follow any of the instructions that were hidden in documents. A manager therefore wants to remove the approvals and the limited network access. What should the architect answer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep both, as good behavior in tests is not a security control.",
+        "why": "The limits still work if one attack succeeds after all."
+      },
+      {
+        "id": "B",
+        "text": "Remove both, because 200 tests without an error are enough proof.",
+        "why": "Attackers can use instructions that were not in the tests."
+      },
+      {
+        "id": "C",
+        "text": "Remove both, but repeat the same 200 tests once every month.",
+        "why": "The repeated tests would not limit an attack that succeeds."
+      },
+      {
+        "id": "D",
+        "text": "Keep both for one month, and then remove them without more tests.",
+        "why": "After a month, the risk is the same as today."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Tests show how often an attack succeeds, and limits decide what happens when it does. You need both, because no model resists every attack.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks",
+        "title": "Security risks and sandbox boundaries",
+        "section": "Why this matters",
+        "quote": "Claude is inherently resilient to it, but model behavior is not a security control.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-04",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Prompt Injection Surface and Controls",
+    "pool": "test-5",
+    "stem": "A service runs Claude Code on repositories from unknown people. The team relies on Bash sandboxing to keep a harmful repository away from the server. What should the architect change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Read the README file of each repository before the session starts.",
+        "why": "Harmful content can be in any file."
+      },
+      {
+        "id": "B",
+        "text": "Run each session in a container or a virtual machine of its own.",
+        "why": "The isolation is then outside the reach of the repository."
+      },
+      {
+        "id": "C",
+        "text": "Allow only repositories that have been online for more than a year.",
+        "why": "Age does not show whether the content is safe."
+      },
+      {
+        "id": "D",
+        "text": "Turn on Bash sandboxing for the other tools of Claude Code as well.",
+        "why": "It covers shell commands only and is not meant as a border against attackers."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A feature that catches mistakes is not the same as protection against an attacker. For unknown code, the isolation has to surround the whole program.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing",
+        "title": "Bash sandboxing overview",
+        "section": "Bash sandboxing overview",
+        "quote": "Anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it.",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sandboxing",
+        "title": "Bash sandboxing overview",
+        "section": "Bash sandboxing overview",
+        "quote": "To limit what Claude Code itself can reach, run it in a container or virtual machine.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-05",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "test-5",
+    "stem": "An agent runs at night without supervision. If it repeats the same steps by mistake, it could use up a month's budget before morning. Which control limits this risk most directly?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A cheaper model, with which each of the steps costs less money.",
+        "why": "The loop would last longer, but it would still have no end."
+      },
+      {
+        "id": "B",
+        "text": "A report about the costs that is sent every morning at 8 a.m.",
+        "why": "The money would already have been spent."
+      },
+      {
+        "id": "C",
+        "text": "A hard spending limit for each session, at which the session pauses.",
+        "why": "The possible damage has an upper limit, whatever the agent does."
+      },
+      {
+        "id": "D",
+        "text": "An instruction to the agent to work as economically as possible.",
+        "why": "An agent that is caught in a loop does not notice it reliably."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "You cannot rule out every loop, but you can limit what it costs. A limit in the platform works even when nobody is watching.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/budgets",
+        "title": "Session budgets",
+        "section": "Session budgets",
+        "quote": "A session budget is an optional hard spend ceiling you set when you create a session.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-06",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Risk Assessment and Ranking",
+    "pool": "test-5",
+    "stem": "A company encrypts its stored Claude data with a key of its own. An administrator plans to delete old keys in the cloud account to tidy up. Which risk should the architect put at the top of the list?",
+    "options": [
+      {
+        "id": "A",
+        "text": "If this key is deleted, the data becomes readable for everyone.",
+        "why": "Without the key, nobody can read the data at all."
+      },
+      {
+        "id": "B",
+        "text": "If this key is deleted, new data cannot be stored until there is a new key.",
+        "why": "This would interrupt the work but can be repaired. Lost data cannot be restored."
+      },
+      {
+        "id": "C",
+        "text": "If this key is deleted, Claude answers more slowly for some days.",
+        "why": "The key protects stored data and does not affect the speed of the model."
+      },
+      {
+        "id": "D",
+        "text": "If this key is deleted, the data that it protects is lost for good.",
+        "why": "Nobody can recover it, not even Anthropic."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Your own key gives you control, and control includes the power to destroy. Protect the key against deletion, and name an owner for it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/cmek",
+        "title": "Customer-managed encryption keys",
+        "section": "What you commit to",
+        "quote": "If your key is deleted, Anthropic can’t recover the data it protects.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-07",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "test-5",
+    "stem": "Developers confirm about 100 commands a day for Claude Code. They now click \"approve\" without reading. Most commands only touch the project folder. Which change makes the remaining approvals meaningful again?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use a sandbox in which safe commands run freely, and ask only at its limits.",
+        "why": "People decide less often and only when something unusual happens."
+      },
+      {
+        "id": "B",
+        "text": "Show each command in a larger window with a red warning sign.",
+        "why": "People get used to a warning that appears 100 times a day."
+      },
+      {
+        "id": "C",
+        "text": "Ask for two approvals for each command, by two different developers.",
+        "why": "Two people would click without reading."
+      },
+      {
+        "id": "D",
+        "text": "Switch off all the approvals, because nobody reads them anyway.",
+        "why": "The unusual commands would also run without any check."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Attention is limited, so spend it where it matters. Clear limits for the normal case make the exception visible.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+        "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+        "section": "Beyond permission prompts: making Claude Code more secure and autonomous",
+        "quote": "sandboxing safely reduces permission prompts by 84%",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+        "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+        "section": "Keeping users secure on Claude Code",
+        "quote": "Constantly clicking \"approve\" slows down development cycles and can lead to ‘approval fatigue’",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-08",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Human-in-the-Loop Checkpoints",
+    "pool": "test-5",
+    "stem": "A team has a Skill that publishes the current version to customers. Last week, Claude started it by itself, because a conversation mentioned a release. Only a person should decide when it runs. What is the right change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Write in the Skill that Claude should use it only when it is sure.",
+        "why": "Claude would still decide when the Skill runs."
+      },
+      {
+        "id": "B",
+        "text": "Set the Skill so that only a person can start it and Claude cannot.",
+        "why": "The decision to publish then always comes from a person."
+      },
+      {
+        "id": "C",
+        "text": "Give the Skill a name that does not contain the word \"release\".",
+        "why": "Claude also uses the description and could still start it."
+      },
+      {
+        "id": "D",
+        "text": "Add a step to the Skill that informs the team after publishing.",
+        "why": "The customers would already have the new version."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "For an action with effects outside the company, control the start and not only the steps. A setting is stronger here than a sentence in the instructions.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills",
+        "section": "Types of skill content",
+        "quote": "to prevent Claude from triggering it automatically",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-09",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "test-5",
+    "stem": "A company has zero data retention for its Claude Console organization. A new project will call Claude through Microsoft Foundry and needs the same protection. What must the architect do?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nothing, because the arrangement covers each call that the company makes.",
+        "why": "It covers the Console organization and not the calls through Foundry."
+      },
+      {
+        "id": "B",
+        "text": "Copy the API key of the Console organization into the Foundry project.",
+        "why": "A key does not transfer a retention arrangement."
+      },
+      {
+        "id": "C",
+        "text": "Request zero data retention for the project's Azure subscription as well.",
+        "why": "The setting of the Console organization does not apply to Foundry."
+      },
+      {
+        "id": "D",
+        "text": "Ask Claude in the system prompt not to store any of the data.",
+        "why": "The model does not control how long data is kept."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "An arrangement belongs to one contract path. When the path changes, check each commitment again, even if the model is the same.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling",
+        "title": "Data handling on Claude in Microsoft Foundry",
+        "section": "Legacy zero data retention",
+        "quote": "ZDR on a Claude Console organization or on another Azure subscription doesn’t carry over.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-10",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Architectural Controls for Compliance Obligations",
+    "pool": "test-5",
+    "stem": "A customer asks a company to prove when employees of Anthropic have looked at its retained data. The company is eligible for Access Transparency. What can this record show?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Each view of the data by the company's own employees.",
+        "why": "The record is about access by Anthropic's staff."
+      },
+      {
+        "id": "B",
+        "text": "Each time that a model at Anthropic has processed the data.",
+        "why": "Automated processing does not create entries."
+      },
+      {
+        "id": "C",
+        "text": "Each employee at Anthropic who could have seen the data.",
+        "why": "It records actual views and not possible ones."
+      },
+      {
+        "id": "D",
+        "text": "Each view of the covered data by a person at Anthropic.",
+        "why": "Every such view creates an entry in the activity feed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Know what a record covers before you promise it to an auditor. This one shows human access, and automated processing has to be explained separately.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/access-transparency",
+        "title": "Access Transparency",
+        "section": "How Access Transparency works",
+        "quote": "Events represent human access, not automated processing.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d5y-11",
+    "exam": "CCAR-P",
+    "domain": 5,
+    "objective": "Bias Source Identification and Mitigation",
+    "pool": "test-5",
+    "stem": "A router for support tickets was tested for fairness before its launch, and all customer groups had the same accuracy. Since then, two new countries have been added. What should happen now?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat the test with the new groups, and then at regular intervals.",
+        "why": "The first result says nothing about groups that did not exist then."
+      },
+      {
+        "id": "B",
+        "text": "Repeat the old test with the same tickets to confirm the result.",
+        "why": "It would show the same groups and not the new ones."
+      },
+      {
+        "id": "C",
+        "text": "Use a separate router for each country, without any further test.",
+        "why": "Separate routers could treat the groups even more differently."
+      },
+      {
+        "id": "D",
+        "text": "Nothing, because the router has not been changed since the test.",
+        "why": "The users have changed, and this can change the results, too."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Fairness depends on the users as well as on the system. A test before the launch is a start, and regular checks show when something has shifted.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+        "title": "Ticket routing",
+        "section": "Establish success criteria",
+        "quote": "Regularly audit routing decisions for potential biases",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]

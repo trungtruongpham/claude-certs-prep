@@ -1,0 +1,396 @@
+[
+  {
+    "id": "ccar-p-d2y-01",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Model Tier Selection",
+    "pool": "test-5",
+    "stem": "A Skill works perfectly with Claude Opus. To save money, a team now uses the same Skill with Claude Haiku, and steps are left out. What should the team have done before the change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask each user to name the missing steps in the first message of a conversation.",
+        "why": "Users would have to know what is missing, and the Skill would stay as weak as before."
+      },
+      {
+        "id": "B",
+        "text": "Remove half of the instructions, because smaller models need shorter Skills.",
+        "why": "A smaller model often needs more guidance and not less."
+      },
+      {
+        "id": "C",
+        "text": "Run the Skill twice with Haiku, and use the longer of the two results.",
+        "why": "A longer result can still lack the same steps."
+      },
+      {
+        "id": "D",
+        "text": "Test the Skill with Haiku, and add guidance where the smaller model needs it.",
+        "why": "How well a Skill works depends on the model that reads it."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Instructions and model belong together. When you change the model, test the Skill again before you count the savings.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+        "title": "Skill authoring best practices",
+        "section": "Test with all models you plan to use",
+        "quote": "Skills act as additions to models, so effectiveness depends on the underlying model.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-02",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "System Prompt Diagnosis and Revision",
+    "pool": "test-5",
+    "stem": "A Skill for quarterly reports has grown to 400 lines. Half of it explains what a PDF is, how spreadsheets work and what a quarter means. Which revision is best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove what Claude already knows, and keep the rules of this company.",
+        "why": "Only the special knowledge changes the result, and each line costs context."
+      },
+      {
+        "id": "B",
+        "text": "Translate the general explanations into short bullet points.",
+        "why": "They would be shorter, but still not needed."
+      },
+      {
+        "id": "C",
+        "text": "Move the general explanations to the top, so that Claude reads them first.",
+        "why": "They would still take up space without adding anything."
+      },
+      {
+        "id": "D",
+        "text": "Keep everything, because a model follows a text better when it is complete.",
+        "why": "General explanations compete with the rules that matter."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Challenge each paragraph: does Claude need it to do this task? Context is limited, so spend it on what the model cannot know.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+        "title": "Skill authoring best practices",
+        "section": "Concise is key",
+        "quote": "Only add context Claude doesn’t already have.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-03",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Prompting Technique Selection",
+    "pool": "test-5",
+    "stem": "Claude calls a tool that creates support tickets. Every call is valid under the JSON schema, but dates have different formats, and optional fields are often left empty when they matter. What should be added?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A second tool with the same fields and a different name.",
+        "why": "Two similar tools make the choice harder and explain nothing."
+      },
+      {
+        "id": "B",
+        "text": "Examples of complete tool calls that show how the fields are used.",
+        "why": "They show the conventions that a schema cannot express."
+      },
+      {
+        "id": "C",
+        "text": "A higher limit for output tokens, so that more fields can be filled.",
+        "why": "The fields are empty because Claude does not know when they matter."
+      },
+      {
+        "id": "D",
+        "text": "A stricter schema that allows no additional fields in a call.",
+        "why": "The calls already follow the schema. The conventions are missing."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A schema says what is valid, and an example says what is usual. Use examples when calls are correct in form but wrong in practice.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/advanced-tool-use",
+        "title": "Introducing advanced tool use on the Claude Developer Platform",
+        "section": "Tool Use Examples",
+        "quote": "but can't express usage patterns: when to include optional parameters, which combinations make sense, or what conventions your API expects",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-04",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "test-5",
+    "stem": "An agent reads the transcript of a two-hour meeting from one system and writes it unchanged into another. The text passes through the model twice. Which design avoids this cost?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude writes code that moves the transcript directly between the systems.",
+        "why": "The text stays in the execution environment and never becomes context."
+      },
+      {
+        "id": "B",
+        "text": "Claude uses a model with a larger context window for the same two steps.",
+        "why": "The text would fit more easily, but it would cost just as much."
+      },
+      {
+        "id": "C",
+        "text": "Claude reads the transcript in ten parts and writes each part separately.",
+        "why": "Each part would still pass through the model twice."
+      },
+      {
+        "id": "D",
+        "text": "Claude summarises the transcript and writes the summary into the system.",
+        "why": "The task is to copy the text unchanged."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If the model does not have to understand a text, it should not have to carry it. Copying long text by hand also invites mistakes.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+        "title": "Code execution with MCP: Building more efficient agents",
+        "section": "2. Intermediate tool results consume additional tokens",
+        "quote": "With large documents or complex data structures, models may be more likely to make mistakes when copying data between tool calls.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-05",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "test-5",
+    "stem": "An agent often runs out of context. Its team turns on prompt caching for 50,000 tokens of tool definitions. The bill goes down, but the context still fills up just as fast. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The cache keeps a second copy of the definitions in the context window.",
+        "why": "Nothing is added to the context when a prefix is cached."
+      },
+      {
+        "id": "B",
+        "text": "The cache expires too quickly, so the definitions are loaded several times.",
+        "why": "Loading them again would raise the cost but would not add a second copy."
+      },
+      {
+        "id": "C",
+        "text": "The cache works for system prompts only and ignores the tool definitions.",
+        "why": "Tool definitions can be cached, and the lower bill shows that it worked."
+      },
+      {
+        "id": "D",
+        "text": "Cached tokens cost less, but they take up the same space in the context.",
+        "why": "Caching changes the price of the tokens and not their number."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Cost and space are two different problems. Use caching for the first one, and load fewer definitions or clear old results for the second.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+        "title": "Manage tool context",
+        "section": "Prompt caching",
+        "quote": "Prompt caching doesn’t reduce the number of tokens in context, but it reduces what you pay for them on subsequent requests.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-06",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Cache Breakpoints and Reusable Packaging",
+    "pool": "test-5",
+    "stem": "A repository's CLAUDE.md contains 150 lines of rules for payment code. Most developers never touch this code, but the rules are loaded in each session. Where should these rules go?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Into a shorter version of the same text that all the sessions continue to load.",
+        "why": "Important details would be lost, and the text would still load everywhere."
+      },
+      {
+        "id": "B",
+        "text": "Into the personal settings of the developers who work on payments most often.",
+        "why": "Others who change the payment code later would not have the rules."
+      },
+      {
+        "id": "C",
+        "text": "Into a path-scoped rule that loads when Claude works with the payment files.",
+        "why": "The rules are there when they are needed and cost nothing in other sessions."
+      },
+      {
+        "id": "D",
+        "text": "Into a comment at the top of CLAUDE.md that tells other developers to skip it.",
+        "why": "Claude would still load the whole file in each session."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Load general facts always, and special rules only where they apply. This keeps sessions small and the rules complete.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "Write effective instructions",
+        "quote": "Move instructions that matter for only part of the codebase into path-scoped rules, which load only when Claude works with matching files.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-07",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "test-5",
+    "stem": "A long conversation with a large cached prefix has run at low effort. The next question is much harder. The team wants more effort for it without losing the cache. What is the right way, if the model supports it?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start a new conversation at high effort, and repeat the earlier messages.",
+        "why": "A new conversation has to build up its cache again."
+      },
+      {
+        "id": "B",
+        "text": "Add a system message in the conversation that sets a new effort level.",
+        "why": "The request stays the same up to this point, so the cached prefix still matches."
+      },
+      {
+        "id": "C",
+        "text": "Change the effort level at the top of the request for the next turn.",
+        "why": "This changes the setting for the whole request and can break the cached prefix."
+      },
+      {
+        "id": "D",
+        "text": "Write \"think very hard about this\" in front of the whole conversation.",
+        "why": "A change at the beginning makes everything after it new."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Add a change at the end if you want to keep what comes before it. This applies to effort as well as to instructions.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
+        "title": "Per-message effort",
+        "section": "Per-message effort",
+        "quote": "A per-message effort change sets a new effort level for later turns of a conversation without changing the request’s top-level value, so the cached prefix still matches.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-08",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Reasoning Effort and Context Lifecycle",
+    "pool": "test-5",
+    "stem": "An agent on Claude Managed Agents learns in one session how a customer wants invoices to look. In the next session, it has forgotten this. Which addition solves the problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A memory store that is attached to the sessions of this customer.",
+        "why": "The agent can save the preference and read it again in the next session."
+      },
+      {
+        "id": "B",
+        "text": "A higher effort level, so that the agent remembers the first session.",
+        "why": "A new session starts without the old one, whatever the effort level is."
+      },
+      {
+        "id": "C",
+        "text": "A larger context window, so that both of the sessions fit into it.",
+        "why": "The sessions are separate, so the size of the window does not connect them."
+      },
+      {
+        "id": "D",
+        "text": "A longer cache duration, so that the first session stays available.",
+        "why": "A cache makes repeated input cheaper and is not a memory."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Context lasts for one session, and memory lasts longer. Anything that the next session needs has to be written down outside the first one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+        "title": "Using agent memory",
+        "section": "Using agent memory",
+        "quote": "Memory stores let the agent carry information across sessions: user preferences, project conventions, prior mistakes, and domain context.",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+        "title": "Using agent memory",
+        "section": "Using agent memory",
+        "quote": "Each Managed Agents session starts with a fresh context by default.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d2y-09",
+    "exam": "CCAR-P",
+    "domain": 2,
+    "objective": "Context Composition and Token Economics",
+    "pool": "test-5",
+    "stem": "A request with a 300-page PDF fails, although the documentation allows more pages. The pages are full of small print, tables and drawings. What should the team try first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Send the same request again with a higher limit for output tokens.",
+        "why": "The input is too large, and a higher output limit does not make it smaller."
+      },
+      {
+        "id": "B",
+        "text": "Split the document into sections, and send only the ones that are needed.",
+        "why": "Dense pages use many tokens, so a smaller part fits into the context."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude in the prompt to ignore the tables and the drawings.",
+        "why": "The pages are processed before Claude can ignore anything."
+      },
+      {
+        "id": "D",
+        "text": "Upload the document with the Files API, and send all the pages by reference.",
+        "why": "The upload gets smaller, but Claude still has to read all the pages."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A page limit is not a promise that each document fits. What counts is how many tokens the pages need, and dense pages need many.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+        "title": "PDF support",
+        "section": "Check PDF requirements",
+        "quote": "can fill the context window before reaching the page limit",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]

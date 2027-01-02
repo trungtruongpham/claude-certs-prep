@@ -1,0 +1,667 @@
+[
+  {
+    "id": "ccar-p-d3y-01",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-5",
+    "stem": "In Claude Code, a team defines a subagent that only comments on code. During a review, it changed two files. The instructions say \"do not edit\". Which change follows least privilege?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the subagent use a more capable model for the code reviews.",
+        "why": "A better model still has more rights than the task needs."
+      },
+      {
+        "id": "B",
+        "text": "Repeat the instruction at the end of the subagent's system prompt.",
+        "why": "The subagent would still have the tools to edit files."
+      },
+      {
+        "id": "C",
+        "text": "Let the main agent undo each change after the subagent has finished.",
+        "why": "The permission remains, and a change could be overlooked."
+      },
+      {
+        "id": "D",
+        "text": "Give the subagent a tool list that contains only tools for reading.",
+        "why": "Without a tool for editing, it cannot change a file by editing it."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A role should be built into the configuration and not only described. Look at all the tools that can change files, including the shell.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "title": "Create custom subagents",
+        "section": "Create custom subagents",
+        "quote": "by limiting which tools a subagent can use",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-02",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Least-Privilege Tool Configuration",
+    "pool": "test-5",
+    "stem": "An agent has the tools list_contacts, search_contacts, find_person and get_people. They overlap, and the agent often calls two or three of them for one question. What should the team do first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cache the four definitions, so that the extra calls are cheaper.",
+        "why": "The price of the definitions is not the reason for the extra calls."
+      },
+      {
+        "id": "B",
+        "text": "Add a fifth tool that picks the right one of the other four.",
+        "why": "The agent would have one more tool to understand."
+      },
+      {
+        "id": "C",
+        "text": "Merge them into one search tool with a clear purpose.",
+        "why": "The agent no longer has to choose, and nothing that it needs is lost."
+      },
+      {
+        "id": "D",
+        "text": "Write in the prompt that only one tool may be called per question.",
+        "why": "The agent would still not know which of the four is right."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "More tools do not mean more ability. If people cannot say at once which tool fits, an agent cannot do so either.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Choosing the right tools for agents",
+        "quote": "Too many tools or overlapping tools can also distract agents from pursuing efficient strategies.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-03",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-5",
+    "stem": "A nightly job uses the API key of the engineer who built it. The engineer leaves the company next month. The server has no identity provider, so the job still needs a key. Which kind of key should it use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The same personal key, copied to a safe place before the engineer leaves.",
+        "why": "A personal key stops working when its owner leaves the organization."
+      },
+      {
+        "id": "B",
+        "text": "A service account key that belongs to the job and not to a person.",
+        "why": "It keeps working when people leave, and the use can be traced to the job."
+      },
+      {
+        "id": "C",
+        "text": "A personal key of the engineer's manager, who stays in the company.",
+        "why": "The job would depend on a person again and act in that person's name."
+      },
+      {
+        "id": "D",
+        "text": "An Admin API key, because it does not belong to a single workspace.",
+        "why": "An Admin API key manages the organization and cannot call Claude."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An unattended job needs an identity of its own. Otherwise a change in the team becomes a failure in production.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+        "title": "Developer API keys",
+        "section": "Key types",
+        "quote": "If a shared or unattended workload has to use a key, give it a service account key, which doesn’t stop working when one person leaves.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-04",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Authentication and Authorization Posture",
+    "pool": "test-5",
+    "stem": "All of a company's calls to the Claude API come from two data centers. Security asks what would limit the damage if an API key were published by mistake. Which control helps most until the key is replaced?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A longer API key, which is harder for an attacker to guess.",
+        "why": "The attacker already has the key and does not need to guess."
+      },
+      {
+        "id": "B",
+        "text": "A daily report that shows how many requests each key has sent.",
+        "why": "The report shows the misuse afterwards but does not stop it."
+      },
+      {
+        "id": "C",
+        "text": "An IP allowlist with the addresses of the two data centers.",
+        "why": "A request with the stolen key from any other address is rejected."
+      },
+      {
+        "id": "D",
+        "text": "A system prompt that refuses requests from unknown users.",
+        "why": "The attacker would send a system prompt of their own."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Plan for the day when a secret leaks. A key that works only from known addresses is of little use to others, but it still has to be replaced.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/ip-allowlist",
+        "title": "IP allowlisting",
+        "section": "IP allowlisting",
+        "quote": "This means that if an API key is leaked, it is much harder for an attacker to use the key.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-05",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-5",
+    "stem": "Users wait two seconds for the first word of an answer. After that, the text appears quickly. A team turns on fast mode, but the two seconds remain. What explains this?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fast mode works only for answers that are shorter than one hundred words.",
+        "why": "There is no such limit. Long answers gain the most time."
+      },
+      {
+        "id": "B",
+        "text": "Fast mode has a rate limit of its own, so the first word has to wait in a queue.",
+        "why": "A request above the limit gets an error and not a steady wait of two seconds."
+      },
+      {
+        "id": "C",
+        "text": "Fast mode uses a smaller model, which needs longer for the first word.",
+        "why": "It runs the same model with the same abilities."
+      },
+      {
+        "id": "D",
+        "text": "Fast mode speeds up the writing of the text and not the time to the first word.",
+        "why": "The setting improves a part that was not the problem."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Find out which part of the response time is the problem before you pay for speed. For the first word, a shorter or cached prompt is the better place to start.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+        "title": "Fast mode",
+        "section": "How fast mode works",
+        "quote": "Speed benefits apply to output tokens per second (OTPS), not time to first token (TTFT)",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-06",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Relieving the Binding Performance Constraint",
+    "pool": "test-5",
+    "stem": "An application asks 500 questions about the same 30 MB PDF. Each request uploads the complete file, and the uploads take longer than the answers. Which change removes this delay?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Upload the PDF once with the Files API, and refer to it by its ID.",
+        "why": "The requests become small, and the file is already there."
+      },
+      {
+        "id": "B",
+        "text": "Send the requests in parallel, so that several uploads run together.",
+        "why": "The same file would still be sent 500 times over the same connection."
+      },
+      {
+        "id": "C",
+        "text": "Lower the effort level, so that Claude finishes each answer sooner.",
+        "why": "The answers are not what takes the time."
+      },
+      {
+        "id": "D",
+        "text": "Ask all 500 questions in one single request with the PDF attached.",
+        "why": "One very long answer is hard to control, and a failure would affect all the questions."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "The delay comes from moving the same data again and again. Store it once, and send a reference. Prompt caching can then lower the cost of reading it.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "Files API",
+        "quote": "The Files API lets you upload and manage files to use with the Claude API without re-uploading content with each request.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-07",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Instrumentation and Monitoring Gaps",
+    "pool": "test-5",
+    "stem": "Managed Agents sessions have a spending limit. Some reports have been missing for days, because their sessions reached the limit and paused. No error was logged. Which signal would have shown this at once?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An alert on sessions that end with an unrecoverable error.",
+        "why": "The sessions are paused. They have not ended, and there was no error."
+      },
+      {
+        "id": "B",
+        "text": "An alert on the monthly invoice when it is higher than planned.",
+        "why": "The limit kept the costs low, and the invoice comes much later."
+      },
+      {
+        "id": "C",
+        "text": "An alert on a high number of requests in a short time.",
+        "why": "The sessions stopped sending requests."
+      },
+      {
+        "id": "D",
+        "text": "An alert on the event that a session has reached its budget.",
+        "why": "It reports exactly this pause, as soon as it happens."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A safety limit creates a new state that somebody has to watch. For each limit, decide who is told when it takes effect and what they should do.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+        "title": "Subscribe to webhooks",
+        "section": "Supported event types",
+        "quote": "The session reached its budget and paused.",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/budgets",
+        "title": "Session budgets",
+        "section": "Session budgets",
+        "quote": "changing or removing the budget resumes the work that the budget paused",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-08",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-5",
+    "stem": "Users ask questions such as \"How many contracts end in March?\" The contract data is in a database, and the contract texts are in a vector index. The assistant searches the index and often gives a wrong number. Which design fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Return the 50 most similar contracts instead of the best ten.",
+        "why": "The number would still depend on how many texts are returned."
+      },
+      {
+        "id": "B",
+        "text": "Add the sentence \"count carefully\" to the prompt of the assistant.",
+        "why": "The assistant cannot count contracts that it does not see."
+      },
+      {
+        "id": "C",
+        "text": "Give the assistant a tool that filters and counts in the database.",
+        "why": "A count needs all the matching records and not the most similar texts."
+      },
+      {
+        "id": "D",
+        "text": "Use a better embedding model, so that March is found more often.",
+        "why": "Similarity search finds examples and does not count."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Choose the retrieval method by the type of question. Similarity helps to find a passage, and a query helps to filter, count and add up.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+        "title": "Code execution with MCP: Building more efficient agents",
+        "section": "Context efficient tool results",
+        "quote": "When working with large datasets, agents can filter and transform results in code before returning them.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-09",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Retrieval Architecture Selection",
+    "pool": "test-5",
+    "stem": "A search assistant ranks 200 candidates again before it answers. The answers are good, but the response time is slightly above the agreed limit. Which experiment should the team run first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove the whole index, and send all the documents with each question.",
+        "why": "Reading all the documents would take longer and cost more."
+      },
+      {
+        "id": "B",
+        "text": "Rank fewer candidates, and measure how the quality and the time change.",
+        "why": "It tests whether the limit can be met with little loss of quality."
+      },
+      {
+        "id": "C",
+        "text": "Remove the ranking step completely, and do not check the answers again.",
+        "why": "The quality could fall, and nobody would notice it."
+      },
+      {
+        "id": "D",
+        "text": "Rank more candidates, because better answers make users more patient.",
+        "why": "This would take more time and move further away from the limit."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The number of candidates is a control between quality and speed. Measure a few values, and choose the smallest one that still gives good answers.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+        "title": "Introducing Contextual Retrieval",
+        "section": "Further boosting performance with Reranking",
+        "quote": "There is an inherent trade-off between reranking more chunks for better performance vs. reranking fewer for lower latency and cost.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-10",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-5",
+    "stem": "Claude should use a company's MCP server for internal knowledge. The security team forbids a public address and any incoming connection through the firewall. Which mechanism was made for this case?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An MCP tunnel, whose connections start inside the company's network.",
+        "why": "Claude gets a path to the server, and the firewall stays closed from outside."
+      },
+      {
+        "id": "B",
+        "text": "A nightly export of the knowledge base to a public website.",
+        "why": "The internal knowledge would become public."
+      },
+      {
+        "id": "C",
+        "text": "A firewall rule that lets in all the traffic from cloud providers.",
+        "why": "This opens exactly the door that the security team wants closed."
+      },
+      {
+        "id": "D",
+        "text": "The MCP connector with a secret address that only Claude knows.",
+        "why": "A secret address is still public and needs incoming connections."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Look at who opens the connection. If it starts inside the network, the firewall does not need a rule for incoming traffic.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview",
+        "title": "MCP tunnels",
+        "section": "MCP tunnels",
+        "quote": "The tunnel’s connections start inside your network, so your firewall doesn’t need inbound rules.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-11",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Connection Mechanism Selection",
+    "pool": "test-5",
+    "stem": "A developer adds Claude's web search to an application and starts to write code that runs the search and returns a tool result. A colleague says that this code is not needed. Why?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Web search is a server tool, so the API runs it and adds the result.",
+        "why": "The application sees the call and the result but does not run the search."
+      },
+      {
+        "id": "B",
+        "text": "Web search runs only once a day, so one shared script is enough.",
+        "why": "It runs whenever Claude calls it during a request."
+      },
+      {
+        "id": "C",
+        "text": "Web search runs on an MCP server, which the application has to register first.",
+        "why": "It is a tool of the API and does not need an MCP server."
+      },
+      {
+        "id": "D",
+        "text": "Web search returns its result to the browser of the user directly.",
+        "why": "The result goes into Claude's response and not into a browser."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "First ask where a tool runs. For your own tools, the application does the work. For server tools, it only has to handle the response.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+        "title": "Server tools",
+        "section": "The server_tool_use block",
+        "quote": "Unlike client tool_use blocks, you don’t need to respond with a tool_result.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-12",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Progressive Discovery vs. Monolithic Context Loading",
+    "pool": "test-5",
+    "stem": "A Skill for tax questions has one SKILL.md file with 2,000 lines on 30 countries. A typical question is about one country. Which structure uses the context best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Thirty copies of the Skill, each with the complete text of 2,000 lines.",
+        "why": "Each copy would load everything, and updates would have to be made 30 times."
+      },
+      {
+        "id": "B",
+        "text": "A SKILL.md that refers to a file, which refers to the file of the country.",
+        "why": "Files that are reached through several steps are easily read only in part."
+      },
+      {
+        "id": "C",
+        "text": "A short SKILL.md that points to one separate file for each country.",
+        "why": "Claude reads the overview and then only the file that it needs."
+      },
+      {
+        "id": "D",
+        "text": "One SKILL.md with the same content, sorted by the name of the country.",
+        "why": "The complete file would still be loaded for each question."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A Skill can have layers. Put what is always needed in the main file, and let it point directly to the details.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+        "title": "Skill authoring best practices",
+        "section": "Concise is key",
+        "quote": "Claude reads SKILL.md only when the Skill becomes relevant, and reads additional files only as needed.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-13",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-5",
+    "stem": "An application uses web search. For some long requests, the response has the stop reason \"pause_turn\". The application shows the unfinished text to the user as the answer. What should it do instead?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Show an error message, and ask the user to write a shorter question.",
+        "why": "There is no error, and the question can be answered."
+      },
+      {
+        "id": "B",
+        "text": "Send the paused response back in a new request, and let Claude continue.",
+        "why": "The turn is only interrupted, and Claude can finish it."
+      },
+      {
+        "id": "C",
+        "text": "Switch off web search for users who ask long or difficult questions.",
+        "why": "These users would lose the function that they need most."
+      },
+      {
+        "id": "D",
+        "text": "Raise the limit for output tokens, and send the first request again.",
+        "why": "The output limit has another stop reason and did not cause this pause."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Each stop reason asks for its own reaction. Handle all of them, and check again after each continuation, because a turn can pause more than once.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+        "title": "Server tools",
+        "section": "The server-side loop and pause_turn",
+        "quote": "Pass the paused response back as-is in a subsequent request to let Claude continue its turn.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-14",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-5",
+    "stem": "A booking function fails about once a day, because Claude passes the number of passengers as the word \"two\" and not as 2. The description of the tool is clear. Which change prevents the error?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Add a second example to the description.",
+        "why": "This makes the error rarer but does not rule it out."
+      },
+      {
+        "id": "B",
+        "text": "Repeat the call until the value is right.",
+        "why": "This costs time, and the same word can come back."
+      },
+      {
+        "id": "C",
+        "text": "Accept words, and translate them in the function.",
+        "why": "The function would have to know all the ways to write a number."
+      },
+      {
+        "id": "D",
+        "text": "Turn on strict mode for this tool.",
+        "why": "The input then follows the schema, which asks for a whole number."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Use a guarantee where the platform offers one. Strict mode ensures the type, and your code still has to check whether the value makes sense.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+        "title": "Strict tool use",
+        "section": "Strict tool use",
+        "quote": "Strict tool use validates tool parameters, so your functions get correctly typed arguments.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d3y-15",
+    "exam": "CCAR-P",
+    "domain": 3,
+    "objective": "Production Reliability Controls",
+    "pool": "test-5",
+    "stem": "An application follows a Managed Agents session through its event stream. After a short network failure, it opens the stream again, but some events are missing. Which two steps close the gap? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start a new session, and send the first message of the user again.",
+        "why": "The work would begin again, and actions could be carried out twice."
+      },
+      {
+        "id": "B",
+        "text": "Ask the agent to repeat everything that it did in the last minute.",
+        "why": "The agent could repeat actions, and its report would not be the event history."
+      },
+      {
+        "id": "C",
+        "text": "Wait until the stream sends all the missed events again by itself.",
+        "why": "A stream delivers only events that occur after it has been opened."
+      },
+      {
+        "id": "D",
+        "text": "Skip the events in the stream whose IDs are already in the history.",
+        "why": "No event is then processed twice."
+      },
+      {
+        "id": "E",
+        "text": "Read the event history of the session after the new stream is open.",
+        "why": "The history contains the events from the time without a connection."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "A live stream has no memory. Combine it with the stored history, and use the IDs to put the two together without gaps or duplicates.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/events-and-streaming",
+        "title": "Session event stream",
+        "section": "Reconnect without missing events",
+        "quote": "To reconnect to an existing session without missing events, combine a new stream with the event history:",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/events-and-streaming",
+        "title": "Session event stream",
+        "section": "Reconnect without missing events",
+        "quote": "Tail the live stream, skipping any events already returned by the history list.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]

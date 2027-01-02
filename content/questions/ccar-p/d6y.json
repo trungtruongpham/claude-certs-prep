@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ccar-p-d6y-01",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-5",
+    "stem": "A sales team wants to tell customers the exact price for each document before Claude processes it. The price should be based on the token counting function. Which two corrections does this promise need? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Count the tokens with an older model, whose numbers have been tested for longer.",
+        "why": "Models can count the same text differently, so the count must use the planned model."
+      },
+      {
+        "id": "B",
+        "text": "Promise the exact price only for documents that are written in English.",
+        "why": "The count is an estimate in each language."
+      },
+      {
+        "id": "C",
+        "text": "Count the tokens three times, and promise the lowest of the results.",
+        "why": "Repeating an estimate does not make it exact."
+      },
+      {
+        "id": "D",
+        "text": "Add the cost of the answer, which the count of the input does not contain.",
+        "why": "The length of the answer is known only after Claude has written it."
+      },
+      {
+        "id": "E",
+        "text": "Call the price an estimate, as the count can differ a little from the real use.",
+        "why": "The count is described as an estimate and not as an exact number."
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": "Before you promise a number, ask what it contains. This one is an estimate of the input, and the length of the answer is still open.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+        "title": "Token counting",
+        "section": "How to count message tokens",
+        "quote": "In some cases, the actual number of input tokens used when creating a message might differ by a small amount.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6y-02",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Unsupportable Commitments in Requirements and SLAs",
+    "pool": "test-5",
+    "stem": "A draft contract says: \"No agent session will ever cost more than 5.00 dollars.\" The design uses a session budget of exactly this amount. Why can the sentence not be kept, and what helps?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The budget is only a suggestion, so ask the agent to watch its costs.",
+        "why": "The budget is a hard limit. Only the running request may still finish."
+      },
+      {
+        "id": "B",
+        "text": "The budget is checked once a day, so start fewer sessions every day.",
+        "why": "It is checked before each request to the model."
+      },
+      {
+        "id": "C",
+        "text": "The budget uses list prices, so agree on a larger discount before signing.",
+        "why": "A discount changes the bill and not the fact that the last request still finishes."
+      },
+      {
+        "id": "D",
+        "text": "The last request still finishes, so set the budget lower than the promise.",
+        "why": "The cost can end slightly above the budget, and the reserve covers this."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Read how a limit works before you put it into a contract. A small reserve turns an almost correct promise into one that holds.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/budgets",
+        "title": "Session budgets",
+        "section": "Session budgets",
+        "quote": "The request in flight when the cap is crossed still completes, so the final list cost can land a fraction past the budget.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6y-03",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-5",
+    "stem": "A decision record says: \"We use retrieval, therefore hallucinations are eliminated.\" The legal department relies on this record. Which revision is best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"We use retrieval, therefore hallucinations are very unlikely, and no further checks are needed.\"",
+        "why": "This still claims more than anyone has shown, and it rules out the control that is needed."
+      },
+      {
+        "id": "B",
+        "text": "\"Retrieval reduces hallucinations. Some remain, so staff check each quoted clause.\"",
+        "why": "It names the benefit, the remaining risk and the control for it."
+      },
+      {
+        "id": "C",
+        "text": "\"We use retrieval. Questions about hallucinations go to the supplier.\"",
+        "why": "The reader learns nothing about the remaining risk."
+      },
+      {
+        "id": "D",
+        "text": "\"We use retrieval because it is the most modern architecture available.\"",
+        "why": "This removes the claim and gives no useful reason for the decision."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "A good record states what a decision achieves and what it leaves open. Readers who rely on it need the remaining risk and the control next to each other.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations",
+        "section": "Reduce hallucinations",
+        "quote": "although these techniques significantly reduce hallucinations, they don’t eliminate them entirely",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6y-04",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Architecture Decision Records",
+    "pool": "test-5",
+    "stem": "A decision record for Claude Platform on AWS says: \"AWS runs the model, so AWS alone processes our prompts.\" The data protection officer has to approve the record. Which correction is needed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\"Nobody processes our prompts, as they are encrypted on their way to the service.\"",
+        "why": "The model has to read the prompts to answer them."
+      },
+      {
+        "id": "B",
+        "text": "\"AWS runs the model and processes our prompts in the region that we have selected.\"",
+        "why": "The roles are still wrong, and the added detail makes the error look more certain."
+      },
+      {
+        "id": "C",
+        "text": "\"Anthropic runs the service and processes the prompts. AWS handles access and billing.\"",
+        "why": "It names the right roles, so the officer can check the right contract."
+      },
+      {
+        "id": "D",
+        "text": "\"It does not matter who processes our prompts, because the service is well known.\"",
+        "why": "For data protection, this question is the most important one."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "The name of a product does not show who operates it. A record that is used for an approval has to state who processes the data, and under which terms.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+        "title": "Claude Platform on AWS",
+        "section": "How the platform integration works",
+        "quote": "Anthropic is the data processor for inference inputs and outputs.",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+        "title": "Claude Platform on AWS",
+        "section": "How the platform integration works",
+        "quote": "AWS processes billing and identity metadata under the marketplace model.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d6y-05",
+    "exam": "CCAR-P",
+    "domain": 6,
+    "objective": "Operational Handoff Completeness",
+    "pool": "test-5",
+    "stem": "An operations team takes over a Managed Agents solution. After a change to the agent, results get worse, and the team wants to go back. The handoff names the agent but not its approved state. Which two details were missing? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "The version number of the agent that was tested and approved.",
+        "why": "Each change creates a new version, so the team knows which one to return to."
+      },
+      {
+        "id": "B",
+        "text": "The test results that the approved version has achieved.",
+        "why": "They show whether the restored agent is as good as it was before."
+      },
+      {
+        "id": "C",
+        "text": "The price list of the model that the agent uses for its tasks.",
+        "why": "Prices do not help the team to go back."
+      },
+      {
+        "id": "D",
+        "text": "The complete transcripts of all the sessions in the last year.",
+        "why": "They show what happened and not which configuration was approved."
+      },
+      {
+        "id": "E",
+        "text": "The names of all the people who have ever worked on the agent.",
+        "why": "People can help, but the team still would not know the approved state."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "A handoff should describe a state that can be restored. For this, it needs the version, the test results that belong to it, and the steps to go back.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+        "title": "Define your agent",
+        "section": "Update an agent",
+        "quote": "Updating an agent generates a new version when the configuration changes.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]

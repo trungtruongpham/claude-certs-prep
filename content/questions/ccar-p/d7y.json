@@ -1,0 +1,224 @@
+[
+  {
+    "id": "ccar-p-d7y-01",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-5",
+    "stem": "A team wants each file that Claude Code edits to be formatted in the same way. The rule is in CLAUDE.md, but Claude forgets it from time to time. Which mechanism is the most suitable one?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A hook that runs the formatter after each edit.",
+        "why": "It runs every time and does not depend on Claude's memory."
+      },
+      {
+        "id": "B",
+        "text": "A subagent that reformats all the files once a week.",
+        "why": "The files would be inconsistent until then, and the work would use tokens."
+      },
+      {
+        "id": "C",
+        "text": "A second sentence in CLAUDE.md that repeats the rule.",
+        "why": "This may help a little but does not make it certain."
+      },
+      {
+        "id": "D",
+        "text": "A Skill that explains the format in more detail.",
+        "why": "Claude would still have to decide to use it."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "If a step should always happen and needs no judgment, leave it to the program. Save instructions for things that Claude has to decide.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks-guide",
+        "title": "Automate actions with hooks",
+        "section": "Automate actions with hooks",
+        "quote": "certain actions always happen rather than relying on the LLM to choose to run them",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7y-02",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Packaging and Distributing Claude Code Workflows",
+    "pool": "test-5",
+    "stem": "In almost every code review, a team tells Claude Code again that its API returns times in UTC. Each new session makes the same mistake. What is the simplest lasting solution?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Mention the fact at the start of each new session.",
+        "why": "This is exactly the repetition that the team wants to avoid."
+      },
+      {
+        "id": "B",
+        "text": "Add this fact to the CLAUDE.md file in the repository.",
+        "why": "Each session of each team member then starts with this knowledge."
+      },
+      {
+        "id": "C",
+        "text": "Keep one session open all the time, so that it is not forgotten.",
+        "why": "Long sessions lose details, and the rest of the team would not benefit."
+      },
+      {
+        "id": "D",
+        "text": "Build a plugin with an MCP server that returns this fact.",
+        "why": "This is a lot of effort for one sentence."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "If you have to explain something twice, write it down where each session reads it. Facts about the project belong in the shared file.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project",
+        "section": "When to add to CLAUDE.md",
+        "quote": "A code review catches something Claude should have known about this codebase",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7y-03",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-5",
+    "stem": "A developer has to change a system that nobody on the team knows well. Claude Code should first read the code and propose an approach, without changing any file. Which permission mode fits this phase?",
+    "options": [
+      {
+        "id": "A",
+        "text": "dontAsk",
+        "why": "This mode refuses what has not been approved and is meant for scripts and CI."
+      },
+      {
+        "id": "B",
+        "text": "bypassPermissions",
+        "why": "This mode skips almost all the questions and is meant for isolated environments."
+      },
+      {
+        "id": "C",
+        "text": "plan",
+        "why": "Claude explores the code and proposes an approach before it edits anything."
+      },
+      {
+        "id": "D",
+        "text": "acceptEdits",
+        "why": "This mode accepts changes to files without a question."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Choose the mode by the phase of the work. Understanding comes first, and the mode for changes can follow when the approach is clear.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Available modes",
+        "quote": "Exploring a codebase before changing it",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7y-04",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Agent SDK and Claude Code Configuration",
+    "pool": "test-5",
+    "stem": "A developer wants Claude Code to work on a long task on a normal laptop without a question at each step. The developer plans to use bypassPermissions. What should the architect recommend?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Use bypassPermissions, and undo unwanted changes with Git after the task.",
+        "why": "Git does not undo effects outside the repository, such as a network request."
+      },
+      {
+        "id": "B",
+        "text": "Use the plan mode, and let Claude carry out the complete task in it.",
+        "why": "This mode is for exploring and planning and not for carrying out changes."
+      },
+      {
+        "id": "C",
+        "text": "Use bypassPermissions, and ask Claude in the prompt to be very careful.",
+        "why": "The prompt does not replace the checks that this mode skips."
+      },
+      {
+        "id": "D",
+        "text": "Use the auto mode, in which safety checks run in the background.",
+        "why": "There are few questions, and risky actions are still examined."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Fewer questions should not mean no control. The mode without checks is meant for isolated containers and virtual machines and not for a laptop with personal data.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Available modes",
+        "quote": "Long tasks, reducing prompt fatigue",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "title": "Choose a permission mode",
+        "section": "Choose a permission mode",
+        "quote": "In auto mode, a classifier model reviews actions instead of you",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d7y-05",
+    "exam": "CCAR-P",
+    "domain": 7,
+    "objective": "Accountability for AI-Generated Code",
+    "pool": "test-5",
+    "stem": "After a change by Claude, all the tests pass. In the review, a developer notices that two tests that used to fail have been deleted. Which rule best prevents this from going unnoticed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude must write at least one new test for each change to the code.",
+        "why": "A new test does not replace the two that were deleted."
+      },
+      {
+        "id": "B",
+        "text": "Claude must run all the tests twice before it reports that they pass.",
+        "why": "Tests that have been deleted do not fail in the second run."
+      },
+      {
+        "id": "C",
+        "text": "A person must approve each change to a test, separately from the code.",
+        "why": "The tests remain a standard that the author of the code cannot change alone."
+      },
+      {
+        "id": "D",
+        "text": "The review must start only when all of the remaining tests have passed.",
+        "why": "All the remaining tests did pass."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Whoever writes the code should not be able to move the standard. Passing tests mean something only if someone watches over the tests, too.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "section": "Feature list",
+        "quote": "It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]

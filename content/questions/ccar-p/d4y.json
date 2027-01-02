@@ -1,0 +1,524 @@
+[
+  {
+    "id": "ccar-p-d4y-01",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-5",
+    "stem": "A new version of an assistant passes all its accuracy tests. After the release, answers take three times as long, and each task costs twice as much. Which two additions to the test suite would have shown this? Select two.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A judge model that rates how friendly and how clear each answer is.",
+        "why": "Style says nothing about time or cost."
+      },
+      {
+        "id": "B",
+        "text": "More accuracy tests, so that the result is statistically more reliable.",
+        "why": "The answers were correct. The change was in time and cost."
+      },
+      {
+        "id": "C",
+        "text": "The cost of each task, compared with the previous version.",
+        "why": "It shows that each task now costs twice as much."
+      },
+      {
+        "id": "D",
+        "text": "A test with users who do not know that the version has changed.",
+        "why": "This is slow and expensive, although simple numbers would be enough."
+      },
+      {
+        "id": "E",
+        "text": "The response time, compared with the previous version.",
+        "why": "It shows that answers now take three times as long."
+      }
+    ],
+    "correct": [
+      "C",
+      "E"
+    ],
+    "explanation": "A release can be right and still be worse. Record time, tokens and cost in the same run as accuracy, because this needs no extra tests.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Why build evaluations?",
+        "quote": "latency, token usage, cost per task, and error rates can be tracked on a static bank of tasks",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-02",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Evaluation Coverage Gaps",
+    "pool": "test-5",
+    "stem": "A coding agent reports that a new form works. Its unit tests pass, but users cannot press the \"Save\" button in the browser. Which change to the agent's checks addresses this gap?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Let the agent report success only when the code compiles.",
+        "why": "The code already compiles, as the unit tests can run."
+      },
+      {
+        "id": "B",
+        "text": "Let the agent write twice as many unit tests for the form.",
+        "why": "Unit tests check single parts and can miss the connection between them."
+      },
+      {
+        "id": "C",
+        "text": "Let the agent read its own code again before it reports success.",
+        "why": "Reading the code has already failed to show the problem."
+      },
+      {
+        "id": "D",
+        "text": "Let the agent operate the form in a real browser, as a user would.",
+        "why": "The check covers the whole path, including the button."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Test at the level at which the result is used. A part can work alone and still fail in the finished product.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "section": "Testing",
+        "quote": "once explicitly prompted to use browser automation tools and do all testing as a human user would",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-03",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "test-5",
+    "stem": "A test expects an agent to call four tools in a fixed order. The agent solves the customer's problem correctly with only three calls and fails the test. How should the test be changed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Grade the result for the customer and not the order of the calls.",
+        "why": "Any way that leads to the right result can then pass."
+      },
+      {
+        "id": "B",
+        "text": "Add the three-call path to the test as a second permitted order.",
+        "why": "The next good path that nobody expected would fail again."
+      },
+      {
+        "id": "C",
+        "text": "Remove the test, because agents cannot be tested reliably.",
+        "why": "The result for the customer can be tested very well."
+      },
+      {
+        "id": "D",
+        "text": "Tell the agent in its prompt to use all four tools each time.",
+        "why": "The agent would do needless work only to please the test."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Agents often find good ways that the author of a test did not think of. Check a fixed step only if the process really requires it, for example an identity check.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "it’s often better to grade what the agent produced, not the path it took",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-04",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Deriving Evaluations from Business Processes",
+    "pool": "test-5",
+    "stem": "A support task has three parts: identify the problem, verify the customer, and issue the refund. An agent that fails only at the last part gets the same zero as one that fails at once. What should the team change?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Repeat each task until the agent completes all three parts once.",
+        "why": "This hides how often the agent fails."
+      },
+      {
+        "id": "B",
+        "text": "Give separate points for each of the three parts of the task.",
+        "why": "The score then shows how far an agent gets and where it fails."
+      },
+      {
+        "id": "C",
+        "text": "Give full points if at least one of the three parts is completed.",
+        "why": "An agent without a refund would look as good as one that solves the task."
+      },
+      {
+        "id": "D",
+        "text": "Test only the refund, because it is the part that fails most often.",
+        "why": "An error in the first two parts would no longer be noticed."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "One result for a task with several parts hides progress. Points for each part help to improve the agent, and the release can still require the complete task.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "For tasks with multiple components, build in partial credit",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-05",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-5",
+    "stem": "A judge model checks whether invoices contain the right total. It is usually right, but it accepts a few wrong totals, and each check costs money. The right totals are known. What should replace the judge here?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A larger judge model that is better at working with numbers.",
+        "why": "It costs more and can still overlook a wrong total."
+      },
+      {
+        "id": "B",
+        "text": "A judge model that explains its verdict in a few sentences.",
+        "why": "An explanation helps with matters of opinion, and a total is a fact."
+      },
+      {
+        "id": "C",
+        "text": "A comparison in code between the total and the known value.",
+        "why": "It is exact, fast and cheap, and it gives the same verdict each time."
+      },
+      {
+        "id": "D",
+        "text": "Three judge models that vote on each of the invoices.",
+        "why": "This costs three times as much for something that code can decide."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Use a model to judge what needs judgment. If a right answer can be compared exactly, code is the better grader.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Design the eval harness and graders",
+        "quote": "We recommend choosing deterministic graders where possible, LLM graders where necessary",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-06",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "LLM-as-Judge Design and Bias",
+    "pool": "test-5",
+    "stem": "A judge compares Claude's answers with one model answer, word by word. Correct answers that use other words get low marks from it, and reviewers disagree. What is the best correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude to copy the style and the wording of the model answer.",
+        "why": "The product would be changed to suit a weak test."
+      },
+      {
+        "id": "B",
+        "text": "Lower the pass mark, so that answers with other words can pass, too.",
+        "why": "Wrong answers could then pass as well."
+      },
+      {
+        "id": "C",
+        "text": "Use a longer model answer that contains more of the possible words.",
+        "why": "There is always another correct wording."
+      },
+      {
+        "id": "D",
+        "text": "Give the judge a list of the facts that a correct answer must contain.",
+        "why": "Each wording can pass as long as the facts are right."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The judge measures similarity, but reviewers look for correctness. Write down what makes an answer correct, and let the judge check exactly that.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Evaluating research agents",
+        "quote": "coverage checks define key facts a good answer must include",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-07",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Experimental Design for Configuration Comparison",
+    "pool": "test-5",
+    "stem": "An internal tool lets Claude suggest five solutions, and a developer picks one that works. Two prompts are to be compared. Which measure fits this use best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "How often at least one of the five suggestions works.",
+        "why": "The developer needs one good solution, and the others do no harm."
+      },
+      {
+        "id": "B",
+        "text": "How similar the five suggestions are to each other.",
+        "why": "Similar suggestions can all be wrong."
+      },
+      {
+        "id": "C",
+        "text": "How many words the five suggestions have on average.",
+        "why": "The length does not show whether a solution works."
+      },
+      {
+        "id": "D",
+        "text": "How often all five of the suggestions work.",
+        "why": "This suits tasks that must succeed every time. Here one is enough."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Choose the measure by the way in which the result is used. One success in several attempts is enough here, and a service for customers would need success each time.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "How to think about non-determinism in evaluations for agents",
+        "quote": "pass@k measures the likelihood that an agent gets at least one correct solution in k attempts",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-08",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-5",
+    "stem": "The traces of a research agent show that it adds the year \"2025\" to each search, even for questions about other years. The search itself works well. Where should the team make the correction?",
+    "options": [
+      {
+        "id": "A",
+        "text": "In the evaluation set, which should contain more questions about 2025.",
+        "why": "The tests would then hide the error."
+      },
+      {
+        "id": "B",
+        "text": "In the description of the search tool, which should say how to write queries.",
+        "why": "Claude uses the description to decide how to call the tool."
+      },
+      {
+        "id": "C",
+        "text": "In the output limit, which should leave more space for long search queries.",
+        "why": "The query is not too short. It contains a word that it should not."
+      },
+      {
+        "id": "D",
+        "text": "In the search index, which should give a higher rank to older documents.",
+        "why": "The index returns what the query asks for."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The trace shows a wrong input to a tool that works. In this case, look at what Claude knows about the tool before you change the tool or the model.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Prompt-engineering your tool descriptions",
+        "quote": "Claude was needlessly appending 2025 to the tool’s query parameter, biasing search results and degrading performance",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-09",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Root-Cause Isolation from Logs and Traces",
+    "pool": "test-5",
+    "stem": "Claude creates a file with the code execution tool. The turn pauses, and the application continues it in a new request. Claude then says that the file does not exist. What is the most likely cause?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The file was larger than the context window of the model.",
+        "why": "The file is in the container and not in the context."
+      },
+      {
+        "id": "B",
+        "text": "The pause was so long that Claude forgot the name of the file.",
+        "why": "The name is still part of the conversation that was sent."
+      },
+      {
+        "id": "C",
+        "text": "The new request did not contain the ID of the container.",
+        "why": "It runs in a new container, which does not have the earlier file."
+      },
+      {
+        "id": "D",
+        "text": "Claude only claimed to have created the file before the pause.",
+        "why": "This is possible, but a lost container explains why it happens after a pause."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Conversation and container are two different states. Anyone who continues a turn has to send both back.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+        "title": "Server tools",
+        "section": "The server-side loop and pause_turn",
+        "quote": "Without it, the request runs in a new container, and files from earlier in the turn are lost.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-10",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-5",
+    "stem": "A tool returns 40 fields for each message: IDs, links, times and the text. Most tasks need only the text, but some need an ID for the next step. Which change saves tokens without blocking any task?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Remove all the IDs from the response of the tool for every task.",
+        "why": "The tasks that need an ID for the next step would fail."
+      },
+      {
+        "id": "B",
+        "text": "Return the 40 fields in a more compact format without any spaces.",
+        "why": "This saves a little, but most of the fields are still not needed."
+      },
+      {
+        "id": "C",
+        "text": "Return all 40 fields, and ask Claude to read only the text.",
+        "why": "All the fields would still be in the context and would be paid for."
+      },
+      {
+        "id": "D",
+        "text": "Let Claude choose between a short and a detailed response of the tool.",
+        "why": "Most calls stay small, and the IDs are available when they are needed."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "The best size of a response depends on the task. A parameter lets the model ask for details only when it needs them.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "title": "Writing effective tools for agents — with agents",
+        "section": "Returning meaningful context from your tools",
+        "quote": "allowing your agent to control whether tools return “concise” or “detailed” responses",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-11",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Cost and Latency Optimization",
+    "pool": "test-5",
+    "stem": "One percent of the documents that users upload cause more than half of the costs, because they are extremely long. The team wants to notice them before Claude processes them. What should it add?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A token count before each request, with a rule for very long documents.",
+        "why": "The application can then split a document, ask the user, or refuse it."
+      },
+      {
+        "id": "B",
+        "text": "A monthly report that lists the most expensive documents by user.",
+        "why": "The documents have been paid for by the time the report appears."
+      },
+      {
+        "id": "C",
+        "text": "A prompt that tells Claude to stop reading when a document is long.",
+        "why": "The input has been processed and billed by then."
+      },
+      {
+        "id": "D",
+        "text": "A lower limit for output tokens in all the requests of the application.",
+        "why": "The costs come from long input, and short documents would suffer, too."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Control input costs before the request is sent. The count is an estimate, but it is exact enough to recognize extreme cases.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+        "title": "Token counting",
+        "section": "Token counting",
+        "quote": "Token counting lets you determine the number of tokens in a message before you send it to Claude.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d4y-12",
+    "exam": "CCAR-P",
+    "domain": 4,
+    "objective": "Model Version Migration",
+    "pool": "test-5",
+    "stem": "A team tests each new Claude model by hand, which takes six weeks. Its manager asks why a competitor needs only a few days. Which investment would shorten the next change most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A list of public benchmark results for all the available models.",
+        "why": "Benchmarks do not show how the team's own prompts behave."
+      },
+      {
+        "id": "B",
+        "text": "An automatic evaluation suite built from the team's real tasks.",
+        "why": "The team can see at once what is better or worse and adjust its prompts."
+      },
+      {
+        "id": "C",
+        "text": "More people who try the new model by hand at the same time.",
+        "why": "This is a little faster, but the work starts from zero with each model."
+      },
+      {
+        "id": "D",
+        "text": "A contract that lets the team keep its current model for longer.",
+        "why": "This delays the change and does not make it any faster."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "The time for a migration depends mostly on how quickly you can see differences. Tests that are ready before a new model appears pay off with each change.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "section": "Why build evaluations?",
+        "quote": "teams without evals face weeks of testing while competitors with evals can quickly determine the model’s strengths, tune their prompts, and upgrade in days",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]

@@ -1,0 +1,582 @@
+[
+  {
+    "id": "ccar-p-d1y-01",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "test-5",
+    "stem": "A payroll team wants Claude to read employment contracts, calculate the tax with a fixed official formula, and explain the result to each employee. Which assignment gives the most reliable payslips?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Claude reads the contract and writes the explanation, and program code calculates the tax.",
+        "why": "The formula always gives the same result in code, and Claude does the work with language."
+      },
+      {
+        "id": "B",
+        "text": "Claude does all three steps, and a second Claude call repeats the calculation to compare it.",
+        "why": "Two calls can make the same mistake, and a formula does not need a model at all."
+      },
+      {
+        "id": "C",
+        "text": "Claude calculates the tax, and program code reads the contract and writes the explanation.",
+        "why": "This gives each side the work that the other one does better."
+      },
+      {
+        "id": "D",
+        "text": "Program code does all three steps, because a payslip must never contain text from a model.",
+        "why": "Code alone reads free contract text poorly and explains little."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Divide the work by its nature. Exact rules belong in code, where they can be tested, and language belongs to the model.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/advanced-tool-use",
+        "title": "Introducing advanced tool use on the Claude Developer Platform",
+        "section": "Our solution",
+        "quote": "Loops, conditionals, data transformations, and error handling are all explicit in code rather than implicit in Claude's reasoning.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-02",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Task Delegation Between Claude and Humans",
+    "pool": "test-5",
+    "stem": "A developer lets Claude Code run a script that changes a shared database. \"If it goes wrong, I just use /rewind,\" the developer says. Why should a person check this step before it runs?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rewinding works only in the first ten minutes after a change, and the script runs for longer.",
+        "why": "There is no such time limit. Checkpoints are kept with the session."
+      },
+      {
+        "id": "B",
+        "text": "Rewinding needs the approval of an administrator, who may not be available in time.",
+        "why": "No administrator is needed to rewind a session."
+      },
+      {
+        "id": "C",
+        "text": "Rewinding restores files that Claude edited, and not changes made in an outside system.",
+        "why": "The database keeps the changes, so the step cannot be undone this way."
+      },
+      {
+        "id": "D",
+        "text": "Rewinding also deletes the conversation, so the developer could not repeat the work.",
+        "why": "The developer can choose to restore only the code or only the conversation."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Before you delegate a step, ask what would really undo it. Checkpoints cover file edits, and a shared database needs a backup and a person's approval.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/checkpointing",
+        "title": "Checkpointing",
+        "section": "Bash command changes not tracked",
+        "quote": "A file that only Bash commands changed isn't tracked and stays as it is.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-03",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-5",
+    "stem": "A web application uploads each customer's files with the Files API and sends the file_id to the browser. Later, the browser sends the ID back to choose the file for a question. All customers share one workspace. What fails first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Availability, as a file is deleted as soon as the first question is answered.",
+        "why": "Files stay until they are deleted or reach their set expiry."
+      },
+      {
+        "id": "B",
+        "text": "Access control, as a customer could send the ID of another customer's file.",
+        "why": "Any request in the workspace can use any file in it, so a foreign ID would work."
+      },
+      {
+        "id": "C",
+        "text": "Accuracy, as Claude cannot tell which of the customers has asked the question.",
+        "why": "Claude answers from the file that it gets, and the problem is which file that is."
+      },
+      {
+        "id": "D",
+        "text": "Scalability, as each question uploads the same file to the workspace again.",
+        "why": "The ID exists so that a file is uploaded only once."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "An ID is not a permission. Keep the link between users and files on the server, and check it with every request.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+        "title": "Files API",
+        "section": "How the Files API works",
+        "quote": "Never accept file_id values from end users or other untrusted sources: a user-supplied file ID would let one user of your application read content that another user uploaded.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-04",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "End-to-End Architecture Evaluation",
+    "pool": "test-5",
+    "stem": "A service runs 3,000 Managed Agents sessions at the same time. To notice when a session needs input, it asks for the status of every session each second. Which change scales best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask for the status of every session each minute instead of each second.",
+        "why": "There are fewer calls, but users wait longer, and the load still grows with the sessions."
+      },
+      {
+        "id": "B",
+        "text": "Spread the status requests over ten servers, so that each handles 300 sessions.",
+        "why": "The total number of requests stays the same."
+      },
+      {
+        "id": "C",
+        "text": "Ask Claude in the system prompt to finish each task without any input.",
+        "why": "Some tasks need input, and the design would still not notice it."
+      },
+      {
+        "id": "D",
+        "text": "Receive webhooks for status changes, and fetch a session only when one arrives.",
+        "why": "The number of calls then depends on real events and not on the number of sessions."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Polling costs the same whether something happens or not. Notifications turn the work around: the platform reports a change, and the service reacts.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+        "title": "Subscribe to webhooks",
+        "section": "Subscribe to webhooks",
+        "quote": "When you receive a webhook event, you need to fetch the object directly with a GET call.",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/webhooks",
+        "title": "Subscribe to webhooks",
+        "section": "Subscribe to webhooks",
+        "quote": "webhooks notify you of major state changes",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-05",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-5",
+    "stem": "A team writes two Skills. One runs database migrations, which are safe only in one exact order. The other reviews code, where the best approach depends on the change. How should the instructions differ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Exact steps for the migrations, and general goals for the code reviews.",
+        "why": "The freedom that Claude gets matches the risk and the variety of each task."
+      },
+      {
+        "id": "B",
+        "text": "Exact steps for both Skills, so that all the results can be compared easily.",
+        "why": "A fixed script would miss problems that are special to one change."
+      },
+      {
+        "id": "C",
+        "text": "General goals for the migrations, and exact steps for the code reviews.",
+        "why": "This gives freedom where it is dangerous and removes it where it helps."
+      },
+      {
+        "id": "D",
+        "text": "General goals for both Skills, because current models plan well by themselves.",
+        "why": "A different order could destroy data in a migration."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Ask how many safe ways there are. If there is only one, describe it exactly. If there are many, describe the goal and let Claude choose.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+        "title": "Skill authoring best practices",
+        "section": "Set appropriate degrees of freedom",
+        "quote": "Match the level of specificity to the task’s fragility and variability.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-06",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Architectural Pattern Selection",
+    "pool": "test-5",
+    "stem": "An agent must build a large web application over many sessions. It tries to write everything at once, and its context runs out with several features half finished. Which change to the design helps most?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Give the agent a longer first prompt with more details about the design.",
+        "why": "More detail does not stop the agent from doing too much at once."
+      },
+      {
+        "id": "B",
+        "text": "Let several agents write all the features at the same time in one folder.",
+        "why": "More unfinished work would meet in the same code."
+      },
+      {
+        "id": "C",
+        "text": "Let each session complete one feature and leave the code in a clean state.",
+        "why": "Each session ends with working code, so the next one can start at once."
+      },
+      {
+        "id": "D",
+        "text": "Let the context be summarised more often, so that one session can do everything.",
+        "why": "A summary loses details, and the half-finished features remain."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "A long task needs small steps with a clean end. Every new session starts without memory, so the state of the work has to be easy to take over.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "section": "Incremental progress",
+        "quote": "the next iteration of the coding agent was then asked to work on only one feature at a time",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-07",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-5",
+    "stem": "A project runs over 30 agent sessions. In session 12, the agent sees that much is already working and reports that the project is finished. Many features are still missing. Which artifact prevents this best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A friendly note in the prompt that the project is larger than it looks.",
+        "why": "The note does not say which features are missing."
+      },
+      {
+        "id": "B",
+        "text": "A list of all required features, each marked as failing until a test has passed.",
+        "why": "The agent can see what is missing and cannot judge progress by impression."
+      },
+      {
+        "id": "C",
+        "text": "A fixed number of sessions, after which the project counts as finished.",
+        "why": "The number of sessions says nothing about the features."
+      },
+      {
+        "id": "D",
+        "text": "A summary that the last session writes about the quality of its own work.",
+        "why": "It describes what was done and not what is still to be done."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Define \"finished\" before the work starts, and in a form that can be checked. Otherwise each new session has to guess.",
+    "citations": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "section": "The long-running agent problem",
+        "quote": "a later agent instance would look around, see that progress had been made, and declare the job done",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "section": "Feature list",
+        "quote": "These features were all initially marked as “failing” so that later coding agents would have a clear outline of what full functionality looked like.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-08",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Orchestrator and Subagent Decomposition",
+    "pool": "test-5",
+    "stem": "While it fixes a bug, an agent searches through 40 log files. The logs fill its context, although only one finding is needed for the fix. Which use of a subagent fits?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The subagent reads the same logs in parallel and confirms what the main agent has found.",
+        "why": "The logs would still fill the context of the main agent."
+      },
+      {
+        "id": "B",
+        "text": "The subagent fixes the bug, and the main agent keeps on reading the log files.",
+        "why": "The logs remain in the main context, and the fix lacks the finding."
+      },
+      {
+        "id": "C",
+        "text": "The subagent copies all the logs into one file and passes it to the main agent.",
+        "why": "The main agent would receive the same amount of text in another form."
+      },
+      {
+        "id": "D",
+        "text": "The subagent searches the logs in its own context and returns only the finding.",
+        "why": "The main agent gets the result without the text that led to it."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "A subagent is useful when a side task produces much text and a short result. What matters is what it returns and not that there is a second agent.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "title": "Create custom subagents",
+        "section": "Create custom subagents",
+        "quote": "the subagent does that work in its own context and returns only the summary",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-09",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Value-Based Architectural Decisions",
+    "pool": "test-5",
+    "stem": "A company wants to give Claude Code to 900 developers. Finance asks for a reliable cost estimate, but usage differs greatly between teams. What should the architect propose?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Start with a small pilot group, measure its real use, and estimate from there.",
+        "why": "The estimate then rests on the company's own developers and code."
+      },
+      {
+        "id": "B",
+        "text": "Multiply the price of one typical request by the number of developers and days.",
+        "why": "Nobody knows yet what a typical request is or how many there will be."
+      },
+      {
+        "id": "C",
+        "text": "Introduce it for all 900 developers, and report the costs after the first year.",
+        "why": "Finance would learn the costs only after they have been paid."
+      },
+      {
+        "id": "D",
+        "text": "Take the average from a published study, and add ten percent for safety.",
+        "why": "The average of other companies can differ greatly from this one."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "When usage varies, a small measurement is better than a large calculation. A pilot also shows which teams gain the most value.",
+    "citations": [
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "title": "Manage costs effectively",
+        "section": "Manage costs effectively",
+        "quote": "To estimate spend for your own team, start with a small pilot group and use the tracking tools below to establish a baseline before wider rollout.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-10",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-5",
+    "stem": "A company wants to use the newest features of the Claude platform but must pay through its AWS account and control access with IAM. It accepts that Anthropic runs the service. Which option fits best?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The Agent SDK on EC2 servers.",
+        "why": "This is a runtime for agents and does not decide where the model is billed."
+      },
+      {
+        "id": "B",
+        "text": "Claude Platform on AWS.",
+        "why": "Anthropic runs the full platform, and AWS provides sign-in, access control and billing."
+      },
+      {
+        "id": "C",
+        "text": "Claude in Amazon Bedrock.",
+        "why": "Billing and access would fit, but new platform features may arrive later or not at all."
+      },
+      {
+        "id": "D",
+        "text": "The Claude API with an invoice.",
+        "why": "The features would be there, but without the AWS account and IAM."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Separate two questions: who runs the service, and who handles access and billing. Here the company only needs AWS for the second one.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+        "title": "Claude Platform on AWS",
+        "section": "Claude Platform on AWS",
+        "quote": "Unlike Amazon Bedrock, where AWS operates the inference stack, Anthropic operates Claude Platform on AWS.",
+        "checkedAt": "2027-01-02"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+        "title": "Claude Platform on AWS",
+        "section": "Feature support",
+        "quote": "Because Anthropic operates both platforms, most new features and beta headers become available on Claude Platform on AWS without a separate integration step.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-11",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-5",
+    "stem": "A company uses Claude in Microsoft Foundry. Its policy says that prompts and answers must be processed on Azure infrastructure. Which decision matters most when the deployment is configured?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The system prompt, which must tell Claude to remain on Azure.",
+        "why": "The model has no influence on where it runs."
+      },
+      {
+        "id": "B",
+        "text": "The effort level, which must be the same in all the deployments.",
+        "why": "It affects the depth of the answers and not the place of processing."
+      },
+      {
+        "id": "C",
+        "text": "The billing account, which must belong to an Azure subscription.",
+        "why": "Billing always goes through Azure and says nothing about the infrastructure."
+      },
+      {
+        "id": "D",
+        "text": "The hosting option, which must be \"Hosted on Azure\".",
+        "why": "It decides on whose infrastructure the inference runs."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Buying a model through a cloud does not always mean that it runs there. Check where inference takes place, and accept that some models or features may be missing.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
+        "title": "Claude in Microsoft Foundry",
+        "section": "Hosting options",
+        "quote": "For deployments hosted on Azure, Anthropic processes prompts and completions on Azure infrastructure and stores retained content there.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-12",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-5",
+    "stem": "A team has an application that uses the Claude API. The company now requires billing through Google Cloud, and the team wants to change as little code as possible. Which offering should it examine first?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A proxy that translates between the two request formats.",
+        "why": "The team would have to build and maintain something that it does not need."
+      },
+      {
+        "id": "B",
+        "text": "Claude Models on Google Cloud, managed by Google.",
+        "why": "It is billed through Google Cloud, too, but it has other endpoints and another format."
+      },
+      {
+        "id": "C",
+        "text": "Claude Models on Google Cloud, managed by Anthropic.",
+        "why": "It uses the same endpoints and the same request format as the Claude API."
+      },
+      {
+        "id": "D",
+        "text": "A self-hosted agent loop on servers in Google Cloud.",
+        "why": "This moves the application but does not change who bills for the model."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Two offers on the same cloud can have different interfaces. Compare the API, the location, the limits and the operator before you choose.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview",
+        "title": "Claude Models on Google Cloud",
+        "section": "Claude Models on Google Cloud",
+        "quote": "Claude Models on Google Cloud (Anthropic managed): Anthropic operates the Claude API.",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  },
+  {
+    "id": "ccar-p-d1y-13",
+    "exam": "CCAR-P",
+    "domain": 1,
+    "objective": "Deployment Surface and Agent Runtime Selection",
+    "pool": "test-5",
+    "stem": "A team uses Claude Managed Agents. Every weekday at 7 a.m., an agent should write a market report, even if nobody is online. The team does not want to run a scheduler of its own. What should it use?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A webhook that informs the team when it is 7 a.m.",
+        "why": "Webhooks report events of sessions and are not a clock."
+      },
+      {
+        "id": "B",
+        "text": "One session that stays open and waits for the next morning.",
+        "why": "A waiting session does not start by itself at a given time."
+      },
+      {
+        "id": "C",
+        "text": "A scheduled deployment that starts a session at this time.",
+        "why": "The platform starts the agent, and the team has nothing to operate."
+      },
+      {
+        "id": "D",
+        "text": "A message batch that is sent once for the complete year.",
+        "why": "A batch is processed soon after it is sent, and it does not run an agent every day."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Check what the chosen platform already offers before you add a component. A schedule is part of the runtime here, so no extra service is needed.",
+    "citations": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments",
+        "title": "Scheduled deployments",
+        "section": "Scheduled deployments",
+        "quote": "allows an agent to start sessions autonomously, so the agent can complete tasks on a predictable cadence",
+        "checkedAt": "2027-01-02"
+      }
+    ]
+  }
+]
